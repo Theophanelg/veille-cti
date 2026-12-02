@@ -1,0 +1,185 @@
+{
+ "date": "Lundi 30 novembre 2026",
+ "periode": "ven. 27/11 06:35 → lun. 30/11 06:35 (heure de Paris)",
+ "niveau": 1,
+ "justification": "Aucun nouvel ajout KEV depuis le 27/11, mais l'échéance fédérale GeoServer et Drupal tombe aujourd'hui ; trois CVE critiques non exploitées à ce stade, dont une avec PoC public.",
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "GeoServer et Drupal (KEV, rappel)",
+   "texte": "échéance CISA aujourd'hui (30/11) pour CVE-2026-120705, CVE-2026-129243 et CVE-2026-136716, toutes exploitées ; vérifier que les correctifs sont bien déployés."
+  },
+  {
+   "p": 2,
+   "sujet": "Routeur TRENDnet TEW-751DR (CVE-2026-138005)",
+   "texte": "injection de commandes OS via le gestionnaire UPnP, CVSS 10,0 et exploit public ; isoler ou remplacer l'équipement, aucun correctif mentionné."
+  },
+  {
+   "p": 2,
+   "sujet": "Databasement (CVE-2026-138223)",
+   "texte": "injection de template (SSTI) à distance, CVSS 10,0 ; passer en 1.7.13."
+  },
+  {
+   "p": 2,
+   "sujet": "ToolJet (CVE-2026-137964)",
+   "texte": "injection de commandes dans un workflow GitHub Actions via le titre d'une pull request, CVSS 9,8 ; mettre à jour en 3.21.96-LTS et auditer ses propres workflows."
+  },
+  {
+   "p": 3,
+   "sujet": "College Board",
+   "texte": "violation de données confirmée après des changements de mots de passe non autorisés ; anticiper le phishing ciblant les étudiants."
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-138005"
+   ],
+   "titre": "Injection de commandes OS dans le routeur TRENDnet TEW-751DR, exploit public",
+   "produit": "TRENDnet TEW-751DR 1.03B01",
+   "type": "Injection de commandes OS (UPnP, gena.php)",
+   "cvss": "10,0",
+   "cvssv": "3.1",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui",
+   "exploit": "Non confirmée",
+   "correctif": "N/A",
+   "resume": "La fonction GENA_notify_init de htdocs/upnpinc/gena.php ne filtre pas l'argument uri : injection de commandes à distance. Exploit public selon la NVD ; P2 car l'exposition Internet du service UPnP n'est pas établie.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-138005"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-138223"
+   ],
+   "titre": "Injection de template dans Databasement",
+   "produit": "David-Crty Databasement ≤ 1.7.12",
+   "type": "Injection de template côté serveur (SSTI)",
+   "cvss": "10,0",
+   "cvssv": "3.1",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non confirmée",
+   "correctif": "1.7.13 (commit 713f71f)",
+   "resume": "L'argument icon de la fonction toast (app/Traits/Toast.php) est interprété par le moteur de templates, exploitable à distance. Databasement est un outil web de sauvegarde de bases de données : une compromission expose les identifiants des bases.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-138223"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-137964"
+   ],
+   "titre": "Injection de commandes dans le workflow de release GitHub Actions de ToolJet",
+   "produit": "ToolJet < 3.21.96-LTS",
+   "type": "Injection de commandes (CI/CD)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non confirmée",
+   "correctif": "3.21.96-LTS",
+   "resume": "Le titre d'une pull request est interpolé dans un bloc run shell ; une fois la PR fusionnée, les commandes s'exécutent avec un GITHUB_TOKEN inter-dépôts. Bon exemple d'un défaut fréquent : passer les entrées via env plutôt que ${{ }}.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-137964"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "Wireshark 4.6.10 corrige une quarantaine de vulnérabilités",
+   "produit": "Wireshark < 4.6.10",
+   "type": "Défauts de dissecteurs (détail N/A)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non",
+   "correctif": "4.6.10",
+   "resume": "Version publiée le 29/11 avec environ 39 correctifs de sécurité selon Linuxiac. Un fichier pcap ou un trafic piégé peut faire planter les dissecteurs ; mettre à jour les postes d'analyse.",
+   "sources": [
+    {
+     "t": "SANS ISC",
+     "u": "https://isc.sans.edu/diary/rss/33540"
+    },
+    {
+     "t": "Notes de version Wireshark",
+     "u": "https://www.wireshark.org/docs/relnotes/wireshark-4.6.10.html"
+    },
+    {
+     "t": "Linuxiac",
+     "u": "https://linuxiac.com/?p=223412"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre ; ALE-016 et ALE-017 (18/11) restent les plus récentes. Le 27/11 : avis jusqu'à CERTFR-2026-AVI-1640. Rien de nouveau en actualité, CTI ou IOC (pages figées, collecte du 29/11).",
+ "menaces": [
+  {
+   "titre": "College Board : violation de données confirmée",
+   "quoi": "L'organisme américain des examens SAT confirme une violation de données après des changements de mots de passe non autorisés sur des comptes ; volume et données touchées N/A.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [],
+  "tendance": "Aucune revendication française collectée. Du 27/11 07:44 au 28/11 23:42 (dernière donnée disponible) : 28 revendications mondiales, dont 10 aux États-Unis ; iah6477 (6) et Rhysida (5) en tête. Aucune donnée après le 28/11.",
+  "groupes": [
+   [
+    "iah6477",
+    6
+   ],
+   [
+    "Rhysida",
+    5
+   ],
+   [
+    "Puppeteer",
+    3
+   ],
+   [
+    "Qilin",
+    3
+   ],
+   [
+    "INC Ransom",
+    3
+   ]
+  ]
+ },
+ "fuites": [],
+ "iocs": [],
+ "regl": [],
+ "lab": {
+  "concept": "Une injection dans GitHub Actions (cas de CVE-2026-137964) survient quand une expression ${{ github.event.pull_request.title }} est insérée telle quelle dans un script shell : le titre devient du code exécuté par le runner.",
+  "piste": "Créer un dépôt de test privé avec un workflow vulnérable, ouvrir une PR dont le titre contient $(id), et observer les logs. Côté défense : passer le titre via une variable env, puis analyser le workflow avec zizmor ou actionlint pour détecter le motif."
+ },
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, HIBP, CERT-FR, CISA KEV, NVD, ransomware.live, Bonjour La Fuite, flux « CVE critiques » du dépôt, WebSearch",
+ "indispo": "Collecte du 30/11 absente après 3 attentes de 5 min : bulletin fondé sur raw/2026-11-29.json (arrêté au 29/11 12:50) et le flux « CVE critiques » ; la période du 29/11 12:50 au 30/11 06:35 n'est couverte que par des recherches ponctuelles. The Record, ZATAZ, HIBP, LeMagIT et CERT-FR (flux) figés. Pas de nouvelle fuite française (Bonjour La Fuite : dernières entrées déjà traitées)."
+}

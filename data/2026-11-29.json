@@ -1,0 +1,270 @@
+{
+ "date": "Dimanche 29 novembre 2026",
+ "periode": "sam. 28/11 06:35 → dim. 29/11 06:35 (heure de Paris)",
+ "niveau": 2,
+ "justification": "Trois failles exploitées (GeoServer, Drupal core) officiellement ajoutées au KEV avec échéance fédérale demain 30/11 ; la chaîne GeoServer mène à une RCE sans authentification.",
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "GeoServer (CVE-2026-120705, CVE-2026-129243)",
+   "texte": "désormais au KEV, échéance 30/11 : chaînées à trois autres bugs, elles donnent une RCE sans authentification. Patcher et retirer GeoServer d'Internet si possible."
+  },
+  {
+   "p": 1,
+   "sujet": "Drupal core (CVE-2026-136716)",
+   "texte": "ajoutée au KEV le 27/11 (échéance 30/11), CVSS 9,8 : prise de contrôle via l'installeur exposé. Mettre à jour au-delà de 10.6.23 / 11.3.23 / 11.4.14."
+  },
+  {
+   "p": 2,
+   "sujet": "pCloud Pass",
+   "texte": "le gestionnaire de mots de passe confirme une attaque : appareils inconnus connectés malgré la 2FA, e-mails d'utilisateurs exposés. Utilisateurs : vérifier les appareils liés et changer le mot de passe maître."
+  },
+  {
+   "p": 3,
+   "sujet": "Boston Scientific",
+   "texte": "notifications de violation envoyées : données personnelles et médicales exposées lors de la cyberattaque. Anticiper le phishing ciblant patients et partenaires."
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-120705",
+    "CVE-2026-129243"
+   ],
+   "titre": "GeoServer : deux failles chaînables vers une RCE ajoutées au KEV",
+   "produit": "OSGeo GeoServer (versions N/A)",
+   "type": "Injection XML / SSRF (CVE-2026-120705) et autorisation incorrecte (CVE-2026-129243)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Inconnu",
+   "exploit": "Oui (KEV, 27/11)",
+   "correctif": "Correctifs GeoServer (versions N/A)",
+   "quoi": "Nouveau depuis le bulletin du 27/11 : la CISA inscrit au KEV les deux failles GeoServer signalées exploitées par watchTowr, ce qui confirme l'exploitation.",
+   "comment": "Un paramètre ID forgé dans la requête stockée WFS 2.0 GetFeatureById lit des fichiers locaux ou fait appeler une URL (SSRF : le serveur émet la requête). Un paramètre service préfixé contourne les contrôles de rôle.",
+   "pourquoi": "Selon la CISA, chaînées à CVE-2026-129244, 129245 et 129242, elles donnent une exécution de code sans authentification. GeoServer est souvent exposé pour publier des cartes.",
+   "detection": "Requêtes WFS GetFeatureById avec ID contenant du XML ou des chemins de fichiers ; paramètre service inhabituel ; connexions sortantes du serveur GeoServer vers des hôtes inconnus.",
+   "remediation": "Appliquer les correctifs GeoServer et ceux des trois failles liées ; à défaut, retirer l'instance d'Internet. Échéance KEV : 30/11.",
+   "sources": [
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-136716"
+   ],
+   "titre": "Drupal core : la faille d'installation exploitée entre au KEV",
+   "produit": "Drupal core ≤ 10.6.23, 11.0 → 11.3.23, 11.4.0 → 11.4.14",
+   "type": "Vérification incorrecte de conditions exceptionnelles → prise de contrôle (CWE-754)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,012",
+   "pct": "68,4",
+   "kev": true,
+   "poc": "Inconnu",
+   "exploit": "Oui (Drupal, KEV)",
+   "correctif": "Versions postérieures à 10.6.23 / 11.3.23 / 11.4.14",
+   "quoi": "Nouveau depuis le 27/11 : ajout au KEV (échéance 30/11) et score NVD publié, CVSS 3.1 de 9,8 sans authentification.",
+   "comment": "Un attaquant non authentifié prend le contrôle du site via l'installeur Drupal resté accessible quand le site est dans un état d'installation incomplet ou inhabituel.",
+   "pourquoi": "Exploitation confirmée par Drupal puis la CISA ; les sites patchés pour Fail2Install peuvent rester vulnérables.",
+   "detection": "Accès à /core/install.php sur un site en production ; nouveaux comptes administrateurs ; modules ou fichiers PHP ajoutés récemment.",
+   "remediation": "Mettre à jour Drupal core ; bloquer l'accès web à install.php ; auditer les comptes admin si le site était exposé. Échéance KEV : 30/11.",
+   "sources": [
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-site-takeover-flaw-exploited-in-attacks/"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte ni avis CERT-FR depuis le 27/11 (AVI-1640 le plus récent) ; ALE-016 (Oracle Java SE) et ALE-017 (F5 NGINX) restent ouvertes. CISA : les trois ajouts KEV du 27/11 sont GeoServer (×2) et Drupal core, échéance 30/11.",
+ "menaces": [
+  {
+   "titre": "pCloud Pass : attaque confirmée, connexions malgré la 2FA",
+   "quoi": "Le gestionnaire de mots de passe suisse pCloud Pass confirme une attaque « rapidement contenue » ; une partie des adresses e-mail d'utilisateurs a été exposée.",
+   "comment": "Des utilisateurs ont signalé sur Reddit des appareils inconnus connectés à leur compte malgré la 2FA. Vecteur d'accès N/A.",
+   "pourquoi": "Un coffre de mots de passe compromis expose tous les comptes de l'utilisateur ; le contournement apparent de la 2FA reste inexpliqué.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1078",
+     "Valid Accounts"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/"
+    }
+   ]
+  },
+  {
+   "titre": "WeaveLotus : espionnage présumé vietnamien autour de la mer de Chine méridionale",
+   "quoi": "SOCRadar décrit cinq intrusions visant des organisations militaires, gouvernementales et législatives d'Asie du Sud-Est, dont la Thaïlande.",
+   "comment": "Mécanisme détaillé N/A dans l'extrait.",
+   "pourquoi": "Objectif : renseignement sur les accords de défense et militaires liés à la mer de Chine méridionale.",
+   "acteur": "WeaveLotus, lié au Vietnam (présumé, SOCRadar)",
+   "confiance": 1,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/11/suspected-vietnam-linked-hackers-target.html"
+    }
+   ]
+  },
+  {
+   "titre": "Microsoft Store : une application distribue le RAT Vinci",
+   "quoi": "Selon eSentire, une redirection vers un faux site d'outil de capture mène à un installeur signé Microsoft « Snipping-Tool.exe », qui passe par une application du Microsoft Store pour livrer le RAT Vinci.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/11/microsoft-store-app-found-delivering.html"
+    }
+   ]
+  },
+  {
+   "titre": "US Air Force : la plateforme cloud Cloud One piratée (non confirmé)",
+   "quoi": "Des pirates auraient pénétré Cloud One, plateforme cloud de l'US Air Force, dans la série d'intrusions récentes contre des agences américaines (FBI, CIA, Trésor).",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/"
+    },
+    {
+     "t": "NBC News",
+     "u": "https://nbcnews.com/news/us-news/hackers-attack-penetrate-air-forces-computing-platform-rcna611559"
+    }
+   ]
+  },
+  {
+   "titre": "Royaume-Uni : le DWP confirme une cyberattaque (mise à jour)",
+   "quoi": "Nouveau depuis le 28/11 : le ministère du Travail et des Pensions confirme que l'incident qui a coupé des services est une cyberattaque. Détails N/A.",
+   "sources": [
+    {
+     "t": "AP via KWCH",
+     "u": "https://www.kwch.com/2026/11/29/uks-biggest-spending-government-department-confirms-it-was-hit-by-cyberattack/"
+    }
+   ]
+  },
+  {
+   "titre": "Japon : intrusion dans le système de marchés publics du ministère de l'Éducation",
+   "quoi": "Le MEXT signale une intrusion dans son système d'achats publics ; informations d'entreprises et adresses e-mail potentiellement exposées.",
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/japan-education-ministry-cyberattack"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [],
+  "tendance": "Aucune revendication française collectée. Du 27/11 13:07 au 28/11 04:44 (dernière donnée) : 12 revendications mondiales, dont 4 aux États-Unis ; iah6477 (5) et INC Ransom (3) en tête. Aucune donnée après le 28/11 06:35.",
+  "groupes": [
+   [
+    "iah6477",
+    5
+   ],
+   [
+    "INC Ransom",
+    3
+   ],
+   [
+    "SoulGroup",
+    2
+   ],
+   [
+    "Qilin",
+    1
+   ],
+   [
+    "Barracuda",
+    1
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Boston Scientific",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Données personnelles et médicales",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/"
+   }
+  },
+  {
+   "victime": "pCloud Pass",
+   "pays": "CH",
+   "volume": "« un petit nombre » d'utilisateurs",
+   "donnees": "Adresses e-mail",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html"
+   }
+  },
+  {
+   "victime": "Ministère japonais de l'Éducation (MEXT)",
+   "pays": "JP",
+   "volume": "N/A",
+   "donnees": "Informations d'entreprises, adresses e-mail",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/japan-education-ministry-cyberattack"
+   }
+  }
+ ],
+ "iocs": [
+  {
+   "type": "Domaine",
+   "valeur": "snipp.codes-team[.]com",
+   "contexte": "Faux site d'outil de capture menant au RAT Vinci",
+   "source": "eSentire via The Hacker News"
+  }
+ ],
+ "regl": [
+  "France : le décret transformant la DINUM en « Ariane », autorité de l'IA et du numérique de l'État, est publié au Journal officiel ; elle pourra imposer des outils aux ministères."
+ ],
+ "lab": {
+  "concept": "Une SSRF (Server-Side Request Forgery) fait émettre par le serveur des requêtes choisies par l'attaquant, comme dans CVE-2026-120705 : il atteint alors des services internes ou des métadonnées cloud invisibles depuis Internet.",
+  "piste": "Sur Ubuntu, lancer GeoServer non corrigé sous Docker en réseau isolé, puis tester avec Burp une requête WFS GetFeatureById pointant vers un listener nc -lvnp 8000. Côté défense : bloquer les sorties du conteneur avec ufw/iptables et écrire une règle Suricata sur ces requêtes."
+ },
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, LeMagIT, Next, CERT-FR, CISA KEV, NVD, FIRST EPSS, ransomware.live, Bonjour La Fuite (via raw/2026-11-28.json), recherches web ponctuelles",
+ "indispo": "raw/2026-11-29.json absent après 3 essais : utilisation de raw/2026-11-28.json (27/11 06:35 → 28/11 12:38). Sujets du 27/11 après-midi non couverts hier inclus (pCloud, Boston Scientific, Air Force, WeaveLotus, Vinci, MEXT). 28/11 12:38 → 29/11 06:35 couvert seulement par des recherches web sans extraits. ZATAZ, SANS ISC, HIBP et flux CERT-FR figés."
+}

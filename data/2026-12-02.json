@@ -1,0 +1,409 @@
+{
+ "date": "Mercredi 2 décembre 2026",
+ "periode": "mar. 01/12 06:35 → mer. 02/12 06:35 (heure de Paris)",
+ "niveau": 2,
+ "justification": "Faille critique WP Rocket (CVSS 9,8) exploitée quelques jours après son correctif, alerte CISA sur des attaques menées par frameworks offensifs d'IA contre des administrations, et échéance KEV de Rejetto HFS demain.",
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "WP Rocket (CVE-2026-125812)",
+   "texte": "exécution de code à distance sans authentification sur WordPress, exploitée depuis le correctif ; passer en 3.24.2 aujourd'hui."
+  },
+  {
+   "p": 1,
+   "sujet": "Rejetto HFS (CVE-2026-61500)",
+   "texte": "échéance CISA jeudi 03/12 pour cette faille exploitée (KEV du 30/11) ; retirer d'Internet toute instance HFS 3.0.0 à 3.2.0."
+  },
+  {
+   "p": 2,
+   "sujet": "Frameworks offensifs d'IA",
+   "texte": "la CISA signale de « nombreuses » attaques via Artex et Cairn contre des agences ; le Canada (NEXCOL) et le DWP britannique soupçonnent des intrusions assistées par IA."
+  },
+  {
+   "p": 2,
+   "sujet": "USB2Shell (noyau Linux)",
+   "texte": "une clé USB piégée obtient un shell root sans connexion ni montage ; surveiller les correctifs noyau de sa distribution et filtrer l'USB (usbguard)."
+  },
+  {
+   "p": 3,
+   "sujet": "Shadow",
+   "texte": "le service français de PC dans le cloud reste à l'arrêt depuis le 30/11 après des attaques ; périmètre des données touchées N/A."
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-125812"
+   ],
+   "titre": "WP Rocket : RCE sans authentification, exploitée après le correctif",
+   "produit": "Plugin WordPress WP Rocket (WP Media) < 3.24.2",
+   "type": "Traversée de chemin (CWE-22) → exécution de code",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,073",
+   "pct": "94,5",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Oui, attaques en cours (THN, SecurityWeek)",
+   "correctif": "3.24.2",
+   "quoi": "Faille critique dans WP Rocket, plugin de cache très répandu sous WordPress, corrigée fin novembre et déjà exploitée.",
+   "comment": "Une validation insuffisante permet à un attaquant non authentifié de faire télécharger une charge malveillante par le site, puis de l'exécuter. Détails techniques : N/A.",
+   "pourquoi": "Plugin installé sur un grand nombre de sites exposés ; exploitation observée quelques jours après le correctif, avant que beaucoup aient mis à jour.",
+   "detection": "Rechercher de nouveaux fichiers PHP dans wp-content (cache, uploads), des requêtes anormales vers les points d'entrée de WP Rocket et des comptes admin inconnus.",
+   "remediation": "Mettre à jour vers 3.24.2 ou plus. Si la version était vulnérable et exposée, contrôler l'intégrité des fichiers et changer les secrets (wp-config, comptes admin).",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-97631"
+   ],
+   "titre": "EDK II : faille de démarrage réseau trouvée par les IA de Google et d'Anthropic",
+   "produit": "Micrologiciels UEFI basés sur EDK II (code de démarrage réseau)",
+   "type": "Débordement de tampon (CWE-120, CWE-787)",
+   "cvss": "9,5",
+   "cvssv": "4.0",
+   "epss": "0,014",
+   "pct": "73,6",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "N/A (correctifs des constructeurs de cartes mères)",
+   "resume": "Publiée en octobre ; nouveau : Google et Anthropic racontent l'avoir trouvée indépendamment avec leurs IA. Vieille de 18 ans, elle permettrait de contourner Secure Boot (vérification de signature du chargeur de démarrage) via le démarrage réseau (PXE).",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-97631"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "USB2Shell : shell root via un périphérique USB piégé (noyau Linux)",
+   "produit": "Noyau Linux non corrigé (versions N/A)",
+   "type": "Exécution de commande root par périphérique USB",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui (démonstration Drivesec)",
+   "exploit": "Non signalée",
+   "correctif": "N/A",
+   "resume": "Drivesec a montré qu'un périphérique USB forgé fait exécuter une commande en root sur une machine Linux non corrigée, sans connexion, montage ni clic. Accès physique requis ; CVE et versions N/A.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "Docker Sandboxes : vol de clés API par un kit d'agent malveillant",
+   "produit": "Docker Sandboxes (agents de code IA isolés en VM)",
+   "type": "Fuite de secrets hors du bac à sable",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "N/A",
+   "resume": "Une mise à jour de kit d'agent tiers pouvait lire les clés API que le produit est censé tenir hors de portée de l'agent. Vérifier les kits installés et faire tourner les clés exposées.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html"
+    }
+   ]
+  }
+ ],
+ "alertes": "CERT-FR : CERTFR-2026-ALE-012 porte la date du 01/12 (mise à jour probable ; titre non collecté). Avis du 01/12 : AVI-1647 à AVI-1651 (titres non collectés, voir cert.cyber.gouv.fr). CISA : avis bref sur les frameworks offensifs agentiques (voir Menaces) ; échéance KEV de Rejetto HFS le 03/12.",
+ "menaces": [
+  {
+   "titre": "CISA : « nombreuses » attaques par frameworks offensifs d'IA (Artex, Cairn)",
+   "quoi": "La CISA publie un avis bref sur les frameworks offensifs agentiques (AOF : outils d'IA qui enchaînent seuls reconnaissance, exploitation et mouvement latéral) utilisés contre des agences fédérales et d'États.",
+   "comment": "Plateformes Artex et Cairn employées dans diverses attaques ; TTP détaillées N/A. Des chercheurs montrent qu'Artex peut lui-même être compromis par les systèmes qu'il attaque.",
+   "pourquoi": "La vague, partie d'Asie en septembre selon LeMagIT, accélère le rythme des intrusions et réduit le délai entre publication d'une faille et exploitation.",
+   "acteur": "Cybercriminels et acteurs non attribués utilisant Artex/Cairn",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1595",
+     "Active Scanning"
+    ],
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/cisa-says-numerous-attacks-on-govs-artex-cairn-aofs"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-hackers-using-ai-tools-to-target-federal-agencies/"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html"
+    },
+    {
+     "t": "LeMagIT",
+     "u": "https://www.lemagit.fr/actualites/366655605/La-vague-de-lAI-agentique-offensive-setend"
+    }
+   ]
+  },
+  {
+   "titre": "Canada : système de permis d'exportation militaire (NEXCOL) piraté",
+   "quoi": "Le gouvernement canadien a mis hors ligne NEXCOL, son système de permis d'exportation, après une intrusion découverte la semaine dernière, au sein de plusieurs semaines d'activité non autorisée sur ses réseaux.",
+   "comment": "Ottawa soupçonne l'usage d'outils d'IA ; vecteur initial et données volées N/A.",
+   "pourquoi": "Les permis d'exportation de biens militaires et stratégiques intéressent directement le renseignement étranger.",
+   "acteur": "N/A",
+   "confiance": 1,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/canadian-government-detects-suspected-ai-assisted-cyberattack-warns-some-services-may-go-offline/"
+    }
+   ]
+  },
+  {
+   "titre": "SAP : code source modifié via GitHub (non confirmé)",
+   "quoi": "Des attaquants auraient accédé à l'environnement GitHub de SAP et modifié du code source ; Onapsis, qui travaille avec l'éditeur, publie des précautions pour les clients.",
+   "comment": "Mode d'accès et composants touchés : N/A.",
+   "pourquoi": "Une modification du code d'un éditeur aussi central ouvre la voie à une attaque de la chaîne d'approvisionnement (code piégé livré aux clients).",
+   "acteur": "N/A",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "LeMagIT",
+     "u": "https://www.lemagit.fr/actualites/366655548/Des-pirates-auraient-modifie-du-code-source-SAP-que-faire-pour-se-proteger"
+    }
+   ]
+  },
+  {
+   "titre": "WhatsApp force la mise à jour d'iOS face à un malware diffusé par site web",
+   "quoi": "Meta demande aux utilisateurs d'iPhone de mettre à jour iOS après la découverte d'un malware infectant les versions anciennes via des sites web piégés.",
+   "comment": "Exploitation de failles d'iOS anciennes depuis le navigateur ; CVE et chaîne d'exploitation N/A.",
+   "pourquoi": "Infection sans installation d'application : seule la mise à jour d'iOS protège.",
+   "acteur": "N/A",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1189",
+     "Drive-by Compromise"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html"
+    }
+   ]
+  },
+  {
+   "titre": "Protopterus : espiogiciel Windows contre des proches de prisonniers politiques azerbaïdjanais",
+   "quoi": "Nouvelle famille de malware Windows, Protopterus, visant la société civile azerbaïdjanaise, selon une enquête conjointe.",
+   "comment": "Vecteur de diffusion et capacités détaillées : N/A.",
+   "pourquoi": "Surveillance ciblée de militants : profil typique d'un acteur aligné sur un État.",
+   "acteur": "N/A",
+   "confiance": 1,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html"
+    }
+   ]
+  },
+  {
+   "titre": "Fausses applis 2FA et IA piégées sur le Microsoft Store",
+   "quoi": "De fausses applications d'authentification à deux facteurs et un faux upscaler d'images par IA cachaient des portes dérobées sur le Microsoft Store de septembre à novembre.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/fake-2fa-and-ai-apps-on-microsoft-store-hide-backdoors/"
+    }
+   ]
+  },
+  {
+   "titre": "Plus de 5 000 faux cheats de jeux sur Hugging Face et GitHub",
+   "quoi": "Des pages de faux cheats renvoient vers un malware Windows de vol de données de navigateur (infostealer).",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html"
+    }
+   ]
+  },
+  {
+   "titre": "UltraMob : espiogiciel caché six mois sur l'App Store italien",
+   "quoi": "Une appli de diagnostic réseau dissimulait UltraMob, capable d'activer les capteurs du téléphone.",
+   "sources": [
+    {
+     "t": "Next",
+     "u": "https://next.ink/271366/une-application-a-cache-le-logiciel-espion-ultramob-sur-lapp-store-pendant-six-mois/"
+    }
+   ]
+  },
+  {
+   "titre": "Shadow (France) : service PC cloud à l'arrêt après des attaques",
+   "quoi": "Shadow PC est suspendu depuis le 30/11 17h à la suite d'un incident de sécurité ; toujours à l'arrêt le 01/12 au soir, données touchées N/A.",
+   "sources": [
+    {
+     "t": "Next",
+     "u": "https://next.ink/brief-article/shadow-toujours-a-larret-apres-des-attaques/"
+    }
+   ]
+  },
+  {
+   "titre": "JERA (Japon) : données exfiltrées",
+   "quoi": "Le premier producteur d'électricité japonais confirme le vol d'environ 400 enregistrements (e-mails, partenaires) ; production non affectée.",
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/hackers-exfiltrate-data-from-japanese-power-giant-jera/"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/"
+    }
+   ]
+  },
+  {
+   "titre": "États-Unis : tribunal de Cook County et caisse de retraite de l'Alabama touchés",
+   "quoi": "Perturbations au tribunal du comté de Cook (Illinois) depuis Thanksgiving ; site de la caisse de retraite de l'État d'Alabama mis hors ligne.",
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/cyberattacks-at-cook-county-circuit-court-alabama-pension-site"
+    }
+   ]
+  },
+  {
+   "titre": "DWP (Royaume-Uni) : nouvel élément, attaque probablement assistée par IA",
+   "quoi": "Nouveau : l'enquête sur la compromission du ministère du Travail et des Pensions, traitée hier, évoque l'usage probable d'outils d'IA.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Baya (espaces de bureaux flexibles)",
+    "groupe": "HYFLOCK",
+    "secteur": "Services aux entreprises",
+    "date": "01/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Publiée le 01/12 à 04:22, entre les deux fenêtres, non traitée hier ; aucune confirmation trouvée"
+   }
+  ],
+  "tendance": "Du 01/12 06:35 au 01/12 21:56 (fin des données) : 30 revendications mondiales, dont 18 aux États-Unis ; l'industrie est le secteur le plus visé (7). Play et le nouveau Booba Project publient en rafale.",
+  "groupes": [
+   [
+    "Play",
+    6
+   ],
+   [
+    "Booba Project",
+    5
+   ],
+   [
+    "INC Ransom",
+    4
+   ],
+   [
+    "Akira",
+    3
+   ],
+   [
+    "Interlock",
+    2
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Eurexpo Lyon",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, e-mail, mot de passe en clair, entreprise, plaque d'immatriculation, langue",
+   "statut": "Recensée",
+   "verif": false,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "JERA",
+   "pays": "JP",
+   "volume": "Environ 400 enregistrements",
+   "donnees": "Adresses e-mail, informations sur des partenaires commerciaux",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/hackers-exfiltrate-data-from-japanese-power-giant-jera/"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "France : le cloud privé de Free Pro (Dedicated Secure Cloud) obtient la qualification SecNumCloud 3.2 de l'ANSSI.",
+  "France : l'Arcom met en demeure Meta, Telegram et X de bloquer des comptes russes sous sanctions de l'UE.",
+  "États-Unis : l'opérateur londonien RETN doit retirer ses équipements et couper ses clients américains au 01/01/2027.",
+  "Italie : le Garante sanctionne Sicuritalia pour la géolocalisation de ses salariés toutes les deux minutes."
+ ],
+ "lab": {
+  "concept": "Un périphérique USB malveillant (cas USB2Shell) se présente au noyau comme un matériel légitime et exploite le code de ses pilotes dès le branchement, avant toute connexion utilisateur.",
+  "piste": "Sur une VM Ubuntu, installer usbguard, générer une politique avec « usbguard generate-policy », bloquer par défaut les nouveaux périphériques et observer les événements avec « usbguard watch ». Côté offensif : émuler un clavier HID avec un Raspberry Pi Pico pour tester la règle."
+ },
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, HIBP, CERT-FR, CISA KEV, NVD, FIRST EPSS, ransomware.live, Bonjour La Fuite, recherches web ponctuelles",
+ "indispo": "Collecte du 02/12 absente après 3 attentes de 5 min : bulletin fondé sur raw/2026-12-01.json (arrêté au 01/12 21:56) ; le 01/12 21:56 → 02/12 06:35 n'est couvert que par des recherches ponctuelles. Aucun ajout KEV collecté le 01/12. ZATAZ et HIBP sans article dans la fenêtre ; titres des avis CERT-FR non collectés."
+}

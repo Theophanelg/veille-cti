@@ -1,0 +1,369 @@
+{
+ "date": "Mardi 1 décembre 2026",
+ "periode": "lun. 30/11 06:35 → mar. 01/12 06:35 (heure de Paris)",
+ "niveau": 2,
+ "justification": "2 ajouts au KEV le 30/11 (Rejetto HFS, exploité contre des serveurs Check Point, et TYPO3), faille TLS critique dans Erlang/OTP et campagne automatisée de vol de secrets touchant 400 organisations.",
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Rejetto HFS (CVE-2026-61500)",
+   "texte": "ajouté au KEV le 30/11 : générateur aléatoire faible permettant de forger une session admin (HFS 3.0.0 à 3.2.0), exploité pour viser des serveurs Check Point ; retirer HFS d'Internet et mettre à jour."
+  },
+  {
+   "p": 1,
+   "sujet": "TYPO3 CMS (CVE-2026-125160)",
+   "texte": "fuite d'informations via l'envoi de fichiers des formulaires, exploitée (KEV 30/11) ; appliquer le correctif TYPO3."
+  },
+  {
+   "p": 2,
+   "sujet": "Erlang/OTP ssl (CVE-2026-124286)",
+   "texte": "un attaquant en position d'interception usurpe n'importe quel serveur TLS 1.2/DTLS auprès d'un client Erlang, CVSS 4.0 9,1 ; mettre à jour OTP, RabbitMQ et Elixir compris."
+  },
+  {
+   "p": 2,
+   "sujet": "RabbitMQ (GHSA-cfvg-5q96-8mhm)",
+   "texte": "jetons admin forgés sans identifiants via le login OAuth2 du plugin de management ; passer en 4.4.1 ou 4.3.8 et filtrer le port de management."
+  },
+  {
+   "p": 2,
+   "sujet": "React2Keys",
+   "texte": "campagne automatisée par IA : 50 000 identifiants volés sur 19 000 hôtes de 400 organisations ; auditer les secrets exposés par les applications web et faire tourner les clés."
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-61500"
+   ],
+   "titre": "Rejetto HFS : falsification de session admin, exploitée (KEV)",
+   "produit": "Rejetto HFS (HTTP File Server) 3.0.0 à 3.2.0",
+   "type": "Générateur pseudo-aléatoire faible (PRNG) → falsification de session",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Inconnu",
+   "exploit": "Oui (KEV 30/11), serveurs Check Point visés",
+   "correctif": "N/A",
+   "quoi": "Rejetto HFS, petit serveur de partage de fichiers en HTTP, génère ses identifiants de session avec un PRNG faible (générateur dont la sortie est prévisible).",
+   "comment": "Un attaquant qui prédit la valeur produite peut forger une session administrateur, sans connaître le mot de passe. Détails d'exploitation : N/A.",
+   "pourquoi": "Ajoutée au KEV le 30/11 ; The Hacker News rapporte que des attaquants l'exploitent pour cibler des serveurs Check Point.",
+   "detection": "Recenser les instances HFS exposées ; rechercher dans les journaux des actions d'administration ou des téléversements sans connexion préalable réussie.",
+   "remediation": "Version corrigée : N/A dans nos sources, consulter l'éditeur. En attendant, retirer HFS d'Internet ou le placer derrière un VPN.",
+   "sources": [
+    {
+     "t": "CISA",
+     "u": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-125160"
+   ],
+   "titre": "TYPO3 CMS : fuite d'informations via l'envoi de fichiers des formulaires, exploitée (KEV)",
+   "produit": "TYPO3 CMS (versions N/A)",
+   "type": "Divulgation d'informations (chemin des fichiers envoyés)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Inconnu",
+   "exploit": "Oui (KEV 30/11)",
+   "correctif": "N/A",
+   "quoi": "Faille de divulgation d'informations dans la gestion des fichiers téléversés par les formulaires TYPO3, CMS très répandu dans le secteur public européen.",
+   "comment": "Elle révèle des informations sur l'emplacement des fichiers envoyés via les formulaires ; mécanisme détaillé : N/A.",
+   "pourquoi": "Exploitation active confirmée par la CISA (ajout KEV le 30/11). Un chemin connu peut permettre de récupérer des pièces jointes envoyées par d'autres utilisateurs.",
+   "detection": "Requêtes répétées vers les répertoires de téléversement des formulaires (fileadmin/user_upload) depuis des IP inconnues.",
+   "remediation": "Appliquer le bulletin de sécurité TYPO3 correspondant ; interdire le listage et l'accès direct au dossier des fichiers de formulaires.",
+   "sources": [
+    {
+     "t": "CISA",
+     "u": "https://www.cisa.gov/news-events/alerts/2026/11/30/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-124286"
+   ],
+   "titre": "Erlang/OTP ssl : usurpation de serveur TLS 1.2 / DTLS",
+   "produit": "Erlang/OTP, module ssl (ssl_handshake)",
+   "type": "Vérification de signature incorrecte (CWE-347)",
+   "cvss": "9,1",
+   "cvssv": "4.0",
+   "epss": "0,004",
+   "pct": "22,9",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "N/A",
+   "resume": "Si le serveur n'envoie aucun certificat et une ServerKeyExchange non signée, le client Erlang traite l'échange comme anonyme et l'accepte : un attaquant sur le chemin réseau intercepte le trafic. Touche aussi les applis Elixir et RabbitMQ en client TLS.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-124286"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "RabbitMQ : jetons admin sans identifiants via OAuth2 (GHSA-cfvg-5q96-8mhm)",
+   "produit": "RabbitMQ avec plugin management et login OAuth2, avant 4.4.1 et 4.3.8",
+   "type": "Contournement d'authentification",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "4.4.1 et 4.3.8 (dispo depuis le 16/11)",
+   "resume": "Quiconque atteint le port de management (15672 par défaut) peut créer des jetons d'accès privilégiés sans identifiants. Mettre à jour et ne jamais exposer ce port sur Internet.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "RubyGems.org : RCE possible sur le registre via une regex malveillante",
+   "produit": "RubyGems.org (service, corrigé côté serveur)",
+   "type": "Injection d'expression régulière + corruption mémoire du compilateur regexp Ruby",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "Corrigé par les mainteneurs",
+   "resume": "Tout compte doté d'une clé API de publication pouvait injecter une regex dans les métadonnées d'une gem ; enchaînée à un bug du compilateur regexp, elle menait à une exécution de code sur le registre. Aucune action côté utilisateur.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR collectée : ALE-016 et ALE-017 (18/11) restent les plus récentes ; derniers avis vus : AVI-1640 (27/11). Pages CERT-FR figées depuis la collecte du 30/11 14:27.",
+ "menaces": [
+  {
+   "titre": "React2Keys : vol automatisé de secrets dans 400 organisations",
+   "quoi": "Campagne de vol d'identifiants pilotée par IA : plus de 50 000 identifiants dérobés sur 19 000 hôtes dans 400 organisations.",
+   "comment": "Collecte automatisée de secrets (clés, jetons) sur des hôtes exposés ; vecteur initial précis : N/A.",
+   "pourquoi": "L'automatisation par IA permet de passer à l'échelle ; les secrets volés ouvrent l'accès aux comptes cloud et aux dépôts.",
+   "acteur": "N/A",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1552",
+     "Unsecured Credentials"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/"
+    }
+   ]
+  },
+  {
+   "titre": "Tchéquie : portails gouvernementaux et identité numérique coupés après une attaque",
+   "quoi": "Trois grands services numériques de l'État tchèque ont été mis hors ligne le week-end après une tentative de cyberattaque, sur fond d'incidents similaires contre des institutions européennes.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/czechia-cyberattack-europe-hackers"
+    }
+   ]
+  },
+  {
+   "titre": "Royaume-Uni : le ministère du Travail et des Pensions (DWP) touché",
+   "quoi": "Le DWP, plus gros budget de l'État britannique, confirme une cyberattaque délibérée et a coupé ses systèmes.",
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/uks-biggest-spending-government-department-confirms-it-was-hit-by-a-cyberattack/"
+    }
+   ]
+  },
+  {
+   "titre": "Godfather Tech : malware bancaire Android visant 182 banques",
+   "quoi": "Offre commerciale de malware Android imitant 182 banques dans 56 pays et 38 plateformes crypto/paiement, découverte par CloudSEK via un dossier de développement exposé.",
+   "comment": "Prise de contrôle à distance de l'appareil ; l'IA sert à repérer les victimes les plus fortunées.",
+   "pourquoi": "Modèle « malware-as-a-service » qui abaisse le coût d'entrée pour la fraude bancaire mobile.",
+   "acteur": "N/A",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1417",
+     "Input Capture"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html"
+    }
+   ]
+  },
+  {
+   "titre": "easyDNS : compte AWS compromis, données clients et clés AWS volées",
+   "quoi": "Le registraire canadien confirme le vol de données personnelles de clients et de clés AWS après la compromission de son compte AWS la semaine dernière.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/"
+    }
+   ]
+  },
+  {
+   "titre": "Pacific Blue Cross : cyberincident majeur, site hors ligne",
+   "quoi": "L'assureur santé canadien enquête sur un incident ayant touché une partie de ses systèmes.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/"
+    }
+   ]
+  },
+  {
+   "titre": "Jagex (RuneScape) : intrusion et vol de données joueurs",
+   "quoi": "L'éditeur confirme le vol de données après une intrusion et demande aux joueurs de changer leur mot de passe.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/"
+    }
+   ]
+  },
+  {
+   "titre": "Boston Scientific : 177 000 personnes touchées, vecteur vishing",
+   "quoi": "Élément nouveau : le nombre de personnes touchées (177 000) et le vecteur, un hameçonnage vocal (vishing) ; intrusion découverte le 12/05.",
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/"
+    }
+   ]
+  },
+  {
+   "titre": "ThreatBook retire CyberStrikeAI après son détournement",
+   "quoi": "L'outil open source de pentest automatisé par IA, détourné par des attaquants pour automatiser des intrusions, est retiré de GitHub et abandonné.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/11/threatbook-kills-open-source-version-of.html"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [],
+  "tendance": "Aucune revendication française collectée. Du 30/11 06:35 au 30/11 14:27 (fin des données) : 6 revendications mondiales, dont 4 par The Gentlemen (États-Unis, Autriche, Roumanie). Aucune donnée ensuite.",
+  "groupes": [
+   [
+    "The Gentlemen",
+    4
+   ],
+   [
+    "INC Ransom",
+    1
+   ],
+   [
+    "Nightspire",
+    1
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Buffalo Grill",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, e-mail, téléphone, code postal (via le prestataire Brevo)",
+   "statut": "Recensée",
+   "verif": false,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "easyDNS",
+   "pays": "CA",
+   "volume": "N/A",
+   "donnees": "Données personnelles clients, clés AWS",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/"
+   }
+  },
+  {
+   "victime": "Jagex",
+   "pays": "GB",
+   "volume": "N/A",
+   "donnees": "Données de joueurs",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/runescape-devs-warn-players-to-change-their-passwords-after-breach/"
+   }
+  },
+  {
+   "victime": "Boston Scientific",
+   "pays": "US",
+   "volume": "177 000 personnes",
+   "donnees": "Données personnelles et médicales",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/boston-scientific-data-breach-exposes-177000-people/"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "Microsoft ajoute le client Telnet aux fonctions obsolètes de Windows, suppression prévue dans une version ultérieure (30/11)."
+ ],
+ "lab": {
+  "concept": "CVE-2026-124286 montre l'importance de la vérification de signature en TLS 1.2 : la ServerKeyExchange doit être signée par la clé du certificat serveur, sinon un intermédiaire peut imposer sa propre clé (attaque de l'homme du milieu).",
+  "piste": "Sur une VM Ubuntu isolée, lancer un serveur openssl s_server en TLS 1.2 avec une suite anonyme (aNULL) et tenter de s'y connecter avec curl puis avec un client Erlang ssl:connect et verify_peer : un client sain doit refuser. Capturer l'échange dans Wireshark pour repérer l'absence de message Certificate."
+ },
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, Next, LeMagIT, SANS ISC, HIBP, CERT-FR, CISA KEV, NVD, FIRST EPSS, ransomware.live, Bonjour La Fuite, recherches web (CISA, The Hacker News)",
+ "indispo": "Collecte du 01/12 absente après 3 attentes de 5 min : bulletin fondé sur raw/2026-11-30.json (arrêté au 30/11 14:27) ; le 30/11 14:27 → 01/12 06:35 n'est couvert que par des recherches ponctuelles (ajouts KEV du 30/11 : CVSS, EPSS et versions corrigées N/A). ZATAZ et flux CERT-FR figés ; pages CERT-FR sans nouveauté."
+}

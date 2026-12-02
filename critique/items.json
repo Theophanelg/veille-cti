@@ -1,0 +1,635 @@
+[
+ {
+  "id": "PRESSE:CVE-2026-125812",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "WP Media WP Rocket",
+  "editeur": "WP",
+  "cves": [
+   "CVE-2026-125812"
+  ],
+  "data": {
+   "CVE-2026-125812": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.07323,
+    "pct": 0.94512,
+    "poc": 3,
+    "versions": [
+     "WP Media WP Rocket < 3.24.2 (corrigé en 3.24.2)"
+    ],
+    "desc": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.",
+    "refs": [
+     "https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability?_s_id=cve"
+    ],
+    "publiee": "2026-11-25T12:09:18.662Z"
+   }
+  },
+  "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
+  "date": "2026-12-02T11:08:53+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812",
+  "source_url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+  "source_titre": "Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
+  "env": [],
+  "title": "🔴 Exploitée · WP Media WP Rocket — CVE-2026-125812 · exploitation signalée · CVSS 9,8",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><a href=\"https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html\">Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-125812\">CVE-2026-125812</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,073 · p94,5<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-125812.json\">3 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>WP Media WP Rocket &lt; 3.24.2 (corrigé en 3.24.2)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper Limitation of a Pathname to a Restricted Directory (&#x27;Path Traversal&#x27;) vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.</p></blockquote>\n<p><small>Références : <a href=\"https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability?_s_id=cve\">patchstack.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-61500",
+  "title": "🔴 Exploitée · Rejetto HTTP File Server (HFS) — CVE-2026-61500 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+  "date": "2026-12-01T06:40:46+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-61500\">CVE-2026-61500</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,023 · p83,8<br><strong>KEV</strong> oui, ajout le 2026-11-30</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator&#x27;s state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-03<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/rejetto/hfs/releases/tag/v3.2.1\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key\">www.vulncheck.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500\">www.cisa.gov</a> · <a href=\"https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign\">www.greynoise.io</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-61500"
+  ],
+  "produit": "Rejetto HTTP File Server (HFS)",
+  "editeur": "Rejetto",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-125160",
+  "title": "🔴 Exploitée · TYPO3 TYPO3 CMS — CVE-2026-125160 · KEV · CVSS 6,3",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+  "date": "2026-12-01T06:40:46+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>TYPO3 CMS Information Disclosure Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-125160\">CVE-2026-125160</a><br><strong>CVSS</strong> 6,3 (v4.0)<br><strong>EPSS</strong> 0,005 · p37,8<br><strong>KEV</strong> oui, ajout le 2026-11-30</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system&#x27;s length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server&#x27;s temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form.\n\nIf a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be actively exploited.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-14<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/TYPO3/typo3/commit/9a6ee621672ab2b5cdf49dd9f32ff83dc69b941e\">github.com</a> · <a href=\"https://github.com/TYPO3/typo3/commit/a85657b507e3f4c6fb62a94c1a41ad13441af655\">github.com</a> · <a href=\"https://github.com/TYPO3/typo3/commit/aecfd9afaffdb9c924df7b62ef39aacd26a34c3c\">github.com</a> · <a href=\"https://news.typo3.com/security/advisory/typo3-core-sa-2026-029\">news.typo3.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125160\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-125160"
+  ],
+  "produit": "TYPO3 TYPO3 CMS",
+  "editeur": "TYPO3",
+  "cvss_titre": 6.3,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-136716",
+  "title": "🔴 Exploitée · Drupal Core — CVE-2026-136716 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+  "date": "2026-11-28T02:03:28+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136716\">CVE-2026-136716</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,012 · p68,4<br><strong>KEV</strong> oui, ajout le 2026-11-27</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper Check for Unusual or Exceptional Conditions vulnerability in Drupal Drupal core allows Forceful Browsing. This issue affects Drupal core versions: from 0.0.0 to 10.6.23, from 11.0.0 to 11.3.23, from 11.4.0 to 11.4.14.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-30<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : drupal drupal</small></p>\n<p><small>Références : <a href=\"https://www.drupal.org/sa-core-2026-019\">www.drupal.org</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-136716\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-136716"
+  ],
+  "produit": "Drupal Core",
+  "editeur": "Drupal",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-129243",
+  "title": "🔴 Exploitée · OSGeo GeoServer — CVE-2026-129243 · KEV",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+  "date": "2026-11-28T02:03:28+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>OSGeo GeoServer Incorrect Authorization Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-129243\">CVE-2026-129243</a><br><strong>CVSS</strong> N/A<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> oui, ajout le 2026-11-27</p>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-30<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-129243"
+  ],
+  "produit": "OSGeo GeoServer",
+  "editeur": "OSGeo",
+  "cvss_titre": 0,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-120705",
+  "title": "🔴 Exploitée · OSGeo GeoServer — CVE-2026-120705 · KEV",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+  "date": "2026-11-28T02:03:28+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>OSGeo GeoServer XML Injection Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120705\">CVE-2026-120705</a><br><strong>CVSS</strong> N/A<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> oui, ajout le 2026-11-27</p>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-30<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-120705"
+  ],
+  "produit": "OSGeo GeoServer",
+  "editeur": "OSGeo",
+  "cvss_titre": 0,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-133323",
+  "title": "🔴 Exploitée · Mitel MiCollab — CVE-2026-133323 · KEV · CVSS 10,0",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133323",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Mitel MiCollab OS Command Injection Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133323\">CVE-2026-133323</a><br><strong>CVSS</strong> 10,0 (v3.1)<br><strong>EPSS</strong> 0,025 · p85,7<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to conduct a blind command injection attack due to insufficient parameter sanitization. A successful exploit could allow an attacker to execute arbitrary commands within the context of the system. This is MTLVULN-1864.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-28<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : mitel micollab</small></p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012\">www.mitel.com</a> · <a href=\"https://accenture.github.io/cyber-intelligence/micollab-exploitation/\">accenture.github.io</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133323\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-133323"
+  ],
+  "produit": "Mitel MiCollab",
+  "editeur": "Mitel",
+  "cvss_titre": 10.0,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-133303",
+  "title": "🔴 Exploitée · Mitel MiCollab — CVE-2026-133303 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133303",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Mitel MiCollab XML Injection Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133303\">CVE-2026-133303</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,005 · p37,1<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to leverage pre-staged malicious content to conduct an XML injection attack due to insufficient parameter validation. A successful exploit could allow an attacker to execute arbitrary commands within the context of the system. This is MTLVULN-1862.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-28<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : mitel micollab</small></p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012\">www.mitel.com</a> · <a href=\"https://accenture.github.io/cyber-intelligence/micollab-exploitation/\">accenture.github.io</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133303\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-133303"
+  ],
+  "produit": "Mitel MiCollab",
+  "editeur": "Mitel",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-133311",
+  "title": "🔴 Exploitée · Mitel MiCollab — CVE-2026-133311 · KEV · CVSS 5,9",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133311",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Mitel MiCollab Weak Authentication Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133311\">CVE-2026-133311</a><br><strong>CVSS</strong> 5,9 (v3.1)<br><strong>EPSS</strong> 0,004 · p25,4<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker, with knowledge of a specific system-generated random identifier or pre-staged content, to conduct an unauthorized access attack due to improper authentication mechanisms. A successful exploit could allow an attacker to obtain sensitive information. The vulnerability is limited to the affected functionality and does not provide unrestricted access to arbitrary files elsewhere on the system. This is MTLVULN-1863.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-09<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : mitel micollab</small></p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012\">www.mitel.com</a> · <a href=\"https://accenture.github.io/cyber-intelligence/micollab-exploitation/\">accenture.github.io</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133311\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-133311"
+  ],
+  "produit": "Mitel MiCollab",
+  "editeur": "Mitel",
+  "cvss_titre": 5.9,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-133275",
+  "title": "🔴 Exploitée · Mitel MiCollab — CVE-2026-133275 · KEV · CVSS 5,3",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133275",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Mitel MiCollab Unrestricted Upload of File with Dangerous Type Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133275\">CVE-2026-133275</a><br><strong>CVSS</strong> 5,3 (v3.1)<br><strong>EPSS</strong> 0,003 · p16,9<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to conduct an arbitrary file upload attack due to insufficient file type validation. A successful exploit could allow an attacker to upload arbitrary files to the target system. This is MTLVULN-1861.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-28<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : mitel micollab</small></p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012\">www.mitel.com</a> · <a href=\"https://accenture.github.io/cyber-intelligence/micollab-exploitation/\">accenture.github.io</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133275\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-133275"
+  ],
+  "produit": "Mitel MiCollab",
+  "editeur": "Mitel",
+  "cvss_titre": 5.3,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-133324",
+  "title": "🔴 Exploitée · Mitel MiCollab — CVE-2026-133324 · KEV · CVSS 5,3",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133324",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Mitel MiCollab Not Failing Securely Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133324\">CVE-2026-133324</a><br><strong>CVSS</strong> 5,3 (v3.1)<br><strong>EPSS</strong> 0,004 · p27,3<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to conduct an authentication bypass attack due to improper handling of authentication. A successful exploit could allow an attacker to bypass authentication and perform unauthorized actions within the context of the application. This is MTLVULN-1877.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-28<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : mitel micollab</small></p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012\">www.mitel.com</a> · <a href=\"https://accenture.github.io/cyber-intelligence/micollab-exploitation/\">accenture.github.io</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133324\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-133324"
+  ],
+  "produit": "Mitel MiCollab",
+  "editeur": "Mitel",
+  "cvss_titre": 5.3,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2023-25915",
+  "title": "🔴 Exploitée · Danfoss AK-SM 800A Series — CVE-2023-25915 · KEV · CVSS 9,9",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-25915",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Danfoss AK-SM 800A Series Improper Input Validation Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2023-25915\">CVE-2023-25915</a><br><strong>CVSS</strong> 9,9 (v3.1)<br><strong>EPSS</strong> 0,014 · p73,2<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Due to improper input validation, an authenticated remote attacker could execute arbitrary commands on the target system.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-28<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : danfoss ak-sm 800a firmware</small></p>\n<p><small>Références : <a href=\"https://csirt.divd.nl/CVE-2023-25915\">csirt.divd.nl</a> · <a href=\"https://csirt.divd.nl/DIVD-2023-00025\">csirt.divd.nl</a> · <a href=\"https://csirt.divd.nl/CVE-2023-25915\">csirt.divd.nl</a> · <a href=\"https://csirt.divd.nl/DIVD-2023-00025\">csirt.divd.nl</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-25915\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2023-25915"
+  ],
+  "produit": "Danfoss AK-SM 800A Series",
+  "editeur": "Danfoss",
+  "cvss_titre": 9.9,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2023-25914",
+  "title": "🔴 Exploitée · Danfoss AK-SM 800A Series — CVE-2023-25914 · KEV · CVSS 8,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-25914",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Danfoss AK-SM 800A Series Path Traversal Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2023-25914\">CVE-2023-25914</a><br><strong>CVSS</strong> 8,8 (v3.1)<br><strong>EPSS</strong> 0,011 · p64,6<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Due to improper restriction, authenticated attackers could retrieve and read system files of the underlying server through the XML interface. The information that can be read can lead to a full system compromise.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-28<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : danfoss ak-sm 800a firmware</small></p>\n<p><small>Références : <a href=\"https://csirt.divd.nl/CVE-2023-25914\">csirt.divd.nl</a> · <a href=\"https://csirt.divd.nl/DIVD-2023-00025\">csirt.divd.nl</a> · <a href=\"https://csirt.divd.nl/CVE-2023-25914\">csirt.divd.nl</a> · <a href=\"https://csirt.divd.nl/DIVD-2023-00025\">csirt.divd.nl</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2023-25914\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2023-25914"
+  ],
+  "produit": "Danfoss AK-SM 800A Series",
+  "editeur": "Danfoss",
+  "cvss_titre": 8.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2025-41450",
+  "title": "🔴 Exploitée · Danfoss AK-SM 800A Series — CVE-2025-41450 · KEV · CVSS 8,2",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-41450",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Danfoss AK-SM 800A Series Improper Authentication Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2025-41450\">CVE-2025-41450</a><br><strong>CVSS</strong> 8,2 (v3.1)<br><strong>EPSS</strong> 0,005 · p37,0<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:H</code></small></p>\n<blockquote><p>Improper Authentication vulnerability in Danfoss AKSM8xxA Series.This issue affects Danfoss AK-SM 8xxA Series prior to version 4.2</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-09<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : danfoss ak-sm 800a firmware</small></p>\n<p><small>Références : <a href=\"https://www.danfoss.com/en/service-and-support/coordinated-vulnerability-disclosure/danfoss-security-advisories/dsa-2025-03-01/\">www.danfoss.com</a> · <a href=\"https://github.com/msuiche/fromagegate\">github.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-41450\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2025-41450"
+  ],
+  "produit": "Danfoss AK-SM 800A Series",
+  "editeur": "Danfoss",
+  "cvss_titre": 8.2,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-133469",
+  "title": "🔴 Exploitée · Vates Xen Orchestra — CVE-2026-133469 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133469",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Vates Xen Orchestra Improper Validation of Specified Type of Input Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133469\">CVE-2026-133469</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,011 · p65,3<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>XO (Xen Orchestra) is a solution to visualize, manage, backup and delegate your XCP-ng (or XenServer) infrastructure. Prior to 6.9.2 and 6.10.1, REST cookie parsing turns authenticationToken=j:%7B%7D into {}. REST authentication passes that object to the XO token provider without requiring a string. The token collection treats {} as an unfiltered lookup and returns its first token; the provider authenticates as that token&#x27;s owner if it is unexpired. The authenticated /rest/v0/users/me/authentication_tokens route then returns reusable login token IDs. This vulnerability is actively exploited in the wild. This vulnerability is fixed in 6.9.2 and 6.10.1.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-28<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : xen-orchestra xen orchestra server, xen-orchestra xen orchestra</small></p>\n<p><small>Références : <a href=\"https://docs.vates.tech/security-advisories/advisories/2026/vates-sa-2026-062\">docs.vates.tech</a> · <a href=\"https://github.com/vatesfr/xen-orchestra/commit/50166fe3a49c02069d35ba9046ca4a1f77f4e11d\">github.com</a> · <a href=\"https://github.com/vatesfr/xen-orchestra/pull/10748\">github.com</a> · <a href=\"https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2r3w-c2vx-fv5g\">github.com</a> · <a href=\"https://github.com/vatesfr/xen-orchestra/security/advisories/GHSA-2r3w-c2vx-fv5g\">github.com</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-133469"
+  ],
+  "produit": "Vates Xen Orchestra",
+  "editeur": "Vates",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-103406",
+  "title": "🔴 Exploitée · Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router — CVE-2026-103406 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-103406",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router OS Command Injection Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-103406\">CVE-2026-103406</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,009 · p56,0<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>An Improper Neutralization of Special Elements used in an OS Command vulnerability in the AutomatedProvisioner in Juniper Networks Session Smart Conductor allows a remote attacker to execute arbitrary commands as root via a specially crafted salt minion ID.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-28<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : juniper session smart conductor</small></p>\n<p><small>Références : <a href=\"https://supportportal.juniper.net/JSA112183\">supportportal.juniper.net</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-103406\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-103406"
+  ],
+  "produit": "Hewlett Packard Enterprise (HPE) Juniper Session Smart Conductor and Session Smart Router",
+  "editeur": "Hewlett",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "NVD:CVE-2026-109618",
+  "title": "🟠 Critique · PHP Group PHP — CVE-2026-109618 · nouvelle CVE · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-109618",
+  "date": "2026-11-24T21:31:54+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,8, exploitable par le réseau sans authentification, produit surveillé (pan-os). Déjà au KEV.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-109618\">CVE-2026-109618</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 1,000 · p100,0<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>PHP uses longjmp() for out-of-memory (OOM) errors to exit the current context and abort handling of the request. Some contexts may not properly account for this scenario and leave request memory in an uninitialized state before performing an allocation. The subsequent request cleanup procedure may read or branch on this memory. Multiple OOM strategies can consistently trigger this condition and lead to remote code execution (RCE).</p></blockquote>\n<p><small>Produits (CPE) : php php, siemens ruggedcom ape1808 firmware, paloaltonetworks pan-os, paloaltonetworks panorama virtual appliance, siemens blueplanet 360 nx3 m6 wm od iisx firmware, siemens blueplanet 360 nx3 m6 wm od iisx-s firmware, siemens energy engage, siemens local monitoring bt-monitoring-vm</small></p>\n<p><small>Références : <a href=\"https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w\">github.com</a> · <a href=\"http://seclists.org/fulldisclosure/2026/Oct/51\">seclists.org</a> · <a href=\"http://www.openwall.com/lists/oss-security/2026/10/21/6\">www.openwall.com</a> · <a href=\"http://www.openwall.com/lists/oss-security/2026/10/23/5\">www.openwall.com</a> · <a href=\"https://github.com/rapid7/metasploit-framework/pull/22139\">github.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-109618"
+  ],
+  "produit": "PHP Group PHP",
+  "editeur": "PHP",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-132165",
+  "title": "🔴 Exploitée · Drupal Core — CVE-2026-132165 · KEV",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132165",
+  "date": "2026-11-24T21:31:54+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Drupal Core Remote Code Execution Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-132165\">CVE-2026-132165</a><br><strong>CVSS</strong> N/A<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> oui, ajout le 2026-11-24</p>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-27<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-132165"
+  ],
+  "produit": "Drupal Core",
+  "editeur": "Drupal",
+  "cvss_titre": 0,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-131914",
+  "title": "🔴 Exploitée · Idunno AntiCsrf — CVE-2026-131914 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131914",
+  "date": "2026-11-24T21:31:54+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131914\">CVE-2026-131914</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,006 · p50,2<br><strong>KEV</strong> oui, ajout le 2026-11-24</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Deserialization of untrusted data in double-submit cookie vs. form field validation in Idunno.AntiCsrf versions through 0.9.1 Beta on ASP.NET allows remote unauthenticated attackers to execute code via object injection</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-27<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : blowdart anticsrf</small></p>\n<p><small>Références : <a href=\"https://codeplexarchive.org/project/AntiCSRF\">codeplexarchive.org</a> · <a href=\"https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md\">github.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131914\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-131914"
+  ],
+  "produit": "Idunno AntiCsrf",
+  "editeur": "Idunno",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-132224",
+  "title": "🔴 Exploitée · Optimizely Web Experimentation — CVE-2026-132224 · KEV · CVSS 8,7",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132224",
+  "date": "2026-11-24T21:31:54+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Optimizely Web Experimentation External Control of Critical State Data Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-132224\">CVE-2026-132224</a><br><strong>CVSS</strong> 8,7 (v3.1)<br><strong>EPSS</strong> 0,004 · p35,8<br><strong>KEV</strong> oui, ajout le 2026-11-24</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Optimizely Web Experimentation before 2026-11-17 mishandles the account signup flow, leading to presence of attacker-controlled code in the projectJS (aka Project JavaScript) field of certain cdn.optimizely.com assets.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-27<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : optimizely web experimentation</small></p>\n<p><small>Références : <a href=\"https://arstechnica.com/security/2026/11/malicious-code-delivered-through-optimizely-hits-visitors-to-hundreds-of-sites/\">arstechnica.com</a> · <a href=\"https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/\">blog.report-uri.com</a> · <a href=\"https://github.com/brave/adblock-resources/pull/355\">github.com</a> · <a href=\"https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/\">krebsonsecurity.com</a> · <a href=\"https://news.ycombinator.com/item?id=50524767\">news.ycombinator.com</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-132224"
+  ],
+  "produit": "Optimizely Web Experimentation",
+  "editeur": "Optimizely",
+  "cvss_titre": 8.7,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "NVD:CVE-2026-70305",
+  "title": "🟠 Critique · Microsoft Azure Portal — CVE-2026-70305 · nouvelle CVE · CVSS 9,6",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-70305",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,6, exploitable par le réseau sans authentification, produit surveillé (azure).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-70305\">CVE-2026-70305</a><br><strong>CVSS</strong> 9,6 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper neutralization of input during web page generation (&#x27;cross-site scripting&#x27;) in Azure Portal allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70305\">msrc.microsoft.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-70305"
+  ],
+  "produit": "Microsoft Azure Portal",
+  "editeur": "Microsoft",
+  "cvss_titre": 9.6,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "NVD:CVE-2026-69899",
+  "title": "🟠 Critique · Microsoft Azure DevTest Labs — CVE-2026-69899 · nouvelle CVE · CVSS 9,1",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-69899",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,1, exploitable par le réseau sans authentification, produit surveillé (azure).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-69899\">CVE-2026-69899</a><br><strong>CVSS</strong> 9,1 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Authentication bypass by spoofing in Azure DevTest Labs allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69899\">msrc.microsoft.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-69899"
+  ],
+  "produit": "Microsoft Azure DevTest Labs",
+  "editeur": "Microsoft",
+  "cvss_titre": 9.1,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "NVD:CVE-2026-62841",
+  "title": "🟠 Critique · Microsoft Azure Event Grid System — CVE-2026-62841 · nouvelle CVE · CVSS 10,0",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-62841",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 10,0, exploitable par le réseau sans authentification, produit surveillé (azure).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-62841\">CVE-2026-62841</a><br><strong>CVSS</strong> 10,0 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper authentication in Azure Event Grid allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62841\">msrc.microsoft.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-62841"
+  ],
+  "produit": "Microsoft Azure Event Grid System",
+  "editeur": "Microsoft",
+  "cvss_titre": 10.0,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "NVD:CVE-2026-118286",
+  "title": "🟠 Critique · Microsoft Azure Site Recovery — CVE-2026-118286 · nouvelle CVE · CVSS 9,1",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118286",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,1, exploitable par le réseau sans authentification, produit surveillé (azure).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-118286\">CVE-2026-118286</a><br><strong>CVSS</strong> 9,1 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Improper access control in Azure Site Recovery allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118286\">msrc.microsoft.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-118286"
+  ],
+  "produit": "Microsoft Azure Site Recovery",
+  "editeur": "Microsoft",
+  "cvss_titre": 9.1,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "NVD:CVE-2026-113824",
+  "title": "🟠 Critique · Microsoft Microsoft Clarity — CVE-2026-113824 · nouvelle CVE · CVSS 9,1",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113824",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,1, exploitable par le réseau sans authentification, produit surveillé (microsoft).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-113824\">CVE-2026-113824</a><br><strong>CVSS</strong> 9,1 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Authorization bypass through user-controlled key in Microsoft Clarity allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-113824\">msrc.microsoft.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-113824"
+  ],
+  "produit": "Microsoft Microsoft Clarity",
+  "editeur": "Microsoft",
+  "cvss_titre": 9.1,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-134624",
+  "title": "🔴 Exploitée · N-able MailAssure — CVE-2026-134624 · KEV · CVSS 9,3",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134624",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-134624\">CVE-2026-134624</a><br><strong>CVSS</strong> 9,3 (v4.0)<br><strong>EPSS</strong> 0,004 · p29,7<br><strong>KEV</strong> oui, ajout le 2026-11-23</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>N-able MailAssure (SpamExperts) before 20261121.1943 does not restrict the destination of the LDAP synchronisation connection check performed when a relay is configured. An authenticated API user can cause the server to connect to arbitrary internal hosts and ports, determine which are reachable, and send crafted data to internal services.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-26<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA\">me.n-able.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-134624\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-134624"
+  ],
+  "produit": "N-able MailAssure",
+  "editeur": "N-able",
+  "cvss_titre": 9.3,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-133968",
+  "title": "🔴 Exploitée · Project MONAI MONAI Label — CVE-2026-133968 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Project MONAI MONAI Label Path Traversal Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133968\">CVE-2026-133968</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,037 · p89,9<br><strong>KEV</strong> oui, ajout le 2026-11-23</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>monailabel (aka MONAI Label) before 0.8.6 allows directory traversal, with resultant remote code execution, via the image parameter to the PUT /datastore/image endpoint, as exploited in the wild starting in September 2026.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-26<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/Project-MONAI/MONAILabel/pull/1915\">github.com</a> · <a href=\"https://github.com/Project-MONAI/MONAILabel/releases/tag/0.8.6\">github.com</a> · <a href=\"https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94\">github.com</a> · <a href=\"https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382\">www.theregister.com</a> · <a href=\"https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/\">aws.amazon.com</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-133968"
+  ],
+  "produit": "Project MONAI MONAI Label",
+  "editeur": "Project",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "NVD:CVE-2026-120382",
+  "title": "🟠 Critique · Synology DiskStation Manager (DSM) — CVE-2026-120382 · nouvelle CVE · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120382",
+  "date": "2026-11-23T13:53:21+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,8, exploitable par le réseau sans authentification, produit surveillé (synology).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120382\">CVE-2026-120382</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>An improper neutralization of argument delimiters in a command vulnerability in the OAuth API in Synology DiskStation Manager (DSM) before 7.1.1-42962-10, 7.2.1-69057-14, 7.2.2-72806-11, 7.3.2-86009-6, and 7.4.1-90080-2 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks.</p></blockquote>\n<p><small>Références : <a href=\"https://www.synology.com/en-global/security/advisory/Synology_SA_26_21\">www.synology.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-120382"
+  ],
+  "produit": "Synology DiskStation Manager (DSM)",
+  "editeur": "Synology",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-90436",
+  "title": "🔴 Exploitée · Apache Axis — CVE-2026-90436 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-90436",
+  "date": "2026-11-23T13:53:21+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Apache Axis Unsafe Reflection Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-90436\">CVE-2026-90436</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,038 · p90,3<br><strong>KEV</strong> oui, ajout le 2026-11-18</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>** UNSUPPORTED WHEN ASSIGNED ** Deserialization of an inbound SOAP fault in Apache Axis 1.x allows unauthenticated remote class instantiation. When a SOAP &lt;Fault&gt; carries a &lt;detail&gt;&lt;exceptionName&gt; element, Axis loads the named class and, if a String &lt;data&gt; element is also present, instantiates it through its String constructor before checking that it is an AxisFault. Loading alone runs the class&#x27;s static initializer. With a suitable class on the application&#x27;s classpath this leads to remote code execution. The fault is parsed while the engine resolves the target service, before any per-service handler chain runs, so authentication handlers configured on a service do not protect against it. This affects all Apache Axis 1.x versions through 1.4.\n\n\n\nAs Axis 1 has been EOL we recommend you migrate to a different SOAP engine, such as Apache Axis 2/Java. Alternatively you could use a build of Axis with the patch from https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd applied. The Apache Axis project does not expect to create an Axis 1.x release fixing this problem.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : apache axis</small></p>\n<p><small>Références : <a href=\"https://github.com/apache/axis-axis1-java/commit/41f3b4e8d04e310ca81f86b92630ab2c11d608bd\">github.com</a> · <a href=\"https://lists.apache.org/thread.html/8slf0j9gz35z56t0glt5h0ncwlbn4bdz\">lists.apache.org</a> · <a href=\"http://www.openwall.com/lists/oss-security/2026/11/06/12\">www.openwall.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90436\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-90436"
+  ],
+  "produit": "Apache Axis",
+  "editeur": "Apache",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-90817",
+  "title": "🔴 Exploitée · Vanderbilt University Research Electronic Data Capture (REDCap) — CVE-2026-90817 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-90817",
+  "date": "2026-11-23T13:53:21+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Vanderbilt University Research Electronic Data Capture (REDCap) Code Injection Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-90817\">CVE-2026-90817</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,343 · p98,4<br><strong>KEV</strong> oui, ajout le 2026-11-18</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>An unauthenticated Remote Code Execution vulnerability was found in the survey passthrough routing and Data Import processing logic, in which a malicious user could potentially exploit it by manipulating HTTP requests to access an unintended controller route from a public survey context and by supplying a crafted file-path/stream parameter during import handling. If successfully exploited, this could allow the attacker to remotely execute arbitrary code on the REDCap server. The attacker does not have to be authenticated in order to exploit this, but exploitation requires knowledge of a valid public survey hash. This vulnerability exists in REDCap 13.3.0 and higher.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : vanderbilt redcap</small></p>\n<p><small>Références : <a href=\"https://www.securifera.com/advisories/\">www.securifera.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-90817\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-90817"
+  ],
+  "produit": "Vanderbilt University Research Electronic Data Capture (REDCap)",
+  "editeur": "Vanderbilt",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-40217",
+  "title": "🔴 Exploitée · BerriAI LiteLLM — CVE-2026-40217 · KEV · CVSS 8,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-40217",
+  "date": "2026-11-23T13:53:21+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>BerriAI LiteLLM Unprotected Alternate Channel Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-40217\">CVE-2026-40217</a><br><strong>CVSS</strong> 8,8 (v3.1)<br><strong>EPSS</strong> 0,780 · p99,6<br><strong>KEV</strong> oui, ajout le 2026-11-18</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>LiteLLM through 2026-04-08 allows remote attackers to execute arbitrary code via bytecode rewriting at the /guardrails/test_custom_code URI.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-02<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : litellm litellm, redhat ansible automation platform, redhat openshift ai, redhat openshift lightspeed</small></p>\n<p><small>Références : <a href=\"https://www.x41-dsec.de/lab/advisories/x41-2026-001-litellm/\">www.x41-dsec.de</a> · <a href=\"https://access.redhat.com/errata/RHSA-2026:24866\">access.redhat.com</a> · <a href=\"https://access.redhat.com/errata/RHSA-2026:30056\">access.redhat.com</a> · <a href=\"https://access.redhat.com/security/cve/CVE-2026-40217\">access.redhat.com</a> · <a href=\"https://bugzilla.redhat.com/show_bug.cgi?id=2457301\">bugzilla.redhat.com</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-40217"
+  ],
+  "produit": "BerriAI LiteLLM",
+  "editeur": "BerriAI",
+  "cvss_titre": 8.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2024-10441",
+  "title": "🔴 Exploitée · Synology DiskStation Manager (DSM) — CVE-2024-10441 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2024-10441",
+  "date": "2026-11-23T13:53:21+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Synology DiskStation Manager (DSM) Improper Encoding or Escaping of Output Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2024-10441\">CVE-2024-10441</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,031 · p88,2<br><strong>KEV</strong> oui, ajout le 2026-11-18</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper encoding or escaping of output vulnerability in the system plugin daemon in Synology BeeStation OS (BSM) before 1.1-65374 and Synology DiskStation Manager (DSM) before 7.2-64570-4, 7.2.1-69057-6 and 7.2.2-72806-1 allows remote attackers to execute arbitrary code via unspecified vectors.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : synology beestation os, synology diskstation manager</small></p>\n<p><small>Références : <a href=\"https://www.synology.com/en-global/security/advisory/Synology_SA_24_20\">www.synology.com</a> · <a href=\"https://www.synology.com/en-global/security/advisory/Synology_SA_24_23\">www.synology.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2024-10441\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2024-10441"
+  ],
+  "produit": "Synology DiskStation Manager (DSM)",
+  "editeur": "Synology",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-76466",
+  "title": "🔴 Exploitée · Cisco Expressway Series — CVE-2026-76466 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-76466",
+  "date": "2026-11-23T13:53:21+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Cisco Expressway Series Use of Hard-coded Credentials Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-76466\">CVE-2026-76466</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,022 · p82,9<br><strong>KEV</strong> oui, ajout le 2026-11-20</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the database service feature of Cisco Expressway Series could allow an unauthenticated, remote attacker with network access to a Cisco Expressway device to execute arbitrary operating system commands as&amp;nbsp;root.\r\n\r\nThis vulnerability is due to the use of persistent cookies. Additionally, there is insufficient validation of client certificates when the TLS Verify Mode is set to Enabled for clustering, which means that client certificates are not validated. An attacker with possession of the cookies could exploit this vulnerability by connecting to the database service and invoking specific remote procedure call (RPC) commands. A successful exploit could allow the attacker to execute arbitrary commands as root on the underlying operating system of an affected device.\r\nNote: Cisco Expressway Series refers to Cisco Expressway Core (Expressway-C) devices and Cisco Expressway Edge (Expressway-E) devices.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-23<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : cisco expressway</small></p>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-vcs-static-cred-hr7EWZ8t\">sec.cloudapps.cisco.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-76466\">www.cisa.gov</a> · <a href=\"https://www.f6.ru/media-center/press-releases/cisco-cve-2026-76466/\">www.f6.ru</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-76466"
+  ],
+  "produit": "Cisco Expressway Series",
+  "editeur": "Cisco",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2025-42884",
+  "title": "🔴 Exploitée · SAP NetWeaver — CVE-2025-42884 · KEV · CVSS 6,5",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2025-42884",
+  "date": "2026-11-23T13:53:21+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>SAP NetWeaver Improper Neutralization of Special Elements in Data Query Logic Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2025-42884\">CVE-2025-42884</a><br><strong>CVSS</strong> 6,5 (v3.1)<br><strong>EPSS</strong> 0,007 · p54,6<br><strong>KEV</strong> oui, ajout le 2026-11-20</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>SAP NetWeaver Enterprise Portal allows an unauthenticated attacker to inject JNDI environment properties or pass a URL used during JNDI lookup operations, enabling access to an unintended JNDI provider.�This could further lead to disclosure or modification of information about the server. There is no impact on availability.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-23<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : sap netweaver enterprise portal</small></p>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3660969\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2025-42884\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2025-42884"
+  ],
+  "produit": "SAP NetWeaver",
+  "editeur": "SAP",
+  "cvss_titre": 6.5,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-123890",
+  "title": "🔴 Exploitée · Broadcom VMware vCenter — CVE-2026-123890 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-123890",
+  "date": "2026-11-23T13:53:21+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>VMWare vCenter Authentication Bypass Using an Alternate Path or Channel Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-123890\">CVE-2026-123890</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,035 · p89,5<br><strong>KEV</strong> oui, ajout le 2026-11-20</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>VMware vCenter contains an authentication bypass vulnerability in the VMware Directory Service.\nAffected versions: 9.1.x (fixed in 9.1.1.0200); 9.0.x (fixed in 9.0.2.0200); 8.0 (fixed in 8.0 U3m); 5.x (fixed in 5.2.5).\nTelco Cloud Platform 3.0, 4.x, 5.0.x, 5.1.x, 5.2 and Telco Cloud Infrastructure 3.0 are also affected (see KB463116).</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines<br><strong>Échéance fédérale :</strong> 2026-11-23<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : vmware cloud foundation, vmware telco cloud infrastructure, vmware telco cloud platform, vmware vcenter server</small></p>\n<p><small>Références : <a href=\"https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39495\">support.broadcom.com</a> · <a href=\"https://cloud.google.com/blog/topics/threat-intelligence/armory-castle-exploits-vsphere?e=48754805\">cloud.google.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-123890\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-123890"
+  ],
+  "produit": "Broadcom VMware vCenter",
+  "editeur": "Broadcom",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-129448",
+  "title": "🔴 Exploitée · Apache Roller — CVE-2026-129448 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129448",
+  "date": "2026-11-23T13:53:21+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Apache Roller Deserialization of Untrusted Data Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-129448\">CVE-2026-129448</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,055 · p92,9<br><strong>KEV</strong> oui, ajout le 2026-11-20</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Deserialization of Untrusted Data in Apache Roller versions 4.0.0 through 6.1.4 allows an unauthenticated remote attacker to execute arbitrary code. The XML-RPC endpoint accepts vendor extension types and deserializes them before authenticating the requester.\n\nThis is the same vulnerability as CVE-2026-82384, which listed only Apache Roller 6.1.5 as affected. This issue is being actively exploited.\n\nUsers are recommended to upgrade to Apache Roller 6.1.6 or later, which disables the extension types and rejects XML-RPC requests when the XML-RPC feature is disabled.\n\nUsers who cannot upgrade right away should set &quot;enabledForExtensions&quot; to &quot;false&quot; in WEB-INF/web.xml, or remove the &quot;/roller-services/xmlrpc&quot; servlet mapping, and restart Roller. Disabling XML-RPC in the administration UI is not enough, because older versions deserialize the request before checking that setting.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-23<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : apache roller</small></p>\n<p><small>Références : <a href=\"https://github.com/apache/roller/pull/171\">github.com</a> · <a href=\"https://lists.apache.org/thread.html/lnz4s26tv6hdo03wngtdbpfj4hg4gtds\">lists.apache.org</a> · <a href=\"https://lists.apache.org/thread/cc0jck13nb9vvcmzxzwotr6n16mx28z9\">lists.apache.org</a> · <a href=\"https://www.cve.org/CVERecord?id=CVE-2026-82384\">www.cve.org</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-129448\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-129448"
+  ],
+  "produit": "Apache Roller",
+  "editeur": "Apache",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ }
+]
