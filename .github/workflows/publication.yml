@@ -1,0 +1,76 @@
+name: Publication du site
+
+# Seul robot autorisé à déployer GitHub Pages (l'environnement github-pages n'accepte que main).
+# Il lit les données NON FIABLES de la branche donnees, les valide, régénère tout le site avec le code de main,
+# et publie aussi les notes Obsidian (neutralisées) dans la branche obsidian.
+on:
+  workflow_dispatch:            # lancé par la tâche du matin après l'envoi du bulletin
+  workflow_run:                 # après chaque passage du robot CVE critiques
+    workflows: ["CVE critiques"]
+    types: [completed]
+  schedule:
+    - cron: "41 */3 * * *"      # filet de sécurité
+  push:
+    branches: [main]            # modification du code (toi seul peux écrire dans main)
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_run'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write           # branche obsidian
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: donnees
+          path: donnees
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Valider les données et générer le site
+        run: python3 scripts/build.py --donnees donnees --sortie _site --notes _notes
+      - name: Publier les notes Obsidian (branche obsidian)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git clone -q --depth 1 --branch obsidian "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" notes 2>/dev/null \
+            || { mkdir notes && cd notes && git init -q -b obsidian && git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" && cd ..; }
+          rm -f notes/*.md
+          cp _notes/*.md notes/ 2>/dev/null || true
+          printf '# Notes Obsidian du bulletin CTI\n\nGénérées automatiquement (texte neutralisé). Ne pas modifier ici.\n' > notes/README.md
+          cd notes
+          git config user.name "veille-cti-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Notes inchangées"; exit 0; fi
+          git commit -q -m "Notes du $(date -u +%F)"
+          git push -q origin HEAD:obsidian
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deployer:
+    needs: construire
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

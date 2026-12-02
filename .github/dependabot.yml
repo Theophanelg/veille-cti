@@ -1,0 +1,7 @@
+# Propose (sous forme de pull request, à valider par toi) les mises à jour des actions GitHub utilisées par les robots.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

@@ -1,0 +1,52 @@
+name: Collecte du bulletin
+
+# Rassemble les sources du bulletin (lancé par la tâche du matin ; passages planifiés en secours).
+# Le code exécuté vient toujours de main (branche verrouillée) ; seules les données sont écrites,
+# dans la branche « donnees ». Ce robot ne publie rien : c'est le rôle du robot de publication.
+on:
+  schedule:
+    - cron: "15 3,4,5 * * *"
+  workflow_dispatch:   # déclenché par la tâche du matin (API GitHub), exécute toujours la version de main
+
+permissions:
+  contents: write      # écrire dans la branche donnees uniquement
+
+concurrency:
+  group: donnees-collecte
+  cancel-in-progress: false
+
+jobs:
+  robot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: donnees
+          path: donnees
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Exécuter
+        env:
+          DONNEES: donnees
+        run: python3 scripts/collecte.py
+      - name: Enregistrer dans la branche donnees
+        working-directory: donnees
+        run: |
+          git config user.name "veille-cti-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -q -m "Collecte du bulletin : mise à jour $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do
+            git pull -q --rebase -X theirs origin donnees && git push -q origin HEAD:donnees && exit 0
+            sleep 10
+          done
+          exit 1
