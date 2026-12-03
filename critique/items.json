@@ -1,5 +1,61 @@
 [
  {
+  "id": "NVD:CVE-2026-13136",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Synology Synology MailPlus Server",
+  "editeur": "Synology",
+  "cves": [
+   "CVE-2026-13136"
+  ],
+  "data": {
+   "CVE-2026-13136": {
+    "cvss": 10.0,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Synology Synology MailPlus Server < 4.0.1-31663 (corrigé en 4.0.1-31663)",
+     "Synology Synology MailPlus Server < 4.0.1-21663 (corrigé en 4.0.1-21663)"
+    ],
+    "desc": "An incorrect authorization in the remote service of Synology MailPlus Server before 4.0.1-21663 and 4.0.1-31663 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM.",
+    "refs": [
+     "https://www.synology.com/en-global/security/advisory/Synology_SA_26_11"
+    ],
+    "publiee": "2026-12-03T02:18:53.950"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (synology), publiée le 2026-12-03.",
+  "date": "2026-12-03T13:50:58+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-13136",
+  "env": [],
+  "title": "🟠 Critique · Synology Synology MailPlus Server — CVE-2026-13136 · nouvelle CVE · CVSS 10,0",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (synology), publiée le 2026-12-03.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-13136\">CVE-2026-13136</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Synology Synology MailPlus Server &lt; 4.0.1-31663 (corrigé en 4.0.1-31663)<br>Synology Synology MailPlus Server &lt; 4.0.1-21663 (corrigé en 4.0.1-21663)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>An incorrect authorization in the remote service of Synology MailPlus Server before 4.0.1-21663 and 4.0.1-31663 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM.</p></blockquote>\n<p><small>Références : <a href=\"https://www.synology.com/en-global/security/advisory/Synology_SA_26_11\">www.synology.com</a></small></p>"
+ },
+ {
+  "id": "CERTFR-2026-ALE-018",
+  "kind": "CERT-FR",
+  "niveau": "rouge",
+  "produit": "Multiples vulnérabilités dans Mitel MiCollab",
+  "editeur": "CERT-FR",
+  "cves": [],
+  "data": {},
+  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
+  "date": "2026-12-03T13:50:58+00:00",
+  "maj": null,
+  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+  "source_titre": "CERTFR-2026-ALE-018 — Multiples vulnérabilités dans Mitel MiCollab",
+  "ref": "CERTFR-2026-ALE-018",
+  "env": [],
+  "title": "🔴 Exploitée · Multiples vulnérabilités dans Mitel MiCollab — CERTFR-2026-ALE-018 · CERT-FR",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/\">CERTFR-2026-ALE-018 — Multiples vulnérabilités dans Mitel MiCollab →</a></p>"
+ },
+ {
   "id": "PRESSE:CVE-2026-125812",
   "kind": "PRESSE",
   "niveau": "rouge",
