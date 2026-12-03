@@ -1,0 +1,801 @@
+{
+ "date": "Jeudi 3 décembre 2026",
+ "periode": "mer. 02/12 06:35 → jeu. 03/12 06:35 (heure de Paris)",
+ "justification": "Nouvelle alerte CERT-FR CERTFR-2026-ALE-018 sur Mitel MiCollab, dont cinq failles sont exploitées (KEV) ; s'y ajoutent une fuite de données confirmée à la BRED et deux failles HPE notées 10.",
+ "ale_nouvelles": [
+  "CERTFR-2026-ALE-018"
+ ],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Mitel MiCollab (ALE-018)",
+   "texte": "le CERT-FR publie une alerte le 02/12 sur MiCollab, dont cinq failles AWV sans authentification sont exploitées (KEV, échéance CISA 09/12 pour CVE-2026-133311) ; patcher et retirer AWV d'Internet."
+  },
+  {
+   "p": 2,
+   "sujet": "BRED Banque Populaire",
+   "texte": "cyberattaque le 01/12 avec fuite de données confirmée, banque en ligne et applis suspendues, aucune fraude constatée à ce stade ; anticiper faux conseillers et phishing visant les clients."
+  },
+  {
+   "p": 2,
+   "sujet": "HPE Networking Central On-Premises",
+   "texte": "deux failles CVSS 10, dont des identifiants SSH codés en dur (CVE-2026-137285) donnant le contrôle admin sans authentification ; appliquer les mises à jour HPE et filtrer SSH."
+  },
+  {
+   "p": 2,
+   "sujet": "Django4Shell (CVE-2026-124827)",
+   "texte": "écriture de fichier à un emplacement choisi via GeoDjango RasterField, pouvant mener à une RCE ; 3 dépôts de PoC dès le jour J. Passer en 6.1.4, 6.0.11 ou 5.2.20."
+  },
+  {
+   "p": 2,
+   "sujet": "Ton poste",
+   "texte": "OpenSSL (USN-9466-1, use-after-free CVSS 7,7) et Chrome 158 (229 failles dont 14 critiques) : mettre à jour Ubuntu et le navigateur aujourd'hui."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Ubuntu",
+   "titre": "USN-9466-1 : vulnérabilités OpenSSL (dont CVE-2026-107493)",
+   "action": "sudo apt update && sudo apt upgrade, puis redémarrer les services liés à libssl (needrestart les liste).",
+   "source": {
+    "t": "Ubuntu USN",
+    "u": "https://ubuntu.com/security/notices/USN-9466-1"
+   }
+  },
+  {
+   "systeme": "Ubuntu",
+   "titre": "USN-9467-1 : exécution de code dans Emacs via un fichier piégé",
+   "action": "Mettre à jour emacs et ne pas ouvrir de fichiers d'origine inconnue avant.",
+   "source": {
+    "t": "Ubuntu USN",
+    "u": "https://ubuntu.com/security/notices/USN-9467-1"
+   }
+  },
+  {
+   "systeme": "Ubuntu",
+   "titre": "USN-9460-1 : faille xterm (séquences graphiques Sixel)",
+   "action": "Mettre à jour xterm si installé ; ne pas afficher de fichiers non fiables avec cat dans xterm.",
+   "source": {
+    "t": "Ubuntu USN",
+    "u": "https://ubuntu.com/security/notices/USN-9460-1"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Bots SSH : les noms de compte « claude » et « openclaw » de plus en plus testés",
+   "action": "Si tu as créé un compte local pour un agent IA, désactive l'authentification SSH par mot de passe (PasswordAuthentication no) ou renomme le compte.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33570"
+   }
+  },
+  {
+   "systeme": "Navigateur",
+   "titre": "Chrome 158 corrige 229 vulnérabilités, dont 14 critiques",
+   "action": "Mettre à jour Chrome/Chromium (snap refresh chromium sur Ubuntu) et redémarrer le navigateur.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Microsoft met à jour l'avis Visio CVE-2026-112732 (RCE, CVSS 9,8 ; FAQ seulement)",
+   "action": "Vérifier que les mises à jour Office de novembre sont installées si Visio est présent.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-112732"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-133323",
+    "CVE-2026-133303",
+    "CVE-2026-133275",
+    "CVE-2026-133324",
+    "CVE-2026-133311"
+   ],
+   "titre": "Mitel MiCollab : alerte CERT-FR sur les failles AWV exploitées",
+   "produit": "Mitel MiCollab jusqu'à 10.3 (10.3.0.18)",
+   "type": "Injection de commande, injection XML, upload arbitraire, contournement d'authentification",
+   "cvss": "10,0",
+   "cvssv": "3.1",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Inconnu",
+   "exploit": "Oui (KEV, ajouts 25/11)",
+   "correctif": "Avis Mitel (version corrigée N/A dans les sources)",
+   "quoi": "Nouveau : le CERT-FR publie l'alerte CERTFR-2026-ALE-018 (02/12) sur MiCollab, plateforme de communications unifiées dont le composant de conférence AWV porte cinq failles exploitées.",
+   "comment": "Sans authentification : injection de commande aveugle (CVE-2026-133323, CVSS 10), injection XML, upload de fichiers arbitraires et contournement d'authentification, enchaînables vers une exécution de code.",
+   "pourquoi": "Exploitées selon la CISA, en 0-day avant l'avis selon Accenture ; le portail AWV est souvent exposé à Internet. Une alerte CERT-FR signale un risque élevé pour les organisations françaises.",
+   "detection": "Requêtes inhabituelles vers les URL AWV, fichiers nouveaux dans les répertoires web, shells lancés par le serveur web de MiCollab.",
+   "remediation": "Appliquer l'avis Mitel et suivre ALE-018 ; à défaut, retirer AWV d'Internet. Si exposé avant correctif, chercher une compromission. Échéance KEV : 09/12 pour CVE-2026-133311.",
+   "sources": [
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-137285"
+   ],
+   "titre": "HPE Networking Central On-Premises : identifiants SSH codés en dur (CVSS 10)",
+   "produit": "HPE Networking Central On-Premises (COP)",
+   "type": "Identifiants codés en dur → contrôle admin",
+   "cvss": "10,0",
+   "cvssv": "3.1",
+   "epss": "0,006",
+   "pct": "50,4",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Mises à jour HPE (21 failles corrigées)",
+   "resume": "Un attaquant non authentifié se connecte en SSH à l'appliance avec des identifiants intégrés et en prend le contrôle total. Une seconde faille notée 10 permet l'accès aux données. Filtrer SSH aux seuls postes d'admin.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hpe-warns-admins-of-networking-cop-hardcoded-credentials/"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-137285"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-124827"
+   ],
+   "titre": "Django4Shell : écriture de fichier via GeoDjango, RCE possible",
+   "produit": "Django 6.1 < 6.1.4, 6.0 < 6.0.11, 5.2 < 5.2.20 (séries plus anciennes non évaluées)",
+   "type": "Contrôle externe d'un nom de fichier (CWE-73)",
+   "cvss": "8,8",
+   "cvssv": "3.1 (9,0 selon The Hacker News)",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui (3 dépôts GitHub, non vérifiés)",
+   "exploit": "Non signalée",
+   "correctif": "6.1.4 / 6.0.11 / 5.2.20",
+   "resume": "Le paramètre name d'un RasterField (champ raster de GeoDjango) crée des fichiers à un emplacement choisi par l'attaquant ; selon le pilote raster, cela mène à l'exécution de code. Seules les applis utilisant GeoDjango sont concernées.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-124827"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-124827.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-114938"
+   ],
+   "titre": "Java4Shell (OpenJDK) : Cisco recense ses produits touchés",
+   "produit": "Oracle Java SE / OpenJDK 17.0.6 et ultérieures sur x86-64 ; GraalVM ; produits Cisco intégrant Java",
+   "type": "Débordement de tas dans le compilateur (CWE-122) → RCE",
+   "cvss": "8,1",
+   "cvssv": "3.1",
+   "epss": "0,725",
+   "pct": "99,4",
+   "kev": false,
+   "poc": "Oui (86 dépôts GitHub, non vérifiés)",
+   "exploit": "Non confirmée",
+   "correctif": "Correctifs Oracle du 17/11 ; avis Cisco",
+   "resume": "Nouveau : Cisco publie l'inventaire de ses produits touchés. Le traitement de contenu Base64 déclenche la faille ; EPSS très élevé et nombreux PoC. Déjà couverte par l'alerte CERTFR-2026-ALE-016 (18/11).",
+   "sources": [
+    {
+     "t": "Cisco PSIRT",
+     "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nov2026-java-rce-eCa6ss9z"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-114938"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-114938.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-107493"
+   ],
+   "titre": "OpenSSL : use-after-free dans PEM_X509_INFO_read_bio_ex",
+   "produit": "OpenSSL (Ubuntu : USN-9466-1)",
+   "type": "Use-after-free (CWE-416)",
+   "cvss": "7,7",
+   "cvssv": "3.1",
+   "epss": "0,002",
+   "pct": "4,4",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non",
+   "correctif": "USN-9466-1 ; CERTFR-2026-AVI-1656",
+   "resume": "Après un échec de lecture de données PEM malformées, OpenSSL libère les entrées d'une pile tout en les y laissant ; une application qui la réutilise peut planter ou corrompre la mémoire.",
+   "sources": [
+    {
+     "t": "Ubuntu USN",
+     "u": "https://ubuntu.com/security/notices/USN-9466-1"
+    },
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1656/"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "Chrome 158 : 229 vulnérabilités corrigées, dont 14 critiques",
+   "produit": "Google Chrome < 158",
+   "type": "Surtout des use-after-free (101)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "Chrome 158",
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/chrome-158-update-patches-229-vulnerabilities/"
+    }
+   ]
+  }
+ ],
+ "alertes": "Nouvelle alerte CERTFR-2026-ALE-018 (02/12) : multiples vulnérabilités dans Mitel MiCollab. Restent ouvertes notamment ALE-016 (Oracle Java SE) et ALE-017 (F5 NGINX) ; ALE-012 (incident visant les contrôleurs à distance d'installations de réfrigération) porte la date du 01/12. Avis du 02/12 : AVI-1654 (OpenOffice), AVI-1656 (OpenSSL), AVI-1657 (Mattermost Server), AVI-1658 (Laravel), AVI-1659 (Elastic) ; titres de AVI-1652 et 1653 non collectés.",
+ "suivi": [
+  {
+   "sujet": "pCloud Pass",
+   "nouveau": "pCloud confirme que des copies chiffrées des coffres de mots de passe ont été exposées lors de l'attaque ; changer le mot de passe maître et les secrets critiques.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/"
+   }
+  },
+  {
+   "sujet": "Shadow (PC cloud)",
+   "nouveau": "Toujours à l'arrêt le 02/12 ; rétablissement prévu le jour même et compensation annoncée, à définir.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/shadow-toujours-a-larret-apres-des-attaques/"
+   }
+  },
+  {
+   "sujet": "Canada : intrusion gouvernementale",
+   "nouveau": "La ministre des Affaires étrangères confirme le vol de données : environ 125 000 documents touchés.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/canada-confirms-government-data-stolen-in-cyberattack-as-carney-warns-of-ai-threat/"
+   }
+  },
+  {
+   "sujet": "WhatsApp et iOS anciens",
+   "nouveau": "WhatsApp déconnecte désormais les iPhone sous iOS vulnérable ; Telegram appelle aussi à mettre à jour.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/whatsapp-blocks-logins-on-iphones-running-older-ios-versions/"
+   }
+  },
+  {
+   "sujet": "CyberStrikeAI",
+   "nouveau": "Microsoft détaille une intrusion chez un FAI menée avec cet outil (voir Menaces).",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-61500",
+   "produit": "Rejetto HTTP File Server (HFS)",
+   "echeance": "03/12/2026"
+  },
+  {
+   "cve": "CVE-2025-41450",
+   "produit": "Danfoss AK-SM 800A Series",
+   "echeance": "09/12/2026"
+  },
+  {
+   "cve": "CVE-2026-133311",
+   "produit": "Mitel MiCollab",
+   "echeance": "09/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "CyberStrikeAI : un FAI compromis, trois serveurs pairs en 13 minutes",
+   "quoi": "Microsoft décrit une intrusion « rapide et adaptative » chez un FAI non nommé : requêtes sur les fiches abonnés et dépôt de webshells PHP sur des serveurs Linux.",
+   "comment": "Les attaquants pilotent CyberStrikeAI, plateforme de test d'intrusion native IA, qui enchaîne des techniques classiques à grande vitesse : trois serveurs pairs compromis en 13 minutes.",
+   "pourquoi": "La vitesse d'enchaînement réduit la fenêtre de réaction du SOC : la détection doit être automatisée.",
+   "acteur": "N/A",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1505.003",
+     "Web Shell"
+    ],
+    [
+     "T1021",
+     "Remote Services"
+    ],
+    [
+     "T1005",
+     "Data from Local System"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/ai-pentest-tool-used-to-breach-isps-linux-servers-steal-customer-data/"
+    }
+   ]
+  },
+  {
+   "titre": "Perplexity visée par un agent IA autonome",
+   "quoi": "Tentative ratée de vol d'identifiants cloud donnant accès aux modèles d'IA via Amazon Bedrock.",
+   "comment": "Un agent de piratage autonome a mené l'attaque ; vecteur détaillé N/A dans l'extrait.",
+   "pourquoi": "Les clés d'accès aux modèles d'IA deviennent une cible lucrative (revente ou usage gratuit de calcul, dit « LLMjacking »).",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1552.001",
+     "Credentials In Files"
+    ],
+    [
+     "T1078.004",
+     "Cloud Accounts"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/"
+    }
+   ]
+  },
+  {
+   "titre": "TZRat : RAT Android qui diffuse l'écran en direct",
+   "quoi": "Nouveau cheval de Troie d'accès à distance Android visant des utilisateurs en Roumanie et aux Émirats arabes unis.",
+   "comment": "Il prend le contrôle de l'appareil et diffuse l'écran vers un serveur distant sans invite de partage ni indicateur dans la barre d'état.",
+   "pourquoi": "Le flux d'écran expose codes 2FA, messages et applis bancaires.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1513",
+     "Screen Capture"
+    ],
+    [
+     "T1417",
+     "Input Capture"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/new-tzrat-android-malware-silently-livestreams-victims-screens/"
+    }
+   ]
+  },
+  {
+   "titre": "Foxconn et Accenture confirment des intrusions revendiquées",
+   "quoi": "Foxconn confirme une intrusion après la revendication de WhiteArmor (55 Go volés, rançon de 15 M$) ; Accenture confirme une intrusion distincte revendiquée par un autre gang.",
+   "pourquoi": "Deux fournisseurs majeurs : risque en aval pour leurs clients (documents techniques, données de projets).",
+   "acteur": "WhiteArmor (Foxconn) ; autre groupe N/A (Accenture)",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1657",
+     "Financial Theft"
+    ],
+    [
+     "T1567",
+     "Exfiltration Over Web Service"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/"
+    },
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/accenture-foxconn-ransomware-cyber"
+    }
+   ]
+  },
+  {
+   "titre": "BRED Banque Populaire : cyberattaque et fuite de données",
+   "quoi": "La banque (groupe BPCE) confirme le 02/12 une cyberattaque survenue la veille, avec fuite de données ; site et applis suspendus, opérations gelées par précaution.",
+   "comment": "Vecteur et données touchées N/A ; aucune transaction frauduleuse liée selon les premières vérifications.",
+   "pourquoi": "Les données bancaires alimentent les arnaques au faux conseiller : prévenir les clients.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "ZATAZ",
+     "u": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/"
+    },
+    {
+     "t": "Next",
+     "u": "https://next.ink/brief-article/bred-banque-populaire-victime-dune-cyberattaque-le-site-web-et-les-apps-suspendus/"
+    }
+   ]
+  },
+  {
+   "titre": "Kyiv : le site du distributeur d'électricité attaqué",
+   "quoi": "Des pirates russes perturbent le site qui aide les habitants à suivre les coupures causées par les frappes sur le réseau ukrainien.",
+   "pourquoi": "Couplage cyber/cinétique : l'attaque amplifie l'effet des frappes physiques.",
+   "acteur": "Pirates pro-russes (attribution de The Record)",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1498",
+     "Network Denial of Service"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/russia-kyiv-cyberattack-electricity"
+    }
+   ]
+  },
+  {
+   "titre": "Paramount : vol de 20 Go revendiqué par des pirates pakistanais (non confirmé)",
+   "quoi": "Revendication non vérifiée ; le même groupe cible aussi des entreprises françaises selon ZATAZ.",
+   "acteur": "Groupe pakistanais non nommé",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "ZATAZ",
+     "u": "https://www.zataz.com/paramount-des-pirates-pakistanais-revendiquent-un-vol-de-donnees/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Criteo",
+    "groupe": "N0n",
+    "secteur": "Technologie",
+    "date": "02/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication du 02/12 à 03:56, juste avant la fenêtre, non couverte hier ; aucune confirmation publique"
+   },
+   {
+    "victime": "Communes de Devesset, Gravières, Saint-Agrève, Saint-André-en-Vivarais, Saint-Barthélemy-de-Vals, Saint-Bauzile et Saint-Laurent-les-Bains",
+    "groupe": "N/A",
+    "secteur": "Collectivité",
+    "date": "01/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Recensées par Bonjour La Fuite comme « ransomware » ; lien entre elles et groupe N/A"
+   },
+   {
+    "victime": "Pourquoi Docteur",
+    "groupe": "N/A",
+    "secteur": "Média santé",
+    "date": "01/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Recensé par Bonjour La Fuite comme « ransomware »"
+   }
+  ],
+  "tendance": "100 revendications visibles dans la fenêtre (réponse plafonnée) ; N0n domine (32), avec environ 340 victimes revendiquées depuis septembre dont 180 en novembre selon LeMagIT. Vortex cible surtout la santé américaine.",
+  "groupes": [
+   [
+    "N0n",
+    32
+   ],
+   [
+    "Vortex",
+    15
+   ],
+   [
+    "Qilin",
+    11
+   ],
+   [
+    "Inception",
+    5
+   ],
+   [
+    "Booba Project",
+    5
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "BRED Banque Populaire",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "N/A",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/cyberattaque-a-la-bred-une-fuite-de-donnees-confirmee/"
+   }
+  },
+  {
+   "victime": "EasyPara",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Pseudonymes, e-mails, n° et montants de commande, IP partielle, localisation approximative",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Espace Produits Bio",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Noms, adresses postales et e-mail, téléphones, historique de commandes",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Max Outil",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Noms, e-mails",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Osaic Wealth",
+   "pays": "US",
+   "volume": "3,3 M de personnes",
+   "donnees": "Noms, numéros de sécurité sociale, numéros de compte",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/osaic-wealth-data-breach-affects-3-3-million-individuals/"
+   }
+  },
+  {
+   "victime": "LifeStance Health",
+   "pays": "US",
+   "volume": "1 683 676 comptes",
+   "donnees": "Données de patients publiées par le groupe Redwire, qui a aussi écrit aux patients",
+   "statut": "HIBP 02/12",
+   "verif": true,
+   "source": {
+    "t": "HIBP",
+    "u": "https://haveibeenpwned.com/Breach/LifeStance"
+   }
+  },
+  {
+   "victime": "Proliance Surgeons et Omni Insurance",
+   "pays": "US",
+   "volume": "1,69 M et 1,49 M de personnes",
+   "donnees": "N/A (Proliance revendiqué par Payouts King)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/proliance-surgeons-omni-insurance-data-breaches-each-affect-over-1-million/"
+   }
+  },
+  {
+   "victime": "BreachForums (2026)",
+   "pays": "N/A",
+   "volume": "711 462 comptes",
+   "donnees": "E-mails des inscrits et de personnes citées dans les messages, messages privés",
+   "statut": "HIBP 02/12",
+   "verif": true,
+   "source": {
+    "t": "HIBP",
+    "u": "https://haveibeenpwned.com/Breach/BreachForums2026"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Android 17 QPR2 corrige 85 failles, dont trois (décodeur vidéo, IMS) permettant une exécution de code sans interaction.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html"
+   }
+  },
+  {
+   "texte": "NSA, CISA et ONCD indiquent que des entreprises d'IA ont signalé des découvertes touchant certains systèmes cryptographiques ; la NSA veut accélérer le passage au post-quantique. LeMagIT et le SANS ISC relativisent : faiblesse essentiellement théorique.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance"
+   }
+  },
+  {
+   "texte": "Pologne : le Premier ministre affirme que NSO Group avait un « accès complet » aux données collectées avec Pegasus par l'ancien gouvernement.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/spyware-pegasus-poland-israel"
+   }
+  },
+  {
+   "texte": "NoName057(16) perd ses canaux Telegram et accélère sa migration vers des réseaux décentralisés.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/noname-debranches-de-telegram-les-pirates-rebondissent/"
+   }
+  },
+  {
+   "texte": "Le FBI alerte les startups américaines sur des escrocs se faisant passer pour des investisseurs européens.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/fbi-warns-us-startups-of-scammers-impersonating-european-venture-capitalists/"
+   }
+  },
+  {
+   "texte": "Arnaque au faux RIB de loyer de décembre : un faux service comptable détourne les virements des locataires.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/loyer-de-decembre-le-piege-du-faux-rib/"
+   }
+  },
+  {
+   "texte": "Raspberry Pi OS passe à des images quotidiennes et retire les navigateurs de ses images.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/271738/raspberry-pi-os-passe-aux-images-quotidiennes-et-retire-les-navigateurs/"
+   }
+  },
+  {
+   "texte": "Le cyber range le plus difficile de l'AISI britannique a été réussi par des modèles GPT-6 dès le premier tour.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/uks-hardest-ai-hacking-test-doesnt-survive-its-first-round/"
+   }
+  }
+ ],
+ "iocs": [
+  {
+   "type": "IPv4",
+   "valeur": "195.178.110[.]228",
+   "contexte": "Sondes shell ayant révélé une empreinte de honeypot (journal invité SANS ISC)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "195.178.110[.]227",
+   "contexte": "Même campagne de sondes shell",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "92.118.39[.]77",
+   "contexte": "Même campagne de sondes shell",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "92.118.39[.]14",
+   "contexte": "Même campagne de sondes shell",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "80.94.92[.]55",
+   "contexte": "Même campagne de sondes shell",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "80.94.92[.]234",
+   "contexte": "Même campagne de sondes shell",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "SHA-256",
+   "valeur": "a151d3f4f2422531f30a843ffb35479596c86722bb103bdf8591105687f9b125",
+   "contexte": "Fichier cité dans le même journal (rôle N/A)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "SHA-256",
+   "valeur": "baf351038db967704dfa39f7ce860e8875c9456cdab72a9d3257c4247211050d",
+   "contexte": "Fichier cité dans le même journal (rôle N/A)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "SHA-1",
+   "valeur": "085ed091a84ae1cee7f15b6e8aa549d11826a0f7",
+   "contexte": "Fichier cité dans le même journal (rôle N/A)",
+   "source": "SANS ISC"
+  }
+ ],
+ "regl": [
+  "UE (AI Act, article 50) : les contenus générés par IA devront être marqués de façon indélébile, sauf vérification humaine (consultation en cours).",
+  "États-Unis : NSA, CISA et ONCD poussent à accélérer la migration vers la cryptographie résistante au quantique.",
+  "États-Unis : plainte de parents contre Google pour l'intégration imposée de Gemini dans les écoles."
+ ],
+ "concepts": [
+  {
+   "terme": "Use-after-free",
+   "definition": "Bug mémoire où un programme continue d'utiliser une zone mémoire après l'avoir libérée.",
+   "fonctionnement": "Une fois libérée, la zone peut être réattribuée à d'autres données. Si le programme y lit ou écrit encore via un ancien pointeur, il manipule des données qui ne lui appartiennent plus. Un attaquant qui contrôle ce qui occupe la zone peut détourner le flot d'exécution.",
+   "dans_actu": "101 des 229 failles de Chrome 158 et la faille OpenSSL CVE-2026-107493."
+  },
+  {
+   "terme": "Identifiants codés en dur",
+   "definition": "Nom d'utilisateur et mot de passe intégrés directement dans le logiciel ou le firmware, identiques sur toutes les installations.",
+   "fonctionnement": "Souvent laissés pour la maintenance ou les tests, ils ne peuvent pas être changés par l'administrateur. Dès qu'ils sont extraits d'une seule copie du logiciel (rétro-ingénierie du firmware), ils ouvrent tous les équipements exposés.",
+   "dans_actu": "HPE Networking Central On-Premises (CVE-2026-137285), accès SSH admin."
+  },
+  {
+   "terme": "Cryptographie post-quantique",
+   "definition": "Algorithmes de chiffrement et de signature conçus pour résister à un ordinateur quantique.",
+   "fonctionnement": "RSA et les courbes elliptiques reposent sur des problèmes mathématiques qu'un ordinateur quantique suffisamment puissant résoudrait rapidement. Les algorithmes post-quantiques (ML-KEM, ML-DSA normalisés par le NIST) s'appuient sur d'autres problèmes, comme les réseaux euclidiens. La migration est longue, d'où l'urgence face au risque « collecter maintenant, déchiffrer plus tard ».",
+   "dans_actu": "La NSA veut accélérer cette migration après des découvertes signalées par des entreprises d'IA."
+  },
+  {
+   "terme": "Empreinte de honeypot",
+   "definition": "Indice qui permet à un attaquant de reconnaître qu'il est sur un leurre plutôt que sur un vrai système.",
+   "fonctionnement": "Un honeypot simule un service (SSH, shell) pour observer les attaquants. Ses réponses peuvent trahir la simulation : commandes absentes, sorties figées ou identiques d'une machine à l'autre. Des bots envoient des commandes de test et abandonnent quand la réponse correspond à un leurre connu.",
+   "dans_actu": "Journal SANS ISC du 03/12 sur des sondes shell révélant un honeypot."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, HIBP, CERT-FR (pages alerte, avis, actualité, CTI), Ubuntu USN, Microsoft MSRC, Cisco PSIRT, CISA KEV, NVD, FIRST EPSS, ransomware.live, Bonjour La Fuite, index PoC nomi-sec",
+ "indispo": "Aucun ajout au KEV dans la fenêtre (catalogue collecté daté du 30/11). Flux CERT-FR et Fortinet PSIRT sans article dans la fenêtre ; titres des avis CERT-FR AVI-1652 et 1653 non collectés ; détail des CVE de l'alerte ALE-018 non collecté (repris du bulletin du 26/11). Second CVE HPE noté 10 et vecteur de l'attaque BRED N/A. ransomware.live plafonné à 100 revendications."
+}
