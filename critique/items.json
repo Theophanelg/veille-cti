@@ -1,5 +1,43 @@
 [
  {
+  "id": "PRESSE:CVE-2026-136858",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "JetBrains TeamCity",
+  "editeur": "JetBrains",
+  "cves": [
+   "CVE-2026-136858"
+  ],
+  "data": {
+   "CVE-2026-136858": {
+    "cvss": 9.1,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "epss": 0.01352,
+    "pct": 0.72506,
+    "poc": 0,
+    "versions": [
+     "JetBrains TeamCity < 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)"
+    ],
+    "desc": "In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents",
+    "refs": [
+     "https://www.jetbrains.com/privacy-security/issues-fixed/"
+    ],
+    "publiee": "2026-12-02T21:18:46.066Z"
+   }
+  },
+  "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
+  "date": "2026-12-04T17:24:29+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+  "source_url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+  "source_titre": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
+  "env": [],
+  "title": "🔴 Exploitée · JetBrains TeamCity — CVE-2026-136858 · exploitation signalée · CVSS 9,1",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><a href=\"https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html\">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a><br><strong>CVSS</strong> 9,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,014 · p72,5<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>JetBrains TeamCity &lt; 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents</p></blockquote>\n<p><small>Références : <a href=\"https://www.jetbrains.com/privacy-security/issues-fixed/\">www.jetbrains.com</a></small></p>"
+ },
+ {
   "id": "KEV:CVE-2026-87887",
   "kind": "KEV",
   "niveau": "rouge",
@@ -14,8 +52,8 @@
     "cvss_v": "3.0",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-    "epss": null,
-    "pct": null,
+    "epss": 0.01841,
+    "pct": 0.79733,
     "poc": 0,
     "versions": [
      "Acronis Acronis Backup plugin for cPanel & WHM unspecified → < 1.9.3.1031 (corrigé en 1.9.3.1031)",
@@ -36,11 +74,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-04T08:28:26+00:00",
-  "maj": null,
+  "maj": "2026-12-04T17:24:29+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
   "env": [],
   "title": "🔴 Exploitée · Acronis Acronis Backup — CVE-2026-87887 · KEV · CVSS 7,5",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Acronis Acronis Backup Incorrect Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-87887\">CVE-2026-87887</a><br><strong>CVSS</strong> 7,5 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-03<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Acronis Acronis Backup plugin for cPanel &amp; WHM unspecified → &lt; 1.9.3.1031 (corrigé en 1.9.3.1031)<br>Acronis Acronis Backup plugin for cPanel &amp; WHM 1.9.4 → ≤ 1.9.4.1022<br>Acronis Acronis Backup extension for Plesk unspecified → &lt; 1.8.12.659 (corrigé en 1.8.12.659)</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code></small></p>\n<blockquote><p>Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel &amp; WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-17<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12645\">security-advisory.acronis.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-04 à 17:24 UTC : EPSS 0,018 pour CVE-2026-87887</small></p>\n<h3>Acronis Acronis Backup Incorrect Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-87887\">CVE-2026-87887</a><br><strong>CVSS</strong> 7,5 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,018 · p79,7<br><strong>KEV</strong> oui, ajout le 2026-12-03<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Acronis Acronis Backup plugin for cPanel &amp; WHM unspecified → &lt; 1.9.3.1031 (corrigé en 1.9.3.1031)<br>Acronis Acronis Backup plugin for cPanel &amp; WHM 1.9.4 → ≤ 1.9.4.1022<br>Acronis Acronis Backup extension for Plesk unspecified → &lt; 1.8.12.659 (corrigé en 1.8.12.659)</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code></small></p>\n<blockquote><p>Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel &amp; WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-17<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12645\">security-advisory.acronis.com</a></small></p>",
+  "maj_note": "EPSS 0,018 pour CVE-2026-87887"
  },
  {
   "id": "NVD:CVE-2026-133300",
@@ -57,8 +96,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.01391,
+    "pct": 0.73275,
     "poc": 0,
     "versions": [
      "Microsoft Azure Center for SAP Solutions -"
@@ -72,11 +111,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-04.",
   "date": "2026-12-04T08:28:26+00:00",
-  "maj": null,
+  "maj": "2026-12-04T17:24:29+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133300",
   "env": [],
   "title": "🟠 Critique · Microsoft Azure Center for SAP Solutions — CVE-2026-133300 · nouvelle CVE · CVSS 10,0",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-04.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133300\">CVE-2026-133300</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Azure Center for SAP Solutions -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Incorrect authorization in Azure Center for SAP Solutions allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300\">msrc.microsoft.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-04.</p>\n<p><small>Mise à jour le 2026-12-04 à 17:24 UTC : EPSS 0,014 pour CVE-2026-133300</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133300\">CVE-2026-133300</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,014 · p73,3<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Azure Center for SAP Solutions -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Incorrect authorization in Azure Center for SAP Solutions allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "EPSS 0,014 pour CVE-2026-133300"
  },
  {
   "id": "NVD:CVE-2026-13136",

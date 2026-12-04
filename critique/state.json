@@ -1,5 +1,5 @@
 {
-"last": "2026-12-04T08:28:26+00:00",
+"last": "2026-12-04T17:24:29+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -95,6 +95,7 @@
 "NVD:CVE-2026-90436",
 "NVD:CVE-2026-90817",
 "PRESSE:CVE-2026-125812",
+"PRESSE:CVE-2026-136858",
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
@@ -126,6 +127,10 @@
 "The Hacker News": {
 "titre": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
 "url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
+},
+"SecurityWeek": {
+"titre": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
+"url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
 }
 },
 "first": "2026-12-03T13:50:58+00:00"
