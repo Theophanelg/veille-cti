@@ -1,5 +1,5 @@
 {
-"last": "2026-12-03T13:50:58+00:00",
+"last": "2026-12-04T08:28:26+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -14,6 +14,7 @@
 "ALE:CERTFR-2026-ALE-018",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:S%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+"EDITEUR:Cisco:_type=RSS%26vs_p=Vulnerabilities%20in%20Node.js%20and%20Brotli%20Affecting%20Cisco%20Products:%20October%202026%26vs_k=1",
 "EDITEUR:Cisco:ntelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "KEV:CVE-2023-25914",
 "KEV:CVE-2023-25915",
@@ -41,6 +42,7 @@
 "KEV:CVE-2026-40217",
 "KEV:CVE-2026-61500",
 "KEV:CVE-2026-76466",
+"KEV:CVE-2026-87887",
 "KEV:CVE-2026-90436",
 "KEV:CVE-2026-90817",
 "NVD:CVE-2020-13927",
@@ -69,6 +71,7 @@
 "NVD:CVE-2026-132165",
 "NVD:CVE-2026-132224",
 "NVD:CVE-2026-133275",
+"NVD:CVE-2026-133300",
 "NVD:CVE-2026-133303",
 "NVD:CVE-2026-133311",
 "NVD:CVE-2026-133323",
@@ -91,7 +94,8 @@
 "NVD:CVE-2026-76466",
 "NVD:CVE-2026-90436",
 "NVD:CVE-2026-90817",
-"PRESSE:CVE-2026-125812"
+"PRESSE:CVE-2026-125812",
+"PRESSE:CVE-2026-87887"
 ],
 "presse": {
 "CVE-2026-125812": {
@@ -134,6 +138,15 @@
 }
 },
 "first": "2026-12-03T13:50:58+00:00"
+},
+"CVE-2026-87887": {
+"sources": {
+"The Hacker News": {
+"titre": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
+"url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html"
+}
+},
+"first": "2026-12-04T08:28:26+00:00"
 }
 },
 "log": []

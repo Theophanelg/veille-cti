@@ -1,5 +1,84 @@
 [
  {
+  "id": "KEV:CVE-2026-87887",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Acronis Acronis Backup",
+  "editeur": "Acronis",
+  "cves": [
+   "CVE-2026-87887"
+  ],
+  "data": {
+   "CVE-2026-87887": {
+    "cvss": 7.5,
+    "cvss_v": "3.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Acronis Acronis Backup plugin for cPanel & WHM unspecified → < 1.9.3.1031 (corrigé en 1.9.3.1031)",
+     "Acronis Acronis Backup plugin for cPanel & WHM 1.9.4 → ≤ 1.9.4.1022",
+     "Acronis Acronis Backup extension for Plesk unspecified → < 1.8.12.659 (corrigé en 1.8.12.659)"
+    ],
+    "desc": "Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel & WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.",
+    "refs": [
+     "https://security-advisory.acronis.com/advisories/SEC-12645"
+    ],
+    "publiee": "2026-12-03T14:18:45.408Z",
+    "kev": "2026-12-03",
+    "kev_name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-17",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-04T08:28:26+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+  "env": [],
+  "title": "🔴 Exploitée · Acronis Acronis Backup — CVE-2026-87887 · KEV · CVSS 7,5",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Acronis Acronis Backup Incorrect Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-87887\">CVE-2026-87887</a><br><strong>CVSS</strong> 7,5 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-03<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Acronis Acronis Backup plugin for cPanel &amp; WHM unspecified → &lt; 1.9.3.1031 (corrigé en 1.9.3.1031)<br>Acronis Acronis Backup plugin for cPanel &amp; WHM 1.9.4 → ≤ 1.9.4.1022<br>Acronis Acronis Backup extension for Plesk unspecified → &lt; 1.8.12.659 (corrigé en 1.8.12.659)</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code></small></p>\n<blockquote><p>Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel &amp; WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-17<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12645\">security-advisory.acronis.com</a></small></p>"
+ },
+ {
+  "id": "NVD:CVE-2026-133300",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Azure Center for SAP Solutions",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-133300"
+  ],
+  "data": {
+   "CVE-2026-133300": {
+    "cvss": 10.0,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Microsoft Azure Center for SAP Solutions -"
+    ],
+    "desc": "Incorrect authorization in Azure Center for SAP Solutions allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300"
+    ],
+    "publiee": "2026-12-04T00:19:11.157"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-04.",
+  "date": "2026-12-04T08:28:26+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133300",
+  "env": [],
+  "title": "🟠 Critique · Microsoft Azure Center for SAP Solutions — CVE-2026-133300 · nouvelle CVE · CVSS 10,0",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-04.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133300\">CVE-2026-133300</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Azure Center for SAP Solutions -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Incorrect authorization in Azure Center for SAP Solutions allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300\">msrc.microsoft.com</a></small></p>"
+ },
+ {
   "id": "NVD:CVE-2026-13136",
   "kind": "NVD",
   "niveau": "orange",
@@ -14,8 +93,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.01637,
+    "pct": 0.77142,
     "poc": 0,
     "versions": [
      "Synology Synology MailPlus Server < 4.0.1-31663 (corrigé en 4.0.1-31663)",
@@ -30,11 +109,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (synology), publiée le 2026-12-03.",
   "date": "2026-12-03T13:50:58+00:00",
-  "maj": null,
+  "maj": "2026-12-04T08:28:26+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-13136",
   "env": [],
   "title": "🟠 Critique · Synology Synology MailPlus Server — CVE-2026-13136 · nouvelle CVE · CVSS 10,0",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (synology), publiée le 2026-12-03.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-13136\">CVE-2026-13136</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Synology Synology MailPlus Server &lt; 4.0.1-31663 (corrigé en 4.0.1-31663)<br>Synology Synology MailPlus Server &lt; 4.0.1-21663 (corrigé en 4.0.1-21663)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>An incorrect authorization in the remote service of Synology MailPlus Server before 4.0.1-21663 and 4.0.1-31663 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM.</p></blockquote>\n<p><small>Références : <a href=\"https://www.synology.com/en-global/security/advisory/Synology_SA_26_11\">www.synology.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (synology), publiée le 2026-12-03.</p>\n<p><small>Mise à jour le 2026-12-04 à 08:28 UTC : EPSS 0,016 pour CVE-2026-13136</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-13136\">CVE-2026-13136</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,016 · p77,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Synology Synology MailPlus Server &lt; 4.0.1-31663 (corrigé en 4.0.1-31663)<br>Synology Synology MailPlus Server &lt; 4.0.1-21663 (corrigé en 4.0.1-21663)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>An incorrect authorization in the remote service of Synology MailPlus Server before 4.0.1-21663 and 4.0.1-31663 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM.</p></blockquote>\n<p><small>Références : <a href=\"https://www.synology.com/en-global/security/advisory/Synology_SA_26_11\">www.synology.com</a></small></p>",
+  "maj_note": "EPSS 0,016 pour CVE-2026-13136"
  },
  {
   "id": "CERTFR-2026-ALE-018",
