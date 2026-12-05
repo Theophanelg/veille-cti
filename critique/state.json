@@ -1,5 +1,5 @@
 {
-"last": "2026-12-04T17:24:29+00:00",
+"last": "2026-12-05T00:10:16+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -12,9 +12,11 @@
 "ALE:CERTFR-2026-ALE-016",
 "ALE:CERTFR-2026-ALE-017",
 "ALE:CERTFR-2026-ALE-018",
+"EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:S%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:_type=RSS%26vs_p=Vulnerabilities%20in%20Node.js%20and%20Brotli%20Affecting%20Cisco%20Products:%20October%202026%26vs_k=1",
+"EDITEUR:Cisco:formational%20for%20Emergency%20Distrust%20of%20eMudhra%20Root%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
 "EDITEUR:Cisco:ntelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "KEV:CVE-2023-25914",
 "KEV:CVE-2023-25915",
@@ -39,9 +41,12 @@
 "KEV:CVE-2026-133968",
 "KEV:CVE-2026-134624",
 "KEV:CVE-2026-136716",
+"KEV:CVE-2026-139934",
 "KEV:CVE-2026-40217",
 "KEV:CVE-2026-61500",
 "KEV:CVE-2026-76466",
+"KEV:CVE-2026-80325",
+"KEV:CVE-2026-80326",
 "KEV:CVE-2026-87887",
 "KEV:CVE-2026-90436",
 "KEV:CVE-2026-90817",
@@ -96,6 +101,9 @@
 "NVD:CVE-2026-90817",
 "PRESSE:CVE-2026-125812",
 "PRESSE:CVE-2026-136858",
+"PRESSE:CVE-2026-139934",
+"PRESSE:CVE-2026-80325",
+"PRESSE:CVE-2026-80326",
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
@@ -131,6 +139,10 @@
 "SecurityWeek": {
 "titre": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
 "url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
+},
+"BleepingComputer": {
+"titre": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
+"url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/"
 }
 },
 "first": "2026-12-03T13:50:58+00:00"
@@ -152,6 +164,15 @@
 }
 },
 "first": "2026-12-04T08:28:26+00:00"
+},
+"CVE-2026-114938": {
+"sources": {
+"SANS ISC": {
+"titre": "Exposing a Vulnerable Keycloak Server to the Internet, (Fri, Dec 4th)",
+"url": "https://isc.sans.edu/diary/rss/33576"
+}
+},
+"first": "2026-12-05T00:10:16+00:00"
 }
 },
 "log": []

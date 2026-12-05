@@ -1,5 +1,141 @@
 [
  {
+  "id": "KEV:CVE-2026-139934",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Microsoft Azure API Management (APIM)",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-139934"
+  ],
+  "data": {
+   "CVE-2026-139934": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "epss": 0.01499,
+    "pct": 0.75151,
+    "poc": 0,
+    "versions": [
+     "Microsoft Azure API Management (APIM) -"
+    ],
+    "desc": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    ],
+    "publiee": "2026-12-03T23:20:54.796Z",
+    "kev": "2026-12-04",
+    "kev_name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-07",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-05T00:10:16+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+  "env": [],
+  "title": "🔴 Exploitée · Microsoft Azure API Management (APIM) — CVE-2026-139934 · KEV · CVSS 9,8",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Microsoft Azure API Management Incorrect Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-139934\">CVE-2026-139934</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,015 · p75,2<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Azure API Management (APIM) -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934\">msrc.microsoft.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-80325",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Ping Identity PingIDM",
+  "editeur": "Ping",
+  "cves": [
+   "CVE-2026-80325",
+   "CVE-2026-80326"
+  ],
+  "data": {
+   "CVE-2026-80325": {
+    "cvss": 9.9,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "epss": 0.00697,
+    "pct": 0.54434,
+    "poc": 0,
+    "versions": [
+     "pingidentity pingidm ≤ 7.3.3",
+     "pingidentity pingidm ≤ 7.4.3",
+     "pingidentity pingidm ≤ 7.5.3",
+     "pingidentity pingidm ≤ 8.0.2",
+     "pingidentity pingidm ≤ 8.1.1"
+    ],
+    "desc": "Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update.",
+    "refs": [
+     "https://product-downloads.pingidentity.com/browse/idm/featured",
+     "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
+     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80325"
+    ],
+    "publiee": "2026-12-02T21:18:17.430",
+    "kev": "2026-12-04",
+    "kev_name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-07",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-80326": {
+    "cvss": 9.3,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N",
+    "epss": 0.00605,
+    "pct": 0.5041,
+    "poc": 0,
+    "versions": [
+     "Ping Identity PingIDM 8.1.0 → ≤ 8.1.1",
+     "Ping Identity PingIDM 8.0.0 → ≤ 8.0.2",
+     "Ping Identity PingIDM 7.5.0 → ≤ 7.5.3",
+     "Ping Identity PingIDM 7.4.0 → ≤ 7.4.3",
+     "Ping Identity PingIDM 7.3.0 → ≤ 7.3.3",
+     "Ping Identity PingIDM 7.2.0 → ≤ 7.2.2"
+    ],
+    "desc": "Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.",
+    "refs": [
+     "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
+     "https://product-downloads.pingidentity.com/browse/idm/featured"
+    ],
+    "publiee": "2026-12-02T20:48:10.053Z",
+    "kev": "2026-12-04",
+    "kev_name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-07",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-05T00:10:16+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
+  "env": [],
+  "title": "🔴 Exploitée · Ping Identity PingIDM — CVE-2026-80325 +1 · KEV · CVSS 9,9",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80325\">CVE-2026-80325</a><br><strong>CVSS</strong> 9,9 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p54,4<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>pingidentity pingidm ≤ 7.3.3<br>pingidentity pingidm ≤ 7.4.3<br>pingidentity pingidm ≤ 7.5.3<br>pingidentity pingidm ≤ 8.0.2<br>pingidentity pingidm ≤ 8.1.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://product-downloads.pingidentity.com/browse/idm/featured\">product-downloads.pingidentity.com</a> · <a href=\"https://support.pingidentity.com/s/article/PingIDM-SECADV202607\">support.pingidentity.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80325\">www.cisa.gov</a></small></p>\n<h3>Ping Identity PingIDM Improper Preservation of Permissions Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80326\">CVE-2026-80326</a><br><strong>CVSS</strong> 9,3 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,006 · p50,4<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Ping Identity PingIDM 8.1.0 → ≤ 8.1.1<br>Ping Identity PingIDM 8.0.0 → ≤ 8.0.2<br>Ping Identity PingIDM 7.5.0 → ≤ 7.5.3<br>Ping Identity PingIDM 7.4.0 → ≤ 7.4.3<br>Ping Identity PingIDM 7.3.0 → ≤ 7.3.3<br>Ping Identity PingIDM 7.2.0 → ≤ 7.2.2</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N</code></small></p>\n<blockquote><p>Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.pingidentity.com/s/article/PingIDM-SECADV202607\">support.pingidentity.com</a> · <a href=\"https://product-downloads.pingidentity.com/browse/idm/featured\">product-downloads.pingidentity.com</a></small></p>"
+ },
+ {
+  "id": "EDITEUR:ot%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
+  "kind": "EDITEUR",
+  "niveau": "orange",
+  "produit": "Cisco Informational for Emergency Distrust of eMudhra Ro",
+  "editeur": "Cisco",
+  "cves": [],
+  "data": {},
+  "why": "avis critique publié par Cisco.",
+  "date": "2026-12-05T00:10:16+00:00",
+  "maj": null,
+  "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Informational%20for%20Emergency%20Distrust%20of%20eMudhra%20Root%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
+  "ref": "ot%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
+  "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Informational%20for%20Emergency%20Distrust%20of%20eMudhra%20Root%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
+  "source_titre": "Cisco Informational for Emergency Distrust of eMudhra Root and Intermediate Certificate Authorities",
+  "env": [],
+  "title": "🟠 Critique · Cisco Informational for Emergency Distrust of eMudhra Ro — ot%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1 · avis éditeur",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Informational%20for%20Emergency%20Distrust%20of%20eMudhra%20Root%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1\">Cisco Informational for Emergency Distrust of eMudhra Root and Intermediate Certificate Authorities →</a></p>"
+ },
+ {
   "id": "PRESSE:CVE-2026-136858",
   "kind": "PRESSE",
   "niveau": "rouge",
