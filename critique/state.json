@@ -1,5 +1,5 @@
 {
-"last": "2026-12-05T00:10:16+00:00",
+"last": "2026-12-05T07:59:19+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -173,6 +173,15 @@
 }
 },
 "first": "2026-12-05T00:10:16+00:00"
+},
+"CVE-2026-80325": {
+"sources": {
+"The Hacker News": {
+"titre": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+"url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+}
+},
+"first": "2026-12-05T07:59:19+00:00"
 }
 },
 "log": []
