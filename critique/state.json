@@ -1,5 +1,5 @@
 {
-"last": "2026-12-05T07:59:19+00:00",
+"last": "2026-12-05T17:01:49+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -182,6 +182,15 @@
 }
 },
 "first": "2026-12-05T07:59:19+00:00"
+},
+"CVE-2026-58072": {
+"sources": {
+"The Hacker News": {
+"titre": "Hackers Exploit 10 Veeam and OpenEMR Vulnerabilities in Active Cyberattacks",
+"url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+}
+},
+"first": "2026-12-05T17:01:49+00:00"
 }
 },
 "log": []
