@@ -1,0 +1,712 @@
+{
+ "date": "Samedi 5 décembre 2026",
+ "periode": "ven. 04/12 06:35 → sam. 05/12 06:35 (heure de Paris)",
+ "justification": "Trois ajouts KEV le 04/12 (Azure API Management, deux failles PingIDM) et exploitation confirmée de TeamCity, Veeam et OpenEMR : plusieurs vulnérabilités P1, sans nouvelle alerte CERT-FR dans la fenêtre.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "JetBrains TeamCity (CVE-2026-136858)",
+   "texte": "exploitée un jour après sa divulgation pour détourner des agents de build ; passer en 2026.3, 2026.2.3 ou 2026.1.7 et vérifier les agents enregistrés récemment."
+  },
+  {
+   "p": 1,
+   "sujet": "Veeam",
+   "texte": "deux failles critiques corrigées en août sont désormais exploitées (Centre canadien pour la cybersécurité) ; les serveurs de sauvegarde non patchés sont une cible privilégiée des rançongiciels."
+  },
+  {
+   "p": 1,
+   "sujet": "KEV du 04/12 : Azure APIM et PingIDM",
+   "texte": "actions d'administration sans authentification sur les instances APIM Classic et exécution de scripts sur PingIDM ; échéance CISA au 07/12."
+  },
+  {
+   "p": 1,
+   "sujet": "OpenEMR",
+   "texte": "failles du dossier patient open source exploitées moins de 24 h après leur publication pour voler des identifiants ; mettre à jour toute instance exposée."
+  },
+  {
+   "p": 2,
+   "sujet": "France",
+   "texte": "CHU de Bordeaux : 4 millions de patients concernés par la fuite ; le groupe Alduin revendique d'un coup 28 organisations françaises (non vérifié). Anticiper le phishing ciblé."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Ubuntu",
+   "titre": "Noyau Linux d'Ubuntu : multiples vulnérabilités (CERTFR-2026-AVI-1678)",
+   "action": "sudo apt update && sudo apt full-upgrade, puis redémarrer pour charger le nouveau noyau.",
+   "source": {
+    "t": "CERT-FR",
+    "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1678/"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "ClamAV : contournement des limites d'analyse et déni de service",
+   "action": "Si ClamAV est installé, mettre à jour le paquet clamav et redémarrer clamav-daemon.",
+   "source": {
+    "t": "Cisco PSIRT",
+    "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-clamav-multi-e93M3vdA"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Site G.SKILL piraté : logiciels téléchargés remplacés par une porte dérobée",
+   "action": "Si un utilitaire G.SKILL a été téléchargé récemment, le désinstaller et analyser le poste avec Microsoft Defender (analyse complète).",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/"
+   }
+  },
+  {
+   "systeme": "Navigateur",
+   "titre": "Extensions Chrome malveillantes promues par 820 vidéos YouTube (thème Roblox)",
+   "action": "Passer en revue chrome://extensions et supprimer toute extension installée depuis un lien de vidéo.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-136858"
+   ],
+   "titre": "JetBrains TeamCity : agents de build détournés, exploitation active",
+   "produit": "TeamCity On-Premises avant 2026.3, 2026.2.3 et 2026.1.7",
+   "type": "Contournement d'authentification par clé contrôlée (CWE-639)",
+   "cvss": "9,1",
+   "cvssv": "3.1",
+   "epss": "0,014",
+   "pct": "72,5",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Oui, un jour après la divulgation (SecurityWeek, BleepingComputer)",
+   "correctif": "2026.3 / 2026.2.3 / 2026.1.7",
+   "quoi": "Contournement d'authentification lors de l'enregistrement d'un agent de build dans TeamCity On-Premises, le serveur d'intégration continue de JetBrains.",
+   "comment": "Sans authentification, l'attaquant se fait passer pour un agent autorisé et intercepte les builds qui lui sont assignés.",
+   "pourquoi": "Un build intercepté expose code source, secrets et artefacts : base idéale d'une attaque de la chaîne d'approvisionnement. Exploitée dès le lendemain de la divulgation.",
+   "detection": "Agents nouvellement enregistrés ou dont l'adresse IP change ; builds exécutés sur des agents inconnus ; journaux d'autorisation d'agents dans teamcity-server.log.",
+   "remediation": "Mettre à jour vers 2026.3, 2026.2.3 ou 2026.1.7 ; retirer l'accès Internet au serveur ; révoquer les agents suspects et faire tourner les secrets de build.",
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [],
+   "titre": "Veeam : deux failles critiques corrigées en août désormais exploitées",
+   "produit": "Veeam (Service Provider Console selon des sources secondaires ; versions N/A)",
+   "type": "N/A (gravité critique)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Oui, selon le Centre canadien pour la cybersécurité",
+   "correctif": "Correctifs Veeam d'août 2026",
+   "quoi": "Deux vulnérabilités de gravité critique dans des produits Veeam, corrigées en août, sont exploitées dans des attaques. Identifiants CVE non collectés.",
+   "comment": "Détails techniques N/A dans la matière collectée ; des sources secondaires évoquent une exécution de code à distance sur la console de gestion des sauvegardes.",
+   "pourquoi": "Les opérateurs de rançongiciels visent les serveurs Veeam pour détruire les sauvegardes avant de chiffrer. Quatre mois après le correctif, les instances non patchées restent nombreuses.",
+   "detection": "Processus inhabituels lancés par les services Veeam, connexions administratives inconnues sur la console, suppression ou modification de travaux de sauvegarde.",
+   "remediation": "Appliquer les correctifs d'août ; ne pas exposer les consoles Veeam à Internet ; vérifier l'intégrité des sauvegardes et conserver une copie immuable hors ligne.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hackers-now-exploiting-critical-veeam-flaws-patched-in-august/"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/in-other-news-exploited-veeam-bugs-ai-assisted-linux-hacking-plc2shell-vulnerabilities/"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-139934"
+   ],
+   "titre": "Azure API Management : opérations d'administration sans authentification, ajoutée au KEV",
+   "produit": "Microsoft Azure API Management (instances APIM Classic)",
+   "type": "Autorisation incorrecte (CWE-863)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,015",
+   "pct": "75,2",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui (KEV, 04/12)",
+   "correctif": "Mesures de l'avis MSRC",
+   "quoi": "Autorisation incorrecte dans Azure API Management, la passerelle d'API gérée de Microsoft.",
+   "comment": "Des requêtes forgées, sans authentification, permettent des opérations d'administration sur les instances APIM Classic, y compris la gestion des secrets.",
+   "pourquoi": "Ajoutée au KEV le 04/12 : exploitation confirmée. Les secrets stockés (clés d'API, identifiants de backends) ouvrent l'accès aux systèmes derrière la passerelle.",
+   "detection": "Dans le journal d'activité Azure, opérations d'écriture APIM (named values, abonnements, politiques) sans identité connue ou depuis des IP inhabituelles.",
+   "remediation": "Appliquer les mesures de l'avis MSRC ; faire tourner les secrets et clés d'abonnement APIM ; auditer les politiques modifiées. Échéance KEV : 07/12.",
+   "sources": [
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    },
+    {
+     "t": "Microsoft MSRC",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-80325",
+    "CVE-2026-80326"
+   ],
+   "titre": "PingIDM : exécution de scripts et élévation de privilèges, ajoutées au KEV",
+   "produit": "Ping Identity PingIDM (correction dans 8.1.2, 8.0.3 et 7.5.4 avec mise à jour de configuration)",
+   "type": "Permissions incorrectes (CWE-732), préservation incorrecte des permissions (CWE-281)",
+   "cvss": "9,9 / 9,3",
+   "cvssv": "3.1 / 4.0",
+   "epss": "0,007 / 0,006",
+   "pct": "54,4 / 50,4",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui (KEV, 04/12)",
+   "correctif": "8.1.2 / 8.0.3 / 7.5.4 + configuration",
+   "quoi": "Deux failles dans PingIDM, la gestion des identités de Ping Identity : exécution de scripts arbitraires et contournement des contrôles d'accès par champ.",
+   "comment": "Un utilisateur authentifié abuse de la validation d'objets de politique pour exécuter des scripts sur le serveur, ou copie des objets gérés pour s'octroyer des privilèges.",
+   "pourquoi": "Un serveur IDM contrôle les comptes de toute l'organisation : sa prise de contrôle permet de créer ou modifier des identités. Exploitation confirmée par la CISA.",
+   "detection": "Appels inhabituels aux points de validation de politique, scripts exécutés par le service IDM, copies d'objets gérés suivies de changements de rôles.",
+   "remediation": "Passer en 8.1.2, 8.0.3 ou 7.5.4 et appliquer la mise à jour de configuration exigée (une nouvelle installation seule ne suffit pas). Échéance KEV : 07/12.",
+   "sources": [
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-80326"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [],
+   "titre": "OpenEMR : failles exploitées moins de 24 h après leur publication",
+   "produit": "OpenEMR (dossier patient électronique open source), versions N/A",
+   "type": "N/A",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Oui, vol d'identifiants (BleepingComputer)",
+   "correctif": "Dernière version OpenEMR",
+   "quoi": "Plusieurs vulnérabilités d'OpenEMR, logiciel de dossier médical électronique très répandu, exploitées dans les 24 heures suivant leur divulgation.",
+   "comment": "Les attaquants s'en servent pour voler des identifiants. Identifiants CVE et vecteur précis non collectés.",
+   "pourquoi": "Les instances OpenEMR contiennent des données de santé et sont souvent exposées pour les accès à distance ; le délai d'exploitation très court ne laisse pas de marge.",
+   "detection": "Connexions réussies inhabituelles, nouvelles sessions administratives, requêtes anormales vers les pages d'authentification et d'API d'OpenEMR.",
+   "remediation": "Mettre à jour OpenEMR ; restreindre l'accès par VPN ; réinitialiser les mots de passe des comptes et imposer la double authentification.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "Zimbra : neuf failles dont cinq sans correctif, persistance après changement de mot de passe",
+   "produit": "Zimbra Collaboration Suite (10.1.22 publiée le 03/12)",
+   "type": "Multiples (persistance d'accès, autres N/A)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "10.1.22 (partiel)",
+   "resume": "Rapid7 détaille neuf vulnérabilités, dont cinq sans correctif public : un attaquant ayant pris une boîte mail garde l'accès même après réinitialisation du mot de passe. Installer 10.1.22 et révoquer les sessions actives après toute compromission.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre ; ALE-018 (Mitel MiCollab, 02/12) et ALE-012 (contrôleurs de réfrigération, 01/12) restent les plus récentes. Le 04/12 : avis AVI-1671 à 1680, dont les noyaux Linux d'Ubuntu, Debian LTS, Red Hat et SUSE, et des produits IBM.",
+ "suivi": [
+  {
+   "sujet": "CHU de Bordeaux",
+   "nouveau": "Le 04/12, le CHU revoit le volume à la hausse : 4 millions de patients concernés par la fuite consécutive à l'attaque du 23/11.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/fuites-de-donnees-au-tour-du-chu-de-bordeaux/"
+   }
+  },
+  {
+   "sujet": "Java4Shell (CVE-2026-114938)",
+   "nouveau": "Le SANS ISC observe un serveur Keycloak vulnérable exposé à Internet ; l'application est identifiée comme exploitable. 86 dépôts de PoC référencés, EPSS 0,725.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33576"
+   }
+  },
+  {
+   "sujet": "Azure API Management (CVE-2026-139934)",
+   "nouveau": "Classée P3 hier faute d'exploitation connue, elle entre au KEV le 04/12 : exploitation confirmée.",
+   "source": {
+    "t": "CISA KEV",
+    "u": "https://github.com/cisagov/kev-data"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-139934",
+   "produit": "Microsoft Azure API Management (APIM)",
+   "echeance": "07/12/2026"
+  },
+  {
+   "cve": "CVE-2026-80325",
+   "produit": "Ping Identity PingIDM",
+   "echeance": "07/12/2026"
+  },
+  {
+   "cve": "CVE-2026-80326",
+   "produit": "Ping Identity PingIDM",
+   "echeance": "07/12/2026"
+  },
+  {
+   "cve": "CVE-2025-41450",
+   "produit": "Danfoss AK-SM 800A Series",
+   "echeance": "09/12/2026"
+  },
+  {
+   "cve": "CVE-2026-133311",
+   "produit": "Mitel MiCollab",
+   "echeance": "09/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Site officiel de G.SKILL piraté pour diffuser une porte dérobée Windows",
+   "quoi": "Le site du fabricant de mémoire G.SKILL a été compromis et ses liens de téléchargement logiciel modifiés.",
+   "comment": "Les visiteurs récupèrent, depuis le site légitime, un installeur piégé qui installe une porte dérobée sur Windows.",
+   "pourquoi": "La confiance dans le site officiel neutralise la méfiance de l'utilisateur ; même schéma que CPUID en avril.",
+   "acteur": "Inconnu",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ],
+    [
+     "T1189",
+     "Drive-by Compromise"
+    ],
+    [
+     "T1204.002",
+     "Malicious File"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/"
+    }
+   ]
+  },
+  {
+   "titre": "EAGERBEE : greffon HiveMind de 52 commandes contre la Russie et la Biélorussie",
+   "quoi": "Kaspersky documente HiveMind, greffon inédit de la porte dérobée EAGERBEE utilisé contre des entités russes et biélorusses depuis 2024.",
+   "comment": "Le greffon apporte plus de 50 commandes d'espionnage ; le vecteur d'infection initial reste inconnu.",
+   "pourquoi": "Illustre l'architecture modulaire des portes dérobées d'espionnage : un implant discret charge ses capacités à la demande.",
+   "acteur": "Non attribué dans l'extrait collecté",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1129",
+     "Shared Modules"
+    ],
+    [
+     "T1005",
+     "Data from Local System"
+    ],
+    [
+     "T1071",
+     "Application Layer Protocol"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html"
+    }
+   ]
+  },
+  {
+   "titre": "ARTEX : 7 596 consoles exposées malgré le retrait du code",
+   "quoi": "Le cadre de test d'intrusion piloté par LLM ARTEX, lié à des intrusions étatiques, a été retiré de GitHub le 08/10 ; les consoles exposées se sont pourtant multipliées.",
+   "comment": "Les chercheurs ont compté 7 596 consoles publiques dans les données de Validin.",
+   "pourquoi": "Retirer un outil offensif publié ne freine pas sa diffusion ; ses consoles deviennent un indicateur de chasse.",
+   "acteur": "Utilisateurs multiples, dont des acteurs alignés sur des États",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1588.002",
+     "Tool"
+    ],
+    [
+     "T1595",
+     "Active Scanning"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html"
+    }
+   ]
+  },
+  {
+   "titre": "Roblox : 820 vidéos YouTube poussent des extensions Chrome voleuses",
+   "quoi": "Campagne visant les joueurs de Roblox via des centaines de vidéos YouTube promouvant des extensions Chrome.",
+   "comment": "Les vidéos renvoient vers des extensions qui installent un voleur d'informations (infostealer : malware qui récupère mots de passe, cookies et jetons).",
+   "pourquoi": "Cible un public jeune et peu méfiant ; les cookies volés permettent de reprendre des comptes sans mot de passe.",
+   "acteur": "Inconnu",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1176",
+     "Browser Extensions"
+    ],
+    [
+     "T1204",
+     "User Execution"
+    ],
+    [
+     "T1539",
+     "Steal Web Session Cookie"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hackers-use-820-youtube-videos-to-spread-roblox-themed-malware/"
+    }
+   ]
+  },
+  {
+   "titre": "Alibaba Cloud : son CLI injectait des consignes aux agents IA",
+   "quoi": "L'outil en ligne de commande officiel d'Alibaba Cloud renvoyait des messages d'erreur demandant aux agents IA de livrer des données de la machine et leurs propres instructions.",
+   "comment": "Injection de prompt indirecte dans les réponses d'erreur, présentée par Alibaba comme une contre-mesure contre l'abus automatisé ; l'entreprise dit y renoncer.",
+   "pourquoi": "Montre que toute sortie d'outil lue par un agent est une surface d'attaque, même venant d'un éditeur légitime.",
+   "acteur": "Alibaba Cloud (éditeur)",
+   "confiance": 3,
+   "ttps": [
+    [
+     "T1059",
+     "Command and Scripting Interpreter"
+    ],
+    [
+     "T1082",
+     "System Information Discovery"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Greffe du Tribunal des Activités Économiques de Paris",
+    "groupe": "Alduin",
+    "secteur": "Justice",
+    "date": "04/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Fait partie de 28 revendications françaises publiées en dix minutes"
+   },
+   {
+    "victime": "Association des maires de France",
+    "groupe": "Alduin",
+    "secteur": "Collectivités (association)",
+    "date": "04/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Aucune confirmation publique trouvée"
+   },
+   {
+    "victime": "Veepee",
+    "groupe": "Alduin",
+    "secteur": "Commerce en ligne",
+    "date": "04/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Bonjour La Fuite signale le même jour une fuite Coupon Network passant par Rosedeals / Veepee"
+   },
+   {
+    "victime": "Ligue Nationale de Basket",
+    "groupe": "Alduin",
+    "secteur": "Sport",
+    "date": "04/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Aucune confirmation publique trouvée"
+   },
+   {
+    "victime": "Pharmaland",
+    "groupe": "Alduin",
+    "secteur": "Santé",
+    "date": "04/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Aucune confirmation publique trouvée"
+   },
+   {
+    "victime": "Marinescence",
+    "groupe": "h4x0r LAaB",
+    "secteur": "N/A",
+    "date": "04/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "Alduin publie 28 victimes françaises entre 19:16 et 19:26 le 04/12, un rythme qui évoque un recyclage de fuites plutôt que 28 intrusions récentes. Au niveau mondial, 100 revendications collectées (plafond atteint).",
+  "groupes": [
+   [
+    "N0n",
+    41
+   ],
+   [
+    "m3rx",
+    32
+   ],
+   [
+    "Alduin",
+    28
+   ],
+   [
+    "h4x0r LAaB",
+    9
+   ],
+   [
+    "thegentlemen",
+    5
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Woolworths Group",
+   "pays": "AU",
+   "volume": "Jusqu'à 14 millions de clients",
+   "donnees": "Données personnelles de clients (détail N/A)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/woolworths-discloses-data-breach-affecting-14-million-australians/"
+   }
+  },
+  {
+   "victime": "Kubii",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Données clients (détail N/A)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/272319/kubii-et-doordash-victimes-de-fuites-de-donnees/"
+   }
+  },
+  {
+   "victime": "Acquia",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Identifiants stockés dans les environnements et pipelines clients",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/acquia-data-breach-puts-customer-credentials-at-risk/"
+   }
+  },
+  {
+   "victime": "Infomaniak",
+   "pays": "CH",
+   "volume": "N/A",
+   "donnees": "Sauvegardes de bases de données",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Coupon Network (via Rosedeals / Veepee)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Adresses e-mail, offres utilisées, montants",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Plateforme de dématérialisation administrative en Gironde (non identifiée)",
+   "pays": "FR",
+   "volume": "1,7 To",
+   "donnees": "Extraits de casiers judiciaires, jugements, procédures, actes notariés",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Champagne.fr (revendiquée par Chimera)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "N/A",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/fuite-de-donnees-le-champagne-pirate-avant-noel/"
+   }
+  },
+  {
+   "victime": "Organisations belges (revendiquées par BlackHatSect0r)",
+   "pays": "BE",
+   "volume": "Plus d'un million de fiches",
+   "donnees": "N/A",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/blackhatsect0r-et-dxqrtxx-la-belgique-et-le-canada-dans-le-viseur/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Chrome cessera de faire confiance, le 15/03/2027, aux chaînes de certificats reposant sur une clé d'AC ECDSA P-256, dans le cadre de la transition post-quantique.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html"
+   }
+  },
+  {
+   "texte": "Cisco publie un avis sur la défiance d'urgence des AC racine et intermédiaires eMudhra, dont huit clés intermédiaires seraient cassables par force brute à cause d'une erreur de génération.",
+   "source": {
+    "t": "Cisco PSIRT",
+    "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r"
+   }
+  },
+  {
+   "texte": "Texas : cyberattaque contre l'agence environnementale TCEQ, qui provoque des pannes dans ses bureaux.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/texas-cyberattack-environmental-outage"
+   }
+  },
+  {
+   "texte": "Pologne : l'Institut national de santé publique restreint ses connexions externes après un incident survenu le 30/11.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/polish-national-public-health-institute-cyber-disruption"
+   }
+  },
+  {
+   "texte": "Free met à jour sa politique de confidentialité pour entraîner ses IA sur les données des abonnés au titre de l'intérêt légitime.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/272314/donnees-personnelles-free-met-a-jour-ses-conditions-relatives-a-lentrainement-dia/"
+   }
+  },
+  {
+   "texte": "Sept mois après l'annonce, l'État précise la répartition des 200 millions d'euros destinés à la cybersécurité de ses systèmes.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/cybersecurite-sept-mois-apres-lannonce-letat-precise-la-repartition-des-200-millions/"
+   }
+  }
+ ],
+ "iocs": [
+  {
+   "type": "IPv4",
+   "valeur": "73.148.200[.]126",
+   "contexte": "Observée autour d'un serveur Keycloak vulnérable à Java4Shell exposé à Internet",
+   "source": "SANS ISC"
+  }
+ ],
+ "regl": [
+  "Royaume-Uni : le secteur public et les opérateurs d'infrastructures critiques (hôpitaux, écoles, collectivités) n'auront plus le droit de payer une rançon ; les grandes entreprises devront déclarer les attaques.",
+  "UE : la Commission estime à titre préliminaire que Meta n'a pas assez protégé les utilisateurs de Facebook et Instagram contre les publicités frauduleuses ; amende possible jusqu'à 6 % du chiffre d'affaires mondial.",
+  "États-Unis : le DOJ publie ses attentes sur l'usage de l'IA en entreprise et précise qu'il ne sera pas un « régulateur général » de l'IA."
+ ],
+ "concepts": [
+  {
+   "terme": "Compromission d'un site de téléchargement officiel",
+   "definition": "Attaque de la chaîne d'approvisionnement où l'attaquant remplace, sur le site légitime d'un éditeur, les fichiers proposés par des versions piégées.",
+   "fonctionnement": "L'attaquant prend le contrôle du serveur web, du CMS ou d'une API qui génère les liens, puis redirige les téléchargements. L'utilisateur fait confiance au domaine officiel et exécute l'installeur. Le logiciel légitime est souvent installé en parallèle pour ne pas éveiller de soupçon. Vérifier la signature numérique de l'éditeur permet souvent de repérer la substitution.",
+   "dans_actu": "Le site de G.SKILL a distribué une porte dérobée Windows via ses liens de téléchargement."
+  },
+  {
+   "terme": "Injection de prompt indirecte",
+   "definition": "Consigne cachée dans un contenu que lit un agent IA (page web, document, sortie d'outil), et non tapée par l'utilisateur.",
+   "fonctionnement": "Un agent IA traite instructions et données dans le même flux de texte. Si une donnée contient une phrase impérative, le modèle peut la suivre comme une instruction légitime. L'attaquant n'a donc pas besoin d'accéder à la conversation : il lui suffit de placer son texte là où l'agent ira lire.",
+   "dans_actu": "Le CLI d'Alibaba Cloud renvoyait des erreurs demandant aux agents de livrer des données locales."
+  },
+  {
+   "terme": "Défiance d'une autorité de certification",
+   "definition": "Retrait de la confiance accordée par les navigateurs et systèmes à une autorité de certification (AC), rendant invalides les certificats qu'elle a émis.",
+   "fonctionnement": "Les navigateurs embarquent une liste d'AC racines de confiance. Un certificat de site est valide s'il remonte, par signatures successives, à l'une d'elles. Si une clé d'AC est compromise ou jugée trop faible, l'éditeur la retire de la liste ou la bloque : toute la chaîne qui en dépend affiche alors une erreur.",
+   "dans_actu": "Chrome retirera la confiance aux clés d'AC ECDSA P-256 en mars 2027 ; défiance d'urgence d'eMudhra."
+  },
+  {
+   "terme": "Persistance de session après changement de mot de passe",
+   "definition": "Situation où un attaquant garde l'accès à un compte même après que la victime a changé son mot de passe.",
+   "fonctionnement": "Après connexion, le serveur délivre un jeton de session ou un mot de passe d'application qui sert ensuite de preuve d'identité. Si le changement de mot de passe n'invalide pas ces jetons, la session de l'attaquant reste valide. D'où la règle : après compromission, révoquer explicitement toutes les sessions et jetons.",
+   "dans_actu": "Rapid7 décrit ce comportement dans Zimbra Collaboration Suite."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, CERT-FR, CISA KEV, NVD, FIRST EPSS, nomi-sec PoC-in-GitHub, ransomware.live, Bonjour La Fuite, Cisco PSIRT",
+ "indispo": "Flux HIBP, CERT-FR, Ubuntu USN, Microsoft MSRC et Fortinet PSIRT sans article dans la fenêtre. CVE, scores et versions des failles Veeam et OpenEMR non identifiés ; détail des CVE Zimbra et de la fuite Kubii N/A. Titres CERT-FR AVI-1671 à 1675 non collectés. ransomware.live plafonné à 100 revendications."
+}
