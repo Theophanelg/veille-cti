@@ -1,5 +1,47 @@
 [
  {
+  "id": "PRESSE:CVE-2023-50387",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "Produit à confirmer",
+  "editeur": "Produit",
+  "cves": [
+   "CVE-2023-50387"
+  ],
+  "data": {
+   "CVE-2023-50387": {
+    "cvss": 7.5,
+    "cvss_v": "3.1",
+    "cvss_src": "CISA-ADP",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "epss": 0.9999,
+    "pct": 0.99984,
+    "poc": 3,
+    "versions": [
+     " n/a"
+    ],
+    "desc": "Certain DNSSEC aspects of the DNS protocol (in RFC 4033, 4034, 4035, 6840, and related RFCs) allow remote attackers to cause a denial of service (CPU consumption) via one or more DNSSEC responses, aka the \"KeyTrap\" issue. One of the concerns is that, when there is a zone with many DNSKEY and RRSIG records, the protocol specification implies that an algorithm must evaluate all combinations of DNSKEY and RRSIG records.",
+    "refs": [
+     "https://www.athene-center.de/aktuelles/key-trap",
+     "https://nlnetlabs.nl/news/2024/Feb/13/unbound-1.19.1-released/",
+     "https://kb.isc.org/docs/cve-2023-50387",
+     "https://docs.powerdns.com/recursor/security-advisories/powerdns-advisory-2024-01.html",
+     "https://www.theregister.com/2024/02/13/dnssec_vulnerability_internet/"
+    ],
+    "publiee": "2024-02-14T00:00:00.000Z"
+   }
+  },
+  "why": "exploitation signalée par avis Microsoft, avant toute entrée au KEV.",
+  "date": "2026-12-06T13:39:15+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-50387",
+  "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387",
+  "source_titre": "CVE-2023-50387 MITRE: CVE-2023-50387 DNSSEC verification complexity can be exploited to exhaust CPU resources and stall DNS resolvers",
+  "env": [],
+  "title": "🔴 Exploitée · Produit à confirmer — CVE-2023-50387 · exploitation signalée · CVSS 7,5",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par avis Microsoft, avant toute entrée au KEV.</p>\n<p><a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387\">CVE-2023-50387 MITRE: CVE-2023-50387 DNSSEC verification complexity can be exploited to exhaust CPU resources and stall DNS resolvers →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2023-50387\">CVE-2023-50387</a><br><strong>CVSS</strong> 7,5 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 1,000 · p100,0<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2023/CVE-2023-50387.json\">3 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br> n/a</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code></small></p>\n<blockquote><p>Certain DNSSEC aspects of the DNS protocol (in RFC 4033, 4034, 4035, 6840, and related RFCs) allow remote attackers to cause a denial of service (CPU consumption) via one or more DNSSEC responses, aka the &quot;KeyTrap&quot; issue. One of the concerns is that, when there is a zone with many DNSKEY and RRSIG records, the protocol specification implies that an algorithm must evaluate all combinations of DNSKEY and RRSIG records.</p></blockquote>\n<p><small>Références : <a href=\"https://www.athene-center.de/aktuelles/key-trap\">www.athene-center.de</a> · <a href=\"https://nlnetlabs.nl/news/2024/Feb/13/unbound-1.19.1-released/\">nlnetlabs.nl</a> · <a href=\"https://kb.isc.org/docs/cve-2023-50387\">kb.isc.org</a> · <a href=\"https://docs.powerdns.com/recursor/security-advisories/powerdns-advisory-2024-01.html\">docs.powerdns.com</a> · <a href=\"https://www.theregister.com/2024/02/13/dnssec_vulnerability_internet/\">www.theregister.com</a></small></p>"
+ },
+ {
   "id": "KEV:CVE-2026-139934",
   "kind": "KEV",
   "niveau": "rouge",
@@ -152,7 +194,7 @@
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
     "epss": 0.01352,
     "pct": 0.72506,
-    "poc": 0,
+    "poc": 1,
     "versions": [
      "JetBrains TeamCity < 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)"
     ],
@@ -165,13 +207,14 @@
   },
   "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
   "date": "2026-12-04T17:24:29+00:00",
-  "maj": null,
+  "maj": "2026-12-06T13:39:15+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
   "source_url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
   "source_titre": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
   "env": [],
   "title": "🔴 Exploitée · JetBrains TeamCity — CVE-2026-136858 · exploitation signalée · CVSS 9,1",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><a href=\"https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html\">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a><br><strong>CVSS</strong> 9,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,014 · p72,5<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>JetBrains TeamCity &lt; 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents</p></blockquote>\n<p><small>Références : <a href=\"https://www.jetbrains.com/privacy-security/issues-fixed/\">www.jetbrains.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-06 à 13:39 UTC : PoC public pour CVE-2026-136858</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html\">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a><br><strong>CVSS</strong> 9,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,014 · p72,5<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>JetBrains TeamCity &lt; 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents</p></blockquote>\n<p><small>Références : <a href=\"https://www.jetbrains.com/privacy-security/issues-fixed/\">www.jetbrains.com</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-136858"
  },
  {
   "id": "KEV:CVE-2026-87887",

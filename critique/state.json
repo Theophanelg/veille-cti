@@ -1,5 +1,5 @@
 {
-"last": "2026-12-06T04:03:18+00:00",
+"last": "2026-12-06T13:39:15+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -99,6 +99,7 @@
 "NVD:CVE-2026-76466",
 "NVD:CVE-2026-90436",
 "NVD:CVE-2026-90817",
+"PRESSE:CVE-2023-50387",
 "PRESSE:CVE-2026-125812",
 "PRESSE:CVE-2026-136858",
 "PRESSE:CVE-2026-139934",
@@ -191,6 +192,16 @@
 }
 },
 "first": "2026-12-05T17:01:49+00:00"
+},
+"CVE-2023-50387": {
+"sources": {
+"avis Microsoft": {
+"titre": "CVE-2023-50387 MITRE: CVE-2023-50387 DNSSEC verification complexity can be exploited to exhaust CPU resources and stall DNS resolvers",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387",
+"editeur": true
+}
+},
+"first": "2026-12-06T13:39:15+00:00"
 }
 },
 "log": []
