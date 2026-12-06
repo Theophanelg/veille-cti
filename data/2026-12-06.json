@@ -1,0 +1,260 @@
+{
+ "date": "Dimanche 6 décembre 2026",
+ "periode": "sam. 05/12 06:35 → dim. 06/12 06:35 (heure de Paris)",
+ "justification": "Une vulnérabilité P1 : Veeam Service Provider Console, exploitée activement (CVE-2026-58072 désormais identifiée) ; pas de nouvel ajout KEV ni de nouvelle alerte CERT-FR dans la fenêtre, mais trois échéances KEV tombent lundi 07/12.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Veeam Service Provider Console (CVE-2026-58072)",
+   "texte": "écriture de fichier arbitraire menant à une exécution de code, exploitée selon le Centre canadien pour la cybersécurité ; vérifier que la console est à jour (correctif d'août 2026)."
+  },
+  {
+   "p": 1,
+   "sujet": "Échéance KEV lundi 07/12",
+   "texte": "Azure API Management (CVE-2026-139934) et PingIDM (CVE-2026-80325, CVE-2026-80326), ajoutées le 04/12 ; dernier jour pour corriger ou restreindre l'accès."
+  },
+  {
+   "p": 2,
+   "sujet": "FBI : attaques par IA autonome",
+   "texte": "des frameworks d'IA autonomes servent à attaquer gouvernements, forces de l'ordre et infrastructures critiques dans le monde ; la vitesse d'exploitation raccourcit le délai de correction acceptable."
+  },
+  {
+   "p": 3,
+   "sujet": "Cryptographie d'Internet",
+   "texte": "Anthropic et OpenAI confirment être à l'origine des faiblesses signalées par le gouvernement américain cette semaine ; pas d'action immédiate, mais l'inventaire cryptographique devient prioritaire."
+  },
+  {
+   "p": 3,
+   "sujet": "Mixpanel",
+   "texte": "nouvelle intrusion via une faille d'un logiciel tiers, avec impact sur des clients ; les utilisateurs de services intégrant Mixpanel doivent s'attendre à du phishing ciblé."
+  }
+ ],
+ "environnement": [],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-58072"
+   ],
+   "titre": "Veeam Service Provider Console : écriture de fichier arbitraire exploitée (CVE identifiée)",
+   "produit": "Veeam Service Provider Console (versions antérieures au correctif d'août 2026)",
+   "type": "Traversée de chemin → écriture de fichier arbitraire → RCE (CWE-22)",
+   "cvss": "9,0",
+   "cvssv": "4.0",
+   "epss": "0,0047",
+   "pct": "42,6",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Oui (Centre canadien pour la cybersécurité)",
+   "correctif": "Mise à jour Veeam d'août 2026",
+   "quoi": "Faille de traversée de chemin dans Veeam Service Provider Console, la console des fournisseurs de services gérés qui pilotent les sauvegardes de leurs clients.",
+   "comment": "Un utilisateur authentifié (privilèges faibles) écrit un fichier où il veut sur le serveur de gestion, ce qui permet d'exécuter du code.",
+   "pourquoi": "Le Centre canadien signale deux failles VSPC exploitées ; compromettre la console d'un prestataire donne la main sur les sauvegardes de tous ses clients, cible favorite des rançongiciels. Signalée le 05/12 sans identifiant.",
+   "detection": "Fichiers récents inattendus (scripts, DLL, pages web) dans les répertoires de VSPC ; processus enfants lancés par le service VSPC ; connexions de comptes peu privilégiés inhabituelles.",
+   "remediation": "Appliquer le correctif d'août 2026, restreindre l'accès à la console au réseau d'administration et revoir les comptes à privilèges faibles.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-58072"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre ; ALE-018 (Mitel MiCollab, 02/12) reste la plus récente. Aucun nouvel avis collecté le 05/12 : les derniers (AVI-1671 à 1680, 04/12) couvrent les noyaux Linux d'Ubuntu, Debian LTS, Red Hat, SUSE et des produits IBM.",
+ "suivi": [
+  {
+   "sujet": "Faiblesses cryptographiques signalées par la NSA, la CISA et l'ONCD",
+   "nouveau": "Anthropic et OpenAI confirment que leurs chercheurs ont trouvé séparément ces faiblesses lors de tests de modèles non publiés ; elles touchent une cryptographie largement utilisée.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html"
+   }
+  },
+  {
+   "sujet": "GL.iNet GoodCloud",
+   "nouveau": "GL.iNet reconnaît avoir lancé des reverse shells vers des routeurs clients pendant sa réponse à l'incident de novembre, depuis une IP déjà jugée suspecte par des chercheurs.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/"
+   }
+  },
+  {
+   "sujet": "Espiogiciel UltraMob (App Store)",
+   "nouveau": "L'éditeur est identifié : Robco SpA, vendeur italien de logiciels espions jusque-là inconnu, selon l'Osservatorio Nessuno.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-139934",
+   "produit": "Microsoft Azure API Management (APIM)",
+   "echeance": "07/12/2026"
+  },
+  {
+   "cve": "CVE-2026-80325",
+   "produit": "Ping Identity PingIDM",
+   "echeance": "07/12/2026"
+  },
+  {
+   "cve": "CVE-2026-80326",
+   "produit": "Ping Identity PingIDM",
+   "echeance": "07/12/2026"
+  },
+  {
+   "cve": "CVE-2025-41450",
+   "produit": "Danfoss AK-SM 800A Series",
+   "echeance": "09/12/2026"
+  },
+  {
+   "cve": "CVE-2026-133311",
+   "produit": "Mitel MiCollab",
+   "echeance": "09/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Le FBI alerte sur des attaques menées par des frameworks d'IA autonomes",
+   "quoi": "Des attaquants utilisent des frameworks d'IA autonomes contre des organisations gouvernementales, des forces de l'ordre et des infrastructures critiques dans le monde.",
+   "comment": "Les agents enchaînent reconnaissance, exploitation de services exposés et mouvements sans pilotage humain constant. Le détail des TTP n'est pas dans l'extrait collecté.",
+   "pourquoi": "Après les alertes suisse, italienne et l'affaire Perplexity, c'est une confirmation officielle américaine : le délai entre publication d'une faille et attaque continue de baisser.",
+   "acteur": "N/A (acteurs non nommés dans l'extrait)",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1595",
+     "Active Scanning"
+    ],
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+    }
+   ]
+  },
+  {
+   "titre": "Fausses pages Google Play et App Store pour des arnaques au casino",
+   "quoi": "CTM360 décrit des pages imitant Google Play et l'App Store qui poussent des applications de casino frauduleuses.",
+   "comment": "La victime croit installer une appli depuis un magasin officiel alors que la page est hébergée par l'escroc ; détails techniques non disponibles dans l'extrait.",
+   "pourquoi": "Rappel qu'une page « store » ouverte depuis une publicité ou un lien n'est pas le store : n'installer que depuis l'application officielle.",
+   "acteur": "N/A",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1204",
+     "User Execution"
+    ],
+    [
+     "T1583.001",
+     "Domains"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/ctm360-fake-google-play-and-app-store-pages-push-casino-scams/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [],
+  "tendance": "Aucune nouvelle revendication française dans la fenêtre (les 29 du 04/12, dont 28 d'Alduin, ont été traitées hier). Au niveau mondial, seulement 10 revendications collectées dans la fenêtre, surtout aux États-Unis.",
+  "groupes": [
+   [
+    "qilin",
+    3
+   ],
+   [
+    "lamashtu",
+    2
+   ],
+   [
+    "akira",
+    1
+   ],
+   [
+    "Kotik",
+    1
+   ],
+   [
+    "Wallstreet",
+    1
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Mixpanel",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "N/A (clients de la plateforme d'analytique touchés ; nature des données non précisée dans l'extrait)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "ZATAZ dissèque « Opération Lotus », une fausse fuite de données propagée des forums pirates jusqu'aux comptes d'alerte sur X : toute revendication doit être vérifiée.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/operation-lotus-anatomie-dune-fausse-fuite-de-donnees/"
+   }
+  },
+  {
+   "texte": "Royaume-Uni : la cheffe d'un service de renseignement britannique met en garde contre les « risques catastrophiques » de l'IA et appelle les développeurs à ouvrir leurs laboratoires aux tests.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/british-spy-chief-warns-of-ais-catastrophic-risks-and-cyber-disruption-ahead/"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "France : trois mises en examen dans l'affaire BrixHub, liée à l'exploitation de données volées (services de « lookup » et risque de doxxing)."
+ ],
+ "concepts": [
+  {
+   "terme": "Traversée de chemin (path traversal, CWE-22)",
+   "definition": "Faille où une application utilise un chemin de fichier fourni par l'utilisateur sans le restreindre à un dossier autorisé.",
+   "fonctionnement": "L'application concatène un nom reçu à un répertoire de base. Si le nom contient des séquences comme ../ ou un chemin absolu, le fichier final sort du répertoire prévu. En lecture, on obtient des fichiers sensibles ; en écriture, on peut déposer un script ou une bibliothèque qu'un service exécutera ensuite, d'où l'exécution de code.",
+   "dans_actu": "Veeam Service Provider Console (CVE-2026-58072), exploitée."
+  },
+  {
+   "terme": "Reverse shell",
+   "definition": "Session de commande à distance où c'est la machine contrôlée qui ouvre la connexion vers l'opérateur.",
+   "fonctionnement": "Au lieu d'écouter sur un port (souvent filtré en entrée), la machine cible se connecte vers un serveur externe et lui rattache un interpréteur de commandes. Les pare-feu laissant généralement sortir le trafic, la technique traverse le NAT. Elle est typique des attaquants, d'où la méfiance quand un éditeur l'emploie.",
+   "dans_actu": "GL.iNet l'a utilisée sur des routeurs clients pendant sa réponse à incident."
+  },
+  {
+   "terme": "Risque tiers (sous-traitant SaaS)",
+   "definition": "Exposition de vos données ou systèmes par la compromission d'un prestataire qui les traite pour vous.",
+   "fonctionnement": "Une entreprise intègre des services externes (analytique, support, paiement) qui reçoivent une partie de ses données. Si le prestataire est compromis, l'attaquant obtient ces données sans toucher l'entreprise cliente. Une seule intrusion touche ainsi des centaines de clients, qui doivent ensuite prévenir leurs propres utilisateurs.",
+   "dans_actu": "Mixpanel annonce une nouvelle brèche affectant ses clients."
+  },
+  {
+   "terme": "Framework d'attaque IA autonome",
+   "definition": "Outil qui fait enchaîner à des agents IA les étapes d'une intrusion avec peu ou pas d'intervention humaine.",
+   "fonctionnement": "Un modèle de langage reçoit un objectif et des outils (scanner, client HTTP, exploitation). Il planifie, lance une action, lit le résultat et décide de la suivante, en boucle. Plusieurs agents peuvent travailler en parallèle, ce qui accélère la reconnaissance et l'exploitation de failles connues à grande échelle.",
+   "dans_actu": "Alerte du FBI sur des campagnes visant gouvernements et infrastructures critiques."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, SecurityWeek, ZATAZ, Next, CERT-FR, CISA KEV (GitHub), NVD, FIRST EPSS, ransomware.live, Bonjour La Fuite, Microsoft MSRC",
+ "indispo": "Flux figés sans article dans la fenêtre : The Record, SANS ISC (donc aucun IOC), HIBP, LeMagIT, CERT-FR (flux RSS), Ubuntu USN, Cisco PSIRT, Fortinet PSIRT ; Microsoft MSRC sans élément exploitable ; catalogue KEV daté du 04/12 (aucun ajout dans la fenêtre)."
+}
