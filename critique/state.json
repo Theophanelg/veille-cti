@@ -1,5 +1,5 @@
 {
-"last": "2026-12-07T02:52:29+00:00",
+"last": "2026-12-07T12:41:57+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -180,6 +180,11 @@
 "The Hacker News": {
 "titre": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
 "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+},
+"SecurityWeek": {
+"titre": "Critical PingIDM Vulnerabilities Exploited in Attacks",
+"url": "https://www.securityweek.com/critical-pingidm-vulnerabilities-exploited-in-attacks/",
+"par_produit": true
 }
 },
 "first": "2026-12-05T07:59:19+00:00"
@@ -202,6 +207,37 @@
 }
 },
 "first": "2026-12-06T13:39:15+00:00"
+},
+"CVE-2026-139934": {
+"sources": {
+"BleepingComputer": {
+"titre": "CISA warns of actively exploited Microsoft Azure vulnerability",
+"url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/"
+},
+"SecurityWeek": {
+"titre": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
+"url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/"
+}
+},
+"first": "2026-12-07T12:41:57+00:00"
+},
+"CVE-2026-145693": {
+"sources": {
+"The Hacker News": {
+"titre": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+"url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+}
+},
+"first": "2026-12-07T12:41:57+00:00"
+},
+"CVE-2026-129817": {
+"sources": {
+"The Hacker News": {
+"titre": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
+"url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+}
+},
+"first": "2026-12-07T12:41:57+00:00"
 }
 },
 "log": []
