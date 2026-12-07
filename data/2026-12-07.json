@@ -1,0 +1,407 @@
+{
+ "date": "Lundi 7 décembre 2026",
+ "periode": "ven. 04/12 06:35 → lun. 07/12 06:35 (heure de Paris)",
+ "justification": "Élevé : deux vulnérabilités P1, JetBrains TeamCity (exploitée, premier PoC public référencé le 06/12) et Brotli (CVSS 9,8, 98 dépôts de PoC, fiche Microsoft le 06/12). Aucune nouvelle alerte CERT-FR ; les ajouts KEV du 04/12 (Azure APIM, PingIDM), déjà traités, arrivent à échéance aujourd'hui.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Échéance KEV aujourd'hui (07/12)",
+   "texte": "Azure API Management Classic (CVE-2026-139934) et PingIDM (CVE-2026-80325, CVE-2026-80326), exploitées ; dernier jour pour corriger ou couper l'accès. Mitel MiCollab et Danfoss suivent le 09/12."
+  },
+  {
+   "p": 1,
+   "sujet": "JetBrains TeamCity (CVE-2026-136858)",
+   "texte": "déjà exploitée pour détourner des agents de build, elle a désormais un PoC public référencé (06/12) : attendre une vague d'exploitation opportuniste. Passer en 2026.3 / 2026.2.3 / 2026.1.7 et auditer les agents."
+  },
+  {
+   "p": 1,
+   "sujet": "Brotli (CVE-2026-111497)",
+   "texte": "Microsoft publie le 06/12 sa fiche pour ce débordement de tampon du décodeur (CVSS 9,8, 98 dépôts de PoC) ; mettre à jour libbrotli et les runtimes qui l'embarquent (.NET, Node.js, proxys)."
+  },
+  {
+   "p": 2,
+   "sujet": "Finance et assurance US",
+   "texte": "Principal Financial Group a coupé tous ses systèmes après une intrusion ; le nouveau groupe d'extorsion Redwire écrit directement aux clients de Liberty Mutual. Anticiper les arnaques qui exploitent ces incidents."
+  },
+  {
+   "p": 2,
+   "sujet": "Ton poste",
+   "texte": "USN-9528-1 (Redis) à installer sur Ubuntu ; mettre à jour l'extension Raw Image de Windows 11 (CVE-2026-21413, CVSS 9,8) via le Microsoft Store."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Ubuntu",
+   "titre": "USN-9528-1 : vulnérabilités de Redis (déni de service, Ubuntu 22.04 et 24.04)",
+   "action": "sudo apt update && sudo apt upgrade ; si redis-server est installé, redémarrer le service et vérifier qu'il n'écoute que sur 127.0.0.1.",
+   "source": {
+    "t": "Ubuntu Security Notices",
+    "u": "https://ubuntu.com/security/notices/USN-9528-1"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Raw Image Extension : exécution de code via une image RAW piégée (CVE-2026-21413)",
+   "action": "Microsoft Store > Bibliothèque > Obtenir les mises à jour, puis vérifier que l'extension Raw Image est à jour ; ne pas ouvrir de fichiers RAW de provenance inconnue.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21413"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Brotli (CVE-2026-111497) : fiche Microsoft publiée",
+   "action": "Installer les mises à jour Windows Update et .NET en attente ; sous Ubuntu comme sous Windows, mettre à jour Node.js et les outils qui embarquent Brotli.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-111497"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-111497"
+   ],
+   "titre": "Brotli : débordement de tampon du décodeur, fiche Microsoft et PoC nombreux",
+   "produit": "Google Brotli 1.0.3 → 1.2.0 et produits qui l'embarquent (Node.js, .NET, Envoy…)",
+   "type": "Débordement de tampon (CWE-787, CWE-252)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,99998",
+   "pct": "99,99",
+   "kev": false,
+   "poc": "Oui (98 dépôts GitHub, non vérifiés)",
+   "exploit": "Non confirmée",
+   "correctif": "Brotli 1.0.10 / 1.1.1 / 1.2.1 ; fiche MSRC",
+   "quoi": "Débordement de tampon dans le décodeur de Brotli, l'algorithme de compression du Web (en-tête Content-Encoding: br). Élément nouveau : Microsoft publie sa fiche le 06/12.",
+   "comment": "Un flux compressé forgé, envoyé sans authentification, corrompt la mémoire du décodeur : fuite de mémoire, déni de service, voire exécution de code.",
+   "pourquoi": "Serveurs, proxys et runtimes décompressent du Brotli venu d'Internet ; avec 98 dépôts de PoC référencés depuis octobre, l'exploitation est à la portée de tous.",
+   "detection": "Plantages ou redémarrages de processus qui décompressent du Brotli (proxys, API, Node.js) ; inventaire des bibliothèques libbrotli 1.0.3 à 1.2.0.",
+   "remediation": "Passer Brotli en 1.0.10, 1.1.1 ou 1.2.1, puis mettre à jour les produits qui l'embarquent, Microsoft compris (voir la fiche MSRC).",
+   "sources": [
+    {
+     "t": "Microsoft MSRC",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-111497"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
+    },
+    {
+     "t": "Index PoC nomi-sec",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-111497.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-136858"
+   ],
+   "titre": "JetBrains TeamCity : PoC public après l'exploitation active",
+   "produit": "TeamCity On-Premises avant 2026.3, 2026.2.3 et 2026.1.7",
+   "type": "Contournement d'authentification à l'enregistrement d'agent (CWE-639)",
+   "cvss": "9,1",
+   "cvssv": "3.1",
+   "epss": "0,017",
+   "pct": "77,6",
+   "kev": false,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "Oui (SecurityWeek, BleepingComputer, 04/12)",
+   "correctif": "2026.3 / 2026.2.3 / 2026.1.7",
+   "resume": "Fiche détaillée le 05/12. Nouveau : premier dépôt de PoC référencé le 06/12, ce qui élargit le cercle des attaquants. Mettre à jour, retirer le serveur d'Internet, révoquer les agents inconnus et faire tourner les secrets de build.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858"
+    },
+    {
+     "t": "Index PoC nomi-sec",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-21413"
+   ],
+   "titre": "Windows Raw Image Extension : débordement de tas via LibRaw",
+   "produit": "Microsoft Raw Image Extension (bibliothèque LibRaw)",
+   "type": "Débordement de tas (CWE-787, CWE-129)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,013",
+   "pct": "71,6",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Mise à jour Microsoft Store",
+   "resume": "La fonction lossless_jpeg_load_raw de LibRaw déborde sur un fichier RAW forgé ; il suffit d'ouvrir ou de prévisualiser l'image. Fiche MSRC publiée le 06/12.",
+   "sources": [
+    {
+     "t": "Microsoft MSRC",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-21413"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-21413"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2025-21605"
+   ],
+   "titre": "Redis : croissance illimitée des tampons de sortie (USN-9528-1)",
+   "produit": "Redis 2.6 → < 7.4.3 (Ubuntu 22.04 et 24.04 pour cette CVE)",
+   "type": "Épuisement de ressources → déni de service",
+   "cvss": "7,5",
+   "cvssv": "3.1",
+   "epss": "0,009",
+   "pct": "60,7",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "USN-9528-1",
+   "resume": "Un client non authentifié fait grossir sans limite son tampon de sortie jusqu'à épuiser la mémoire, car client-output-buffer-limit n'est pas borné par défaut. L'avis corrige aussi un défaut d'analyse des chemins longs.",
+   "sources": [
+    {
+     "t": "Ubuntu Security Notices",
+     "u": "https://ubuntu.com/security/notices/USN-9528-1"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2025-21605"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre ; CERTFR-2026-ALE-018 (Mitel MiCollab, 02/12) reste la plus récente et l'échéance KEV de MiCollab tombe le 09/12. Derniers avis le 04/12 (AVI-1671 à 1680 : noyaux Linux d'Ubuntu, Debian LTS, Red Hat, SUSE et produits IBM), rien de nouveau depuis.",
+ "suivi": [
+  {
+   "sujet": "JetBrains TeamCity (CVE-2026-136858)",
+   "nouveau": "Premier dépôt de PoC public référencé le 06/12, deux jours après la confirmation de l'exploitation.",
+   "source": {
+    "t": "Index PoC nomi-sec",
+    "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json"
+   }
+  },
+  {
+   "sujet": "Attaques par frameworks d'IA autonomes (FBI)",
+   "nouveau": "Le FBI demande aux défenseurs d'automatiser leur réponse aux incidents pour suivre la vitesse de ces attaques, actives depuis au moins octobre.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/fbi-urges-automated-defenses-against-ai-powered-cyberattacks/"
+   }
+  },
+  {
+   "sujet": "ARTEX",
+   "nouveau": "Le honeypot open source ArtexPot exploite une faille d'ARTEX pour compromettre l'environnement de l'attaquant qui l'utilise.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/"
+   }
+  },
+  {
+   "sujet": "Brotli (CVE-2026-111497)",
+   "nouveau": "Fiche Microsoft publiée le 06/12 ; 98 dépôts de PoC référencés.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-111497"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-139934",
+   "produit": "Microsoft Azure API Management (APIM)",
+   "echeance": "07/12/2026"
+  },
+  {
+   "cve": "CVE-2026-80325",
+   "produit": "Ping Identity PingIDM",
+   "echeance": "07/12/2026"
+  },
+  {
+   "cve": "CVE-2026-80326",
+   "produit": "Ping Identity PingIDM",
+   "echeance": "07/12/2026"
+  },
+  {
+   "cve": "CVE-2025-41450",
+   "produit": "Danfoss AK-SM 800A Series",
+   "echeance": "09/12/2026"
+  },
+  {
+   "cve": "CVE-2026-133311",
+   "produit": "Mitel MiCollab",
+   "echeance": "09/12/2026"
+  },
+  {
+   "cve": "CVE-2026-125160",
+   "produit": "TYPO3 TYPO3 CMS",
+   "echeance": "14/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Principal Financial Group : systèmes mis hors ligne après une intrusion",
+   "quoi": "Le groupe américain de services financiers a subi une violation de sécurité et a coupé l'ensemble de ses systèmes, perturbant le service client depuis plusieurs jours.",
+   "comment": "Vecteur et nature de l'attaque (rançongiciel ou non) non communiqués.",
+   "pourquoi": "Une coupure totale signale un incident majeur dans un secteur très ciblé ; les clients doivent s'attendre à des tentatives d'hameçonnage opportunistes.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/"
+    }
+   ]
+  },
+  {
+   "titre": "Redwire : extorsion par e-mails directs aux clients de Liberty Mutual",
+   "quoi": "Liberty Mutual enquête sur une violation chez un prestataire tiers après que Redwire, nouveau groupe d'extorsion de données, a écrit à ses clients en affirmant avoir volé et publié leurs données.",
+   "comment": "Accès via un prestataire (détails N/A), puis pression exercée en contactant directement les victimes finales plutôt que la seule entreprise.",
+   "pourquoi": "Contacter les clients accroît la pression sur l'entreprise ; ces e-mails peuvent eux-mêmes servir d'hameçon.",
+   "acteur": "Redwire (groupe d'extorsion, nouveau)",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1199",
+     "Trusted Relationship"
+    ],
+    [
+     "T1657",
+     "Financial Theft"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [],
+  "tendance": "Aucune nouvelle revendication française depuis le 04/12 19:33 : les 30 revendications France de la fenêtre (29 Alduin, 1 h4x0r LAaB) ont été traitées les 05 et 06/12. Statistiques mondiales non disponibles dans la collecte ; décompte ci-dessous limité à la France.",
+  "groupes": [
+   [
+    "Alduin",
+    29
+   ],
+   [
+    "h4x0r LAaB",
+    1
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Avatacar",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse postale, e-mail, téléphone, achats, informations sur le véhicule",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Monash IVF",
+   "pays": "AU",
+   "volume": "N/A",
+   "donnees": "Données de santé et de traitements de fertilité d'une partie des patients",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/"
+   }
+  },
+  {
+   "victime": "Liberty Mutual (via un prestataire)",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Données personnelles de clients (selon Redwire)",
+   "statut": "Enquête en cours",
+   "verif": false,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Wireshark 5.0.0, nouvelle version majeure de l'analyseur réseau, est sortie le 06/12.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33578"
+   }
+  },
+  {
+   "texte": "Microsoft republie le 06/12 des fiches d'anciennes CVE de composants tiers : KeyTrap (DNSSEC, CVE-2023-50387), évasion de conteneur runc (CVE-2024-21626), Newtonsoft.Json (CVE-2024-21907) et .NET Core (CVE-2021-24112).",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-21626"
+   }
+  },
+  {
+   "texte": "ArtexPot retourne le framework d'attaque ARTEX contre ses utilisateurs : un honeypot qui exploite une faille de l'outil pour pénétrer l'environnement de l'attaquant.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [],
+ "concepts": [
+  {
+   "terme": "Bombe et faille de décompression",
+   "definition": "Les décompresseurs (gzip, Brotli, zip) traitent des données fournies par l'extérieur et forment donc une surface d'attaque à part entière.",
+   "fonctionnement": "Un flux compressé décrit comment reconstruire les données : tailles, tables, références vers des octets déjà produits. Si le décodeur fait confiance à ces valeurs sans les borner, un flux forgé l'amène à écrire hors de son tampon (corruption mémoire) ou à produire un volume énorme à partir de quelques octets (bombe de décompression, déni de service).",
+   "dans_actu": "Brotli CVE-2026-111497, déclenchable par un simple contenu HTTP compressé."
+  },
+  {
+   "terme": "Extorsion de données sans chiffrement",
+   "definition": "Modèle d'attaque où les criminels volent des données et menacent de les publier, sans chiffrer les systèmes de la victime.",
+   "fonctionnement": "L'attaquant exfiltre discrètement, souvent via un prestataire moins protégé, puis exige un paiement. Sans perturbation visible, il accentue la pression autrement : publication progressive sur un site de fuite, contact direct des clients, des employés ou des régulateurs, pour que la crise devienne publique.",
+   "dans_actu": "Redwire écrit aux clients de Liberty Mutual."
+  },
+  {
+   "terme": "Hack-back (contre-attaque)",
+   "definition": "Fait, pour un défenseur, de pénétrer à son tour l'infrastructure de l'attaquant.",
+   "fonctionnement": "Les outils d'attaque ont eux aussi des failles. Un leurre (honeypot) peut renvoyer à l'outil qui le scanne des réponses piégées qui exploitent ces failles et prennent la main sur sa machine. La pratique reste juridiquement risquée : l'infrastructure visée peut appartenir à un tiers innocent, et l'accès non autorisé reste illégal dans la plupart des pays.",
+   "dans_actu": "ArtexPot contre le framework ARTEX."
+  },
+  {
+   "terme": "PoC piégé",
+   "definition": "Dépôt présenté comme une preuve de concept d'exploitation, mais qui contient un malware visant la personne qui l'exécute.",
+   "fonctionnement": "Après une CVE médiatisée, des dépôts « PoC » apparaissent en quelques heures. Certains cachent une charge (dépendance malveillante, binaire encodé, script d'installation) qui s'exécute sur la machine du chercheur ou de l'administrateur. Leur nombre indique l'intérêt porté à une faille, pas que ces codes fonctionnent ni qu'ils sont sûrs.",
+   "dans_actu": "Nouveau PoC TeamCity et 98 dépôts pour Brotli, non vérifiés."
+  }
+ ],
+ "semaine": {
+  "points": [
+   "L'exploitation suit désormais la divulgation en moins de 48 h : TeamCity, OpenEMR, WP Rocket, Acronis, et des ajouts KEV en série (Rejetto HFS, TYPO3, Mitel MiCollab, Azure APIM, PingIDM, Veeam).",
+   "Le CERT-FR a publié une seule alerte, ALE-018 sur Mitel MiCollab (02/12), dont les failles sont exploitées.",
+   "L'IA offensive est devenue un sujet d'alerte officiel : la CISA puis le FBI signalent des attaques menées par des frameworks autonomes (ARTEX, Cairn), et plusieurs victimes (DoorDash, DWP) évoquent des outils d'IA.",
+   "En France, la semaine a été marquée par la BRED, le CHU de Bordeaux (4 millions de patients) et 28 organisations revendiquées d'un coup par Alduin.",
+   "La cryptographie est revenue au premier plan : faiblesses signalées par le gouvernement américain, confirmées par Anthropic et OpenAI, et fin annoncée de la confiance de Chrome dans les AC ECDSA P-256 en mars 2027."
+  ],
+  "tendance": "Fenêtre entre divulgation et exploitation qui se réduit, portée par l'automatisation : la priorité reste de corriger vite les services exposés et de surveiller les outils de build et de sauvegarde."
+ },
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, Ubuntu USN, Microsoft MSRC, Cisco PSIRT, CERT-FR, CISA KEV, NVD, FIRST EPSS, index PoC nomi-sec, ransomware.live, Bonjour La Fuite",
+ "indispo": "Flux HIBP, CERT-FR (RSS) et Fortinet PSIRT figés sans article dans la fenêtre ; catalogue KEV daté du 04/12 (aucun ajout depuis) ; statistiques ransomware mondiales absentes de la collecte. Pour le 04/12 au 06/12 06:35, seuls les éléments nouveaux sont repris (le reste figure dans les bulletins des 05 et 06/12). EPSS de CVE-2026-111497 (0,99998) repris tel quel du collecteur, jugé incohérent le 25/11 : à confirmer. Vecteur de Principal Financial Group et volumes Avatacar, Monash IVF et Liberty Mutual : N/A."
+}
