@@ -1,5 +1,42 @@
 [
  {
+  "id": "NVD:CVE-2026-120164",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "SAP_SE SAP Kyma API Gateway",
+  "editeur": "SAP_SE",
+  "cves": [
+   "CVE-2026-120164"
+  ],
+  "data": {
+   "CVE-2026-120164": {
+    "cvss": 10.0,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "SAP_SE SAP Kyma API Gateway <= 3.12.1"
+    ],
+    "desc": "SAP Kyma API Gateway does not correctly enforce authorization rules when certain routing configurations overlap. An unauthenticated attacker could send specially crafted requests to reach protected functionality that should otherwise require authentication. Successful exploitation could allow the attacker to read sensitive backend data and modify records, resulting in a high impact on confidentiality and integrity. There is no impact on availability.",
+    "refs": [
+     "https://github.com/kyma-project/api-gateway/security/advisories/GHSA-5gqh-vj87-4rjhhttps://me.sap.com/notes/380693",
+     "https://url.sap/sapsecuritypatchday"
+    ],
+    "publiee": "2026-12-08T07:17:38.337"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
+  "date": "2026-12-08T13:56:45+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120164",
+  "env": [],
+  "title": "🟠 Critique · SAP_SE SAP Kyma API Gateway — CVE-2026-120164 · nouvelle CVE · CVSS 10,0",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120164\">CVE-2026-120164</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Kyma API Gateway &lt;= 3.12.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>SAP Kyma API Gateway does not correctly enforce authorization rules when certain routing configurations overlap. An unauthenticated attacker could send specially crafted requests to reach protected functionality that should otherwise require authentication. Successful exploitation could allow the attacker to read sensitive backend data and modify records, resulting in a high impact on confidentiality and integrity. There is no impact on availability.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/kyma-project/api-gateway/security/advisories/GHSA-5gqh-vj87-4rjhhttps://me.sap.com/notes/380693\">github.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>"
+ },
+ {
   "id": "KEV:CVE-2026-145693",
   "kind": "KEV",
   "niveau": "rouge",
@@ -312,7 +349,7 @@
     "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
     "epss": 0.00697,
     "pct": 0.54434,
-    "poc": 0,
+    "poc": 1,
     "versions": [
      "pingidentity pingidm ≤ 7.3.3",
      "pingidentity pingidm ≤ 7.4.3",
@@ -364,11 +401,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-05T00:10:16+00:00",
-  "maj": null,
+  "maj": "2026-12-08T13:56:45+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
   "env": [],
   "title": "🔴 Exploitée · Ping Identity PingIDM — CVE-2026-80325 +1 · KEV · CVSS 9,9",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80325\">CVE-2026-80325</a><br><strong>CVSS</strong> 9,9 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p54,4<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>pingidentity pingidm ≤ 7.3.3<br>pingidentity pingidm ≤ 7.4.3<br>pingidentity pingidm ≤ 7.5.3<br>pingidentity pingidm ≤ 8.0.2<br>pingidentity pingidm ≤ 8.1.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://product-downloads.pingidentity.com/browse/idm/featured\">product-downloads.pingidentity.com</a> · <a href=\"https://support.pingidentity.com/s/article/PingIDM-SECADV202607\">support.pingidentity.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80325\">www.cisa.gov</a></small></p>\n<h3>Ping Identity PingIDM Improper Preservation of Permissions Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80326\">CVE-2026-80326</a><br><strong>CVSS</strong> 9,3 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,006 · p50,4<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Ping Identity PingIDM 8.1.0 → ≤ 8.1.1<br>Ping Identity PingIDM 8.0.0 → ≤ 8.0.2<br>Ping Identity PingIDM 7.5.0 → ≤ 7.5.3<br>Ping Identity PingIDM 7.4.0 → ≤ 7.4.3<br>Ping Identity PingIDM 7.3.0 → ≤ 7.3.3<br>Ping Identity PingIDM 7.2.0 → ≤ 7.2.2</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N</code></small></p>\n<blockquote><p>Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.pingidentity.com/s/article/PingIDM-SECADV202607\">support.pingidentity.com</a> · <a href=\"https://product-downloads.pingidentity.com/browse/idm/featured\">product-downloads.pingidentity.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-08 à 13:56 UTC : PoC public pour CVE-2026-80325</small></p>\n<h3>Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80325\">CVE-2026-80325</a><br><strong>CVSS</strong> 9,9 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p54,4<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-80325.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>pingidentity pingidm ≤ 7.3.3<br>pingidentity pingidm ≤ 7.4.3<br>pingidentity pingidm ≤ 7.5.3<br>pingidentity pingidm ≤ 8.0.2<br>pingidentity pingidm ≤ 8.1.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://product-downloads.pingidentity.com/browse/idm/featured\">product-downloads.pingidentity.com</a> · <a href=\"https://support.pingidentity.com/s/article/PingIDM-SECADV202607\">support.pingidentity.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80325\">www.cisa.gov</a></small></p>\n<h3>Ping Identity PingIDM Improper Preservation of Permissions Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80326\">CVE-2026-80326</a><br><strong>CVSS</strong> 9,3 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,006 · p50,4<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Ping Identity PingIDM 8.1.0 → ≤ 8.1.1<br>Ping Identity PingIDM 8.0.0 → ≤ 8.0.2<br>Ping Identity PingIDM 7.5.0 → ≤ 7.5.3<br>Ping Identity PingIDM 7.4.0 → ≤ 7.4.3<br>Ping Identity PingIDM 7.3.0 → ≤ 7.3.3<br>Ping Identity PingIDM 7.2.0 → ≤ 7.2.2</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N</code></small></p>\n<blockquote><p>Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.pingidentity.com/s/article/PingIDM-SECADV202607\">support.pingidentity.com</a> · <a href=\"https://product-downloads.pingidentity.com/browse/idm/featured\">product-downloads.pingidentity.com</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-80325"
  },
  {
   "id": "EDITEUR:ot%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
