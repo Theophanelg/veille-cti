@@ -60,8 +60,7 @@ GENERIC = {"windows", "linux", "server", "software", "cms", "plugin", "firmware"
 URL_OK = re.compile(r"^https?://[^\s\"'<>`]+$")
 NOISE = re.compile(r"(plugin|theme|add-on|extension) for (wordpress|joomla|drupal)|wordpress (plugin|theme)|joomla (component|extension)|drupal module", re.I)
 ENV = [("Windows", r"\bwindows\b|\bmicrosoft (office|exchange|sharepoint)\b|\bwin32k\b|\bntlm\b"),
-       ("Ubuntu", r"\bubuntu\b|\bcanonical\b"),
-       ("Linux", r"\blinux\b|\bglibc\b|\bopenssh\b|\bsudo\b|\bsystemd\b|\bopenssl\b"),
+       ("Linux", r"\blinux\b|\bubuntu\b|\bdebian\b|\bred hat\b|\bfedora\b|\bsuse\b|\barch linux\b|\bglibc\b|\bopenssh\b|\bsudo\b|\bsystemd\b|\bopenssl\b"),
        ("Navigateur", r"\bchrome\b|\bchromium\b|\bfirefox\b|\bsafari\b|\bwebkit\b|\bmicrosoft edge\b")]
 KIND_TAG = {"KEV": "KEV", "CERT-FR": "CERT-FR", "PRESSE": "exploitation signalée", "EDITEUR": "avis éditeur",
             "EPSS": "EPSS en hausse", "NVD": "nouvelle CVE"}

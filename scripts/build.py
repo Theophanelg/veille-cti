@@ -292,7 +292,7 @@ def fragment(d, day=""):
                      f'{st.get("victimes_fr", 0)} victimes ransomware FR{" · groupes : " + e(g) if g else ""}'
                      f'{" · CVE récurrentes : " + e(", ".join(st["cves"])) if st.get("cves") else ""}</small></p>')
     if d.get("environnement"):
-        o.append("<hr><h2>Ton environnement</h2><ul>")
+        o.append("<hr><h2>Postes de travail</h2><ul>")
         o += [f'<li><strong>{e(x["systeme"])}</strong> — {e(x["titre"])}. {e(x.get("action", ""))}'
               f'{" · " + src_html([x["source"]]) if x.get("source") else ""}</li>' for x in d["environnement"]]
         o.append("</ul>")
@@ -426,7 +426,7 @@ def markdown(d, day):
             o += ["", f"Niveaux : {' '.join(LVL_EMO[j['niveau']] for j in st.get('jours', []))} · {st.get('p1', 0)} P1 · "
                       f"{st.get('kev', 0)} CVE au KEV · {st.get('victimes_fr', 0)} victimes ransomware FR"]
     if d.get("environnement"):
-        o += ["", "## Ton environnement"] + [f"- **{x['systeme']}** — {x['titre']}. {x.get('action', '')}"
+        o += ["", "## Postes de travail"] + [f"- **{x['systeme']}** — {x['titre']}. {x.get('action', '')}"
                                              f"{' · ' + src_md([x['source']]) if x.get('source') else ''}" for x in d["environnement"]]
     o += ["", "## Vulnérabilités"]
     if d.get("alertes"):
