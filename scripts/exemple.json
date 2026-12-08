@@ -611,12 +611,12 @@
  "ale_nouvelles": [],
  "environnement": [
   {
-   "systeme": "Ubuntu",
-   "titre": "USN-9366-1 : vulnérabilité dans USBGuard",
-   "action": "sudo apt update && sudo apt upgrade, puis redémarrer le service usbguard.",
+   "systeme": "Linux",
+   "titre": "USBGuard : vulnérabilité corrigée en amont (toutes distributions qui l'embarquent)",
+   "action": "Si USBGuard est installé, mettre à jour le paquet via le gestionnaire de ta distribution (apt, dnf, pacman…).",
    "source": {
-    "t": "Ubuntu Security Notices",
-    "u": "https://ubuntu.com/security/notices"
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/"
    }
   },
   {
