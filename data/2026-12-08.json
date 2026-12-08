@@ -1,0 +1,686 @@
+{
+ "date": "Mardi 8 décembre 2026",
+ "periode": "lun. 07/12 06:35 → mar. 08/12 06:35 (heure de Paris)",
+ "justification": "Critique : nouvelle alerte CERT-FR (CERTFR-2026-ALE-019) sur un zero-day Exchange OWA exploité, ajouté au KEV le 07/12 et toujours sans correctif ; s'y ajoute une chaîne RCE TeamViewer notée CVSS 10 avec un premier PoC référencé.",
+ "ale_nouvelles": [
+  "CERTFR-2026-ALE-019"
+ ],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Exchange Server OWA (CVE-2026-145693)",
+   "texte": "zero-day XSS exploité, sans correctif : un e-mail piégé ouvert dans OWA permet de lire ou d'envoyer du courrier au nom de la victime ; appliquer les atténuations Microsoft (alerte CERT-FR ALE-019, échéance KEV 10/12)."
+  },
+  {
+   "p": 1,
+   "sujet": "TeamViewer (CVE-2026-125690)",
+   "texte": "chaîne de failles menant à une exécution de code à distance sans authentification (CVSS 10), un PoC déjà référencé ; mettre à jour tous les clients Remote, Tensor et ONE aujourd'hui."
+  },
+  {
+   "p": 2,
+   "sujet": "HashiCorp",
+   "texte": "deux comptes bots GitHub compromis ont exécuté des workflows voleurs d'identifiants sur 12 dépôts (Vault, providers Terraform) ; clés de signature de release probablement volées : vérifier signatures et sommes de contrôle avant toute mise à jour."
+  },
+  {
+   "p": 2,
+   "sujet": "SAP (patch day de décembre)",
+   "texte": "quatre failles notées de 9,0 à 10,0 (Commerce Cloud, Cloud SDK JavaScript, HANA, Web Dispatcher) ; planifier les correctifs."
+  },
+  {
+   "p": 2,
+   "sujet": "Valneva",
+   "texte": "le laboratoire français est revendiqué par 2027 Dataleaks le 07/12 (revendication non vérifiée)."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Windows",
+   "titre": "TeamViewer : RCE sans authentification (CVE-2026-125690, CVSS 10)",
+   "action": "Ouvrir TeamViewer > Aide > Rechercher les mises à jour (ou désinstaller s'il ne sert pas) ; sous Ubuntu, sudo apt update && sudo apt upgrade si le dépôt TeamViewer est configuré.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/"
+   }
+  },
+  {
+   "systeme": "Ubuntu",
+   "titre": "USN-9723-1 : Git LFS, exécution de commande via un dépôt malveillant (CVE-2026-105802)",
+   "action": "sudo apt update && sudo apt upgrade (paquet git-lfs, version amont corrigée 3.8.1) ; ne pas cloner de dépôts non fiables avec Git LFS d'ici là.",
+   "source": {
+    "t": "Ubuntu Security Notices",
+    "u": "https://ubuntu.com/security/notices/USN-9723-1"
+   }
+  },
+  {
+   "systeme": "Ubuntu",
+   "titre": "Lot d'USN du 07/12 : Expat, polkit, HarfBuzz, ICU, Qt, OpenJPEG, ncurses",
+   "action": "sudo apt update && sudo apt upgrade, puis redémarrer les applications graphiques ; surtout des dénis de service, ICU pouvant aller jusqu'à l'exécution de code.",
+   "source": {
+    "t": "Ubuntu Security Notices",
+    "u": "https://ubuntu.com/security/notices/USN-9720-1"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Noyau : contournement du pare-feu à état via IPv6 (CVE-2026-139281), 4 PoC référencés",
+   "action": "Vérifier avec uname -r puis installer le noyau corrigé de la distribution dès sa sortie, et redémarrer.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/linux-corrige-une-faille-de-pare-feu-vieille-de-20-ans/"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Faux dépôts GitHub d'applications Windows (ClickFix, infostealers)",
+   "action": "Télécharger les logiciels uniquement sur le site de l'éditeur ; ne jamais coller une commande proposée par une page dans Exécuter, PowerShell ou le terminal.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-145693"
+   ],
+   "titre": "Microsoft Exchange OWA : zero-day XSS exploité, sans correctif",
+   "produit": "Microsoft Exchange Server Subscription Edition RTM (OWA, sur site) ; autres versions N/A",
+   "type": "Cross-site scripting stocké (CWE-79)",
+   "cvss": "9,3",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Oui (2 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui (Microsoft, CISA KEV le 07/12)",
+   "correctif": "Aucun ; atténuations Microsoft",
+   "quoi": "Faille de type XSS (injection de script dans une page web) dans Outlook Web Access, le webmail d'Exchange sur site. Microsoft l'a révélée le 06/12 avec des atténuations, sans correctif.",
+   "comment": "Un attaquant non authentifié envoie un e-mail forgé ; à son ouverture dans OWA, avec certaines interactions, du JavaScript s'exécute dans la session du lecteur.",
+   "pourquoi": "Exploitée activement : le script peut lire la boîte ou envoyer des messages au nom de la victime. CERT-FR (ALE-019) et CISA (échéance 10/12) demandent d'agir immédiatement.",
+   "detection": "E-mails entrants contenant du HTML ou du script inhabituel ; envois ou règles de boîte créés depuis OWA sans action de l'utilisateur ; journaux IIS d'OWA. Pas de règle publique identifiée.",
+   "remediation": "Appliquer les atténuations Microsoft (service d'atténuation d'urgence d'Exchange) et vérifier qu'elles sont actives ; limiter l'exposition d'OWA ; installer le correctif dès sa parution.",
+   "sources": [
+    {
+     "t": "CERT-FR ALE-019",
+     "u": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-125690"
+   ],
+   "titre": "TeamViewer : chaîne de failles menant à une RCE sans authentification",
+   "produit": "TeamViewer Remote, Tensor et ONE (toutes plateformes)",
+   "type": "Chaîne de vulnérabilités → exécution de code à distance (CWE N/A)",
+   "cvss": "10,0",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "Non signalée",
+   "correctif": "Versions corrigées publiées le 07/12 pour toutes les plateformes",
+   "quoi": "Chaîne de vulnérabilités dans les clients TeamViewer Remote, Tensor et ONE permettant d'exécuter du code à distance. L'éditeur retient temporairement les détails techniques.",
+   "comment": "Selon la NVD, un attaquant non authentifié ayant un accès réseau au client enchaîne plusieurs failles jusqu'à l'exécution de code. Mécanisme précis N/A.",
+   "pourquoi": "Score maximal, logiciel d'accès distant très répandu en entreprise et chez les particuliers, et un premier PoC référencé le soir même de la publication.",
+   "detection": "Inventorier les installations et versions de TeamViewer ; surveiller les processus enfants inhabituels lancés par TeamViewer et les connexions entrantes non sollicitées.",
+   "remediation": "Mettre à jour immédiatement tous les clients ; désinstaller TeamViewer là où il n'est pas indispensable et filtrer ses flux au pare-feu.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-125690"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-125690.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-120171",
+    "CVE-2026-120166",
+    "CVE-2026-120172",
+    "CVE-2026-120161"
+   ],
+   "titre": "SAP : quatre failles critiques au patch day de décembre",
+   "produit": "SAP Commerce Cloud, SAP Cloud SDK for JavaScript (OpenAPI Generator), SAP HANA, SAP Web Dispatcher",
+   "type": "Accès externe non prévu (CWE-494), injection de code (CWE-94), corruption mémoire (CWE-94, CWE-120)",
+   "cvss": "9,0 à 10,0",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Notes de sécurité SAP de décembre 2026",
+   "resume": "Commerce Cloud (10,0) : composant accessible de l'extérieur sans authentification ; Cloud SDK JS (9,6) : injection JavaScript via une spécification OpenAPI piégée ; HANA (9,1) : crash d'indexserver et fuite de 256 octets via le port SQL ; Web Dispatcher (9,0) : en-tête EPP malformé, configuration particulière requise.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-120171"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-120166"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-120172"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-120161"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-129817"
+   ],
+   "titre": "Apache Submarine : contournement d'autorisation, aucun correctif prévu",
+   "produit": "Apache Submarine (toutes versions, projet retiré)",
+   "type": "Authentification incorrecte (CWE-287)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,019",
+   "pct": "80,4",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Aucun (projet retiré) : migrer ou restreindre l'accès",
+   "resume": "Les règles d'autorisation de l'API de cette plateforme de machine learning peuvent être contournées ; Apache recommande une alternative ou un accès limité aux utilisateurs de confiance.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-129817"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-105802"
+   ],
+   "titre": "Git LFS : exécution de commande via la configuration d'un sous-module",
+   "produit": "Git LFS 0.6.0 à 3.8.0 (Ubuntu : USN-9723-1)",
+   "type": "Neutralisation incorrecte de caractères de fin de ligne (CWE-144)",
+   "cvss": "8,6",
+   "cvssv": "4.0",
+   "epss": "0,006",
+   "pct": "47,9",
+   "kev": false,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "Non signalée",
+   "correctif": "Git LFS 3.8.1 ; USN-9723-1",
+   "resume": "Un dépôt malveillant insère un saut de ligne dans la configuration d'un sous-module pour imiter une option qui fait exécuter une commande lors d'un fetch ou d'un add.",
+   "sources": [
+    {
+     "t": "Ubuntu USN-9723-1",
+     "u": "https://ubuntu.com/security/notices/USN-9723-1"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-105802"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-139881"
+   ],
+   "titre": "libexpat : sel de hachage prévisible, déni de service (USN-9720-1)",
+   "produit": "libexpat 2.2.3 à 2.11.0",
+   "type": "Entropie insuffisante (CWE-331)",
+   "cvss": "6,3",
+   "cvssv": "4.0",
+   "epss": "0,005",
+   "pct": "43,4",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "USN-9720-1",
+   "resume": "Après une lecture incomplète de /dev/urandom, le sel devient prévisible : un XML forgé provoque des collisions de hachage et une forte consommation CPU.",
+   "sources": [
+    {
+     "t": "Ubuntu USN-9720-1",
+     "u": "https://ubuntu.com/security/notices/USN-9720-1"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-139881"
+    }
+   ]
+  }
+ ],
+ "alertes": "Nouvelle alerte CERTFR-2026-ALE-019 (07/12) : vulnérabilité dans Microsoft Exchange Server Subscription Edition RTM, accompagnée de l'avis AVI-1684. Le même jour, mises à jour des alertes ALE-013 (Ivanti Connect Secure), ALE-014 (PHP), ALE-015 (OpenSSH), ALE-016 (Oracle Java SE) et ALE-017 (F5 NGINX), contenu des mises à jour N/A. Avis AVI-1681 à 1683 : HPE Aruba Networking Central On-Premises, MongoDB, Tenable OT. Bulletin d'actualité ACT-051 publié.",
+ "suivi": [
+  {
+   "sujet": "DoorDash",
+   "nouveau": "HIBP a intégré 273,9 millions d'adresses e-mail uniques ; le groupe « The Cabal » revendique l'attaque et a publié un échantillon de 6,9 millions de lignes (e-mails, noms, téléphones).",
+   "source": {
+    "t": "Have I Been Pwned",
+    "u": "https://haveibeenpwned.com/Breach/DoorDash2026"
+   }
+  },
+  {
+   "sujet": "Fuite de 1,7 To en Gironde",
+   "nouveau": "La plateforme est identifiée : Gironde Numérique ; les pirates exploitent déjà les données volées pour des campagnes de phishing.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/gironde-numerique-les-pirates-revendiquent-le-vol-de-milliers-de-documents/"
+   }
+  },
+  {
+   "sujet": "Noyau Linux (CVE-2026-139281)",
+   "nouveau": "4 dépôts de PoC sont désormais référencés (non référencé le 04/12) ; ZATAZ publie le suivi des versions corrigées par distribution.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/linux-corrige-une-faille-de-pare-feu-vieille-de-20-ans/"
+   }
+  },
+  {
+   "sujet": "Azure API Management (CVE-2026-139934)",
+   "nouveau": "La CISA précise que la faille a été exploitée pour voler des identifiants d'API.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/"
+   }
+  },
+  {
+   "sujet": "Mixpanel",
+   "nouveau": "L'éditeur réinitialise les identifiants après l'intrusion par une faille d'un logiciel open source tiers.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2025-41450",
+   "produit": "Danfoss AK-SM 800A Series",
+   "echeance": "09/12/2026"
+  },
+  {
+   "cve": "CVE-2026-133311",
+   "produit": "Mitel MiCollab",
+   "echeance": "09/12/2026"
+  },
+  {
+   "cve": "CVE-2026-145693",
+   "produit": "Microsoft Exchange Server",
+   "echeance": "10/12/2026"
+  },
+  {
+   "cve": "CVE-2026-125160",
+   "produit": "TYPO3 TYPO3 CMS",
+   "echeance": "14/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "HashiCorp : comptes bots GitHub compromis, clés de publication exposées",
+   "quoi": "Deux comptes bots de HashiCorp ont servi à lancer des workflows voleurs d'identifiants sur 12 dépôts, dont Vault et de grands providers Terraform.",
+   "comment": "Les comptes compromis ont exécuté des workflows CI malveillants qui ont probablement exfiltré les identifiants de signature des versions publiées.",
+   "pourquoi": "Avec une clé de signature, un attaquant peut publier une version piégée qui paraîtra légitime : risque majeur de chaîne d'approvisionnement.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1078",
+     "Valid Accounts"
+    ],
+    [
+     "T1552",
+     "Unsecured Credentials"
+    ],
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+    }
+   ]
+  },
+  {
+   "titre": "NHN Cloud : hyperviseur compromis via des failles de pilotes NVIDIA",
+   "quoi": "Le fournisseur cloud sud-coréen NHN Cloud confirme une compromission de son infrastructure par exploitation de vulnérabilités de pilotes GPU NVIDIA.",
+   "comment": "Les failles des pilotes GPU ont permis d'atteindre l'hyperviseur ; CVE et chaîne d'exploitation précises N/A dans les sources.",
+   "pourquoi": "Atteindre l'hyperviseur expose potentiellement toutes les machines virtuelles des clients hébergées sur l'hôte.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1068",
+     "Exploitation for Privilege Escalation"
+    ],
+    [
+     "T1611",
+     "Escape to Host"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hackers-exploit-nvidia-driver-flaws-in-nhn-cloud-hypervisor-breach/"
+    }
+   ]
+  },
+  {
+   "titre": "Apereo CAS : un attaquant assisté par IA vole environ 9 000 secrets MFA",
+   "quoi": "Un acteur inconnu a visé trois entités via des serveurs Apereo CAS (logiciel d'authentification unique) et volé environ 9 000 secrets MFA.",
+   "comment": "Selon CrowdStrike, une attaque « agentique guidée par un humain » s'appuyant sur un LLM, chaque intrusion étant plus rapide et complexe que la précédente.",
+   "pourquoi": "Les secrets MFA (graines TOTP) volés permettent de générer des codes valides ; ils doivent être réémis, pas seulement les mots de passe.",
+   "acteur": "Inconnu (CrowdStrike)",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1552",
+     "Unsecured Credentials"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html"
+    }
+   ]
+  },
+  {
+   "titre": "Faux dépôts GitHub d'applications Windows (ClickFix)",
+   "quoi": "Des centaines de dépôts GitHub imitent des applications Windows populaires pour diffuser des voleurs d'informations (infostealers).",
+   "comment": "Technique ClickFix : la page pousse l'utilisateur à copier-coller lui-même une commande qui télécharge et lance le malware.",
+   "pourquoi": "Vise directement les postes Windows ; les identifiants et sessions volés servent ensuite d'accès initial en entreprise.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1608.001",
+     "Upload Malware"
+    ],
+    [
+     "T1204.004",
+     "Malicious Copy and Paste"
+    ],
+    [
+     "T1555",
+     "Credentials from Password Stores"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hackers-flood-github-with-fake-windows-apps-in-clickfix-attacks/"
+    }
+   ]
+  },
+  {
+   "titre": "LG Energy Solution : production mondiale suspendue après une cyberattaque",
+   "quoi": "Le fabricant sud-coréen de batteries a arrêté par précaution toutes ses usines après une attaque détectée le week-end, et redémarre progressivement.",
+   "comment": "Vecteur et acteur N/A ; aucune revendication trouvée dans les sources.",
+   "pourquoi": "Illustre l'impact industriel d'une intrusion : l'arrêt préventif de l'OT (systèmes de production) coûte souvent plus que l'attaque elle-même.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/"
+    },
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/lg-energy-cyberattack-factories"
+    }
+   ]
+  },
+  {
+   "titre": "NRG Energy : données clients volées, LockBit revendique la filiale Direct Energy",
+   "quoi": "Le groupe énergétique américain NRG déclare un vol de données personnelles d'un nombre inconnu de clients.",
+   "comment": "Vecteur N/A ; LockBit a revendiqué quelques jours plus tôt l'attaque de la filiale Direct Energy.",
+   "pourquoi": "Fournisseur d'énergie (secteur critique) : risque de phishing ciblé sur les clients.",
+   "acteur": "LockBit (revendication)",
+   "confiance": 1,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/"
+    }
+   ]
+  },
+  {
+   "titre": "Patchwork : espionnage de 123 organisations avec la porte dérobée BADNEWS",
+   "quoi": "Plusieurs campagnes d'espionnage visent des organisations au Pakistan, en Chine et au Sri Lanka.",
+   "comment": "Déploiement de la porte dérobée BADNEWS ; vecteur d'accès initial N/A dans l'extrait.",
+   "pourquoi": "Acteur étatique régional actif et prolifique ; utile pour suivre l'évolution d'un outillage connu.",
+   "acteur": "Patchwork (alias Dropping Elephant, Quilted Tiger), lié à l'Inde",
+   "confiance": 2,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Valneva",
+    "groupe": "2027 Dataleaks",
+    "secteur": "Santé (biotechnologie)",
+    "date": "07/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "64 revendications mondiales visibles dans la fenêtre, une seule en France ; 2027 Dataleaks (18) cible surtout la santé en Australie, devant Qilin (9) et INC Ransom (6).",
+  "groupes": [
+   [
+    "2027 Dataleaks",
+    18
+   ],
+   [
+    "Qilin",
+    9
+   ],
+   [
+    "INC Ransom",
+    6
+   ],
+   [
+    "Vortex",
+    5
+   ],
+   [
+    "MedusaLocker",
+    4
+   ],
+   [
+    "Lamashtu",
+    3
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "HCR (Haut-Commissariat des Nations unies pour les réfugiés)",
+   "pays": "International",
+   "volume": "660 000 personnes",
+   "donnees": "Noms, e-mails, informations d'emploi, et pour certains données de santé et de soins",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees"
+   }
+  },
+  {
+   "victime": "NRG Energy",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Informations personnelles de clients",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/"
+   }
+  },
+  {
+   "victime": "29 entreprises françaises (non identifiées)",
+   "pays": "FR",
+   "volume": "1,9 million de logs",
+   "donnees": "N/A",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/un-pirate-revendique-29-publications-de-donnees-made-in-france/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "AARP met hors ligne une partie de ses services en ligne pour renforcer sa sécurité face aux évolutions rapides de l'IA, privant ses membres d'accès à leurs comptes.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/aarp-takes-systems-offline-over-ai-related-security-concerns/"
+   }
+  },
+  {
+   "texte": "Grèce : le portail fiscal myAADE a été coupé près de trois heures samedi pendant l'enquête sur une cyberattaque ; aucune fuite constatée à ce stade.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/greece-tax-portal-myaade-disruption"
+   }
+  },
+  {
+   "texte": "Le groupe pro-iranien Handala revendique le piratage de prisons américaines (non confirmé).",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/handala-revendique-le-piratage-de-prisons-americaines/"
+   }
+  },
+  {
+   "texte": "Les autorités allemandes démantèlent Seva, service de blanchiment de cryptoactifs utilisé notamment dans l'écosystème de Conti et Rhysida.",
+   "source": {
+    "t": "LeMagIT",
+    "u": "https://www.lemagit.fr/actualites/366655705/SEVA-Demantelement-dun-service-de-blanchiment-de-crypto-actifs"
+   }
+  },
+  {
+   "texte": "L'ANSSI constate que la majorité de ses bénéficiaires utilisent massivement l'open source sans gouvernance solide et les invite à définir une stratégie dédiée.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/272445/lanssi-pousse-a-muscler-la-gouvernance-open-source-pour-augmenter-la-securite/"
+   }
+  },
+  {
+   "texte": "Une nouvelle fausse billetterie imitant la FFF vend des places pour les matchs des équipes de France ; des domaines imitant Rockstar exploitent aussi l'attente de GTA 6 sur PC.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/football-une-nouvelle-fausse-billetterie-imite-la-fff/"
+   }
+  },
+  {
+   "texte": "Microsoft republie le 07/12 des fiches d'anciennes CVE tierces (HTTP/2 Rapid Reset CVE-2023-44487, OpenSSL CVE-2023-0464, RapidJSON) pour ses produits.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487"
+   }
+  },
+  {
+   "texte": "SANS ISC tempère le discours marketing sur les frameworks offensifs agentiques (AOF) et appelle à revenir aux fondamentaux de détection.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33582"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "UE : la Commission pourrait ouvrir dans les prochaines semaines des enquêtes formelles sur OpenAI et Anthropic après les attaques menées par des agents IA (Next).",
+  "États-Unis : le DOJ précise comment les procureurs évalueront les garde-fous IA des entreprises (contrôles d'accès, risque tiers, conservation, tests de sécurité) (SecurityWeek).",
+  "Royaume-Uni : Reddit renonce à son appel et accepte une amende d'environ 19 millions de dollars de l'ICO pour la protection des enfants (The Record).",
+  "Australie : Meta affirme avoir supprimé 1,5 million de comptes de moins de 16 ans, un an après l'interdiction des réseaux sociaux à cet âge (The Record)."
+ ],
+ "concepts": [
+  {
+   "terme": "Cross-site scripting (XSS) stocké",
+   "definition": "Injection de JavaScript dans un contenu qu'une application web affiche ensuite à d'autres utilisateurs, sans le neutraliser.",
+   "fonctionnement": "Le contenu piégé (ici un e-mail) est enregistré côté serveur. Quand la victime l'affiche, le navigateur exécute le script comme s'il venait du site légitime : il hérite donc de la session, des cookies accessibles et des droits de l'utilisateur. Le script peut alors lire des données ou déclencher des actions en son nom.",
+   "dans_actu": "Le zero-day Exchange OWA (CVE-2026-145693) passe par un e-mail forgé lu dans le webmail."
+  },
+  {
+   "terme": "Évasion vers l'hôte (VM escape)",
+   "definition": "Sortie d'une machine virtuelle ou d'un conteneur pour exécuter du code sur l'hôte ou l'hyperviseur qui l'héberge.",
+   "fonctionnement": "L'isolation repose sur l'hyperviseur et sur les pilotes qui partagent du matériel (GPU, réseau, disque) entre invités. Une faille dans un composant partagé, comme un pilote GPU exposé aux VM, permet à un invité de corrompre la mémoire de l'hôte. L'attaquant contrôle alors l'hôte et toutes les VM qu'il héberge.",
+   "dans_actu": "NHN Cloud a été compromis via des failles de pilotes GPU NVIDIA jusqu'à l'hyperviseur."
+  },
+  {
+   "terme": "Signature de code et clé de release",
+   "definition": "Signature cryptographique apposée sur un logiciel publié pour prouver qu'il vient bien de l'éditeur et n'a pas été modifié.",
+   "fonctionnement": "L'éditeur signe les binaires ou les sommes de contrôle avec sa clé privée ; les utilisateurs et gestionnaires de paquets vérifient avec la clé publique. Si la clé privée est volée, un attaquant peut signer une version piégée qui passera toutes les vérifications. Il faut alors révoquer la clé et en publier une nouvelle.",
+   "dans_actu": "HashiCorp : identifiants de signature probablement volés via des workflows GitHub malveillants."
+  },
+  {
+   "terme": "ClickFix",
+   "definition": "Technique d'ingénierie sociale qui pousse la victime à exécuter elle-même une commande malveillante.",
+   "fonctionnement": "Une page affiche une fausse erreur, un faux CAPTCHA ou des instructions d'installation, et copie une commande dans le presse-papiers. La victime est invitée à la coller dans la fenêtre Exécuter, PowerShell ou un terminal. Comme c'est l'utilisateur qui lance la commande, de nombreux contrôles de téléchargement sont contournés.",
+   "dans_actu": "Des centaines de faux dépôts GitHub d'applications Windows diffusent ainsi des infostealers."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, HIBP, CERT-FR (alertes, avis, actualités), Ubuntu USN, Microsoft MSRC, CISA KEV, NVD, FIRST EPSS, index PoC nomi-sec, ransomware.live, Bonjour La Fuite, WebSearch (compléments)",
+ "indispo": "Flux CERT-FR, Cisco PSIRT et Fortinet PSIRT figés (aucun article dans la fenêtre) ; aucun IOC extrait du SANS ISC ; EPSS non encore calculé pour les CVE du 07-08/12 ; détails techniques TeamViewer retenus par l'éditeur ; CVE NVIDIA exploitées chez NHN Cloud non identifiées ; contenu des mises à jour CERT-FR du 07/12 (ALE-013 à 017) non collecté"
+}
