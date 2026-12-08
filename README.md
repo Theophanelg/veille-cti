@@ -24,7 +24,7 @@ Le titre résume la journée : `🟠 Élevé · lun. 23 nov. — VMware vCenter,
 1. **Niveau de menace du jour** : 🟢 Faible · 🟡 Modéré · 🟠 Élevé · 🔴 Critique, **calculé par des règles fixes** (Critique : nouvelle alerte CERT-FR ou faille exploitée au KEV sur un équipement exposé à Internet ; Élevé : au moins une faille P1 ; Modéré : failles P2 ou incident visant la France ; Faible : rien de notable), avec la règle appliquée et le **temps de lecture**.
 2. **L'essentiel (BLUF, *Bottom Line Up Front*)** : 3 à 5 points, le plus urgent en premier, chacun avec l'action attendue.
 3. **La semaine écoulée** (le lundi) : 3 à 5 points de synthèse, la tendance, et les statistiques des 7 jours (niveau de chaque jour, failles P1, CVE au KEV, victimes ransomware françaises, groupes les plus actifs, CVE récurrentes).
-4. **Ton environnement** : ce qui concerne directement Ubuntu, Linux, Windows et les navigateurs (avis Ubuntu USN, Microsoft), avec l'action à faire sur son poste.
+4. **Ton environnement** : ce qui concerne directement Linux (toutes distributions : noyau et composants communs), Windows et les navigateurs (liste oss-security, Microsoft MSRC), avec l'action à faire sur son poste.
 5. **Vulnérabilités**, classées par priorité :
    - 🔴 **P1** : exploitée activement (CISA KEV, éditeur ou CERT) ou CVSS ≥ 9 avec PoC public sur un produit exposé à Internet ;
    - 🟠 **P2** : CVSS ≥ 7 ou EPSS ≥ 0,1, sans exploitation confirmée ;
@@ -41,7 +41,7 @@ Le titre résume la journée : `🟠 Élevé · lun. 23 nov. — VMware vCenter,
 13. **Concepts à approfondir** : 3 à 5 notions techniques croisées dans l'actualité du jour, chacune expliquée : ce que c'est, comment ça fonctionne, et où elle apparaît dans le bulletin.
 
 ### Sources consultées
-BleepingComputer · The Hacker News · The Record · SecurityWeek · ZATAZ · LeMagIT · Next · CERT-FR (alertes, avis, actualités, CTI) · Ubuntu Security Notices · Microsoft MSRC · Cisco PSIRT · Fortinet PSIRT · PoC-in-GitHub · CISA KEV · NVD · FIRST EPSS · ransomware.live · Have I Been Pwned · Bonjour La Fuite · SANS Internet Storm Center.
+BleepingComputer · The Hacker News · The Record · SecurityWeek · ZATAZ · LeMagIT · Next · CERT-FR (alertes, avis, actualités, CTI) · oss-security (Openwall) · Microsoft MSRC · Cisco PSIRT · Fortinet PSIRT · PoC-in-GitHub · CISA KEV · NVD · FIRST EPSS · ransomware.live · Have I Been Pwned · Bonjour La Fuite · SANS Internet Storm Center.
 
 ### Règles de rédaction
 - Aucun chiffre, CVE, score ou attribution inventé : une donnée introuvable est notée `N/A`.

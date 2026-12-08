@@ -40,12 +40,12 @@ FEEDS = {
     "LeMagIT": "https://www.lemagit.fr/rss/ContentSyndication.xml",
     "Next": "https://next.ink/feed/",
     "CERT-FR (flux)": "https://cert.cyber.gouv.fr/feed/",
-    "Ubuntu USN": "https://ubuntu.com/security/notices/rss.xml",
+    "oss-security": "https://seclists.org/rss/oss-sec.rss",
     "Microsoft MSRC": "https://api.msrc.microsoft.com/update-guide/rss",
     "Cisco PSIRT": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
     "Fortinet PSIRT": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
 }
-FEED_LIMIT = {"Microsoft MSRC": 40, "Ubuntu USN": 40}
+FEED_LIMIT = {"Microsoft MSRC": 40}
 IOC_FEEDS = {"SANS ISC"}  # flux à texte intégral dont on extrait les indicateurs
 POC_URL = "https://raw.githubusercontent.com/nomi-sec/PoC-in-GitHub/master/{y}/{cid}.json"
 CERT_PAGES = ["alerte", "avis", "actualite", "cti", "ioc"]
