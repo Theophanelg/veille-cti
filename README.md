@@ -24,7 +24,7 @@ Le titre résume la journée : `🟠 Élevé · lun. 23 nov. — VMware vCenter,
 1. **Niveau de menace du jour** : 🟢 Faible · 🟡 Modéré · 🟠 Élevé · 🔴 Critique, **calculé par des règles fixes** (Critique : nouvelle alerte CERT-FR ou faille exploitée au KEV sur un équipement exposé à Internet ; Élevé : au moins une faille P1 ; Modéré : failles P2 ou incident visant la France ; Faible : rien de notable), avec la règle appliquée et le **temps de lecture**.
 2. **L'essentiel (BLUF, *Bottom Line Up Front*)** : 3 à 5 points, le plus urgent en premier, chacun avec l'action attendue.
 3. **La semaine écoulée** (le lundi) : 3 à 5 points de synthèse, la tendance, et les statistiques des 7 jours (niveau de chaque jour, failles P1, CVE au KEV, victimes ransomware françaises, groupes les plus actifs, CVE récurrentes).
-4. **Ton environnement** : ce qui concerne directement Linux (toutes distributions : noyau et composants communs), Windows et les navigateurs (liste oss-security, Microsoft MSRC), avec l'action à faire sur son poste.
+4. **Postes de travail** : failles qui touchent les postes de tout le monde — Linux (toutes distributions : noyau et composants communs), Windows et navigateurs — avec l'action de mise à jour à appliquer (sources : oss-security, Microsoft MSRC, CERT-FR).
 5. **Vulnérabilités**, classées par priorité :
    - 🔴 **P1** : exploitée activement (CISA KEV, éditeur ou CERT) ou CVSS ≥ 9 avec PoC public sur un produit exposé à Internet ;
    - 🟠 **P2** : CVSS ≥ 7 ou EPSS ≥ 0,1, sans exploitation confirmée ;
@@ -97,7 +97,7 @@ Modifier [`critique/watchlist.txt`](critique/watchlist.txt) : un éditeur ou pro
 | **NetNewsWire** (iPhone, iPad, Mac) | *Fichier → Nouveau flux* (ou **+**), coller l'adresse du flux. |
 | **Feedly, Inoreader** (Windows, Linux, Android, web) | Ajouter un flux, coller l'adresse. La lecture est synchronisée entre appareils. |
 | **Obsidian** | Plugin RSS (*RSS Reader*, *RSS Dashboard*…) avec l'adresse du flux, ou plugin *Obsidian Git* sur la branche [`obsidian`](../../tree/obsidian) : une note par jour (texte neutralisé) avec métadonnées (`date`, `niveau`, `cves`) et callouts colorés. |
-| **Interface web** | https://theophanelg.github.io/veille-cti/ : onglets *Bulletins* (par semaine, recherche, filtres, favoris, non lus) et *CVE critiques* (alertes en direct, filtres 🔴/🟠, type, éditeur, « Ton environnement », archive). |
+| **Interface web** | https://theophanelg.github.io/veille-cti/ : onglets *Bulletins* (par semaine, recherche, filtres, favoris, non lus) et *CVE critiques* (alertes en direct, filtres 🔴/🟠, type, éditeur, « Postes de travail », archive). |
 | **Comme une application** | iPhone : Safari → Partager → *Sur l'écran d'accueil*. Android : Chrome → *Installer l'application*. PC : Chrome ou Edge → icône d'installation dans la barre d'adresse. |
 
 Chaque bulletin a aussi une adresse directe : `…/veille-cti/#2026-11-23`, et chaque alerte : `…/veille-cti/#c-KEV-CVE-2026-76466`.
