@@ -1,5 +1,5 @@
 {
-"last": "2026-12-09T00:34:57+00:00",
+"last": "2026-12-09T11:57:30+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -13,6 +13,7 @@
 "ALE:CERTFR-2026-ALE-017",
 "ALE:CERTFR-2026-ALE-018",
 "ALE:CERTFR-2026-ALE-019",
+"ALE:CERTFR-2026-ALE-020",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:S%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
@@ -116,35 +117,13 @@
 "PRESSE:CVE-2026-136858",
 "PRESSE:CVE-2026-139934",
 "PRESSE:CVE-2026-142719",
+"PRESSE:CVE-2026-142748",
 "PRESSE:CVE-2026-145693",
 "PRESSE:CVE-2026-80325",
 "PRESSE:CVE-2026-80326",
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-125812": {
-"sources": {
-"The Hacker News": {
-"titre": "Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
-"url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html"
-},
-"SecurityWeek": {
-"titre": "Critical WordPress WP Rocket Vulnerability Exploited Days After Patching",
-"url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
-"par_produit": true
-}
-},
-"first": "2026-12-02T11:08:53+00:00"
-},
-"CVE-2026-61500": {
-"sources": {
-"The Hacker News": {
-"titre": "Hackers Exploit Rejetto HFS to Target Check Point Servers as CISA Flags Two Flaws",
-"url": "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html"
-}
-},
-"first": "2026-12-02T11:08:53+00:00"
-},
 "CVE-2026-136858": {
 "sources": {
 "The Hacker News": {
@@ -279,6 +258,23 @@
 }
 },
 "first": "2026-12-09T00:34:57+00:00"
+},
+"CVE-2026-142748": {
+"sources": {
+"BleepingComputer": {
+"titre": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
+"url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"
+},
+"The Hacker News": {
+"titre": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
+"url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+},
+"SecurityWeek": {
+"titre": "Microsoft ‘NemesIIS’ Vulnerability Exploited Within Hours of Disclosure",
+"url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+}
+},
+"first": "2026-12-09T11:57:30+00:00"
 }
 },
 "log": []
