@@ -1,5 +1,5 @@
 {
-"last": "2026-12-08T13:56:45+00:00",
+"last": "2026-12-09T00:34:57+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -62,9 +62,11 @@
 "NVD:CVE-2025-42884",
 "NVD:CVE-2025-58360",
 "NVD:CVE-2026-103406",
+"NVD:CVE-2026-109470",
 "NVD:CVE-2026-109618",
 "NVD:CVE-2026-111497",
 "NVD:CVE-2026-113824",
+"NVD:CVE-2026-118158",
 "NVD:CVE-2026-118286",
 "NVD:CVE-2026-120161",
 "NVD:CVE-2026-120164",
@@ -76,12 +78,14 @@
 "NVD:CVE-2026-120705",
 "NVD:CVE-2026-123890",
 "NVD:CVE-2026-125160",
+"NVD:CVE-2026-128173",
 "NVD:CVE-2026-129243",
 "NVD:CVE-2026-129448",
 "NVD:CVE-2026-13136",
 "NVD:CVE-2026-131914",
 "NVD:CVE-2026-132165",
 "NVD:CVE-2026-132224",
+"NVD:CVE-2026-132573",
 "NVD:CVE-2026-133275",
 "NVD:CVE-2026-133300",
 "NVD:CVE-2026-133303",
@@ -98,6 +102,7 @@
 "NVD:CVE-2026-137964",
 "NVD:CVE-2026-138005",
 "NVD:CVE-2026-138223",
+"NVD:CVE-2026-145700",
 "NVD:CVE-2026-40217",
 "NVD:CVE-2026-61500",
 "NVD:CVE-2026-62841",
@@ -110,6 +115,7 @@
 "PRESSE:CVE-2026-125812",
 "PRESSE:CVE-2026-136858",
 "PRESSE:CVE-2026-139934",
+"PRESSE:CVE-2026-142719",
 "PRESSE:CVE-2026-145693",
 "PRESSE:CVE-2026-80325",
 "PRESSE:CVE-2026-80326",
@@ -225,6 +231,10 @@
 "SecurityWeek": {
 "titre": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
 "url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/"
+},
+"SANS ISC": {
+"titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
+"url": "https://isc.sans.edu/diary/rss/33588"
 }
 },
 "first": "2026-12-07T12:41:57+00:00"
@@ -234,6 +244,10 @@
 "The Hacker News": {
 "titre": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
 "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
+},
+"SANS ISC": {
+"titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
+"url": "https://isc.sans.edu/diary/rss/33588"
 }
 },
 "first": "2026-12-07T12:41:57+00:00"
@@ -246,6 +260,25 @@
 }
 },
 "first": "2026-12-07T12:41:57+00:00"
+},
+"CVE-2026-145705": {
+"sources": {
+"SANS ISC": {
+"titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
+"url": "https://isc.sans.edu/diary/rss/33588"
+}
+},
+"first": "2026-12-09T00:34:57+00:00"
+},
+"CVE-2026-142719": {
+"sources": {
+"avis Microsoft": {
+"titre": "CVE-2026-142719 Windows NDIS Elevation of Privilege Vulnerability",
+"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719",
+"editeur": true
+}
+},
+"first": "2026-12-09T00:34:57+00:00"
 }
 },
 "log": []

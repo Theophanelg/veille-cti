@@ -1,5 +1,218 @@
 [
  {
+  "id": "NVD:CVE-2026-109470",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Windows App Client for Windows Desktop",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-109470"
+  ],
+  "data": {
+   "CVE-2026-109470": {
+    "cvss": 9.6,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Microsoft Windows App Client for Windows Desktop 1.00 → < 2.0.1750.0 (corrigé en 2.0.1750.0)"
+    ],
+    "desc": "Trust boundary violation in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109470"
+    ],
+    "publiee": "2026-12-08T18:18:39.327"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
+  "date": "2026-12-09T00:34:57+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-109470",
+  "env": [
+   "Windows"
+  ],
+  "title": "🟠 Critique · Microsoft Windows App Client for Windows Desktop — CVE-2026-109470 · nouvelle CVE · CVSS 9,6",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-109470\">CVE-2026-109470</a><br><strong>CVSS</strong> 9,6 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows App Client for Windows Desktop 1.00 → &lt; 2.0.1750.0 (corrigé en 2.0.1750.0)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Trust boundary violation in Remote Desktop Client allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109470\">msrc.microsoft.com</a></small></p>"
+ },
+ {
+  "id": "NVD:CVE-2026-118158",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Microsoft Exchange Server Subscription Edition RTM",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-118158",
+   "CVE-2026-132573"
+  ],
+  "data": {
+   "CVE-2026-118158": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Microsoft Microsoft Exchange Server Subscription Edition RTM 15.02.0.0 → < 15.02.2562.058 (corrigé en 15.02.2562.058)"
+    ],
+    "desc": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158"
+    ],
+    "publiee": "2026-12-08T18:18:48.563"
+   },
+   "CVE-2026-132573": {
+    "cvss": 9.3,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Microsoft Microsoft Exchange Server Subscription Edition RTM 15.02.0.0 → < 15.02.2562.058 (corrigé en 15.02.2562.058)"
+    ],
+    "desc": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132573"
+    ],
+    "publiee": "2026-12-08T18:22:04.710"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
+  "date": "2026-12-09T00:34:57+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158",
+  "env": [
+   "Windows"
+  ],
+  "title": "🟠 Critique · Microsoft Microsoft Exchange Server Subscription Edition RTM — CVE-2026-118158 +1 · nouvelle CVE · CVSS 9,8",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<h3>CVE-2026-118158</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-118158\">CVE-2026-118158</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Exchange Server Subscription Edition RTM 15.02.0.0 → &lt; 15.02.2562.058 (corrigé en 15.02.2562.058)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158\">msrc.microsoft.com</a></small></p>\n<h3>CVE-2026-132573</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-132573\">CVE-2026-132573</a><br><strong>CVSS</strong> 9,3 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Exchange Server Subscription Edition RTM 15.02.0.0 → &lt; 15.02.2562.058 (corrigé en 15.02.2562.058)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Improper neutralization of input during web page generation (&#x27;cross-site scripting&#x27;) in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132573\">msrc.microsoft.com</a></small></p>"
+ },
+ {
+  "id": "NVD:CVE-2026-128173",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Microsoft Exchange Online",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-128173"
+  ],
+  "data": {
+   "CVE-2026-128173": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Microsoft Microsoft Exchange Online -"
+    ],
+    "desc": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128173"
+    ],
+    "publiee": "2026-12-08T18:20:59.810"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
+  "date": "2026-12-09T00:34:57+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-128173",
+  "env": [
+   "Windows"
+  ],
+  "title": "🟠 Critique · Microsoft Microsoft Exchange Online — CVE-2026-128173 · nouvelle CVE · CVSS 9,8",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-128173\">CVE-2026-128173</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Exchange Online -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128173\">msrc.microsoft.com</a></small></p>"
+ },
+ {
+  "id": "NVD:CVE-2026-145700",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Microsoft Tunnel VPN Gateway",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-145700"
+  ],
+  "data": {
+   "CVE-2026-145700": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Microsoft Microsoft Tunnel VPN Gateway 20261026.0 → < 20261028.3 (corrigé en 20261028.3)"
+    ],
+    "desc": "Heap-based buffer overflow in Microsoft Intune allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145700"
+    ],
+    "publiee": "2026-12-08T18:24:04.760"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
+  "date": "2026-12-09T00:34:57+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145700",
+  "env": [],
+  "title": "🟠 Critique · Microsoft Microsoft Tunnel VPN Gateway — CVE-2026-145700 · nouvelle CVE · CVSS 9,8",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145700\">CVE-2026-145700</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Tunnel VPN Gateway 20261026.0 → &lt; 20261028.3 (corrigé en 20261028.3)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Heap-based buffer overflow in Microsoft Intune allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145700\">msrc.microsoft.com</a></small></p>"
+ },
+ {
+  "id": "PRESSE:CVE-2026-142719",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "Microsoft Windows",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-142719"
+  ],
+  "data": {
+   "CVE-2026-142719": {
+    "cvss": 7.0,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Microsoft Windows 10 Version 21H2 10.0.19044.0 → < 10.0.19044.7940 (corrigé en 10.0.19044.7940)",
+     "Microsoft Windows 10 Version 22H2 10.0.19045.0 → < 10.0.19045.7940 (corrigé en 10.0.19045.7940)",
+     "Microsoft Windows 11 Version 24H2 10.0.26100.0 → < 10.0.26100.10248 (corrigé en 10.0.26100.10248)",
+     "Microsoft Windows 11 Version 25H2 10.0.26200.0 → < 10.0.26200.10248 (corrigé en 10.0.26200.10248)",
+     "Microsoft Windows 11 version 26H1 10.0.28000.0 → < 10.0.28000.3779 (corrigé en 10.0.28000.3779)",
+     "Microsoft Windows 11 Version 26H2 10.0.26300.0 → < 10.0.26300.10248 (corrigé en 10.0.26300.10248)"
+    ],
+    "desc": "An elevation of privilege vulnerability exists in the Network Driver Interface Specification (NDIS) when ndis.sys fails to check the length of a buffer prior to copying memory to it.\nTo exploit the vulnerability, in a local attack scenario, an attacker could run a specially crafted application to elevate the attacker's privilege level. An attacker who successfully exploited this vulnerability could run processes in an elevated context. However, an attacker must first gain access to the local system with the ability to execute a malicious application in order to exploit this vulnerability.\nThe security update addresses the vulnerability by changing how ndis.sys validates buffer length.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719"
+    ],
+    "publiee": "2026-12-08T17:51:34.324Z"
+   }
+  },
+  "why": "exploitation signalée par avis Microsoft, avant toute entrée au KEV.",
+  "date": "2026-12-09T00:34:57+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142719",
+  "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719",
+  "source_titre": "CVE-2026-142719 Windows NDIS Elevation of Privilege Vulnerability",
+  "env": [
+   "Windows"
+  ],
+  "title": "🔴 Exploitée · Microsoft Windows — CVE-2026-142719 · exploitation signalée · CVSS 7,0",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par avis Microsoft, avant toute entrée au KEV.</p>\n<p><a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719\">CVE-2026-142719 Windows NDIS Elevation of Privilege Vulnerability →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-142719\">CVE-2026-142719</a><br><strong>CVSS</strong> 7,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 21H2 10.0.19044.0 → &lt; 10.0.19044.7940 (corrigé en 10.0.19044.7940)<br>Microsoft Windows 10 Version 22H2 10.0.19045.0 → &lt; 10.0.19045.7940 (corrigé en 10.0.19045.7940)<br>Microsoft Windows 11 Version 24H2 10.0.26100.0 → &lt; 10.0.26100.10248 (corrigé en 10.0.26100.10248)<br>Microsoft Windows 11 Version 25H2 10.0.26200.0 → &lt; 10.0.26200.10248 (corrigé en 10.0.26200.10248)<br>Microsoft Windows 11 version 26H1 10.0.28000.0 → &lt; 10.0.28000.3779 (corrigé en 10.0.28000.3779)<br>Microsoft Windows 11 Version 26H2 10.0.26300.0 → &lt; 10.0.26300.10248 (corrigé en 10.0.26300.10248)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>An elevation of privilege vulnerability exists in the Network Driver Interface Specification (NDIS) when ndis.sys fails to check the length of a buffer prior to copying memory to it.\nTo exploit the vulnerability, in a local attack scenario, an attacker could run a specially crafted application to elevate the attacker&#x27;s privilege level. An attacker who successfully exploited this vulnerability could run processes in an elevated context. However, an attacker must first gain access to the local system with the ability to execute a malicious application in order to exploit this vulnerability.\nThe security update addresses the vulnerability by changing how ndis.sys validates buffer length.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719\">msrc.microsoft.com</a></small></p>"
+ },
+ {
   "id": "NVD:CVE-2026-120164",
   "kind": "NVD",
   "niveau": "orange",
@@ -14,8 +227,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00543,
+    "pct": 0.47147,
     "poc": 0,
     "versions": [
      "SAP_SE SAP Kyma API Gateway <= 3.12.1"
@@ -30,11 +243,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
   "date": "2026-12-08T13:56:45+00:00",
-  "maj": null,
+  "maj": "2026-12-09T00:34:57+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120164",
   "env": [],
   "title": "🟠 Critique · SAP_SE SAP Kyma API Gateway — CVE-2026-120164 · nouvelle CVE · CVSS 10,0",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120164\">CVE-2026-120164</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Kyma API Gateway &lt;= 3.12.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>SAP Kyma API Gateway does not correctly enforce authorization rules when certain routing configurations overlap. An unauthenticated attacker could send specially crafted requests to reach protected functionality that should otherwise require authentication. Successful exploitation could allow the attacker to read sensitive backend data and modify records, resulting in a high impact on confidentiality and integrity. There is no impact on availability.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/kyma-project/api-gateway/security/advisories/GHSA-5gqh-vj87-4rjhhttps://me.sap.com/notes/380693\">github.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,005 pour CVE-2026-120164</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120164\">CVE-2026-120164</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,005 · p47,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Kyma API Gateway &lt;= 3.12.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>SAP Kyma API Gateway does not correctly enforce authorization rules when certain routing configurations overlap. An unauthenticated attacker could send specially crafted requests to reach protected functionality that should otherwise require authentication. Successful exploitation could allow the attacker to read sensitive backend data and modify records, resulting in a high impact on confidentiality and integrity. There is no impact on availability.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/kyma-project/api-gateway/security/advisories/GHSA-5gqh-vj87-4rjhhttps://me.sap.com/notes/380693\">github.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "EPSS 0,005 pour CVE-2026-120164"
  },
  {
   "id": "KEV:CVE-2026-145693",
@@ -51,8 +265,8 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N/E:F/RL:O/RC:C",
-    "epss": null,
-    "pct": null,
+    "epss": 0.03058,
+    "pct": 0.88066,
     "poc": 2,
     "versions": [
      "Microsoft Microsoft Exchange Server Subscription Edition RTM -"
@@ -71,13 +285,14 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-08T02:47:12+00:00",
-  "maj": null,
+  "maj": "2026-12-09T00:34:57+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
   "env": [
    "Windows"
   ],
   "title": "🔴 Exploitée · Microsoft Exchange Server — CVE-2026-145693 · KEV · CVSS 9,3",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145693\">CVE-2026-145693</a><br><strong>CVSS</strong> 9,3 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-07<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145693.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Exchange Server Subscription Edition RTM -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>Improper neutralization of input during web page generation (&#x27;cross-site scripting&#x27;) in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-10<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693\">msrc.microsoft.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,031 pour CVE-2026-145693</small></p>\n<h3>Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145693\">CVE-2026-145693</a><br><strong>CVSS</strong> 9,3 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,031 · p88,1<br><strong>KEV</strong> oui, ajout le 2026-12-07<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145693.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Exchange Server Subscription Edition RTM -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>Improper neutralization of input during web page generation (&#x27;cross-site scripting&#x27;) in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-10<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "EPSS 0,031 pour CVE-2026-145693"
  },
  {
   "id": "NVD:CVE-2026-120161",
@@ -94,8 +309,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00729,
+    "pct": 0.55686,
     "poc": 0,
     "versions": [
      "SAP_SE SAP Web Dispatcher (SAP Extended Passport (EPP) Processing) HDB 2.00 … CONTSERV 7.53 (9 versions listées)"
@@ -110,11 +325,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
   "date": "2026-12-08T02:47:12+00:00",
-  "maj": null,
+  "maj": "2026-12-09T00:34:57+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120161",
   "env": [],
   "title": "🟠 Critique · SAP_SE SAP Web Dispatcher (SAP Extended Passport (EPP) Proce — CVE-2026-120161 · nouvelle CVE · CVSS 9,0",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120161\">CVE-2026-120161</a><br><strong>CVSS</strong> 9,0 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Web Dispatcher (SAP Extended Passport (EPP) Processing) HDB 2.00 … CONTSERV 7.53 (9 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A memory corruption vulnerability in the Extended Passport Protocol (EPP) processing library also exists in SAP Web Dispatcher. With a specific undocumented configuration, under specific conditions, an unauthenticated attacker could exploit a crafted network request containing a malformed EPP header, potentially resulting in undefined behavior and abnormal program termination. Successful exploitation may have a high impact on the confidentiality, integrity, and availability of the application.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3808549\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,007 pour CVE-2026-120161</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120161\">CVE-2026-120161</a><br><strong>CVSS</strong> 9,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p55,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Web Dispatcher (SAP Extended Passport (EPP) Processing) HDB 2.00 … CONTSERV 7.53 (9 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A memory corruption vulnerability in the Extended Passport Protocol (EPP) processing library also exists in SAP Web Dispatcher. With a specific undocumented configuration, under specific conditions, an unauthenticated attacker could exploit a crafted network request containing a malformed EPP header, potentially resulting in undefined behavior and abnormal program termination. Successful exploitation may have a high impact on the confidentiality, integrity, and availability of the application.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3808549\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "EPSS 0,007 pour CVE-2026-120161"
  },
  {
   "id": "NVD:CVE-2026-120166",
@@ -131,8 +347,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00758,
+    "pct": 0.56721,
     "poc": 0,
     "versions": [
      "SAP_SE SAP Cloud SDK for JavaScript OpenAPI Generator >=1.41.0 <4.9.2"
@@ -147,11 +363,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
   "date": "2026-12-08T02:47:12+00:00",
-  "maj": null,
+  "maj": "2026-12-09T00:34:57+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120166",
   "env": [],
   "title": "🟠 Critique · SAP_SE SAP Cloud SDK for JavaScript OpenAPI Generator — CVE-2026-120166 · nouvelle CVE · CVSS 9,6",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120166\">CVE-2026-120166</a><br><strong>CVSS</strong> 9,6 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Cloud SDK for JavaScript OpenAPI Generator &gt;=1.41.0 &lt;4.9.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The SAP Cloud SDK for JavaScript OpenAPI Generator contains a code injection vulnerability when processing specially crafted OpenAPI specifications. The operation.pathPattern value is interpolated directly into a generated JavaScript string without escaping, allowing arbitrary JavaScript injection. This vulnerability can lead to OS command execution, access to environment variables and credentials, and modification of accessible files.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/SAP/cloud-sdk-js/security/advisories/GHSA-8h93-fq5g-cghx\">github.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,008 pour CVE-2026-120166</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120166\">CVE-2026-120166</a><br><strong>CVSS</strong> 9,6 (v3.1, NVD)<br><strong>EPSS</strong> 0,008 · p56,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Cloud SDK for JavaScript OpenAPI Generator &gt;=1.41.0 &lt;4.9.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The SAP Cloud SDK for JavaScript OpenAPI Generator contains a code injection vulnerability when processing specially crafted OpenAPI specifications. The operation.pathPattern value is interpolated directly into a generated JavaScript string without escaping, allowing arbitrary JavaScript injection. This vulnerability can lead to OS command execution, access to environment variables and credentials, and modification of accessible files.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/SAP/cloud-sdk-js/security/advisories/GHSA-8h93-fq5g-cghx\">github.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "EPSS 0,008 pour CVE-2026-120166"
  },
  {
   "id": "NVD:CVE-2026-120171",
@@ -168,8 +385,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00402,
+    "pct": 0.36506,
     "poc": 0,
     "versions": [
      "SAP_SE SAP Commerce Cloud (yForms) COM_CLOUD 2211-JDK21"
@@ -184,11 +401,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
   "date": "2026-12-08T02:47:12+00:00",
-  "maj": null,
+  "maj": "2026-12-09T00:34:57+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120171",
   "env": [],
   "title": "🟠 Critique · SAP_SE SAP Commerce Cloud (yForms) — CVE-2026-120171 · nouvelle CVE · CVSS 10,0",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120171\">CVE-2026-120171</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Commerce Cloud (yForms) COM_CLOUD 2211-JDK21</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A configuration issue in affected SAP Commerce Cloud deployments resulted in unintended external access to a component within the environment. An unauthenticated attacker could use this access to perform unauthorized operations, including modifications to content, potentially resulting in a high impact on the Confidentiality, Integrity, and Availability of the application.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3847861\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,004 pour CVE-2026-120171</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120171\">CVE-2026-120171</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,004 · p36,5<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Commerce Cloud (yForms) COM_CLOUD 2211-JDK21</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A configuration issue in affected SAP Commerce Cloud deployments resulted in unintended external access to a component within the environment. An unauthenticated attacker could use this access to perform unauthorized operations, including modifications to content, potentially resulting in a high impact on the Confidentiality, Integrity, and Availability of the application.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3847861\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "EPSS 0,004 pour CVE-2026-120171"
  },
  {
   "id": "NVD:CVE-2026-120172",
@@ -205,8 +423,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.0108,
+    "pct": 0.66377,
     "poc": 0,
     "versions": [
      "SAP_SE SAP HANA (network protocol handler) HDB 2.00"
@@ -221,11 +439,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
   "date": "2026-12-08T02:47:12+00:00",
-  "maj": null,
+  "maj": "2026-12-09T00:34:57+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120172",
   "env": [],
   "title": "🟠 Critique · SAP_SE SAP HANA (network protocol handler) — CVE-2026-120172 · nouvelle CVE · CVSS 9,1",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120172\">CVE-2026-120172</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP HANA (network protocol handler) HDB 2.00</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H</code></small></p>\n<blockquote><p>SAP HANA allows an unauthenticated attacker with access to the SQL port(s) to leverage logical errors in memory management to cause a memory corruption. An unauthenticated attacker could exploit a crafted network request, resulting in an indexserver crash and could disclose up to 256 bytes from the network receive buffer causing high impact on confidentiality and availability. Integrity is not impacted.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3804938\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,011 pour CVE-2026-120172</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120172\">CVE-2026-120172</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> 0,011 · p66,4<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP HANA (network protocol handler) HDB 2.00</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H</code></small></p>\n<blockquote><p>SAP HANA allows an unauthenticated attacker with access to the SQL port(s) to leverage logical errors in memory management to cause a memory corruption. An unauthenticated attacker could exploit a crafted network request, resulting in an indexserver crash and could disclose up to 256 bytes from the network receive buffer causing high impact on confidentiality and availability. Integrity is not impacted.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3804938\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "EPSS 0,011 pour CVE-2026-120172"
  },
  {
   "id": "CERTFR-2026-ALE-019",
