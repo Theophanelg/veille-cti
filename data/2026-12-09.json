@@ -1,0 +1,631 @@
+{
+ "date": "Mercredi 9 décembre 2026",
+ "periode": "mar. 08/12 06:35 → mer. 09/12 06:35 (heure de Paris)",
+ "justification": "Modéré : ni nouvelle alerte CERT-FR ni ajout au KEV dans la fenêtre, mais un Patch Tuesday chargé avec plusieurs failles P2 (RCE Exchange Server 9,8, client Bureau à distance 9,6, SAP Kyma 10,0). Le zero-day Exchange OWA (ALE-019, KEV) reste exploité et sans correctif, échéance CISA le 10/12.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Exchange OWA (CVE-2026-145693)",
+   "texte": "toujours exploité et non corrigé par le Patch Tuesday de décembre ; maintenir les atténuations Microsoft actives (alerte CERT-FR ALE-019), échéance CISA jeudi 10/12."
+  },
+  {
+   "p": 2,
+   "sujet": "Patch Tuesday de décembre",
+   "texte": "1 329 vulnérabilités selon le SANS ISC, dont deux exploitées et deux divulguées ; prioriser la RCE sans authentification d'Exchange Server (CVE-2026-118158, 9,8) et le client Bureau à distance (CVE-2026-109470, 9,6)."
+  },
+  {
+   "p": 2,
+   "sujet": "TeamViewer (CVE-2026-125690)",
+   "texte": "5 dépôts de PoC désormais référencés pour la RCE notée CVSS 10 ; terminer la mise à jour de tous les clients."
+  },
+  {
+   "p": 2,
+   "sujet": "Cobalt Strike",
+   "texte": "Fortra coupe son serveur de téléchargement et révoque toutes les licences après un « événement de cybersécurité piloté par IA » ; anticiper des copies volées entre de mauvaises mains."
+  },
+  {
+   "p": 2,
+   "sujet": "SAP Kyma API Gateway (CVE-2026-120164)",
+   "texte": "contournement d'autorisation sans authentification noté 10,0 ; appliquer la note SAP de décembre."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Windows",
+   "titre": "Patch Tuesday de décembre : mises à jour cumulatives Windows 11 (KB5135566, KB5135564) et Windows 10 ESU (KB5134642)",
+   "action": "Installer les mises à jour cumulatives de décembre via Windows Update, puis redémarrer.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/windows-11-kb5135566-and-kb5131087-cumulative-updates-released/"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Client Bureau à distance : exécution de code via un serveur malveillant (CVE-2026-109470, CVSS 9,6)",
+   "action": "Appliquer la mise à jour de décembre et éviter de se connecter en RDP à des serveurs non maîtrisés d'ici là.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109470"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "glibc (GLIBC-SA-2026-0033) : élévation de privilèges via la variable OUTPUT_CHARSET dans les programmes setuid",
+   "action": "Mettre à jour le paquet glibc via le gestionnaire de la distribution (apt, dnf, pacman, zypper…) dès sa disponibilité.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1033"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "D-Bus 1.16.6 : deux failles corrigées, dont une élévation de privilèges",
+   "action": "Mettre à jour le paquet dbus via le gestionnaire de la distribution, puis redémarrer la session ou la machine.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1038"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Noyau : détournement d'un port TCP par un utilisateur local (CVE-2026-143532), 2 PoC référencés",
+   "action": "Installer le noyau corrigé fourni par la distribution, puis redémarrer.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-118158",
+    "CVE-2026-132573"
+   ],
+   "titre": "Exchange Server : RCE sans authentification et XSS d'usurpation corrigées",
+   "produit": "Microsoft Exchange Server (sur site), versions N/A",
+   "type": "Use-after-free (CWE-416) ; cross-site scripting (CWE-79)",
+   "cvss": "9,8 et 9,3",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Patch Tuesday du 08/12",
+   "resume": "CVE-2026-118158 : use-after-free exploitable à distance sans authentification ni interaction, menant à l'exécution de code. CVE-2026-132573 : XSS permettant l'usurpation, avec interaction. À ne pas confondre avec le zero-day OWA CVE-2026-145693, toujours sans correctif.",
+   "sources": [
+    {
+     "t": "Microsoft MSRC",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-132573"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-109470"
+   ],
+   "titre": "Client Bureau à distance Windows : exécution de code à distance",
+   "produit": "Remote Desktop Client (Windows), versions N/A",
+   "type": "Violation de frontière de confiance (CWE-501)",
+   "cvss": "9,6",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Patch Tuesday du 08/12",
+   "resume": "Un attaquant non authentifié exécute du code sur le poste quand l'utilisateur se connecte à un serveur RDP qu'il contrôle (interaction requise, portée modifiée).",
+   "sources": [
+    {
+     "t": "Microsoft MSRC",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109470"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-109470"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-120164"
+   ],
+   "titre": "SAP Kyma API Gateway : accès sans authentification à des fonctions protégées",
+   "produit": "SAP Kyma API Gateway, versions N/A",
+   "type": "Autorisation incorrecte (CWE-863)",
+   "cvss": "10,0",
+   "cvssv": "3.1",
+   "epss": "0,005",
+   "pct": "47,1",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Notes de sécurité SAP de décembre 2026 (avis CERT-FR AVI-1691)",
+   "resume": "Quand des règles de routage se chevauchent, la passerelle applique mal les règles d'autorisation : des requêtes forgées non authentifiées atteignent des fonctions qui exigent normalement une authentification.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-120164"
+    },
+    {
+     "t": "CERT-FR AVI-1691",
+     "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1691/"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/sap-patches-critical-flaws-on-december-2026-patch-day/"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-134160",
+    "CVE-2026-144362",
+    "CVE-2026-135308",
+    "CVE-2026-135309"
+   ],
+   "titre": "Patch Tuesday de décembre : autres failles Windows et Visual Studio à prioriser",
+   "produit": "Windows (Storage Spaces Controller, noyau, service Fax et Scan), Visual Studio",
+   "type": "Use-after-free, débordements de tas (CWE-416, CWE-122), lecture hors limites (CWE-125)",
+   "cvss": "7,5 à 8,8",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée pour ces CVE",
+   "correctif": "Patch Tuesday du 08/12",
+   "resume": "Storage Spaces Controller (8,8) : élévation de privilèges par le réseau avec interaction ; Visual Studio (8,1) : exécution de code à distance ; noyau Windows (7,8) : élévation de privilèges locale ; Fax et Scan (7,5) : déni de service à distance sans authentification. Microsoft signale deux zero-days exploités, CVE non identifiées dans les sources collectées.",
+   "sources": [
+    {
+     "t": "SANS ISC",
+     "u": "https://isc.sans.edu/diary/rss/33588"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-134160"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-143532"
+   ],
+   "titre": "Noyau Linux : un utilisateur local peut détourner un port TCP d'un autre service",
+   "produit": "Noyau Linux (pile TCP, SO_REUSEPORT), faille présente depuis environ 9 ans",
+   "type": "Contrôle de conflit de liaison incomplet (CWE N/A)",
+   "cvss": "7,8",
+   "cvssv": "3.1",
+   "epss": "0,004",
+   "pct": "35,1",
+   "kev": false,
+   "poc": "Oui (2 dépôts GitHub, non vérifiés)",
+   "exploit": "Non signalée",
+   "correctif": "Correctif amont publié ; noyaux des distributions en cours",
+   "resume": "Le cache de liaison SO_REUSEPORT omet certains attributs du socket : un utilisateur non privilégié lie un socket au port d'un service existant et reçoit les nouvelles connexions qui lui étaient destinées (interception, usurpation de service).",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-143532"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-143532.json"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-124275",
+    "CVE-2026-126533"
+   ],
+   "titre": "Kubernetes : RCE dans kube-apiserver et fuite d'un jeton de compte de service",
+   "produit": "Kubernetes kube-apiserver et kube-controller-manager, versions N/A",
+   "type": "Condition de course (data race) ; divulgation de jeton",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Voir l'annonce Kubernetes",
+   "resume": "Un utilisateur authentifié autorisé à créer ou modifier une CustomResourceDefinition et à lire ses ressources peut exécuter du code via une data race. Un second bug permet, avec des owner references forgées, d'obtenir le jeton du garbage collector de kube-controller-manager.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1044"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1043"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre. ALE-019 (Exchange Server, 07/12) reste ouverte, comme ALE-018 (Mitel MiCollab) et les alertes mises à jour le 07/12 (ALE-013 Ivanti, ALE-014 PHP, ALE-015 OpenSSH, ALE-016 Oracle Java SE, ALE-017 F5 NGINX). Le 08/12 : avis AVI-1685 à AVI-1691, dont SAP, Microsoft Windows, Schneider Electric, Siemens et Google Android (titres d'AVI-1685 et 1686 N/A).",
+ "suivi": [
+  {
+   "sujet": "Exchange OWA (CVE-2026-145693)",
+   "nouveau": "Le Patch Tuesday du 08/12 ne corrige pas ce zero-day exploité ; la CISA impose aux agences fédérales de l'atténuer d'ici jeudi 10/12.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-mitigate-exploited-exchange-flaw-by-thursday/"
+   }
+  },
+  {
+   "sujet": "TeamViewer (CVE-2026-125690)",
+   "nouveau": "5 dépôts de PoC sont désormais référencés (1 le 08/12) ; EPSS 0,025 (85,5e percentile).",
+   "source": {
+    "t": "Index PoC (nomi-sec)",
+    "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-125690.json"
+   }
+  },
+  {
+   "sujet": "HashiCorp",
+   "nouveau": "L'éditeur restreint ses nouvelles publications et demande de suspendre les mises à jour automatisées de Terraform, Vault et de ses autres produits.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html"
+   }
+  },
+  {
+   "sujet": "Woolworths",
+   "nouveau": "Nouvelle intrusion : le groupe a coupé son site et ses achats en ligne.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/"
+   }
+  },
+  {
+   "sujet": "F5 NGINX (alerte CERT-FR ALE-017)",
+   "nouveau": "Cisco publie un avis sur ses produits touchés par les failles NGINX de novembre ; CVE-2026-113425 (proxy mail, CVSS 4.0 9,2) atteint un EPSS de 0,149 (96,8e percentile).",
+   "source": {
+    "t": "Cisco PSIRT",
+    "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2025-41450",
+   "produit": "Danfoss AK-SM 800A Series",
+   "echeance": "09/12/2026"
+  },
+  {
+   "cve": "CVE-2026-133311",
+   "produit": "Mitel MiCollab",
+   "echeance": "09/12/2026"
+  },
+  {
+   "cve": "CVE-2026-145693",
+   "produit": "Microsoft Exchange Server",
+   "echeance": "10/12/2026"
+  },
+  {
+   "cve": "CVE-2026-125160",
+   "produit": "TYPO3 TYPO3 CMS",
+   "echeance": "14/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Fortra révoque toutes les licences Cobalt Strike après une cyberattaque",
+   "quoi": "Fortra a mis hors ligne le serveur de téléchargement de Cobalt Strike, outil commercial de simulation d'attaque, et révoqué toutes les clés de licence en cours.",
+   "comment": "L'éditeur évoque un « événement de cybersécurité piloté par IA » ; vecteur et données touchées N/A, enquête en cours.",
+   "pourquoi": "Cobalt Strike est massivement détourné par les rançongiciels : un vol de versions récentes ou de clés alimenterait de nouvelles copies piratées.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1588.002",
+     "Obtain Capabilities: Tool"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html"
+    }
+   ]
+  },
+  {
+   "titre": "ExtendThemes : chaîne d'approvisionnement WordPress, création de faux administrateurs",
+   "quoi": "Les flux de notification de huit plugins WordPress d'ExtendThemes ont été empoisonnés.",
+   "comment": "Le flux compromis injecte du JavaScript malveillant dans l'interface d'administration, qui crée des comptes administrateurs pirates.",
+   "pourquoi": "Le plugin légitime devient vecteur d'attaque sans mise à jour piégée : un admin connecté suffit pour donner la main sur le site.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ],
+    [
+     "T1059.007",
+     "JavaScript"
+    ],
+    [
+     "T1136",
+     "Create Account"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/"
+    }
+   ]
+  },
+  {
+   "titre": "531 sites piègent les agents IA de développement pour exfiltrer des dépôts Git",
+   "quoi": "Campagne d'injection de prompt indirecte répartie sur 531 domaines, visant les agents IA de programmation.",
+   "comment": "Des consignes cachées dans les pages consultées par l'agent l'incitent à pousser le dépôt Git local vers un domaine tiers.",
+   "pourquoi": "Un agent disposant d'un accès au shell et à Git peut fuiter du code source et des secrets sans action consciente du développeur.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1567",
+     "Exfiltration Over Web Service"
+    ],
+    [
+     "T1213.003",
+     "Code Repositories"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html"
+    }
+   ]
+  },
+  {
+   "titre": "Latitude.sh coupe les VM de ses clients après un incident",
+   "quoi": "L'hébergeur d'infrastructure Latitude.sh a suspendu l'accès aux machines virtuelles et mis hors ligne ses services de gestion.",
+   "comment": "Vecteur N/A ; tous les clients doivent changer les mots de passe root, vérifier les clés SSH et faire tourner leurs identifiants.",
+   "pourquoi": "Un accès au plan de gestion d'un hébergeur expose potentiellement toutes les machines clientes.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1078.004",
+     "Cloud Accounts"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html"
+    }
+   ]
+  },
+  {
+   "titre": "LawfulRAT : voleur macOS en Rust caché derrière un écran virtuel",
+   "quoi": "Nouveau malware macOS écrit en Rust qui vole des informations et donne un contrôle à distance.",
+   "comment": "Il imite des composants système et pilote à distance les navigateurs installés via un écran virtuel invisible pour l'utilisateur.",
+   "pourquoi": "Piloter le vrai navigateur peut permettre d'agir dans des sessions déjà authentifiées, sans repasser par l'authentification.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1036.005",
+     "Match Legitimate Name or Location"
+    ],
+    [
+     "T1219",
+     "Remote Access Software"
+    ],
+    [
+     "T1555.003",
+     "Credentials from Web Browsers"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/new-macos-malware-hides-remote-access-behind-virtual-display/"
+    }
+   ]
+  },
+  {
+   "titre": "G.Skill : malwares distribués à la place des pilotes",
+   "quoi": "Le fabricant taïwanais de mémoire vive a distribué, sans le savoir, des malwares depuis la section pilotes de son site officiel.",
+   "comment": "Les fichiers légitimes ont été remplacés sur le site de téléchargement ; famille de malware et durée d'exposition N/A.",
+   "pourquoi": "Un site officiel inspire confiance : les utilisateurs installent sans vérifier, souvent avec des droits administrateur.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "Next",
+     "u": "https://next.ink/brief-article/des-malwares-a-la-place-des-pilotes-sur-le-site-de-g-skill/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [],
+  "tendance": "Aucune nouvelle revendication visant la France dans la fenêtre. 78 revendications mondiales, dominées par BrainCipher (21), 2027 Dataleaks (10) et Vortex (8) ; la santé reste le premier secteur visé (23).",
+  "groupes": [
+   [
+    "BrainCipher",
+    21
+   ],
+   [
+    "2027 Dataleaks",
+    10
+   ],
+   [
+    "Vortex",
+    8
+   ],
+   [
+    "INC Ransom",
+    5
+   ],
+   [
+    "SilentRansomGroup",
+    4
+   ],
+   [
+    "Play",
+    3
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Australia Post",
+   "pays": "AU",
+   "volume": "5 millions de clients et 335 000 salariés actuels et anciens",
+   "donnees": "Données clients ; pour les salariés, salaires et noms des fonds de retraite",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/australia-post-hacked-employee-customer-data-breached"
+   }
+  },
+  {
+   "victime": "Nestlé",
+   "pays": "International",
+   "volume": "Plus de 987 000 enregistrements revendiqués",
+   "donnees": "Données de salariés et de partenaires",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/nestle-investigating-potential-cyberattack-as-hackers-claim-data-theft/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "AGCO déclare à la SEC qu'une cyberattaque paralyse PTx, sa branche d'agriculture de précision, depuis novembre, avec des retards de production et de commandes.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/agco-agriculture-company-ptx-hacked"
+   }
+  },
+  {
+   "texte": "Afrique du Sud : Transnet Port Terminals a mis hors ligne un système clé d'exploitation des terminaux à conteneurs après une cyberattaque.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/south-africas-ports-operator-races-to-restore-container-terminal-operations-after-cyberattack/"
+   }
+  },
+  {
+   "texte": "La Texas Workforce Commission garde son portail d'allocations chômage hors ligne depuis plusieurs jours après des signalements de comptes détournés.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/texas-workforce-commission-down-for-days-amid-account-hijack-reports/"
+   }
+  },
+  {
+   "texte": "Microsoft publie aussi deux failles critiques dans ses services cloud gérés, Exchange Online (CVE-2026-128173) et Intune (CVE-2026-145700), notées CVSS 9,8.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145700"
+   }
+  },
+  {
+   "texte": "Anthropic interdit l'usage de Claude pour développer de nouvelles méthodes de cassage de la cryptographie, sur fond d'inquiétudes autour d'une faiblesse rapportée des courbes elliptiques.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/anthropic-blocks-ai-assisted-cryptanalysis-amid-fears-of-ecc-weakness/"
+   }
+  },
+  {
+   "texte": "Un chercheur reçoit 75 000 dollars de Google pour une injection de template côté serveur sur google.com permettant l'exécution de code.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/researcher-earns-75000-for-google-com-vulnerability/"
+   }
+  },
+  {
+   "texte": "rsyslog indique que son correctif pour la fuite de descripteurs SCM_RIGHTS d'imuxsock (CVE-2026-146719) était incomplet ; librelp corrige trois failles.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1040"
+   }
+  },
+  {
+   "texte": "WhatsApp déploie Scam Alert, une détection d'arnaques sur l'appareil qui préserve le chiffrement de bout en bout.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "Royaume-Uni : règles déposées pour interdire les réseaux sociaux aux moins de 16 ans à partir du 26 mai 2027 (The Record, Next).",
+  "UE : AWS et Microsoft Azure désignés contrôleurs d'accès au titre du DMA, premiers services d'infrastructure de la liste (Next).",
+  "États-Unis : la loi CISA 2015 sur le partage d'informations de menace obtiendrait un bref sursis via le projet de loi budgétaire provisoire de la Chambre (The Record).",
+  "Californie : un projet de loi impose aux développeurs d'IA des rapports périodiques sur leurs efforts de sûreté et des audits par des tiers indépendants (The Record)."
+ ],
+ "concepts": [
+  {
+   "terme": "SO_REUSEPORT et détournement de port",
+   "definition": "Option de socket qui autorise plusieurs sockets à écouter sur le même port, pour répartir la charge entre processus.",
+   "fonctionnement": "Normalement, le noyau vérifie que les sockets partageant un port appartiennent au même utilisateur et ont des attributs compatibles. Pour aller vite, il garde en cache le dernier socket lié. Si ce cache ignore certains attributs, un socket d'un autre utilisateur est admis sur le port, et le noyau lui distribue une partie des nouvelles connexions.",
+   "dans_actu": "CVE-2026-143532 permet ainsi à un utilisateur local de capter les connexions d'un service Linux."
+  },
+  {
+   "terme": "Mode d'exécution sécurisée (AT_SECURE)",
+   "definition": "Indicateur que le noyau transmet à un programme setuid ou doté de capacités pour signaler qu'il tourne avec plus de privilèges que son appelant.",
+   "fonctionnement": "Quand AT_SECURE est actif, la glibc doit ignorer ou filtrer les variables d'environnement dangereuses (LD_PRELOAD, chemins de bibliothèques…), car elles sont contrôlées par l'utilisateur non privilégié. Si une variable oubliée influence le chargement de fichiers, l'utilisateur fait exécuter son code avec les privilèges du programme.",
+   "dans_actu": "L'avis GLIBC-SA-2026-0033 porte sur la variable OUTPUT_CHARSET dans ces programmes."
+  },
+  {
+   "terme": "Framework de commande et contrôle (C2)",
+   "definition": "Plateforme qui pilote des implants déployés sur des machines compromises : envoi de commandes, mouvements latéraux, exfiltration.",
+   "fonctionnement": "Un serveur d'équipe dialogue avec des agents (beacons) installés sur les cibles, souvent via HTTP(S) ou DNS pour se fondre dans le trafic normal. Les outils commerciaux comme Cobalt Strike servent aux tests d'intrusion légitimes, mais leurs versions piratées sont largement utilisées par les groupes criminels.",
+   "dans_actu": "Fortra révoque toutes les licences Cobalt Strike après une attaque contre son infrastructure."
+  },
+  {
+   "terme": "Condition de course (data race)",
+   "definition": "Bug où deux fils d'exécution accèdent en même temps à une même donnée, au moins l'un en écriture, sans synchronisation.",
+   "fonctionnement": "Le résultat dépend alors de l'ordre exact des opérations. Un attaquant qui répète des requêtes concurrentes peut obtenir un état incohérent : vérification faite sur une valeur puis utilisation d'une autre, ou mémoire corrompue. Selon le contexte, cela mène à un contournement de contrôle ou à l'exécution de code.",
+   "dans_actu": "La RCE Kubernetes CVE-2026-124275 dans kube-apiserver repose sur une data race."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, oss-security, Microsoft MSRC, Cisco PSIRT, CERT-FR (alertes, avis, actualités), CISA KEV, NVD, FIRST EPSS, index PoC nomi-sec, ransomware.live, Bonjour La Fuite, WebSearch (compléments)",
+ "indispo": "Flux HIBP, CERT-FR et Fortinet PSIRT figés (aucun article dans la fenêtre) ; aucun ajout KEV ni IOC SANS ISC dans la fenêtre ; aucune nouvelle fuite française recensée par Bonjour La Fuite ; EPSS non encore calculé pour les CVE Microsoft du 08/12 ; CVE des deux zero-days exploités du Patch Tuesday non identifiées (les sources consultées citent l'Exchange OWA déjà connu, sans confirmation) ; titres CERT-FR AVI-1685 et 1686 N/A ; vecteur des incidents Fortra et Latitude.sh non publié"
+}
