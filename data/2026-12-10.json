@@ -1,0 +1,656 @@
+{
+ "date": "Jeudi 10 décembre 2026",
+ "periode": "mer. 09/12 06:35 → jeu. 10/12 06:35 (heure de Paris)",
+ "justification": "Critique : nouvelle alerte CERT-FR (CERTFR-2026-ALE-020, Microsoft .NET) pour NemesIIS (CVE-2026-142748, CVSS 9,8), RCE sans authentification sur IIS/ASP.NET exploitée quelques heures après sa divulgation, avec un exploit complet public. S'y ajoute une faille FortiManager exploitée dans la nature.",
+ "ale_nouvelles": [
+  "CERTFR-2026-ALE-020"
+ ],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "NemesIIS (CVE-2026-142748)",
+   "texte": "RCE sans authentification dans ASP.NET classique sur IIS, en configuration par défaut, via une seule requête HTTP ; exploitation en masse en cours, exploit complet public, SANS ISC en Infocon jaune. Appliquer les mises à jour .NET Framework de décembre en priorité absolue (alerte CERT-FR ALE-020)."
+  },
+  {
+   "p": 1,
+   "sujet": "FortiManager / FortiAnalyzer (FG-IR-26-290)",
+   "texte": "contournement d'authentification (CVSS 9,6) menant à l'exécution de commandes, exploité dans la nature selon Fortinet ; patcher et restreindre l'accès à l'interface d'administration."
+  },
+  {
+   "p": 2,
+   "sujet": "IIS2Bleed (CVE-2026-145705)",
+   "texte": "fuite de mémoire HTTP.sys (CVSS 7,5) transformée en RCE en laboratoire par vol des clés ASP.NET ; 6 dépôts de PoC référencés. Le correctif de décembre couvre la faille."
+  },
+  {
+   "p": 2,
+   "sujet": "Correctifs critiques hors Microsoft",
+   "texte": "Ivanti ITSM (CVSS 10, tentative d'exploitation captée par un honeypot), F5 BIG-IP APM (CVE-2026-145717, 9,8) et Apache HTTP Server 2.4.72 (RCE critique dans mod_http2) ; planifier les mises à jour."
+  },
+  {
+   "p": 2,
+   "sujet": "Exchange OWA (CVE-2026-145693)",
+   "texte": "échéance CISA aujourd'hui 10/12 pour ce zero-day exploité toujours sans correctif ; vérifier que les atténuations Microsoft sont actives."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Navigateur",
+   "titre": "Chrome et Firefox corrigent 387 vulnérabilités, dont près de 170 critiques ou élevées (aucune exploitée)",
+   "action": "Mettre à jour Chrome et Firefox vers leur dernière version, puis relancer le navigateur.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/chrome-firefox-updates-patch-387-vulnerabilities/"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Services de chiffrement Windows : exécution de code locale par double libération (CVE-2026-122215, CVSS 8,2)",
+   "action": "Installer les mises à jour cumulatives de décembre via Windows Update, puis redémarrer.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122215"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Microsoft corrige les problèmes de démarrage (pilote PxHlpa64.sys obsolète) et de SQL Server causés par les mises à jour depuis octobre",
+   "action": "Laisser Windows Update appliquer les derniers correctifs ; ne pas différer le Patch Tuesday de décembre pour cette raison.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-fixes-boot-issues-caused-by-recent-windows-updates/"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "glibc : CVE-2026-136270 (CVSS 7,8) attribuée à l'élévation de privilèges via OUTPUT_CHARSET, présente depuis 2000",
+   "action": "Mettre à jour le paquet glibc via le gestionnaire de la distribution (apt, dnf, pacman, zypper…), puis redémarrer les services ou la machine.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-142748"
+   ],
+   "titre": "NemesIIS : RCE sans authentification dans ASP.NET classique sur IIS, exploitée en masse",
+   "produit": "Microsoft .NET Framework (ASP.NET classique) sur serveurs IIS ; applications bâties dessus (Exchange, RD Web Access, accès distants Citrix…)",
+   "type": "Injection de code (CWE-94)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,092",
+   "pct": "95,5",
+   "kev": false,
+   "poc": "Oui (55 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui, tentatives massives moins de 24 h après la divulgation",
+   "correctif": "Mises à jour .NET Framework du 08/12",
+   "quoi": "Faille critique d'injection de code dans ASP.NET classique (.NET Framework), présente dans la configuration par défaut d'IIS avec ASP.NET activé.",
+   "comment": "Une seule requête HTTP non authentifiée suffit à exécuter du code sur le serveur, avec les droits du processus de travail IIS (w3wp.exe).",
+   "pourquoi": "Exploitation observée quelques heures après le correctif, exploit complet public et potentiel de ver : le SANS ISC passe en Infocon jaune et le CERT-FR publie l'alerte ALE-020.",
+   "detection": "Processus cmd.exe ou powershell.exe enfants de w3wp.exe ; fichiers .aspx récents dans les répertoires web ; requêtes anormales dans les journaux IIS ou du WAF autour du 08/12.",
+   "remediation": "Installer immédiatement les mises à jour .NET Framework de décembre et redémarrer IIS ; en attente, retirer les serveurs de l'exposition Internet. Rechercher des webshells sur les serveurs exposés avant le patch.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
+    },
+    {
+     "t": "SANS ISC",
+     "u": "https://isc.sans.edu/diary/rss/33592"
+    },
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-142748.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [],
+   "titre": "FortiManager / FortiAnalyzer : contournement d'authentification exploité (FG-IR-26-290)",
+   "produit": "Fortinet FortiManager et FortiAnalyzer (versions : voir l'avis)",
+   "type": "Authentification incorrecte (CWE-287)",
+   "cvss": "9,6",
+   "cvssv": "3",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Oui, sur FortiManager (Fortinet)",
+   "correctif": "Avis FG-IR-26-290",
+   "quoi": "Contournement d'authentification dans FortiManager et FortiAnalyzer, consoles de gestion centralisée des pare-feu FortiGate. Identifiant CVE N/A dans les sources consultées.",
+   "comment": "Des requêtes HTTP ou HTTPS forgées permettent à un attaquant non authentifié d'exécuter du code ou des commandes non autorisés.",
+   "pourquoi": "Fortinet confirme l'exploitation dans la nature ; contrôler FortiManager revient à pousser des configurations sur tout le parc FortiGate géré.",
+   "detection": "Connexions administrateur ou commandes inhabituelles dans les journaux FortiManager ; modifications de configuration non planifiées poussées aux FortiGate ; accès à l'interface depuis des IP externes.",
+   "remediation": "Appliquer la version corrigée de l'avis FG-IR-26-290 ; restreindre l'interface d'administration à un réseau de gestion. Traiter aussi FG-IR-26-295 (clusterd, 9,8) et FG-IR-26-294 (OFTP, 8,3).",
+   "sources": [
+    {
+     "t": "Fortinet PSIRT",
+     "u": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290"
+    },
+    {
+     "t": "Fortinet PSIRT (FG-IR-26-295)",
+     "u": "https://fortiguard.fortinet.com/psirt/FG-IR-26-295"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-145705"
+   ],
+   "titre": "IIS2Bleed : fuite de mémoire HTTP.sys transformée en RCE en laboratoire",
+   "produit": "Microsoft Windows (pilote HTTP.sys, serveurs IIS)",
+   "type": "Lecture hors limites (CWE-125)",
+   "cvss": "7,5",
+   "cvssv": "3.1",
+   "epss": "0,013",
+   "pct": "72,0",
+   "kev": false,
+   "poc": "Oui (6 dépôts GitHub, non vérifiés)",
+   "exploit": "Non signalée",
+   "correctif": "Patch Tuesday du 08/12",
+   "resume": "Un attaquant non authentifié lit la mémoire du serveur via HTTP.sys ; HWG Sababa et Equixly en ont extrait les clés cryptographiques ASP.NET, ouvrant une RCE dans certaines configurations IIS/ASP.NET. Après patch, renouveler les clés machineKey des serveurs exposés.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145705.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "Ivanti ITSM : RCE sans authentification notée 10, tentative d'exploitation observée",
+   "produit": "Ivanti IT Service Management (ITSM)",
+   "type": "Exécution de code à distance (CWE N/A)",
+   "cvss": "10,0",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Tentative captée par un honeypot ; faille visée non établie",
+   "correctif": "Correctif Ivanti de décembre",
+   "resume": "Ivanti corrige une RCE de sévérité maximale exploitable sans connexion. Un honeypot a capté une tentative d'exploitation visant ITSM le lendemain, sans qu'on sache quelle faille était ciblée : patcher sans attendre une confirmation.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/ivanti-warns-of-max-severity-itsm-remote-code-execution-flaw/"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/hackers-target-ivanti-itsm-a-day-after-max-severity-flaw-comes-to-light/"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-145717"
+   ],
+   "titre": "F5 BIG-IP APM : RCE sans authentification avec un profil VDI",
+   "produit": "F5 BIG-IP avec APM provisionné et profil VDI configuré",
+   "type": "Injection de code évalué (CWE-95)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Avis F5 de décembre (CERTFR-2026-AVI-1712)",
+   "resume": "Des requêtes non divulguées font exécuter du code arbitraire au Traffic Management Microkernel (TMM, moteur de traitement du trafic). Plan de données uniquement : les passerelles APM exposées sont directement concernées.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+    },
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1712/"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-137827"
+   ],
+   "titre": "Apache HTTP Server 2.4.72 : 14 failles corrigées, dont une RCE critique dans mod_http2",
+   "produit": "Apache HTTP Server < 2.4.72",
+   "type": "RCE via résolution de noms d'hôte dans mod_http2 (CWE N/A)",
+   "cvss": "N/A (pas encore noté)",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "2.4.72",
+   "resume": "La version 2.4.72 corrige 1 faille critique, 4 importantes, 4 modérées et 5 faibles. Mettre à jour le paquet httpd/apache2 via le gestionnaire de la distribution, ou désactiver HTTP/2 en attendant si mod_http2 est chargé.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1073"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-131530"
+   ],
+   "titre": "Cisco Secure Email Gateway : injection de commandes root via le moteur antispam",
+   "produit": "Cisco AsyncOS pour Secure Email Gateway",
+   "type": "Injection de code (CWE-95)",
+   "cvss": "6,5",
+   "cvssv": "3.1",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Avis Cisco cisco-sa-esa-code-inj-8zUTerfW",
+   "resume": "Un e-mail aux en-têtes forgés suffit, sans authentification, à exécuter des commandes en root sur la passerelle, malgré une note CVSS modérée. Appliquer la version corrigée de l'avis Cisco.",
+   "sources": [
+    {
+     "t": "Cisco PSIRT",
+     "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-120352"
+   ],
+   "titre": "Apache Airflow (fournisseur FAB) : jetons API émis sans mot de passe valide",
+   "produit": "apache-airflow-providers-fab 2.0.0 à < 3.12.0",
+   "type": "Authentification incorrecte (CWE N/A)",
+   "cvss": "N/A (pas encore noté)",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "3.12.0",
+   "resume": "Jugée critique par Apache : l'endpoint POST /auth/token délivre un jeton API pour les comptes sans mot de passe local (comptes SSO, par exemple). La 3.12.0 corrige aussi quatre faiblesses de gestion de session.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1068"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "gVisor : quatre failles chaînées pour sortir du bac à sable et devenir root sur l'hôte",
+   "produit": "gVisor (bac à sable de conteneurs de Google), configuration par défaut",
+   "type": "Évasion de conteneur (CWE N/A)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée (démonstration de chercheurs)",
+   "correctif": "N/A dans les sources consultées",
+   "resume": "Les chercheurs de Xint montrent qu'une image de conteneur malveillante peut exécuter du code en root sur l'hôte. À suivre pour les plateformes qui exécutent du code non fiable sous gVisor.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html"
+    }
+   ]
+  }
+ ],
+ "alertes": "Nouvelle alerte dans la fenêtre : CERTFR-2026-ALE-020 (Microsoft .NET, 09/12), liée à NemesIIS. Restent ouvertes ALE-019 (Exchange Server), ALE-018 (Mitel), ALE-013 (Ivanti Connect Secure), ALE-014 (PHP), ALE-015 (OpenSSH), ALE-016 (Oracle Java SE) et ALE-017 (F5 NGINX). Le 09/12 : avis jusqu'à AVI-1712, dont F5, produits Microsoft, Windows, Office et Laravel (titres d'AVI-1703 à 1707 N/A).",
+ "suivi": [
+  {
+   "sujet": "HashiCorp",
+   "nouveau": "HashiCorp confirme la compromission de son environnement HCP Terraform et suspend ces services cloud le temps de l'enquête.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/"
+   }
+  },
+  {
+   "sujet": "Latitude.sh",
+   "nouveau": "L'intrusion chez l'hébergeur bare metal a mené à la compromission de serveurs de clients.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/"
+   }
+  },
+  {
+   "sujet": "Fortra / Cobalt Strike",
+   "nouveau": "L'incident, qualifié par Fortra de « piloté par IA », a aussi forcé la mise hors ligne de ses services de sécurité e-mail et de protection de marque.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/cobalt-strike-licenses-revoked-after-mysterious-fortra-security-incident/"
+   }
+  },
+  {
+   "sujet": "glibc (OUTPUT_CHARSET)",
+   "nouveau": "Faille identifiée CVE-2026-136270 (CVSS 7,8), présente depuis novembre 2000 ; premiers paquets corrigés publiés par plusieurs distributions.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-145693",
+   "produit": "Microsoft Exchange Server",
+   "echeance": "10/12/2026"
+  },
+  {
+   "cve": "CVE-2026-125160",
+   "produit": "TYPO3 TYPO3 CMS",
+   "echeance": "14/12/2026"
+  },
+  {
+   "cve": "CVE-2026-87887",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "17/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "TURNTAG : un malware ICS modifie alarmes et sécurités d'automates Rockwell exposés",
+   "quoi": "Dixième malware dédié aux systèmes industriels documenté ; il vise à grande échelle des automates Rockwell Automation exposés sur Internet.",
+   "comment": "Il modifie les paramètres d'alarme et de sécurité des PLC (automates programmables) sur des sites d'eau, d'assainissement, de pétrole et gaz et de production.",
+   "pourquoi": "Altérer des seuils de sécurité peut masquer un incident physique ; l'exposition directe d'automates sur Internet reste la porte d'entrée.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T0883",
+     "Internet Accessible Device (ICS)"
+    ],
+    [
+     "T0836",
+     "Modify Parameter (ICS)"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html"
+    }
+   ]
+  },
+  {
+   "titre": "Caspian Raven : espionnage russe présumé contre 36 entités en Asie centrale et au Caucase",
+   "quoi": "Campagne d'espionnage visant l'énergie, la défense, les gouvernements et l'aviation en Asie centrale et dans le Caucase.",
+   "comment": "Vecteur d'accès et outillage N/A dans l'extrait consulté.",
+   "pourquoi": "Illustre la priorité donnée par le renseignement russe à son voisinage énergétique et militaire.",
+   "acteur": "Caspian Raven, évalué comme acteur étatique russe (Check Point Research)",
+   "confiance": 2,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html"
+    }
+   ]
+  },
+  {
+   "titre": "Emperador : un outil signé par Microsoft neutralise les protections de 30 éditeurs",
+   "quoi": "Groupe de rançongiciel récent qui utilise SystemKiller, outil maison signé par Microsoft, avant de chiffrer.",
+   "comment": "SystemKiller désactive les produits de sécurité de 30 éditeurs ; la signature légitime l'aide à passer les contrôles de confiance.",
+   "pourquoi": "Les « EDR killers » signés rendent la protection du poste insuffisante seule : la détection doit aussi venir du réseau et de la télémétrie centrale.",
+   "acteur": "Emperador",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1562.001",
+     "Impair Defenses: Disable or Modify Tools"
+    ],
+    [
+     "T1486",
+     "Data Encrypted for Impact"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/"
+    }
+   ]
+  },
+  {
+   "titre": "ClickFix détourne l'agent IA OpenCode pour voler des données",
+   "quoi": "Campagne ClickFix visant les utilisateurs de cryptomonnaies sous Windows.",
+   "comment": "Des scripts installés sur les postes compromis abusent de l'application légitime OpenCode pour transmettre des instructions malveillantes à des agents IA, qui volent les données.",
+   "pourquoi": "Un outil légitime d'IA sert de relais d'exécution : moins de binaires suspects, détection plus difficile.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1204.004",
+     "User Execution: Malicious Copy and Paste"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/"
+    }
+   ]
+  },
+  {
+   "titre": "Munich Re : plusieurs sociétés du groupe touchées par des cyberattaques",
+   "quoi": "Le réassureur a coupé ses systèmes exposés à Internet dans le monde entier.",
+   "comment": "Vecteur N/A ; une compromission de données clients est en cours d'évaluation.",
+   "pourquoi": "Un réassureur détient des données sensibles sur ses clients assureurs ; l'arrêt mondial suggère un incident d'ampleur.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/cyberattacks-hit-several-munich-re-group-companies/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [],
+  "tendance": "Aucune nouvelle revendication visant la France dans la fenêtre. 98 revendications mondiales, dominées par BrainCipher (21), N0n (12, surtout le commerce britannique) et Booba Project (12).",
+  "groupes": [
+   [
+    "BrainCipher",
+    21
+   ],
+   [
+    "N0n",
+    12
+   ],
+   [
+    "Booba Project",
+    12
+   ],
+   [
+    "safepay",
+    9
+   ],
+   [
+    "qilin",
+    7
+   ],
+   [
+    "2027 Dataleaks",
+    4
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Imo Direct",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Documents d'identité, IBAN",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "La Maison des Travaux",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Coordonnées, projets de travaux",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "International Bank of Commerce",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Numéros de sécurité sociale, informations de comptes",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/texas-bank-cyberattack-ransomware"
+   }
+  },
+  {
+   "victime": "Parti démocrate pour le peuple (Japon)",
+   "pays": "JP",
+   "volume": "Près de 900 membres et soutiens",
+   "donnees": "Données personnelles",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/japan-cyberattack-political-party"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "SAP publie 24 correctifs en décembre, dont une faille de sévérité maximale dans Commerce Cloud (en plus de Kyma API Gateway).",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/sap-patches-max-severity-flaws-in-commerce-cloud-api-gateway/"
+   }
+  },
+  {
+   "texte": "WatchGuard corrige à son tour une faille critique de ses pare-feu ; avec Ivanti et SAP, trois failles notées 10,0 sans authentification sont publiées le même jour.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html"
+   }
+  },
+  {
+   "texte": "Patch Tuesday industriel : Siemens et Schneider Electric publient plus d'une douzaine d'avis, certaines failles Siemens restant sans correctif.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/ics-patch-tuesday-siemens-schneider-close-out-the-year/"
+   }
+  },
+  {
+   "texte": "Adobe, Arista, Nvidia et Fortra publient aussi leurs avis de sécurité mensuels.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/enterprise-patch-tuesday-adobe-fortra-ivanti-nvidia-fix-vulnerabilities/"
+   }
+  },
+  {
+   "texte": "L'AI Security Institute britannique estime qu'un modèle chinois à poids ouverts égale Claude Mythos pour pénétrer des réseaux d'entreprise simulés.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/china-anthropic-mythos-kimi"
+   }
+  },
+  {
+   "texte": "Les Pixel 6 et 6 Pro ont reçu leur dernière mise à jour de sécurité : prévoir leur remplacement.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/les-pixel-6-et-6-pro-ont-recu-leur-dernier-lot-de-correctifs/"
+   }
+  },
+  {
+   "texte": "Le projet Xen publie quatre avis (XSA-544 à 547) sur les pilotes de virtualisation du noyau Linux (netback, pciback), dont une corruption mémoire et un use-after-free.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1063"
+   }
+  },
+  {
+   "texte": "Australia Post chiffre à 5,3 millions le nombre de personnes touchées par sa fuite (données personnelles et d'emploi, sans données bancaires).",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "États-Unis : la Cour suprême juge que le Video Privacy Protection Act de 1988 peut s'appliquer aux consommateurs de vidéo en ligne, avec des conséquences possibles pour la publicité ciblée et les courtiers en données.",
+  "États-Unis : Microsoft demande au Congrès une loi bipartisane contraignante sur la sécurité de l'IA (livre blanc du 08/12)."
+ ],
+ "concepts": [
+  {
+   "terme": "HTTP.sys",
+   "definition": "Pilote du noyau Windows qui reçoit et analyse les requêtes HTTP avant de les transmettre à IIS et aux autres services web.",
+   "fonctionnement": "HTTP.sys écoute sur les ports web, analyse les en-têtes, gère un cache de réponses et route chaque requête vers le bon processus. Comme il tourne en mode noyau et traite des données venant directement du réseau, une erreur de lecture ou d'écriture mémoire y est atteignable sans authentification et peut exposer ou corrompre de la mémoire sensible.",
+   "dans_actu": "IIS2Bleed (CVE-2026-145705) y provoque une lecture hors limites qui laisse fuiter la mémoire du serveur."
+  },
+  {
+   "terme": "Clé machine ASP.NET (machineKey)",
+   "definition": "Paire de clés qui chiffre et signe les données d'état qu'ASP.NET confie au navigateur, comme le ViewState ou les cookies d'authentification.",
+   "fonctionnement": "Le serveur signe ces données avant de les envoyer et vérifie la signature à leur retour. Quiconque connaît la clé peut forger un ViewState accepté comme légitime ; le serveur le désérialise alors, ce qui permet d'exécuter du code. Une clé volée reste exploitable tant qu'elle n'est pas renouvelée, même après correctif.",
+   "dans_actu": "IIS2Bleed permet de lire ces clés en mémoire, d'où la RCE démontrée."
+  },
+  {
+   "terme": "EDR killer",
+   "definition": "Outil conçu pour arrêter ou aveugler les solutions de détection et réponse sur le poste (EDR) avant l'attaque principale.",
+   "fonctionnement": "Il termine les processus de sécurité, supprime leurs mécanismes de rappel dans le noyau ou bloque leur télémétrie, souvent via un pilote ou un binaire signé que le système accepte. Une fois l'EDR muet, le chiffrement ou l'exfiltration se déroule sans alerte locale ; seule la perte soudaine de télémétrie trahit l'opération.",
+   "dans_actu": "SystemKiller, utilisé par Emperador, neutralise les produits de 30 éditeurs."
+  },
+  {
+   "terme": "Automate programmable industriel (PLC)",
+   "definition": "Calculateur durci qui pilote des équipements physiques (pompes, vannes, moteurs) selon une logique programmée.",
+   "fonctionnement": "Le PLC lit des capteurs, exécute en boucle sa logique et commande des actionneurs. Ses paramètres (seuils d'alarme, consignes de sécurité) sont modifiables à distance par les protocoles industriels, souvent sans authentification forte. Exposé sur Internet, il peut être reconfiguré directement, avec un effet physique.",
+   "dans_actu": "TURNTAG modifie les paramètres d'alarme et de sécurité d'automates Rockwell exposés."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, HIBP, oss-security, Microsoft MSRC, Cisco PSIRT, Fortinet PSIRT, CERT-FR (alertes, avis, actualités), CISA KEV, NVD, FIRST EPSS, index PoC nomi-sec, ransomware.live, Bonjour La Fuite, WebSearch (compléments)",
+ "indispo": "Flux ZATAZ, HIBP et CERT-FR figés (aucun article dans la fenêtre) ; catalogue CISA KEV daté du 08/12 17:37 UTC, aucun ajout dans la fenêtre ; aucun IOC SANS ISC ; identifiants CVE N/A pour FortiManager FG-IR-26-290, Ivanti ITSM et gVisor ; CVSS et EPSS non encore publiés pour les CVE du 09/12 (Apache httpd, Airflow, F5) ; titres CERT-FR AVI-1703 à 1707 N/A ; vecteurs des incidents Munich Re et Caspian Raven non publiés"
+}
