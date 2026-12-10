@@ -1,5 +1,176 @@
 [
  {
+  "id": "KEV:CVE-2026-136858",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "JetBrains TeamCity",
+  "editeur": "JetBrains",
+  "cves": [
+   "CVE-2026-136858"
+  ],
+  "data": {
+   "CVE-2026-136858": {
+    "cvss": 9.1,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "epss": 0.01662,
+    "pct": 0.77767,
+    "poc": 1,
+    "versions": [
+     "JetBrains TeamCity < 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)"
+    ],
+    "desc": "In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents",
+    "refs": [
+     "https://www.jetbrains.com/privacy-security/issues-fixed/"
+    ],
+    "publiee": "2026-12-02T21:18:46.066Z",
+    "kev": "2026-12-10",
+    "kev_name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-13",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-10T17:43:56+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+  "env": [],
+  "title": "🔴 Exploitée · JetBrains TeamCity — CVE-2026-136858 · KEV · CVSS 9,1",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a><br><strong>CVSS</strong> 9,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,017 · p77,8<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>JetBrains TeamCity &lt; 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.jetbrains.com/privacy-security/issues-fixed/\">www.jetbrains.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-147577",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Fortinet FortiAnalyzer and FortiManager",
+  "editeur": "Fortinet",
+  "cves": [
+   "CVE-2026-147577"
+  ],
+  "data": {
+   "CVE-2026-147577": {
+    "cvss": 9.6,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "epss": 0.00991,
+    "pct": 0.64033,
+    "poc": 1,
+    "versions": [
+     "Fortinet FortiAnalyzer 8.0.1 → ≤ 8.0.2",
+     "Fortinet FortiAnalyzer Cloud 8.0.1 → ≤ 8.0.2",
+     "Fortinet FortiManager 8.0.1 → ≤ 8.0.2",
+     "Fortinet FortiManager Cloud 8.0.1 → ≤ 8.0.2",
+     "Fortinet FortiAnalyzer 7.6.8",
+     "Fortinet FortiAnalyzer Cloud 7.6.8"
+    ],
+    "desc": "An improper authentication vulnerability in Fortinet FortiAnalyzer 8.0.1 through 8.0.2, FortiAnalyzer 7.6.8, FortiAnalyzer Cloud 8.0.1 through 8.0.2, FortiAnalyzer Cloud 7.6.8, FortiManager 8.0.1 through 8.0.2, FortiManager 7.6.8, FortiManager Cloud 8.0.1 through 8.0.2, FortiManager Cloud 7.6.8 may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP or HTTPS requests.",
+    "refs": [
+     "https://fortiguard.fortinet.com/psirt/#9222"
+    ],
+    "publiee": "2026-12-09T21:57:49.429Z",
+    "kev": "2026-12-10",
+    "kev_name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-13",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-10T17:43:56+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+  "env": [],
+  "title": "🔴 Exploitée · Fortinet FortiAnalyzer and FortiManager — CVE-2026-147577 · KEV · CVSS 9,6",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-147577\">CVE-2026-147577</a><br><strong>CVSS</strong> 9,6 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,010 · p64,0<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-147577.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Fortinet FortiAnalyzer 8.0.1 → ≤ 8.0.2<br>Fortinet FortiAnalyzer Cloud 8.0.1 → ≤ 8.0.2<br>Fortinet FortiManager 8.0.1 → ≤ 8.0.2<br>Fortinet FortiManager Cloud 8.0.1 → ≤ 8.0.2<br>Fortinet FortiAnalyzer 7.6.8<br>Fortinet FortiAnalyzer Cloud 7.6.8</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>An improper authentication vulnerability in Fortinet FortiAnalyzer 8.0.1 through 8.0.2, FortiAnalyzer 7.6.8, FortiAnalyzer Cloud 8.0.1 through 8.0.2, FortiAnalyzer Cloud 7.6.8, FortiManager 8.0.1 through 8.0.2, FortiManager 7.6.8, FortiManager Cloud 8.0.1 through 8.0.2, FortiManager Cloud 7.6.8 may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP or HTTPS requests.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://fortiguard.fortinet.com/psirt/#9222\">fortiguard.fortinet.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-0342",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Palo Alto Networks PAN-OS",
+  "editeur": "Palo",
+  "cves": [
+   "CVE-2026-0342"
+  ],
+  "data": {
+   "CVE-2026-0342": {
+    "cvss": 8.3,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N/E:A/AU:N/R:U/V:D/RE:M/U:Red",
+    "epss": 0.00426,
+    "pct": 0.38758,
+    "poc": 0,
+    "versions": [
+     "Palo Alto Networks PAN-OS 12.2.0 → < 12.2.4-h5 (corrigé en 12.2.4-h5)",
+     "Palo Alto Networks PAN-OS 12.1.0 → < 12.1.11-h1 (corrigé en 12.1.11-h1)",
+     "Palo Alto Networks PAN-OS 11.2.0 → < 11.2.16-h4 (corrigé en 11.2.16-h4)",
+     "Palo Alto Networks PAN-OS 11.1.0 → < 11.1.16-h8 (corrigé en 11.1.16-h8)",
+     "Palo Alto Networks PAN-OS 10.2.0 → < 10.2.18-h16 (corrigé en 10.2.18-h16)",
+     "Palo Alto Networks Prisma Access 12.1.0 → < 12.1.10-h7 (corrigé en 12.1.10-h7)"
+    ],
+    "desc": "An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS® software allows an unauthenticated user to cause a denial of service (DoS) by sending a specially crafted SAML response or to make unauthorized requests from the firewall to internal services. Repeated attempts to trigger this issue cause the firewall to reboot and enter maintenance mode.\n\n\n\nThis issue is applicable to PAN-OS software on PA-Series and VM-Series firewalls and on Panorama (virtual and M-Series).\n\n\n\nThe security risk posed by this issue is partially minimized if you secure access to the management  interface https://docs.paloaltonetworks.com/best-practices/10-1/administrative-access-best-practices/administrative-access-best-practices/deploy-administrative-access-best-practices#id2f3da1a1-21d4-4b15-917b-f3602ff20ba1  and the  User-ID™ Authentication Portal https://knowledgeb",
+    "refs": [
+     "https://security.paloaltonetworks.com/CVE-2026-0342"
+    ],
+    "publiee": "2026-12-09T22:39:01.361Z",
+    "kev": "2026-12-10",
+    "kev_name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-24",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-10T17:43:56+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
+  "env": [],
+  "title": "🔴 Exploitée · Palo Alto Networks PAN-OS — CVE-2026-0342 · KEV · CVSS 8,3",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-0342\">CVE-2026-0342</a><br><strong>CVSS</strong> 8,3 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,004 · p38,8<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Palo Alto Networks PAN-OS 12.2.0 → &lt; 12.2.4-h5 (corrigé en 12.2.4-h5)<br>Palo Alto Networks PAN-OS 12.1.0 → &lt; 12.1.11-h1 (corrigé en 12.1.11-h1)<br>Palo Alto Networks PAN-OS 11.2.0 → &lt; 11.2.16-h4 (corrigé en 11.2.16-h4)<br>Palo Alto Networks PAN-OS 11.1.0 → &lt; 11.1.16-h8 (corrigé en 11.1.16-h8)<br>Palo Alto Networks PAN-OS 10.2.0 → &lt; 10.2.18-h16 (corrigé en 10.2.18-h16)<br>Palo Alto Networks Prisma Access 12.1.0 → &lt; 12.1.10-h7 (corrigé en 12.1.10-h7)</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N/E:A/AU:N/R:U/V:D/RE:M/U:Red</code></small></p>\n<blockquote><p>An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS® software allows an unauthenticated user to cause a denial of service (DoS) by sending a specially crafted SAML response or to make unauthorized requests from the firewall to internal services. Repeated attempts to trigger this issue cause the firewall to reboot and enter maintenance mode.\n\n\n\nThis issue is applicable to PAN-OS software on PA-Series and VM-Series firewalls and on Panorama (virtual and M-Series).\n\n\n\nThe security risk posed by this issue is partially minimized if you secure access to the management  interface https://docs.paloaltonetworks.com/best-practices/10-1/administrative-access-best-practices/administrative-access-best-practices/deploy-administrative-access-best-practices#id2f3da1a1-21d4-4b15-917b-f3602ff20ba1  and the  User-ID™ Authentication Portal https://knowledgeb</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-24<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security.paloaltonetworks.com/CVE-2026-0342\">security.paloaltonetworks.com</a></small></p>"
+ },
+ {
+  "id": "CERTFR-2026-ALE-022",
+  "kind": "CERT-FR",
+  "niveau": "rouge",
+  "produit": "Vulnérabilité dans Cisco Secure Email Gateway",
+  "editeur": "CERT-FR",
+  "cves": [],
+  "data": {},
+  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
+  "date": "2026-12-10T17:43:56+00:00",
+  "maj": null,
+  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/",
+  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/",
+  "source_titre": "CERTFR-2026-ALE-022 — Vulnérabilité dans Cisco Secure Email Gateway",
+  "ref": "CERTFR-2026-ALE-022",
+  "env": [],
+  "title": "🔴 Exploitée · Vulnérabilité dans Cisco Secure Email Gateway — CERTFR-2026-ALE-022 · CERT-FR",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/\">CERTFR-2026-ALE-022 — Vulnérabilité dans Cisco Secure Email Gateway →</a></p>"
+ },
+ {
+  "id": "CERTFR-2026-ALE-021",
+  "kind": "CERT-FR",
+  "niveau": "rouge",
+  "produit": "Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer",
+  "editeur": "CERT-FR",
+  "cves": [],
+  "data": {},
+  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
+  "date": "2026-12-10T17:43:56+00:00",
+  "maj": null,
+  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/",
+  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/",
+  "source_titre": "CERTFR-2026-ALE-021 — Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer",
+  "ref": "CERTFR-2026-ALE-021",
+  "env": [],
+  "title": "🔴 Exploitée · Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer — CERTFR-2026-ALE-021 · CERT-FR",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/\">CERTFR-2026-ALE-021 — Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer →</a></p>"
+ },
+ {
   "id": "KEV:CVE-2026-23871",
   "kind": "KEV",
   "niveau": "rouge",
@@ -155,9 +326,9 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
-    "poc": 0,
+    "epss": 0.04357,
+    "pct": 0.91608,
+    "poc": 1,
     "versions": [
      "F5 BIG-IP 21.1.0 → < 21.1.0.4.0.48.3-EHF (corrigé en 21.1.0.4.0.48.3-EHF)",
      "F5 BIG-IP 17.5.0 → < * (corrigé en *)",
@@ -177,11 +348,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-10T02:42:39+00:00",
-  "maj": null,
+  "maj": "2026-12-10T17:43:56+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
   "env": [],
   "title": "🔴 Exploitée · F5 BIG-IP APM — CVE-2026-145717 · KEV · CVSS 9,8",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#x27;Eval Injection&#x27;) Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145717\">CVE-2026-145717</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>F5 BIG-IP 21.1.0 → &lt; 21.1.0.4.0.48.3-EHF (corrigé en 21.1.0.4.0.48.3-EHF)<br>F5 BIG-IP 17.5.0 → &lt; * (corrigé en *)<br>F5 BIG-IP 17.1.0 → &lt; * (corrigé en *)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>When BIG-IP APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, undisclosed requests may lead to remote code execution (RCE). \n\nImpact:\nAn unauthenticated remote attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code. There is no control plane exposure; this is a data plane issue only.\n\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://my.f5.com/manage/s/article/K000163963\">my.f5.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-10 à 17:43 UTC : EPSS 0,044 pour CVE-2026-145717 ; PoC public pour CVE-2026-145717</small></p>\n<h3>F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#x27;Eval Injection&#x27;) Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145717\">CVE-2026-145717</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,044 · p91,6<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145717.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>F5 BIG-IP 21.1.0 → &lt; 21.1.0.4.0.48.3-EHF (corrigé en 21.1.0.4.0.48.3-EHF)<br>F5 BIG-IP 17.5.0 → &lt; * (corrigé en *)<br>F5 BIG-IP 17.1.0 → &lt; * (corrigé en *)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>When BIG-IP APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, undisclosed requests may lead to remote code execution (RCE). \n\nImpact:\nAn unauthenticated remote attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code. There is no control plane exposure; this is a data plane issue only.\n\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://my.f5.com/manage/s/article/K000163963\">my.f5.com</a></small></p>",
+  "maj_note": "EPSS 0,044 pour CVE-2026-145717 ; PoC public pour CVE-2026-145717"
  },
  {
   "id": "KEV:CVE-2026-144435",
@@ -198,8 +370,8 @@
     "cvss_v": "4.0",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
-    "epss": null,
-    "pct": null,
+    "epss": 0.0249,
+    "pct": 0.85346,
     "poc": 0,
     "versions": [
      "F5 F5 AI Guardrails and Red Team 10.102.0.7 → < 10.160.5.1 (corrigé en 10.160.5.1)"
@@ -218,11 +390,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-10T02:42:39+00:00",
-  "maj": null,
+  "maj": "2026-12-10T17:43:56+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144435",
   "env": [],
   "title": "🔴 Exploitée · F5 AI Guardrails and Red Team — CVE-2026-144435 · KEV · CVSS 8,5",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-144435\">CVE-2026-144435</a><br><strong>CVSS</strong> 8,5 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>F5 F5 AI Guardrails and Red Team 10.102.0.7 → &lt; 10.160.5.1 (corrigé en 10.160.5.1)</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N</code></small></p>\n<blockquote><p>Description:\nWhen the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set to the non-default value of True, an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface may be able to send HTTP requests to services on the local network.\n\nImportant: We have learned that this vulnerability has been exploited.\n\nImpact: \nThis vulnerability may allow an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface to access HTTP services on the local network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-23<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://my.f5.com/manage/s/article/K000163962\">my.f5.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-10 à 17:43 UTC : EPSS 0,025 pour CVE-2026-144435</small></p>\n<h3>F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-144435\">CVE-2026-144435</a><br><strong>CVSS</strong> 8,5 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,025 · p85,3<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>F5 F5 AI Guardrails and Red Team 10.102.0.7 → &lt; 10.160.5.1 (corrigé en 10.160.5.1)</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N</code></small></p>\n<blockquote><p>Description:\nWhen the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set to the non-default value of True, an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface may be able to send HTTP requests to services on the local network.\n\nImportant: We have learned that this vulnerability has been exploited.\n\nImpact: \nThis vulnerability may allow an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface to access HTTP services on the local network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-23<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://my.f5.com/manage/s/article/K000163962\">my.f5.com</a></small></p>",
+  "maj_note": "EPSS 0,025 pour CVE-2026-144435"
  },
  {
   "id": "KEV:CVE-2026-131530",
@@ -239,9 +412,9 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-    "epss": null,
-    "pct": null,
-    "poc": 0,
+    "epss": 0.02379,
+    "pct": 0.84616,
+    "poc": 1,
     "versions": [
      "Cisco Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)"
     ],
@@ -259,11 +432,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-10T02:42:39+00:00",
-  "maj": null,
+  "maj": "2026-12-10T17:43:56+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
   "env": [],
   "title": "🔴 Exploitée · Cisco Secure Email Gateway — CVE-2026-131530 · KEV · CVSS 6,5",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131530\">CVE-2026-131530</a><br><strong>CVSS</strong> 6,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW\">sec.cloudapps.cisco.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-10 à 17:43 UTC : EPSS 0,024 pour CVE-2026-131530 ; PoC public pour CVE-2026-131530</small></p>\n<h3>Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131530\">CVE-2026-131530</a><br><strong>CVSS</strong> 6,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,024 · p84,6<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131530.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW\">sec.cloudapps.cisco.com</a></small></p>",
+  "maj_note": "EPSS 0,024 pour CVE-2026-131530 ; PoC public pour CVE-2026-131530"
  },
  {
   "id": "EDITEUR:CVE-2026-131530",
@@ -280,9 +454,9 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-    "epss": null,
-    "pct": null,
-    "poc": 0,
+    "epss": 0.02379,
+    "pct": 0.84616,
+    "poc": 1,
     "versions": [
      "Cisco Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)"
     ],
@@ -296,14 +470,15 @@
   },
   "why": "avis critique publié par Cisco.",
   "date": "2026-12-10T02:42:39+00:00",
-  "maj": null,
+  "maj": "2026-12-10T17:43:56+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
   "ref": "0Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1",
   "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1",
   "source_titre": "Cisco Secure Email Gateway Code Injection Vulnerability",
   "env": [],
   "title": "🟠 Critique · Cisco Secure Email Gateway Code Injection — CVE-2026-131530 · avis éditeur · CVSS 6,5",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1\">Cisco Secure Email Gateway Code Injection Vulnerability →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131530\">CVE-2026-131530</a><br><strong>CVSS</strong> 6,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW\">sec.cloudapps.cisco.com</a></small></p>"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><small>Mise à jour le 2026-12-10 à 17:43 UTC : EPSS 0,024 pour CVE-2026-131530 ; PoC public pour CVE-2026-131530</small></p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1\">Cisco Secure Email Gateway Code Injection Vulnerability →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131530\">CVE-2026-131530</a><br><strong>CVSS</strong> 6,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,024 · p84,6<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131530.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW\">sec.cloudapps.cisco.com</a></small></p>",
+  "maj_note": "EPSS 0,024 pour CVE-2026-131530 ; PoC public pour CVE-2026-131530"
  },
  {
   "id": "EDITEUR:https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
@@ -1101,19 +1276,20 @@
     "refs": [
      "https://www.jetbrains.com/privacy-security/issues-fixed/"
     ],
-    "publiee": "2026-12-02T21:18:46.066Z"
+    "publiee": "2026-12-02T21:18:46.066Z",
+    "kev": "2026-12-10"
    }
   },
   "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
   "date": "2026-12-04T17:24:29+00:00",
-  "maj": "2026-12-06T13:39:15+00:00",
+  "maj": "2026-12-10T17:43:56+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
   "source_url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
   "source_titre": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
   "env": [],
   "title": "🔴 Exploitée · JetBrains TeamCity — CVE-2026-136858 · exploitation signalée · CVSS 9,1",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-06 à 13:39 UTC : PoC public pour CVE-2026-136858</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html\">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a><br><strong>CVSS</strong> 9,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,014 · p72,5<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>JetBrains TeamCity &lt; 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents</p></blockquote>\n<p><small>Références : <a href=\"https://www.jetbrains.com/privacy-security/issues-fixed/\">www.jetbrains.com</a></small></p>",
-  "maj_note": "PoC public pour CVE-2026-136858"
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-10 à 17:43 UTC : CVE-2026-136858 entrée au KEV</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html\">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a><br><strong>CVSS</strong> 9,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,014 · p72,5<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>JetBrains TeamCity &lt; 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents</p></blockquote>\n<p><small>Références : <a href=\"https://www.jetbrains.com/privacy-security/issues-fixed/\">www.jetbrains.com</a></small></p>",
+  "maj_note": "CVE-2026-136858 entrée au KEV"
  },
  {
   "id": "KEV:CVE-2026-87887",
@@ -1662,91 +1838,6 @@
   "produit": "Microsoft Azure Event Grid System",
   "editeur": "Microsoft",
   "cvss_titre": 10.0,
-  "env": [],
-  "maj": null
- },
- {
-  "id": "NVD:CVE-2026-118286",
-  "title": "🟠 Critique · Microsoft Azure Site Recovery — CVE-2026-118286 · nouvelle CVE · CVSS 9,1",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118286",
-  "date": "2026-11-24T01:35:53+00:00",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,1, exploitable par le réseau sans authentification, produit surveillé (azure).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-118286\">CVE-2026-118286</a><br><strong>CVSS</strong> 9,1 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Improper access control in Azure Site Recovery allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118286\">msrc.microsoft.com</a></small></p>",
-  "kind": "NVD",
-  "niveau": "orange",
-  "cves": [
-   "CVE-2026-118286"
-  ],
-  "produit": "Microsoft Azure Site Recovery",
-  "editeur": "Microsoft",
-  "cvss_titre": 9.1,
-  "env": [],
-  "maj": null
- },
- {
-  "id": "NVD:CVE-2026-113824",
-  "title": "🟠 Critique · Microsoft Microsoft Clarity — CVE-2026-113824 · nouvelle CVE · CVSS 9,1",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-113824",
-  "date": "2026-11-24T01:35:53+00:00",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,1, exploitable par le réseau sans authentification, produit surveillé (microsoft).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-113824\">CVE-2026-113824</a><br><strong>CVSS</strong> 9,1 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Authorization bypass through user-controlled key in Microsoft Clarity allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-113824\">msrc.microsoft.com</a></small></p>",
-  "kind": "NVD",
-  "niveau": "orange",
-  "cves": [
-   "CVE-2026-113824"
-  ],
-  "produit": "Microsoft Microsoft Clarity",
-  "editeur": "Microsoft",
-  "cvss_titre": 9.1,
-  "env": [],
-  "maj": null
- },
- {
-  "id": "KEV:CVE-2026-134624",
-  "title": "🔴 Exploitée · N-able MailAssure — CVE-2026-134624 · KEV · CVSS 9,3",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-134624",
-  "date": "2026-11-24T01:35:53+00:00",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>N-able MailAssure (SpamExperts) Server-Side Request Forgery (SSRF) Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-134624\">CVE-2026-134624</a><br><strong>CVSS</strong> 9,3 (v4.0)<br><strong>EPSS</strong> 0,004 · p29,7<br><strong>KEV</strong> oui, ajout le 2026-11-23</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>N-able MailAssure (SpamExperts) before 20261121.1943 does not restrict the destination of the LDAP synchronisation connection check performed when a relay is configured. An authenticated API user can cause the server to connect to arbitrary internal hosts and ports, determine which are reachable, and send crafted data to internal services.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-26<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://me.n-able.com/s/security-advisory/aArVy0000002mrlKAA\">me.n-able.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-134624\">www.cisa.gov</a></small></p>",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "cves": [
-   "CVE-2026-134624"
-  ],
-  "produit": "N-able MailAssure",
-  "editeur": "N-able",
-  "cvss_titre": 9.3,
-  "env": [],
-  "maj": null
- },
- {
-  "id": "KEV:CVE-2026-133968",
-  "title": "🔴 Exploitée · Project MONAI MONAI Label — CVE-2026-133968 · KEV · CVSS 9,8",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133968",
-  "date": "2026-11-24T01:35:53+00:00",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Project MONAI MONAI Label Path Traversal Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133968\">CVE-2026-133968</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,037 · p89,9<br><strong>KEV</strong> oui, ajout le 2026-11-23</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>monailabel (aka MONAI Label) before 0.8.6 allows directory traversal, with resultant remote code execution, via the image parameter to the PUT /datastore/image endpoint, as exploited in the wild starting in September 2026.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-26<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/Project-MONAI/MONAILabel/pull/1915\">github.com</a> · <a href=\"https://github.com/Project-MONAI/MONAILabel/releases/tag/0.8.6\">github.com</a> · <a href=\"https://github.com/Project-MONAI/MONAILabel/security/advisories/GHSA-qc22-rmgc-vg94\">github.com</a> · <a href=\"https://www.theregister.com/security/2026/11/20/china-attackers-deployed-ai-agents-that-autonomously-found-and-exploited-a-0-day-to-take-over-a-university-server/5311382\">www.theregister.com</a> · <a href=\"https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/\">aws.amazon.com</a></small></p>",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "cves": [
-   "CVE-2026-133968"
-  ],
-  "produit": "Project MONAI MONAI Label",
-  "editeur": "Project",
-  "cvss_titre": 9.8,
-  "env": [],
-  "maj": null
- },
- {
-  "id": "NVD:CVE-2026-120382",
-  "title": "🟠 Critique · Synology DiskStation Manager (DSM) — CVE-2026-120382 · nouvelle CVE · CVSS 9,8",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120382",
-  "date": "2026-11-23T13:53:21+00:00",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,8, exploitable par le réseau sans authentification, produit surveillé (synology).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120382\">CVE-2026-120382</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>An improper neutralization of argument delimiters in a command vulnerability in the OAuth API in Synology DiskStation Manager (DSM) before 7.1.1-42962-10, 7.2.1-69057-14, 7.2.2-72806-11, 7.3.2-86009-6, and 7.4.1-90080-2 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks.</p></blockquote>\n<p><small>Références : <a href=\"https://www.synology.com/en-global/security/advisory/Synology_SA_26_21\">www.synology.com</a></small></p>",
-  "kind": "NVD",
-  "niveau": "orange",
-  "cves": [
-   "CVE-2026-120382"
-  ],
-  "produit": "Synology DiskStation Manager (DSM)",
-  "editeur": "Synology",
-  "cvss_titre": 9.8,
   "env": [],
   "maj": null
  }

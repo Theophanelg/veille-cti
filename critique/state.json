@@ -1,5 +1,5 @@
 {
-"last": "2026-12-10T02:42:39+00:00",
+"last": "2026-12-10T17:43:56+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -14,6 +14,8 @@
 "ALE:CERTFR-2026-ALE-018",
 "ALE:CERTFR-2026-ALE-019",
 "ALE:CERTFR-2026-ALE-020",
+"ALE:CERTFR-2026-ALE-021",
+"ALE:CERTFR-2026-ALE-022",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:S%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
@@ -28,6 +30,7 @@
 "KEV:CVE-2024-10441",
 "KEV:CVE-2025-41450",
 "KEV:CVE-2025-42884",
+"KEV:CVE-2026-0342",
 "KEV:CVE-2026-103406",
 "KEV:CVE-2026-120705",
 "KEV:CVE-2026-123890",
@@ -47,11 +50,13 @@
 "KEV:CVE-2026-133968",
 "KEV:CVE-2026-134624",
 "KEV:CVE-2026-136716",
+"KEV:CVE-2026-136858",
 "KEV:CVE-2026-139934",
 "KEV:CVE-2026-142748",
 "KEV:CVE-2026-144435",
 "KEV:CVE-2026-145693",
 "KEV:CVE-2026-145717",
+"KEV:CVE-2026-147577",
 "KEV:CVE-2026-23871",
 "KEV:CVE-2026-40217",
 "KEV:CVE-2026-52910",
@@ -122,6 +127,7 @@
 "NVD:CVE-2026-90436",
 "NVD:CVE-2026-90817",
 "PRESSE:CVE-2023-50387",
+"PRESSE:CVE-2026-0342",
 "PRESSE:CVE-2026-125812",
 "PRESSE:CVE-2026-131530",
 "PRESSE:CVE-2026-136858",
@@ -131,6 +137,7 @@
 "PRESSE:CVE-2026-144435",
 "PRESSE:CVE-2026-145693",
 "PRESSE:CVE-2026-145717",
+"PRESSE:CVE-2026-147577",
 "PRESSE:CVE-2026-23871",
 "PRESSE:CVE-2026-52910",
 "PRESSE:CVE-2026-80325",
@@ -138,32 +145,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-136858": {
-"sources": {
-"The Hacker News": {
-"titre": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
-"url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html"
-},
-"SecurityWeek": {
-"titre": "JetBrains TeamCity Vulnerability Exploited One Day After Disclosure",
-"url": "https://www.securityweek.com/jetbrains-teamcity-vulnerability-exploited-one-day-after-disclosure/"
-},
-"BleepingComputer": {
-"titre": "Critical JetBrains TeamCity flaw exploited to hijack build agents",
-"url": "https://www.bleepingcomputer.com/news/security/critical-jetbrains-teamcity-flaw-exploited-to-hijack-build-agents/"
-}
-},
-"first": "2026-12-03T13:50:58+00:00"
-},
-"CVE-2026-137285": {
-"sources": {
-"The Hacker News": {
-"titre": "HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access",
-"url": "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html"
-}
-},
-"first": "2026-12-03T13:50:58+00:00"
-},
 "CVE-2026-87887": {
 "sources": {
 "The Hacker News": {
@@ -289,6 +270,41 @@
 }
 },
 "first": "2026-12-09T11:57:30+00:00"
+},
+"CVE-2026-147577": {
+"sources": {
+"BleepingComputer": {
+"titre": "Fortinet warns of critical FortiManager flaw exploited in attacks",
+"url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
+},
+"SecurityWeek": {
+"titre": "Fortinet Warns of Exploited FortiManager Vulnerability",
+"url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/"
+}
+},
+"first": "2026-12-10T17:43:56+00:00"
+},
+"CVE-2026-144435": {
+"sources": {
+"The Hacker News": {
+"titre": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
+"url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
+}
+},
+"first": "2026-12-10T17:43:56+00:00"
+},
+"CVE-2026-131530": {
+"sources": {
+"The Hacker News": {
+"titre": "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
+"url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html"
+},
+"SecurityWeek": {
+"titre": "Cisco Warns of Another Exploited Secure Email Gateway Vulnerability",
+"url": "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/"
+}
+},
+"first": "2026-12-10T17:43:56+00:00"
 }
 },
 "log": []
