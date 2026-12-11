@@ -1,0 +1,901 @@
+{
+ "date": "Vendredi 11 décembre 2026",
+ "periode": "jeu. 10/12 06:35 → ven. 11/12 06:35 (heure de Paris)",
+ "justification": "Critique : nouvelle alerte CERT-FR (CERTFR-2026-ALE-022, Cisco Secure Email Gateway) et sept ajouts au KEV en deux jours, dont des équipements exposés à Internet (PAN-OS, FortiManager, F5 BIG-IP APM, passerelle Cisco) et un nouveau zero-day IIS corrigé hors cycle.",
+ "ale_nouvelles": [
+  "CERTFR-2026-ALE-022"
+ ],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "IIS (CVE-2026-105519)",
+   "texte": "nouveau zero-day d'exécution de code à distance exploité, corrigé hors cycle le 10/12 et ajouté au KEV (échéance 13/12) ; appliquer la mise à jour d'urgence sur tous les serveurs IIS, en plus des correctifs NemesIIS."
+  },
+  {
+   "p": 1,
+   "sujet": "Cisco Secure Email Gateway (CVE-2026-131530)",
+   "texte": "un e-mail aux en-têtes forgés donne un accès root, exploitation confirmée (KEV, alerte CERT-FR ALE-022) ; patcher AsyncOS sans attendre l'échéance du 12/12."
+  },
+  {
+   "p": 1,
+   "sujet": "Pare-feu et passerelles",
+   "texte": "PAN-OS SAML (CVE-2026-0342), FortiManager/FortiAnalyzer (CVE-2026-147577) et F5 BIG-IP APM (CVE-2026-145717) sont exploités ; 238 FortiGate compromis découverts sur un serveur d'un opérateur de rançongiciel."
+  },
+  {
+   "p": 1,
+   "sujet": "Noyau Linux (CVE-2026-52910)",
+   "texte": "condition de course BPF menant à root, ajoutée au KEV (attaques assistées par LLM), échéance 12/12 ; deux nouvelles élévations de privilèges TCP/IP sans espace de noms utilisateur publiées. Mettre à jour le noyau."
+  },
+  {
+   "p": 2,
+   "sujet": "Fuites",
+   "texte": "Nestlé confirme un vol de données revendiqué par deux groupes ; côté France, Biopath Laboratoires (NIR) et Hey (pièces d'identité) recensés par Bonjour La Fuite."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "Noyau : CVE-2026-52910 (BPF reuseport, CVSS 7,8) exploitée et ajoutée au KEV",
+   "action": "Mettre à jour le noyau via le gestionnaire de la distribution (apt, dnf, pacman, zypper…), puis redémarrer.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Noyau : deux failles TCP/IP permettent à un compte local de devenir root, sans espace de noms utilisateur",
+   "action": "Installer le noyau corrigé dès sa publication par la distribution et redémarrer ; restreindre les comptes locaux non nécessaires.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Samba : versions de sécurité 4.25.3, 4.24.10 et 4.23.14 publiées",
+   "action": "Mettre à jour le paquet Samba via le gestionnaire de la distribution si un partage SMB est actif.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1079"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "DFS : élévation de privilèges locale (CVE-2026-145712) publiée le 10/12",
+   "action": "Vérifier Windows Update et installer les mises à jour proposées, puis redémarrer.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145712"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "KB5135566 (Windows 11, décembre) : appels Bluetooth mains libres cassés, problème reconnu par Microsoft",
+   "action": "Conserver la mise à jour de sécurité et suivre la page des problèmes connus de Windows pour le correctif.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-bluetooth-calling-issues-after-december-updates/"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-105519"
+   ],
+   "titre": "IIS : nouveau zero-day RCE exploité, correctif hors cycle",
+   "produit": "Microsoft Internet Information Services (IIS) sous Windows",
+   "type": "Mauvaise résolution d'équivalence de chemin (CWE-41)",
+   "cvss": "8,1",
+   "cvssv": "3.1",
+   "epss": "N/A (pas encore calculé)",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "Oui (Microsoft, KEV 10/12)",
+   "correctif": "Mise à jour hors cycle du 10/12",
+   "quoi": "Exécution de code à distance sans authentification dans IIS, distincte de NemesIIS (CVE-2026-142748) ; Microsoft la signale exploitée et publie un correctif d'urgence.",
+   "comment": "IIS résout mal des chemins équivalents (variantes d'écriture d'une même URL) : selon la CISA, une application en authentification Forms ASP.NET avec restrictions d'accès par configuration voit son point protégé atteint et du code exécuté.",
+   "pourquoi": "Troisième faille IIS de la semaine, sur des serveurs déjà sous exploitation de masse ; un premier PoC est référencé 20 minutes après la publication NVD.",
+   "detection": "Requêtes vers des chemins protégés avec encodages ou séparateurs inhabituels ; processus enfants de w3wp.exe (cmd, powershell) ; nouveaux fichiers .aspx dans les répertoires web.",
+   "remediation": "Installer la mise à jour hors cycle de Microsoft sur tous les serveurs IIS, en plus des correctifs .NET de décembre. Échéance KEV : 13/12.",
+   "sources": [
+    {
+     "t": "Microsoft MSRC",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+    },
+    {
+     "t": "SANS ISC",
+     "u": "https://isc.sans.edu/diary/rss/33600"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-131530"
+   ],
+   "titre": "Cisco Secure Email Gateway : exécution de commandes root par e-mail, exploitée",
+   "produit": "Cisco AsyncOS pour Secure Email Gateway",
+   "type": "Injection de code (CWE-95)",
+   "cvss": "6,5",
+   "cvssv": "3.1",
+   "epss": "0,024",
+   "pct": "84,6",
+   "kev": true,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "Oui (Cisco, KEV 09/12, CERT-FR)",
+   "correctif": "Avis Cisco cisco-sa-esa-code-inj-8zUTerfW",
+   "quoi": "Faille du moteur antispam d'AsyncOS sur les passerelles Cisco Secure Email Gateway, signalée hier sans exploitation ; Cisco, la CISA et le CERT-FR (ALE-022) confirment désormais les attaques.",
+   "comment": "Un e-mail contenant du code caché dans certains en-têtes SMTP est mal analysé par le moteur antispam : un attaquant non authentifié exécute des commandes en root sur le système sous-jacent.",
+   "pourquoi": "La note CVSS modérée masque un accès root sans authentification sur un équipement exposé par nature à Internet, qui voit passer tout le courrier de l'organisation.",
+   "detection": "En-têtes SMTP anormalement longs ou contenant du code dans les journaux de messagerie ; processus, comptes ou tâches inattendus sur l'appliance ; connexions sortantes depuis la passerelle.",
+   "remediation": "Appliquer la version AsyncOS corrigée de l'avis Cisco ; en cas de doute, analyser l'appliance avec le support Cisco. Échéance KEV : 12/12.",
+   "sources": [
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/"
+    },
+    {
+     "t": "Cisco PSIRT",
+     "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-0342"
+   ],
+   "titre": "Palo Alto PAN-OS : signature SAML mal validée, exploitée",
+   "produit": "Palo Alto Networks PAN-OS (pare-feu PA-Series, VM-Series et Panorama) avec authentification SAML",
+   "type": "Vérification incorrecte de signature (CWE-347)",
+   "cvss": "8,3",
+   "cvssv": "4.0",
+   "epss": "0,004",
+   "pct": "38,8",
+   "kev": true,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "Oui (Palo Alto, KEV 10/12)",
+   "correctif": "Avis Palo Alto CVE-2026-0342",
+   "quoi": "Validation incorrecte des réponses SAML dans PAN-OS, exploitée dans la nature selon Palo Alto Networks.",
+   "comment": "Une réponse SAML forgée, sans authentification, fait redémarrer le pare-feu jusqu'au mode maintenance ou lui fait émettre des requêtes vers des services internes (SSRF : le pare-feu sert de relais).",
+   "pourquoi": "Couper le pare-feu ou l'utiliser comme rebond vers le réseau interne vise directement la bordure ; les portails SAML sont exposés à Internet.",
+   "detection": "Redémarrages inattendus ou passage en mode maintenance ; erreurs de validation SAML répétées dans les journaux d'authentification ; requêtes émises par le pare-feu vers des services internes.",
+   "remediation": "Appliquer la version corrigée de l'avis Palo Alto ; à défaut, restreindre l'accès aux portails utilisant SAML. Échéance KEV : 24/12.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/new-palo-alto-networks-pan-os-flaw-actively-targeted-in-attacks/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-145717",
+    "CVE-2026-144435"
+   ],
+   "titre": "F5 BIG-IP APM et AI Guardrails : deux failles désormais exploitées",
+   "produit": "F5 BIG-IP avec APM et profil VDI ; F5 AI Guardrails et AI Red Team",
+   "type": "Injection de code évalué (CWE-95) ; SSRF (CWE-918)",
+   "cvss": "9,8 · 6,5",
+   "cvssv": "3.1 (8,5 en 4.0 pour CVE-2026-144435)",
+   "epss": "0,044 · 0,025",
+   "pct": "91,6 · 85,3",
+   "kev": true,
+   "poc": "Oui (1 dépôt GitHub, non vérifié) pour CVE-2026-145717",
+   "exploit": "Oui (F5 ; KEV 09/12 pour CVE-2026-145717)",
+   "correctif": "Avis F5 de décembre",
+   "quoi": "F5 confirme l'exploitation de la RCE BIG-IP APM (signalée hier sans attaque) et d'une SSRF dans l'interface web d'AI Guardrails et AI Red Team.",
+   "comment": "Des requêtes non divulguées font exécuter du code au TMM (moteur de traitement du trafic) quand un profil VDI est configuré, sans authentification. La SSRF exige un compte administrateur.",
+   "pourquoi": "Les passerelles APM sont exposées à Internet par nature et donnent accès au réseau interne ; exploitation confirmée en moins de 48 heures.",
+   "detection": "Plantages ou redémarrages du TMM ; requêtes anormales vers les services VDI d'APM ; requêtes HTTP internes émises depuis AI Guardrails.",
+   "remediation": "Appliquer les versions corrigées F5 ; à défaut, retirer le profil VDI des serveurs virtuels exposés. Échéance KEV : 12/12.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/f5-patches-exploited-big-ip-apm-ai-security-vulnerabilities/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-52910"
+   ],
+   "titre": "Noyau Linux : condition de course BPF exploitée pour devenir root",
+   "produit": "Noyau Linux (programmes cBPF attachés à un groupe SO_REUSEPORT), toutes distributions non corrigées",
+   "type": "Condition de course / use-after-free (CWE-362, CWE-416)",
+   "cvss": "7,8",
+   "cvssv": "3.1",
+   "epss": "0,004",
+   "pct": "37,0",
+   "kev": true,
+   "poc": "Oui (2 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui (KEV 09/12, attaques assistées par LLM)",
+   "correctif": "Noyaux stables corrigés depuis juin 2026",
+   "quoi": "Faille du noyau corrigée en juin, entrée au KEV le 09/12 : elle sert dans des attaques décrites comme assistées par des modèles de langage.",
+   "comment": "Un programme cBPF de répartition reuseport est libéré immédiatement lors de son remplacement, alors qu'un autre thread l'utilise encore pour un paquet UDP : un utilisateur local exploite cette fenêtre pour exécuter du code en root.",
+   "pourquoi": "Une élévation de privilèges locale complète toute intrusion initiale sur serveur ou poste Linux ; les PoC publics existent depuis juillet.",
+   "detection": "Plantages noyau liés à BPF ou reuseport dans dmesg ; processus root inattendus issus d'un compte non privilégié ; règles auditd sur l'appel système bpf et setsockopt SO_ATTACH_REUSEPORT_CBPF.",
+   "remediation": "Mettre à jour le noyau via le gestionnaire de la distribution (apt, dnf, pacman, zypper…) et redémarrer. Échéance KEV : 12/12.",
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/linux-kernel-flaw-targeted-in-llm-assisted-attacks-added-to-cisa-kev/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-147577"
+   ],
+   "titre": "FortiManager / FortiAnalyzer : CVE attribuée et ajout au KEV",
+   "produit": "FortiManager et FortiAnalyzer 8.0.1 à 8.0.2 et 7.6.8 (versions Cloud incluses)",
+   "type": "Authentification incorrecte (CWE-287)",
+   "cvss": "9,8",
+   "cvssv": "3.1 (9,6 selon The Hacker News)",
+   "epss": "0,010",
+   "pct": "64,0",
+   "kev": true,
+   "poc": "Oui (2 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui (Fortinet, KEV 10/12)",
+   "correctif": "Avis FG-IR-26-290",
+   "resume": "Faille détaillée hier (FG-IR-26-290) : elle porte désormais l'identifiant CVE-2026-147577, entre au KEV (échéance 13/12) et fait l'objet de l'alerte CERT-FR ALE-021 du 09/12.",
+   "sources": [
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "Noyau Linux : deux failles TCP/IP donnent root sans espace de noms utilisateur",
+   "produit": "Noyau Linux, pile TCP/IP (versions N/A)",
+   "type": "Élévation de privilèges locale",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "Correctifs en amont (selon The Hacker News)",
+   "resume": "Un chercheur publie deux exploits qui fonctionnent sans user namespace, restriction souvent utilisée pour durcir les systèmes. Identifiants CVE N/A dans les sources.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "FortiMail, FortiVoice, FortiRecorder et FortiNDR : écriture hors limites sans authentification",
+   "produit": "FortiMail, FortiVoice, FortiRecorder, FortiNDR",
+   "type": "Écriture hors limites (CWE-787)",
+   "cvss": "7,7",
+   "cvssv": "3",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "Avis FG-IR-26-281 (révisé le 10/12)",
+   "resume": "Des requêtes HTTP forgées peuvent permettre l'exécution de code ou de commandes sans authentification. Avis CERT-FR AVI-1718 sur les produits Fortinet.",
+   "sources": [
+    {
+     "t": "Fortinet PSIRT",
+     "u": "https://fortiguard.fortinet.com/psirt/FG-IR-26-281"
+    },
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1718/"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-139933"
+   ],
+   "titre": "Microsoft Teams SDK : usurpation par signature mal vérifiée",
+   "produit": "Microsoft Teams SDK",
+   "type": "Vérification incorrecte de signature (CWE-347)",
+   "cvss": "9,1",
+   "cvssv": "3.1",
+   "epss": "N/A (pas encore calculé)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Fiche MSRC du 10/12",
+   "resume": "Un attaquant non authentifié peut usurper une identité par le réseau ; les applications et bots construits sur le SDK doivent mettre à jour la dépendance.",
+   "sources": [
+    {
+     "t": "Microsoft MSRC",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139933"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "orjson (Python) : failles d'exécution de code sans correctif",
+   "produit": "Bibliothèque Python orjson (238 millions de téléchargements mensuels)",
+   "type": "Corruption mémoire lors de la sérialisation ou de l'analyse JSON",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "Aucun (mainteneur injoignable)",
+   "resume": "Trail of Bits et OpenAI décrivent des failles exploitables quand l'application traite du JSON contrôlé par l'attaquant ; inventorier les usages et envisager le module json standard.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1088"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-144709",
+    "CVE-2026-131921"
+   ],
+   "titre": "OpenStack Mistral et Skyline : accès entre projets",
+   "produit": "OpenStack Mistral avant 23.0.1 ; skyline-apiserver avant 9.0.1",
+   "type": "Contrôle d'accès défaillant (isolement multi-tenant)",
+   "cvss": "8,6 · 8,3",
+   "cvssv": "4.0",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Mistral 23.0.1 ; Skyline 9.0.1",
+   "resume": "Des en-têtes X-Target forgés (Mistral) ou une requête PromQL réétiquetée (Skyline) donnent accès aux ressources ou métriques d'autres projets.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1083"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1082"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "Cisco IOS et IOS XE : restriction SNMPv3 contournée",
+   "produit": "Cisco IOS et IOS XE avec SNMPv3",
+   "type": "Contournement de liste de contrôle d'accès",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "Avis Cisco cisco-sa-snmpv3-qKEYvzsy",
+   "resume": "Un attaquant authentifié peut interroger l'équipement en SNMP même depuis une source normalement refusée.",
+   "sources": [
+    {
+     "t": "Cisco PSIRT",
+     "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-snmpv3-qKEYvzsy"
+    }
+   ]
+  }
+ ],
+ "alertes": "Nouvelle alerte dans la fenêtre : CERTFR-2026-ALE-022 (Cisco Secure Email Gateway, 10/12). Non signalée la veille : ALE-021 (FortiManager et FortiAnalyzer, 09/12). Restent ouvertes ALE-020 (.NET, NemesIIS), ALE-019 (Exchange), ALE-018 (Mitel), ALE-013 à ALE-017. Le 10/12 : avis AVI-1713 à AVI-1721, dont Xen, Apache HTTP Server, LibreNMS, Palo Alto, Traefik, Fortinet, Cisco, MongoDB et PaperCut.",
+ "suivi": [
+  {
+   "sujet": "NemesIIS (CVE-2026-142748)",
+   "nouveau": "Ajoutée au KEV (échéance 12/12) ; plus de 2 200 serveurs de plus de 2 000 organisations touchés, charges utiles diversifiées, 134 dépôts de PoC référencés et EPSS de 0,99.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/"
+   }
+  },
+  {
+   "sujet": "JetBrains TeamCity (CVE-2026-136858)",
+   "nouveau": "Ajoutée au KEV le 10/12, échéance 13/12, après l'exploitation signalée le 05/12.",
+   "source": {
+    "t": "CISA KEV",
+    "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+   }
+  },
+  {
+   "sujet": "FortiManager / FortiAnalyzer",
+   "nouveau": "Identifiant CVE-2026-147577 attribué, ajout au KEV le 10/12 et alerte CERT-FR ALE-021.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
+   }
+  },
+  {
+   "sujet": "Nestlé",
+   "nouveau": "L'entreprise confirme l'accès à des données d'employés, de consommateurs et de partenaires ; deux groupes revendiquent l'attaque.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/nestle-data-breach-two-groups-claim-hack"
+   }
+  },
+  {
+   "sujet": "FBI / ShinyHunters",
+   "nouveau": "Le FBI informe le Congrès qu'au moins 100 000 personnes sont concernées par l'intrusion de septembre ; un élu réclame l'audition du directeur.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-52910",
+   "produit": "Linux Kernel",
+   "echeance": "12/12/2026"
+  },
+  {
+   "cve": "CVE-2026-142748",
+   "produit": "Microsoft .NET Framework",
+   "echeance": "12/12/2026"
+  },
+  {
+   "cve": "CVE-2026-145717",
+   "produit": "F5 BIG-IP APM",
+   "echeance": "12/12/2026"
+  },
+  {
+   "cve": "CVE-2026-131530",
+   "produit": "Cisco Secure Email Gateway",
+   "echeance": "12/12/2026"
+  },
+  {
+   "cve": "CVE-2026-136858",
+   "produit": "JetBrains TeamCity",
+   "echeance": "13/12/2026"
+  },
+  {
+   "cve": "CVE-2026-147577",
+   "produit": "Fortinet FortiAnalyzer and FortiManager",
+   "echeance": "13/12/2026"
+  },
+  {
+   "cve": "CVE-2026-105519",
+   "produit": "Microsoft Windows",
+   "echeance": "13/12/2026"
+  },
+  {
+   "cve": "CVE-2026-125160",
+   "produit": "TYPO3 TYPO3 CMS",
+   "echeance": "14/12/2026"
+  },
+  {
+   "cve": "CVE-2026-87887",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "17/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "238 FortiGate compromis révélés par un serveur de préparation d'un opérateur de rançongiciel",
+   "quoi": "Un serveur de staging exposé montre la compromission de 238 pare-feu FortiGate dans 27 pays, dans une campagne de vol d'identifiants préparant des attaques par rançongiciel.",
+   "comment": "Accès aux pare-feu, extraction d'identifiants puis intrusion dans les réseaux d'entreprise ; vecteur initial N/A dans l'extrait.",
+   "pourquoi": "Un pare-feu compromis livre identifiants VPN et accès réseau : vérifier les comptes et configurations FortiGate, même corrigés.",
+   "acteur": "Opérateur de rançongiciel non nommé",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1078",
+     "Valid Accounts"
+    ],
+    [
+     "T1486",
+     "Data Encrypted for Impact"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/exposed-ransomware-server-reveals-238-compromised-fortigate-firewalls/"
+    }
+   ]
+  },
+  {
+   "titre": "Attaques par IA contre les systèmes d'allocations chômage d'au moins 17 États américains",
+   "quoi": "Le Texas et le Maryland confirment des incidents ; sept États ont mis leurs portails hors ligne et le ministère du Travail ouvre une enquête pénale.",
+   "comment": "Comptes de demandeurs détournés (Texas) ; attaques décrites comme utilisant des outils d'IA, selon une source de l'AP.",
+   "pourquoi": "Le détournement de prestations à grande échelle, automatisé, vise les services publics à fort volume de comptes.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1078",
+     "Valid Accounts"
+    ],
+    [
+     "T1110",
+     "Brute Force"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/ai-attacks-hit-at-least-17-states-unemployment-systems-and-7-take-portals-offline-ap-source-says/"
+    }
+   ]
+  },
+  {
+   "titre": "Paragon : nouveau logiciel espion mobile à persistance inédite",
+   "quoi": "Des chercheurs décrivent une nouvelle souche du logiciel espion de Paragon, trouvée sur le téléphone d'un responsable politique d'opposition thaïlandais.",
+   "comment": "Capacité de surveillance « persistante » qualifiée d'unique ; vecteur d'infection N/A dans l'extrait.",
+   "pourquoi": "La persistance sur mobile prolonge la surveillance après un redémarrage, ce qui complique la détection et la réponse.",
+   "acteur": "Client non identifié de Paragon Solutions",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1398",
+     "Boot or Logon Initialization Scripts (Mobile)"
+    ],
+    [
+     "T1430",
+     "Location Tracking (Mobile)"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/researchers-find-novel-paragon-spyware-persistent-snooping-thailand"
+    }
+   ]
+  },
+  {
+   "titre": "Nestlé : vol de données revendiqué par deux groupes",
+   "quoi": "Nestlé confirme que des attaquants ont accédé à des données d'employés, de consommateurs et de partenaires commerciaux ; deux groupes cybercriminels revendiquent l'attaque.",
+   "comment": "Mode opératoire N/A ; l'entreprise notifie les personnes et autorités concernées.",
+   "pourquoi": "Données de partenaires exposées : risque de fraude au fournisseur et de phishing ciblé.",
+   "acteur": "Deux groupes revendicateurs (noms N/A dans les extraits)",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1530",
+     "Data from Cloud Storage"
+    ],
+    [
+     "T1657",
+     "Financial Theft"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/nestl-confirms-cyberattack-impacting-customer-partner-data/"
+    },
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/nestle-data-breach-two-groups-claim-hack"
+    }
+   ]
+  },
+  {
+   "titre": "Australie : une grande chaîne de supermarchés coupe ses plateformes en ligne",
+   "quoi": "Après un incident cyber, l'enseigne retire ses plateformes en ligne ; aucun délai de rétablissement annoncé par son PDG.",
+   "pourquoi": "Arrêt d'activité en pleine période des fêtes, schéma typique d'un rançongiciel (non confirmé).",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/major-australian-grocery-chain-takes-down-online-platforms"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Entreprise française anonymisée (« Company #365 »)",
+    "groupe": "N0n",
+    "secteur": "N/A",
+    "date": "10/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Nom de la victime non publié par le groupe"
+   }
+  ],
+  "tendance": "100 revendications mondiales dans la fenêtre, dominées par N0n (35) ; ven0m (10) cible surtout la Suisse et 2027 Dataleaks (10) les services professionnels.",
+  "groupes": [
+   [
+    "N0n",
+    35
+   ],
+   [
+    "2027 Dataleaks",
+    10
+   ],
+   [
+    "ven0m",
+    10
+   ],
+   [
+    "thegentlemen",
+    7
+   ],
+   [
+    "qilin",
+    4
+   ],
+   [
+    "Orova",
+    4
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Biopath Laboratoires",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, adresse, e-mail, téléphone, date de naissance, numéro de sécurité sociale",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Hey",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Identité, coordonnées, NIR, numéro de carte d'identité, numéro client, numéro de TVA",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Clermont Métropole (via Mailjet)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Adresses e-mail",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Click Outil",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, e-mail, date de naissance, commandes",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "SNIPES",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Identité, coordonnées, factures, mode de paiement",
+   "statut": "Recensée (Bonjour La Fuite)",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Nestlé",
+   "pays": "CH",
+   "volume": "N/A",
+   "donnees": "Données d'employés, de consommateurs et de partenaires",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/nestle-confirms-hackers-accessed-employee-and-consumer-data/"
+   }
+  },
+  {
+   "victime": "FBI",
+   "pays": "US",
+   "volume": "Au moins 100 000 personnes",
+   "donnees": "Données personnelles sensibles",
+   "statut": "Confirmée (FBI au Congrès)",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/shinyhunters-fbi-breach-exposed-sensitive-data-of-at-least-100-000-people/"
+   }
+  },
+  {
+   "victime": "BreachForums (breached.st)",
+   "pays": "N/A",
+   "volume": "330 428 comptes",
+   "donnees": "E-mails, pseudonymes, noms affichés",
+   "statut": "HIBP 10/12",
+   "verif": true,
+   "source": {
+    "t": "HIBP",
+    "u": "https://haveibeenpwned.com/Breach/BreachForumsBreachedSt"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Microsoft publie l'avis ADV260002 sur l'usurpation de domaines d'envoi via certaines configurations de connecteurs entrants Exchange Online.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/ADV260002"
+   }
+  },
+  {
+   "texte": "Cisco annonce pour le 16/12 des avis sur ASA et Firepower Threat Defense, entre autres : préparer une fenêtre de maintenance.",
+   "source": {
+    "t": "Cisco PSIRT",
+    "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH"
+   }
+  },
+  {
+   "texte": "Google Project Zero découvre par fuzzing assisté par LLM une fuite de mémoire non initialisée (CVE-2026-28920) dans le zlib d'Apple, corrigée en mai.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1089"
+   }
+  },
+  {
+   "texte": "TURNTAG : SecurityWeek chiffre à plus de 2 000 les automates visés dans le monde, dont des contrôleurs Rockwell du secteur de l'eau américain.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/"
+   }
+  },
+  {
+   "texte": "Le SANS ISC rappelle qu'une faille de 2013 des routeurs Netgear DGN1000 (CVE-2024-12847, EPSS 0,56) est toujours exploitée pour du minage.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33604"
+   }
+  },
+  {
+   "texte": "rsyslog corrige un plantage local de rsyslogd via des liens symboliques dans les répertoires surveillés par imfile.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1081"
+   }
+  },
+  {
+   "texte": "PANAME, bibliothèque de l'ANSSI, de l'Inria, de la CNIL et du PEReN, standardise l'audit de mémorisation de données personnelles par les modèles d'IA.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/273003/paname-loutil-pour-evaluer-la-memorisation-des-donnees-personnelles-dans-les-modeles/"
+   }
+  }
+ ],
+ "iocs": [
+  {
+   "type": "IPv4",
+   "valeur": "143.246.211[.]95",
+   "contexte": "Téléversement de malware observé sur honeypot après exploitation NemesIIS (10/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "64.204.80[.]111",
+   "contexte": "Téléversement de malware observé sur honeypot après exploitation NemesIIS (10/12)",
+   "source": "SANS ISC"
+  }
+ ],
+ "regl": [
+  "France : la CNIL met publiquement en demeure la DGFiP pour de « nombreux manquements » après un vol de données ; six mois pour se mettre en conformité.",
+  "Belgique : Cloudflare retire son résolveur DNS 1.1.1.1 au 02/01/2027, faute de pouvoir appliquer une ordonnance de blocage de sites IPTV pirates.",
+  "UE : le Tribunal de l'UE rejette le recours de Meta, ses intérêts légitimes ne justifiant pas le pistage publicitaire.",
+  "États-Unis : le candidat au poste de National Cyber Director auditionné au Sénat sur les attaques assistées par IA."
+ ],
+ "concepts": [
+  {
+   "terme": "Équivalence de chemin (CWE-41)",
+   "definition": "Défaut où un serveur traite comme différents deux chemins qui désignent en réalité la même ressource.",
+   "fonctionnement": "Une même URL s'écrit de plusieurs façons : encodage, casse, points ou barres en plus. Si le contrôle d'accès compare la forme brute alors que le système de fichiers ou le framework la normalise ensuite, une variante échappe à la règle et atteint la ressource protégée.",
+   "dans_actu": "Nouveau zero-day IIS CVE-2026-105519, exploité et corrigé hors cycle."
+  },
+  {
+   "terme": "SSRF (Server-Side Request Forgery)",
+   "definition": "Faille qui amène un serveur à envoyer des requêtes vers une cible choisie par l'attaquant.",
+   "fonctionnement": "L'attaquant fournit une adresse ou un message que le serveur traite en émettant lui-même une requête. Comme ce serveur est placé dans le réseau interne, il atteint des services non exposés : interfaces d'administration, métadonnées cloud, bases. Le serveur vulnérable sert de relais de confiance.",
+   "dans_actu": "PAN-OS SAML (CVE-2026-0342) et F5 AI Guardrails (CVE-2026-144435)."
+  },
+  {
+   "terme": "Assertion SAML signée",
+   "definition": "Message XML par lequel un fournisseur d'identité atteste qu'un utilisateur est authentifié, protégé par une signature numérique.",
+   "fonctionnement": "Le fournisseur d'identité signe la réponse SAML avec sa clé privée ; le service vérifie la signature avec le certificat public avant d'accepter le contenu. Si la vérification est incomplète, par exemple sur une partie du document seulement, un message forgé est traité comme authentique.",
+   "dans_actu": "PAN-OS traite des réponses SAML mal validées (CVE-2026-0342)."
+  },
+  {
+   "terme": "Serveur de staging (préparation)",
+   "definition": "Infrastructure intermédiaire où un attaquant stocke outils, accès volés et données avant de les utiliser ou de les exfiltrer.",
+   "fonctionnement": "Les opérateurs centralisent sur ce serveur les identifiants récupérés, listes de cibles et scripts pour enchaîner les intrusions. Mal protégé, il devient une source de renseignement pour les défenseurs, qui y découvrent l'étendue réelle d'une campagne et ses victimes.",
+   "dans_actu": "Un serveur exposé révèle 238 FortiGate compromis."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, LeMagIT, Next, SANS ISC, HIBP, oss-security, Microsoft MSRC, Cisco PSIRT, Fortinet PSIRT, CERT-FR (alertes, avis, actualités), CISA KEV, NVD, FIRST EPSS, index PoC nomi-sec, ransomware.live, Bonjour La Fuite, WebSearch (compléments)",
+ "indispo": "Flux ZATAZ et CERT-FR (RSS) figés (aucun article dans la fenêtre) ; identifiants CVE N/A pour les deux failles TCP/IP du noyau Linux, orjson et FortiMail (FG-IR-26-281) ; EPSS non encore calculé pour CVE-2026-105519 et CVE-2026-139933 ; CVSS non publié pour les fiches MSRC du 10/12 (MAU, DFS, Windows Admin Center) ; versions corrigées de PAN-OS, F5 et AsyncOS non détaillées dans les sources ; nom de la chaîne australienne et des groupes revendiquant Nestlé N/A ; données EPSS/CVSS de CVE-2026-145717 reprises de la collecte du 10/12"
+}
