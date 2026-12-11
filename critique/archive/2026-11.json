@@ -68,6 +68,57 @@
   "maj": null
  },
  {
+  "id": "NVD:CVE-2026-70305",
+  "title": "🟠 Critique · Microsoft Azure Portal — CVE-2026-70305 · nouvelle CVE · CVSS 9,6",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-70305",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,6, exploitable par le réseau sans authentification, produit surveillé (azure).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-70305\">CVE-2026-70305</a><br><strong>CVSS</strong> 9,6 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper neutralization of input during web page generation (&#x27;cross-site scripting&#x27;) in Azure Portal allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70305\">msrc.microsoft.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-70305"
+  ],
+  "produit": "Microsoft Azure Portal",
+  "editeur": "Microsoft",
+  "cvss_titre": 9.6,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "NVD:CVE-2026-69899",
+  "title": "🟠 Critique · Microsoft Azure DevTest Labs — CVE-2026-69899 · nouvelle CVE · CVSS 9,1",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-69899",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 9,1, exploitable par le réseau sans authentification, produit surveillé (azure).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-69899\">CVE-2026-69899</a><br><strong>CVSS</strong> 9,1 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Authentication bypass by spoofing in Azure DevTest Labs allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69899\">msrc.microsoft.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-69899"
+  ],
+  "produit": "Microsoft Azure DevTest Labs",
+  "editeur": "Microsoft",
+  "cvss_titre": 9.1,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "NVD:CVE-2026-62841",
+  "title": "🟠 Critique · Microsoft Azure Event Grid System — CVE-2026-62841 · nouvelle CVE · CVSS 10,0",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-62841",
+  "date": "2026-11-24T01:35:53+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS 10,0, exploitable par le réseau sans authentification, produit surveillé (azure).</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-62841\">CVE-2026-62841</a><br><strong>CVSS</strong> 10,0 (v3.1)<br><strong>EPSS</strong> N/A<br><strong>KEV</strong> non</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper authentication in Azure Event Grid allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62841\">msrc.microsoft.com</a></small></p>",
+  "kind": "NVD",
+  "niveau": "orange",
+  "cves": [
+   "CVE-2026-62841"
+  ],
+  "produit": "Microsoft Azure Event Grid System",
+  "editeur": "Microsoft",
+  "cvss_titre": 10.0,
+  "env": [],
+  "maj": null
+ },
+ {
   "id": "KEV:CVE-2026-90436",
   "title": "🔴 Exploitée · Apache Axis — CVE-2026-90436 · KEV · CVSS 9,8",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-90436",

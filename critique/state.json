@@ -1,5 +1,5 @@
 {
-"last": "2026-12-10T17:43:56+00:00",
+"last": "2026-12-11T08:54:18+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -32,6 +32,7 @@
 "KEV:CVE-2025-42884",
 "KEV:CVE-2026-0342",
 "KEV:CVE-2026-103406",
+"KEV:CVE-2026-105519",
 "KEV:CVE-2026-120705",
 "KEV:CVE-2026-123890",
 "KEV:CVE-2026-125160",
@@ -93,6 +94,7 @@
 "NVD:CVE-2026-120705",
 "NVD:CVE-2026-123890",
 "NVD:CVE-2026-125160",
+"NVD:CVE-2026-127238",
 "NVD:CVE-2026-128173",
 "NVD:CVE-2026-129243",
 "NVD:CVE-2026-129448",
@@ -117,6 +119,7 @@
 "NVD:CVE-2026-137964",
 "NVD:CVE-2026-138005",
 "NVD:CVE-2026-138223",
+"NVD:CVE-2026-139933",
 "NVD:CVE-2026-145700",
 "NVD:CVE-2026-40217",
 "NVD:CVE-2026-61500",
@@ -128,6 +131,7 @@
 "NVD:CVE-2026-90817",
 "PRESSE:CVE-2023-50387",
 "PRESSE:CVE-2026-0342",
+"PRESSE:CVE-2026-105519",
 "PRESSE:CVE-2026-125812",
 "PRESSE:CVE-2026-131530",
 "PRESSE:CVE-2026-136858",
@@ -145,15 +149,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-87887": {
-"sources": {
-"The Hacker News": {
-"titre": "Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign",
-"url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html"
-}
-},
-"first": "2026-12-04T08:28:26+00:00"
-},
 "CVE-2026-114938": {
 "sources": {
 "SANS ISC": {
@@ -267,6 +262,10 @@
 "SecurityWeek": {
 "titre": "Microsoft ‘NemesIIS’ Vulnerability Exploited Within Hours of Disclosure",
 "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+},
+"SANS ISC": {
+"titre": "NemesIIS Update: What are our honeypots seeing so far (CVE-2026-142748), (Thu, Dec 10th)",
+"url": "https://isc.sans.edu/diary/rss/33600"
 }
 },
 "first": "2026-12-09T11:57:30+00:00"
@@ -280,6 +279,10 @@
 "SecurityWeek": {
 "titre": "Fortinet Warns of Exploited FortiManager Vulnerability",
 "url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/"
+},
+"The Hacker News": {
+"titre": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
+"url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
 }
 },
 "first": "2026-12-10T17:43:56+00:00"
@@ -305,6 +308,64 @@
 }
 },
 "first": "2026-12-10T17:43:56+00:00"
+},
+"CVE-2026-105519": {
+"sources": {
+"The Hacker News": {
+"titre": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
+"url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
+},
+"SANS ISC": {
+"titre": "NemesIIS Update: What are our honeypots seeing so far (CVE-2026-142748), (Thu, Dec 10th)",
+"url": "https://isc.sans.edu/diary/rss/33600"
+}
+},
+"first": "2026-12-11T08:54:18+00:00"
+},
+"CVE-2026-0342": {
+"sources": {
+"The Hacker News": {
+"titre": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls",
+"url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
+}
+},
+"first": "2026-12-11T08:54:18+00:00"
+},
+"CVE-2024-12912": {
+"sources": {
+"SANS ISC": {
+"titre": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
+"url": "https://isc.sans.edu/diary/rss/33604"
+}
+},
+"first": "2026-12-11T08:54:18+00:00"
+},
+"CVE-2025-2492": {
+"sources": {
+"SANS ISC": {
+"titre": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
+"url": "https://isc.sans.edu/diary/rss/33604"
+}
+},
+"first": "2026-12-11T08:54:18+00:00"
+},
+"CVE-2023-41345": {
+"sources": {
+"SANS ISC": {
+"titre": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
+"url": "https://isc.sans.edu/diary/rss/33604"
+}
+},
+"first": "2026-12-11T08:54:18+00:00"
+},
+"CVE-2024-12847": {
+"sources": {
+"SANS ISC": {
+"titre": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
+"url": "https://isc.sans.edu/diary/rss/33604"
+}
+},
+"first": "2026-12-11T08:54:18+00:00"
 }
 },
 "log": []
