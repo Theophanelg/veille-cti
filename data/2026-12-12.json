@@ -1,0 +1,660 @@
+{
+ "date": "Samedi 12 décembre 2026",
+ "periode": "ven. 11/12 06:35 → sam. 12/12 06:35 (heure de Paris)",
+ "justification": "Une vulnérabilité P1 : Vite (CVE-2026-140097) exploitée pour déployer Havoc. Aucune nouvelle alerte CERT-FR ni ajout au KEV dans la fenêtre ; un établissement de santé français revendiqué (non vérifié).",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Vite (CVE-2026-140097)",
+   "texte": "faille critique des serveurs de développement Vite exposés exploitée pour déployer le C2 Havoc ; mettre à jour (6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7) et ne jamais exposer le serveur de dev à Internet."
+  },
+  {
+   "p": 1,
+   "sujet": "Plume Castle",
+   "texte": "GTIG attribue à ce cluster présumé lié à la Chine l'exploitation du 0-day SharePoint CVE-2026-56164 deux mois avant le correctif, et un bootkit NetScaler résistant aux mises à jour de firmware ; chasser la compromission sur SharePoint on-premise et NetScaler."
+  },
+  {
+   "p": 2,
+   "sujet": "Citrix NetScaler (CTX697390)",
+   "texte": "six failles critiques (RCE, contournement d'authentification) corrigées dans ADC, Gateway et Console ; aucune exploitation signalée, mais appliquer vite les mises à jour sur ces équipements exposés."
+  },
+  {
+   "p": 2,
+   "sujet": "Cegedim",
+   "texte": "revendiqué par Scarlettgroup le 12/12 (revendication non vérifiée) ; surveiller le phishing visant professionnels et patients du secteur santé."
+  },
+  {
+   "p": 2,
+   "sujet": "Fuites",
+   "texte": "Ryanair (≈ 500 000 passagers via le prestataire APEXX), Avant (près de 11 M de personnes) et GitHub (données de clients entreprise dans 4 300 dépôts internes volés en mai)."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "glibc (GLIBC-SA-2026-0037) : lecture hors limites sur réponse DNS forgée avec RES_NOAAAA, versions 2.36 et ultérieures",
+   "action": "Mettre à jour la glibc via le gestionnaire de paquets de la distribution (apt, dnf, pacman, zypper…) dès publication du correctif.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1131"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Noyau Linux : nouveau lot de vulnérabilités corrigées par plusieurs distributions (avis CERT-FR du 11/12)",
+   "action": "Mettre à jour le paquet du noyau via le gestionnaire de la distribution, puis redémarrer.",
+   "source": {
+    "t": "CERT-FR",
+    "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1735/"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "IIS RCE (CVE-2026-105519, exploitée) : Visual Studio 2017 à 2026 ajouté à la liste des produits affectés",
+   "action": "Installer les mises à jour de Visual Studio en plus du correctif Windows hors cycle.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "KB5135566 (décembre) : connexion Windows Hello impossible pour certains utilisateurs, problème reconnu par Microsoft",
+   "action": "Garder un mot de passe ou un code PIN de secours ; ne pas désinstaller le correctif de sécurité.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/"
+   }
+  },
+  {
+   "systeme": "Navigateur",
+   "titre": "WalletLink : extension Chrome malveillante qui détourne les virements bancaires sous Windows",
+   "action": "Auditer les extensions installées et retirer toute extension inconnue ou non indispensable.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-140097"
+   ],
+   "titre": "Vite : injection dans le serveur de développement exploitée pour déployer Havoc",
+   "produit": "Vite 4.0.0 à < 6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7 ; vite-plus < 1.5.1",
+   "type": "Échappement incorrect (CWE-116) → lecture de fichiers / exécution",
+   "cvss": "9,1",
+   "cvssv": "4.0",
+   "epss": "0,023",
+   "pct": "84,4",
+   "kev": false,
+   "poc": "Oui (2 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui (The Hacker News, 11/12)",
+   "correctif": "6.4.6 / 7.3.8 / 8.1.7 / 8.2.5 / 8.3.7 ; vite-plus 1.5.1",
+   "quoi": "Faille du serveur de développement Vite, outil de build JavaScript très répandu, lorsqu'il est exposé sur le réseau.",
+   "comment": "Des identifiants de modules virtuels issus de la requête sont injectés sans échappement dans du JavaScript généré : un attaquant non authentifié ajoute un fichier externe à la liste d'autorisation server.fs.",
+   "pourquoi": "Exploitée pour livrer un chargeur de shellcode en Rust, caché dans des données de chimie de batteries, qui installe le framework C2 Havoc.",
+   "detection": "Requêtes contenant __vite-browser-external: ou __vite-optional-peer-dep: sur un serveur de dev ; processus enfants inattendus de Node.js ; trafic sortant vers une infrastructure C2.",
+   "remediation": "Mettre à jour Vite ; lier le serveur de dev à localhost (pas d'option --host en dehors d'un réseau de confiance) ; faire tourner les secrets présents sur les postes exposés.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-140097.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-141110",
+    "CVE-2026-141111",
+    "CVE-2026-141112",
+    "CVE-2026-141113",
+    "CVE-2026-141122",
+    "CVE-2026-141123"
+   ],
+   "titre": "Citrix NetScaler : six failles critiques (RCE, contournement d'authentification)",
+   "produit": "NetScaler ADC, NetScaler Gateway, NetScaler Console et SVM (gérés par le client)",
+   "type": "RCE, contournement d'authentification, élévation de privilèges",
+   "cvss": "9,4 (maximum annoncé, CVE-2026-141110)",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "Bulletins CTX697390 et CTX697402",
+   "resume": "Failles découvertes par analyse de code assistée par IA chez Citrix. Équipements exposés et historiquement très ciblés : corriger en priorité, certaines branches demandent plusieurs mises à niveau successives.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html"
+    },
+    {
+     "t": "Cyber Kendra",
+     "u": "https://www.cyberkendra.com/2026/12/citrix-netscaler-cve-2026-141110-patched.html"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-105940",
+    "CVE-2026-101297",
+    "CVE-2026-102482"
+   ],
+   "titre": "Apache StreamPipes : désérialisation pré-authentification et élévation de privilèges",
+   "produit": "Apache StreamPipes 0.90.0 à < 0.99.0",
+   "type": "Désérialisation (cookie OAuth), autorisation manquante, usurpation de compte",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non",
+   "correctif": "0.99.0",
+   "resume": "Six avis : cookie OAuth désérialisé sans authentification (DoS, SSRF), endpoints de rôles sans contrôle admin, comptes OAuth fusionnés avec des comptes existants.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1122"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1117"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "MapServer 8.6.7 : injection SQL critique dans le pilote MSSQL",
+   "produit": "MapServer < 8.6.7",
+   "type": "Injection SQL (filtres PropertyIsLike, TIME de WCS)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non",
+   "correctif": "8.6.7",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1124"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-147483"
+   ],
+   "titre": "CPython http.client : Content-Length contradictoires acceptés, découpage de réponse",
+   "produit": "CPython (module http.client)",
+   "type": "Désynchronisation de requêtes HTTP (CWE-444)",
+   "cvss": "6,9",
+   "cvssv": "4.0",
+   "epss": "pas encore calculé",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non",
+   "correctif": "Voir l'avis PSF",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1123"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-147483"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-142566",
+    "CVE-2026-142567",
+    "CVE-2026-142568"
+   ],
+   "titre": "Xen XSA-549 à 551 : un invité peut faire planter l'hyperviseur",
+   "produit": "Xen sur x86 (invités HVM et PV)",
+   "type": "Déréférencement NULL / BUG() → déni de service de l'hôte",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non",
+   "correctif": "Correctifs XSA",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1125"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre. Restent ouvertes notamment ALE-020 (.NET et IIS), ALE-021 (FortiManager/FortiAnalyzer) et ALE-022 (Cisco Secure Email Gateway). Le 11/12 : avis AVI-1727 à AVI-1736, dont Microsoft, IBM et le noyau Linux de plusieurs distributions.",
+ "suivi": [
+  {
+   "sujet": "IIS2Bleed (CVE-2026-145705)",
+   "nouveau": "Premières tentatives d'exploitation observées sur des honeypots (Previdian) ; 13 dépôts de PoC référencés. Le SANS ISC repasse néanmoins l'Infocon au vert, NemesIIS et IIS2Bleed étant jugés en régime stable.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
+   }
+  },
+  {
+   "sujet": "IIS (CVE-2026-105519)",
+   "nouveau": "Microsoft ajoute Visual Studio 2017, 2019, 2022 et 2026 aux produits affectés.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+   }
+  },
+  {
+   "sujet": "orjson (Python)",
+   "nouveau": "Home Assistant publie en urgence la version 2026.12.2 pour corriger la bibliothèque vulnérable.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/une-bibliotheque-python-vulnerable-pousse-home-assistant-a-publier-un-correctif-urgent/"
+   }
+  },
+  {
+   "sujet": "Principal Financial Group",
+   "nouveau": "Plus d'une semaine après la coupure du 3/12, des millions de clients n'accèdent toujours pas à leurs comptes retraite.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/principal-investments-cyberattack-disruption-for-customers"
+   }
+  },
+  {
+   "sujet": "Allocations chômage aux États-Unis",
+   "nouveau": "Le département du Travail coordonne la réponse avec plusieurs États touchés par des pannes.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-52910",
+   "produit": "Linux Kernel",
+   "echeance": "12/12/2026"
+  },
+  {
+   "cve": "CVE-2026-142748",
+   "produit": "Microsoft .NET Framework",
+   "echeance": "12/12/2026"
+  },
+  {
+   "cve": "CVE-2026-145717",
+   "produit": "F5 BIG-IP APM",
+   "echeance": "12/12/2026"
+  },
+  {
+   "cve": "CVE-2026-131530",
+   "produit": "Cisco Secure Email Gateway",
+   "echeance": "12/12/2026"
+  },
+  {
+   "cve": "CVE-2026-136858",
+   "produit": "JetBrains TeamCity",
+   "echeance": "13/12/2026"
+  },
+  {
+   "cve": "CVE-2026-147577",
+   "produit": "Fortinet FortiAnalyzer and FortiManager",
+   "echeance": "13/12/2026"
+  },
+  {
+   "cve": "CVE-2026-105519",
+   "produit": "Microsoft Windows",
+   "echeance": "13/12/2026"
+  },
+  {
+   "cve": "CVE-2026-125160",
+   "produit": "TYPO3 TYPO3 CMS",
+   "echeance": "14/12/2026"
+  },
+  {
+   "cve": "CVE-2026-87887",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "17/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Plume Castle : 0-day SharePoint et bootkit NetScaler",
+   "quoi": "Campagnes d'espionnage de plusieurs mois. La faille SharePoint Server CVE-2026-56164 (corrigée en juillet 2026) a été exploitée en 0-day deux mois avant le correctif.",
+   "comment": "Accès initial via SharePoint on-premise ; persistance sur des NetScaler par un bootkit (code lancé avant le système, ici FLASHHILL selon des relais) qui survit aux mises à jour du firmware.",
+   "pourquoi": "Une simple mise à jour ne suffit pas à nettoyer un équipement de bordure infecté : réimager ou remplacer et chasser les accès en aval.",
+   "acteur": "Plume Castle (ex-UNC6851), cluster d'espionnage présumé lié à la Chine (GTIG/Mandiant)",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1542",
+     "Pre-OS Boot"
+    ],
+    [
+     "T1505.003",
+     "Web Shell"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html"
+    },
+    {
+     "t": "Security Affairs",
+     "u": "https://securityaffairs.com/205275/apt/sharepoint-zero-day-exploited-two-months-before-patch-as-hackers-compromise-netscaler-firewalls.html"
+    }
+   ]
+  },
+  {
+   "titre": "Vite : chargeur Rust caché dans des données de chimie de batteries",
+   "quoi": "Exploitation de CVE-2026-140097 sur des serveurs de développement Vite exposés pour installer Havoc.",
+   "comment": "Le shellcode est dissimulé dans des fichiers de données scientifiques, puis chargé en mémoire par un loader Rust.",
+   "pourquoi": "Les postes et serveurs de développeurs contiennent jetons cloud, clés SSH et accès CI/CD.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1027",
+     "Obfuscated Files or Information"
+    ],
+    [
+     "T1071.001",
+     "Web Protocols"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+    }
+   ]
+  },
+  {
+   "titre": "GitHub : 4 300 dépôts internes volés en mai, données clients exposées",
+   "quoi": "Bilan final de l'attaque de chaîne d'approvisionnement de mai : environ 4 300 dépôts internes copiés, 500 de plus qu'annoncé.",
+   "comment": "Noms, contacts professionnels et informations de compte fournis par des clients entreprise figuraient dans ces dépôts ; clients notifiés le 10/12.",
+   "pourquoi": "Ces données facilitent le phishing ciblé contre les administrateurs d'organisations GitHub Enterprise.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195",
+     "Supply Chain Compromise"
+    ],
+    [
+     "T1213.003",
+     "Code Repositories"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/"
+    }
+   ]
+  },
+  {
+   "titre": "Tchéquie : le ministère de l'Intérieur coupe ses systèmes",
+   "quoi": "Systèmes informatiques mis hors ligne par précaution après une cyberattaque qualifiée de « très sérieuse et puissante ».",
+   "pourquoi": "Le ministère héberge des services numériques d'identité et d'état civil : forte exposition des citoyens aux perturbations.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/"
+    }
+   ]
+  },
+  {
+   "titre": "US Cyber Command : deux réseaux infiltrés par un adversaire étranger (non confirmé)",
+   "quoi": "Selon NBC News, relayé par la presse, deux systèmes du commandement cyber américain ont été compromis ; conséquences inconnues.",
+   "acteur": "« Adversaire étranger » non nommé",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/"
+    },
+    {
+     "t": "Next",
+     "u": "https://next.ink/273751/deux-systemes-du-cyber-command-americain-ont-ete-infiltres-par-des-pirates-etrangers/"
+    }
+   ]
+  },
+  {
+   "titre": "WalletLink : extension Chrome de fraude aux virements",
+   "quoi": "Kit décrit par Cleafy qui modifie le bénéficiaire, voire le montant, des virements saisis par la victime dans sa banque en ligne.",
+   "comment": "L'extension s'exécute dans le navigateur sous Windows et réécrit la page de banque à la volée (attaque « man-in-the-browser »).",
+   "pourquoi": "La victime valide elle-même l'opération : la MFA ne bloque pas la fraude.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1176",
+     "Browser Extensions"
+    ],
+    [
+     "T1185",
+     "Browser Session Hijacking"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Cegedim",
+    "groupe": "Scarlettgroup",
+    "secteur": "Santé",
+    "date": "12/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication relevée par ransomware.live ; aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "100 revendications mondiales relevées dans la fenêtre (plafond de collecte possible), dominées par N0n et The Gentlemen.",
+  "groupes": [
+   [
+    "N0n",
+    24
+   ],
+   [
+    "thegentlemen",
+    21
+   ],
+   [
+    "ven0m",
+    10
+   ],
+   [
+    "2027 Dataleaks",
+    8
+   ],
+   [
+    "iah6477",
+    6
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Ryanair (via le prestataire de paiement APEXX)",
+   "pays": "IE",
+   "volume": "≈ 500 000 passagers",
+   "donnees": "Données personnelles de passagers",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+   }
+  },
+  {
+   "victime": "Avant",
+   "pays": "US",
+   "volume": "Près de 11 millions de personnes",
+   "donnees": "N/A",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/"
+   }
+  },
+  {
+   "victime": "Printemps.com et LeFive.fr",
+   "pays": "FR",
+   "volume": "Centaines de milliers d'enregistrements (revendiqués)",
+   "donnees": "Données personnelles",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/printemps-et-le-five-des-donnees-personnelles-en-vente-par-un-pirate-informatique/"
+   }
+  },
+  {
+   "victime": "Aéroport de Changi",
+   "pays": "SG",
+   "volume": "1,7 million de voyageurs",
+   "donnees": "N/A",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Un chercheur a trouvé des failles dans les systèmes de passeports, visas ou immigration de six pays donnant accès aux données de millions de personnes.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare"
+   }
+  },
+  {
+   "texte": "Intel présente Etherscape : un locataire cloud malveillant sort de sa VM et exécute du code dans le noyau hôte via les pilotes de cartes réseau.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/intels-etherscape-attack-turns-network-cards-into-a-vm-escape-route/"
+   }
+  },
+  {
+   "texte": "GitLab embarque depuis la 19.2 des instructions cachées pour agents IA dans les work items, dont un lien vers un fichier qu'il contrôle sur gitlab.com.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html"
+   }
+  },
+  {
+   "texte": "Image-Line corrige une exécution de code par fichier projet .flp piégé dans toutes les versions de FL Studio depuis FruityLoops 2.7.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/"
+   }
+  },
+  {
+   "texte": "Des consoles Vshell mal protégées révèlent des cibles en Afrique, en Asie et en Amérique latine.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/vshell-des-serveurs-pirates-exposent-leurs-cibles/"
+   }
+  },
+  {
+   "texte": "L'inspection générale du DHS reproche à la CISA de ne pas avoir testé les outils CDM déployés dans près de 100 agences fédérales.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies"
+   }
+  },
+  {
+   "texte": "Perl : XML::Parser (< 2.61) et XML::LibXML (< 2.0210_11) corrigent une lecture hors limites et un abandon sur dépassement d'entier.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1128"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "Allemagne / Ukraine : saisie des domaines Tor du rançongiciel Chaos, lien avec BlackSuit confirmé et quatre membres présumés arrêtés en Ukraine.",
+  "France : le projet de loi Résilience (transposition de NIS2, DORA et REC) passe la commission mixte paritaire.",
+  "États-Unis : les National Academies déconseillent la création d'une « Cyber Force » distincte et recommandent des réformes RH et d'achats."
+ ],
+ "concepts": [
+  {
+   "terme": "Bootkit",
+   "definition": "Logiciel malveillant qui s'installe dans la chaîne de démarrage, avant le système d'exploitation.",
+   "fonctionnement": "Il modifie le chargeur de démarrage ou une zone de stockage lue au boot, puis lance le système en l'ayant déjà altéré. Comme il s'exécute avant les protections du système, il est difficile à voir, et selon son emplacement il survit aux réinstallations ou mises à jour du firmware.",
+   "dans_actu": "Plume Castle implante un bootkit sur des équipements NetScaler."
+  },
+  {
+   "terme": "Serveur de développement exposé",
+   "definition": "Serveur local lancé par un outil de développement (Vite, webpack…) pour tester une application, rendu accessible depuis le réseau.",
+   "fonctionnement": "Ces serveurs privilégient la commodité : rechargement à chaud, accès au système de fichiers du projet, peu ou pas d'authentification. Conçus pour localhost, ils deviennent une surface d'attaque dès qu'ils écoutent sur toutes les interfaces, d'autant que les postes de développeurs concentrent secrets et accès CI/CD.",
+   "dans_actu": "Vite CVE-2026-140097 exploitée pour déployer Havoc."
+  },
+  {
+   "terme": "Désynchronisation HTTP (Content-Length contradictoires)",
+   "definition": "Désaccord entre deux composants HTTP sur l'endroit où finit un message.",
+   "fonctionnement": "Si un message porte deux en-têtes Content-Length différents, un proxy peut retenir l'un et le client ou serveur l'autre. Les octets restants sont alors interprétés comme le début du message suivant, ce qui permet d'injecter une réponse ou une requête fabriquée (response splitting, request smuggling).",
+   "dans_actu": "CPython http.client (CVE-2026-147483)."
+  },
+  {
+   "terme": "Man-in-the-browser",
+   "definition": "Attaque où un code malveillant exécuté dans le navigateur modifie ce que l'utilisateur voit et envoie.",
+   "fonctionnement": "Via une extension ou un malware injecté, l'attaquant lit et réécrit les pages après le déchiffrement TLS. Il peut changer un IBAN au moment de l'envoi tout en affichant l'original à l'écran : la connexion reste légitime et la MFA est validée par la victime elle-même.",
+   "dans_actu": "Extension Chrome WalletLink décrite par Cleafy."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, oss-security, Microsoft MSRC, CERT-FR, CISA KEV, NVD, FIRST EPSS, nomi-sec PoC-in-GitHub (index), ransomware.live, Bonjour La Fuite, WebSearch (Security Affairs, Cyber Kendra)",
+ "indispo": "HIBP, flux CERT-FR, Cisco PSIRT et Fortinet PSIRT : aucun élément dans la fenêtre. Catalogue KEV daté du 10/12 20:48 UTC : aucun ajout dans la fenêtre. Aucun IOC SANS ISC. CVSS/EPSS des failles NetScaler, de MapServer et des CVE trop récentes : N/A. Nom du bootkit NetScaler (FLASHHILL) issu de sources secondaires. Bonjour La Fuite : entrées déjà traitées les 10-11/12."
+}
