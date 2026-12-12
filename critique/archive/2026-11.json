@@ -1,5 +1,39 @@
 [
  {
+  "id": "KEV:CVE-2026-131914",
+  "title": "🔴 Exploitée · Idunno AntiCsrf — CVE-2026-131914 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131914",
+  "date": "2026-11-24T21:31:54+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Idunno AntiCsrf Deserialization of Untrusted Data Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131914\">CVE-2026-131914</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,006 · p50,2<br><strong>KEV</strong> oui, ajout le 2026-11-24</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Deserialization of untrusted data in double-submit cookie vs. form field validation in Idunno.AntiCsrf versions through 0.9.1 Beta on ASP.NET allows remote unauthenticated attackers to execute code via object injection</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-27<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : blowdart anticsrf</small></p>\n<p><small>Références : <a href=\"https://codeplexarchive.org/project/AntiCSRF\">codeplexarchive.org</a> · <a href=\"https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md\">github.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-131914\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-131914"
+  ],
+  "produit": "Idunno AntiCsrf",
+  "editeur": "Idunno",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-132224",
+  "title": "🔴 Exploitée · Optimizely Web Experimentation — CVE-2026-132224 · KEV · CVSS 8,7",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-132224",
+  "date": "2026-11-24T21:31:54+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Optimizely Web Experimentation External Control of Critical State Data Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-132224\">CVE-2026-132224</a><br><strong>CVSS</strong> 8,7 (v3.1)<br><strong>EPSS</strong> 0,004 · p35,8<br><strong>KEV</strong> oui, ajout le 2026-11-24</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Optimizely Web Experimentation before 2026-11-17 mishandles the account signup flow, leading to presence of attacker-controlled code in the projectJS (aka Project JavaScript) field of certain cdn.optimizely.com assets.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-11-27<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : optimizely web experimentation</small></p>\n<p><small>Références : <a href=\"https://arstechnica.com/security/2026/11/malicious-code-delivered-through-optimizely-hits-visitors-to-hundreds-of-sites/\">arstechnica.com</a> · <a href=\"https://blog.report-uri.com/worlds-largest-brands-infected-with-malware-via-optimizely/\">blog.report-uri.com</a> · <a href=\"https://github.com/brave/adblock-resources/pull/355\">github.com</a> · <a href=\"https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/\">krebsonsecurity.com</a> · <a href=\"https://news.ycombinator.com/item?id=50524767\">news.ycombinator.com</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-132224"
+  ],
+  "produit": "Optimizely Web Experimentation",
+  "editeur": "Optimizely",
+  "cvss_titre": 8.7,
+  "env": [],
+  "maj": null
+ },
+ {
   "id": "NVD:CVE-2026-118286",
   "title": "🟠 Critique · Microsoft Azure Site Recovery — CVE-2026-118286 · nouvelle CVE · CVSS 9,1",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118286",

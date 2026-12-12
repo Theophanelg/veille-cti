@@ -1,5 +1,5 @@
 {
-"last": "2026-12-11T08:54:18+00:00",
+"last": "2026-12-12T02:09:48+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -53,6 +53,7 @@
 "KEV:CVE-2026-136716",
 "KEV:CVE-2026-136858",
 "KEV:CVE-2026-139934",
+"KEV:CVE-2026-140097",
 "KEV:CVE-2026-142748",
 "KEV:CVE-2026-144435",
 "KEV:CVE-2026-145693",
@@ -136,10 +137,12 @@
 "PRESSE:CVE-2026-131530",
 "PRESSE:CVE-2026-136858",
 "PRESSE:CVE-2026-139934",
+"PRESSE:CVE-2026-140097",
 "PRESSE:CVE-2026-142719",
 "PRESSE:CVE-2026-142748",
 "PRESSE:CVE-2026-144435",
 "PRESSE:CVE-2026-145693",
+"PRESSE:CVE-2026-145705",
 "PRESSE:CVE-2026-145717",
 "PRESSE:CVE-2026-147577",
 "PRESSE:CVE-2026-23871",
@@ -149,15 +152,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-114938": {
-"sources": {
-"SANS ISC": {
-"titre": "Exposing a Vulnerable Keycloak Server to the Internet, (Fri, Dec 4th)",
-"url": "https://isc.sans.edu/diary/rss/33576"
-}
-},
-"first": "2026-12-05T00:10:16+00:00"
-},
 "CVE-2026-80325": {
 "sources": {
 "The Hacker News": {
@@ -235,6 +229,10 @@
 "SANS ISC": {
 "titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
 "url": "https://isc.sans.edu/diary/rss/33588"
+},
+"The Hacker News": {
+"titre": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
+"url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
 }
 },
 "first": "2026-12-09T00:34:57+00:00"
@@ -366,6 +364,15 @@
 }
 },
 "first": "2026-12-11T08:54:18+00:00"
+},
+"CVE-2026-140097": {
+"sources": {
+"The Hacker News": {
+"titre": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
+"url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+}
+},
+"first": "2026-12-12T02:09:48+00:00"
 }
 },
 "log": []
