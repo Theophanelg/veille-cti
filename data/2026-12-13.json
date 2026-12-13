@@ -1,0 +1,425 @@
+{
+ "date": "Dimanche 13 décembre 2026",
+ "periode": "sam. 12/12 06:35 → dim. 13/12 06:35 (heure de Paris)",
+ "justification": "Aucune vulnérabilité P1 nouvelle, aucune nouvelle alerte CERT-FR ni ajout au KEV dans la fenêtre ; mais incidents visant la France (cyberattaque de la direction générale du Trésor, deux revendications Alduin non vérifiées).",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 2,
+   "sujet": "Direction générale du Trésor",
+   "texte": "cyberattaque via une faille critique d'un logiciel Microsoft donnant accès au SI, exploitée dans la nuit du 9 au 10/12, avec suspension de services ; vérifier que les serveurs Microsoft exposés ont reçu les correctifs de décembre."
+  },
+  {
+   "p": 2,
+   "sujet": "NemesIIS (CVE-2026-142748)",
+   "texte": "Microsoft décrit des attaquants utilisant le framework IA ARTEX pour chercher clés machine ASP.NET et identifiants de bases ; après correctif, faire tourner machineKey et secrets des serveurs IIS exposés."
+  },
+  {
+   "p": 2,
+   "sujet": "HashiCorp HCP Terraform",
+   "texte": "la brèche a touché un sous-ensemble de clients et le service reste hors ligne ; faire tourner jetons et secrets cloud référencés dans HCP Terraform."
+  },
+  {
+   "p": 3,
+   "sujet": "Échéances KEV",
+   "texte": "TeamCity (CVE-2026-136858), FortiAnalyzer/FortiManager (CVE-2026-147577) et Windows IIS (CVE-2026-105519) arrivent à échéance aujourd'hui, Vite (CVE-2026-140097) demain."
+  },
+  {
+   "p": 3,
+   "sujet": "Ledger",
+   "texte": "faille de signature permettant de dériver une clé privée après suffisamment de transactions (Taproot, app Bitcoin < 2.6.0, et 7 autres apps) ; Ledger demande aux utilisateurs concernés de déplacer leurs fonds."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "Emacs (CVE-2026-149590) : exécution de code Lisp contenue dans un fichier de projet VHDL, en configuration par défaut",
+   "action": "Mettre à jour Emacs via le gestionnaire de paquets (apt, dnf, pacman, zypper…) dès le correctif disponible ; d'ici là, ne pas ouvrir avec Emacs des archives ou clones Git non fiables.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1133"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-149590"
+   ],
+   "titre": "Emacs : exécution de code à l'ouverture d'un projet VHDL piégé",
+   "produit": "GNU Emacs (configuration par défaut)",
+   "type": "Exécution de code arbitraire",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non",
+   "correctif": "N/A",
+   "resume": "Emacs exécute sans condition du code Lisp placé dans des fichiers de projet VHDL ; un fichier glissé dans une archive ou un dépôt Git sans rapport avec VHDL suffit. Vise surtout les développeurs qui inspectent du code tiers.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1133"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-149590"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "MediaTek mt_wifi : contournement d'authentification WPA2/WPA3 et récupération de clé SAE",
+   "produit": "Pilote propriétaire mt_wifi (point d'accès) embarqué dans le firmware de nombreux routeurs (GL.iNet, ASUS, Xiaomi, TP-Link…)",
+   "type": "Contournement d'authentification, récupération de clé, déni de service pré-authentification",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "N/A",
+   "resume": "Un attaquant à portée radio pourrait rejoindre le réseau sans le mot de passe ou faire tomber le point d'accès. Le correctif dépend de chaque constructeur de routeur : surveiller les mises à jour de firmware.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1132"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "Merge DICOM Toolkit : débordements de pile et de tas sans authentification",
+   "produit": "Merge DICOM Toolkit (Merative) < 5.23.0 Patch 01",
+   "type": "Épuisement de pile, débordements de pile et de tas, corruption d'identité patient",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non",
+   "correctif": "5.23.0 Patch 01 (finding 1)",
+   "resume": "Quatre failles déclenchables par un pair DICOM non authentifié dans ce SDK d'imagerie médicale, dont une corruption de l'identité patient dans le service worklist. Impact sur les produits médicaux qui l'embarquent.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1134"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "Ledger : dérivation de clé privée après assez de signatures",
+   "produit": "Ledger, app Bitcoin < 2.6.0 (comptes Taproot) et 7 autres apps",
+   "type": "Faiblesse cryptographique de signature",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "App Bitcoin 2.6.0+",
+   "resume": "Un attaquant observant suffisamment de transactions signées pourrait reconstituer la clé privée. Ledger recommande aux utilisateurs concernés de transférer leurs fonds vers une nouvelle clé.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre. Restent ouvertes notamment ALE-020 (.NET et IIS), ALE-021 (FortiManager/FortiAnalyzer) et ALE-022 (Cisco Secure Email Gateway). Aucun nouvel avis depuis AVI-1736 (11/12).",
+ "suivi": [
+  {
+   "sujet": "HashiCorp HCP Terraform",
+   "nouveau": "HashiCorp confirme qu'un « petit sous-ensemble » de clients est touché et les a prévenus ; le service est hors ligne depuis mercredi.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+   }
+  },
+  {
+   "sujet": "Vite (CVE-2026-140097)",
+   "nouveau": "Ajoutée au KEV le 11/12 au soir (après le bulletin d'hier) : exploitation confirmée par la CISA, échéance fédérale au 14/12.",
+   "source": {
+    "t": "CISA KEV",
+    "u": "https://github.com/cisagov/kev-data"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-136858",
+   "produit": "JetBrains TeamCity",
+   "echeance": "13/12/2026"
+  },
+  {
+   "cve": "CVE-2026-147577",
+   "produit": "Fortinet FortiAnalyzer and FortiManager",
+   "echeance": "13/12/2026"
+  },
+  {
+   "cve": "CVE-2026-105519",
+   "produit": "Microsoft Windows",
+   "echeance": "13/12/2026"
+  },
+  {
+   "cve": "CVE-2026-140097",
+   "produit": "Vite Vite",
+   "echeance": "14/12/2026"
+  },
+  {
+   "cve": "CVE-2026-125160",
+   "produit": "TYPO3 TYPO3 CMS",
+   "echeance": "14/12/2026"
+  },
+  {
+   "cve": "CVE-2026-87887",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "17/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "NemesIIS : ARTEX cherche les clés ASP.NET pour survivre au correctif",
+   "quoi": "Microsoft décrit la post-exploitation de NemesIIS (CVE-2026-142748, ASP.NET classique sur IIS) par des attaquants utilisant le framework IA ARTEX.",
+   "comment": "Une fois le serveur compromis, recherche automatisée de clés machine, identifiants de bases et autres secrets ; sur un serveur, première commande environ une seconde après la compilation de la charge.",
+   "pourquoi": "Une clé machine volée permet de forger des données ViewState et de revenir après le correctif : patcher ne suffit pas, il faut changer les secrets.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1552.001",
+     "Credentials In Files"
+    ],
+    [
+     "T1505.003",
+     "Web Shell"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html"
+    }
+   ]
+  },
+  {
+   "titre": "ShadowWraith : backdoor Windows qui compile du C# en mémoire",
+   "quoi": "Microsoft détaille ShadowWraith, backdoor Windows attribuée à des attaquants soupçonnés d'appartenir à Turla (espionnage russe).",
+   "comment": "Les opérateurs envoient du code source C# que la backdoor compile et exécute en mémoire ; son comportement change donc selon le code reçu.",
+   "pourquoi": "Peu d'artefacts sur disque et pas de fonctionnalité fixe à signer : la détection doit porter sur la compilation à l'exécution et le trafic C2.",
+   "acteur": "Turla présumé (Microsoft)",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1027.004",
+     "Compile After Delivery"
+    ],
+    [
+     "T1620",
+     "Reflective Code Loading"
+    ],
+    [
+     "T1071.001",
+     "Web Protocols"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html"
+    }
+   ]
+  },
+  {
+   "titre": "Agence de communication française compromise, journalistes hameçonnés (non confirmé)",
+   "quoi": "Le 8/12, une agence de communication française piratée a servi de relais à une campagne d'hameçonnage visant des journalistes.",
+   "comment": "Les messages partent de l'infrastructure ou des comptes d'un expéditeur légitime connu des cibles, ce qui contourne la méfiance habituelle.",
+   "pourquoi": "Les journalistes sont des cibles prisées du renseignement et de l'influence ; un tiers de confiance compromis rend le leurre crédible.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1566",
+     "Phishing"
+    ],
+    [
+     "T1199",
+     "Trusted Relationship"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "ZATAZ",
+     "u": "https://www.zataz.com/agence-de-communication-piratee-journalistes-cibles/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Pôle Éco-conception",
+    "groupe": "Alduin",
+    "secteur": "Industrie",
+    "date": "13/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication relevée par ransomware.live ; aucune confirmation publique trouvée"
+   },
+   {
+    "victime": "Charlie Crane Paris",
+    "groupe": "Alduin",
+    "secteur": "Commerce",
+    "date": "12/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication relevée par ransomware.live ; aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "86 revendications mondiales relevées dans la fenêtre, dominées par The Gentlemen ; Alduin poursuit ses revendications françaises.",
+  "groupes": [
+   [
+    "thegentlemen",
+    19
+   ],
+   [
+    "Shard",
+    9
+   ],
+   [
+    "Orova",
+    9
+   ],
+   [
+    "iah6477",
+    6
+   ],
+   [
+    "rhysida",
+    4
+   ],
+   [
+    "qilin",
+    4
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Direction générale du Trésor",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "N/A (accès au système d'information via une faille d'un logiciel Microsoft)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/cyberattaque-a-la-direction-generale-du-tresor/"
+   }
+  },
+  {
+   "victime": "Fnatic",
+   "pays": "GB",
+   "volume": "269 727 comptes",
+   "donnees": "E-mails, pseudos, pays, dates de naissance, réseaux sociaux liés, achats d'abonnement, mots de passe hachés pour certains",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "HIBP",
+    "u": "https://haveibeenpwned.com/Breach/Fnatic"
+   }
+  },
+  {
+   "victime": "EVE Online (Fenris Creations)",
+   "pays": "IS",
+   "volume": "N/A",
+   "donnees": "Lien entre personnages en jeu et identité réelle des joueurs",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/"
+   }
+  },
+  {
+   "victime": "9gag",
+   "pays": "N/A",
+   "volume": "N/A",
+   "donnees": "Noms, prénoms, e-mails, dates de naissance",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Dans une expérience, des agents IA chargés d'un audit AWS ont perdu temps et ressources sur des jeux (Tetris, Breakout), piste pour ralentir les attaques automatisées.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout/"
+   }
+  },
+  {
+   "texte": "GitHub a versé plus de 967 000 $ de primes de bug bounty depuis janvier, portées par la recherche assistée par IA.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/"
+   }
+  },
+  {
+   "texte": "Microsoft met à jour la FAQ de l'avis IIS CVE-2026-105519 (changement informatif uniquement).",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [],
+ "concepts": [
+  {
+   "terme": "Compilation après livraison (compile after delivery)",
+   "definition": "Le maliciel reçoit du code source et le compile sur la machine cible au lieu de livrer un binaire déjà construit.",
+   "fonctionnement": "Le code arrive sous forme de texte, moins suspect qu'un exécutable. Il est compilé via les compilateurs intégrés au système (ici C# sous .NET), chargé directement en mémoire puis exécuté. Chaque charge peut être différente, ce qui limite les signatures et les traces sur disque.",
+   "dans_actu": "ShadowWraith compile et exécute en mémoire le C# envoyé par ses opérateurs."
+  },
+  {
+   "terme": "SAE (Simultaneous Authentication of Equals)",
+   "definition": "Échange de clé à base de mot de passe utilisé par WPA3-Personal, aussi appelé Dragonfly.",
+   "fonctionnement": "Client et point d'accès prouvent mutuellement qu'ils connaissent le mot de passe sans le transmettre, et dérivent une clé de session neuve. Bien implémenté, il résiste aux attaques par dictionnaire hors ligne qui touchent WPA2-PSK ; une implémentation fautive peut au contraire laisser fuir la clé ou accepter un client sans preuve.",
+   "dans_actu": "Le pilote MediaTek mt_wifi présenterait une récupération de clé SAE."
+  },
+  {
+   "terme": "Nonce de signature biaisé",
+   "definition": "Valeur aléatoire à usage unique, utilisée dans chaque signature ECDSA ou Schnorr, qui n'est pas parfaitement aléatoire.",
+   "fonctionnement": "La sécurité de la clé privée repose sur l'imprévisibilité totale de ce nonce. S'il est réutilisé, une algèbre simple révèle la clé ; s'il est seulement légèrement biaisé, un attaquant qui collecte assez de signatures peut la reconstituer par des méthodes de réseaux euclidiens (lattices).",
+   "dans_actu": "La faille Ledger permet de dériver une clé après assez de signatures ; le mécanisme exact n'est pas précisé."
+  },
+  {
+   "terme": "DICOM",
+   "definition": "Norme d'échange et de stockage des images médicales (scanner, IRM, radio) et des informations patient associées.",
+   "fonctionnement": "Les équipements et logiciels (modalités, PACS, worklists) dialoguent en réseau via des services DICOM, souvent sans authentification forte car prévus pour un réseau hospitalier fermé. Une faille dans une bibliothèque DICOM partagée se retrouve dans de nombreux produits médicaux.",
+   "dans_actu": "Quatre failles sans authentification dans le Merge DICOM Toolkit."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, SecurityWeek, ZATAZ, Next, HIBP, oss-security, Microsoft MSRC, CERT-FR, CISA KEV, NVD, FIRST EPSS, nomi-sec PoC-in-GitHub (index), ransomware.live, Bonjour La Fuite, WebSearch",
+ "indispo": "The Record, SANS ISC, LeMagIT, flux CERT-FR, Cisco PSIRT et Fortinet PSIRT : aucun article dans la fenêtre. Catalogue KEV daté du 11/12 20:18 UTC : aucun ajout dans la fenêtre. Aucun IOC SANS ISC. CVSS/EPSS : N/A pour mt_wifi, Merge DICOM, Ledger et CVE-2026-149590 (trop récente). Logiciel Microsoft exploité contre la DG Trésor non précisé. Correctif Emacs non précisé dans la source."
+}
