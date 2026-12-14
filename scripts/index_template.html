@@ -46,11 +46,12 @@ h1{font-size:24px;line-height:1.1;margin:0 0 12px;font-weight:600;letter-spacing
 .kind{font:600 11px Geist,system-ui,sans-serif;padding:2px 6px;border-radius:4px;white-space:nowrap;border:1px solid var(--rule)}
 .kind.KEV{background:var(--l3);color:#fff;border-color:transparent}
 .kind.CERT-FR{background:#1d4ed8;color:#fff;border-color:transparent}
-.kind.PRESSE{background:var(--l3);color:#fff;border-color:transparent}
+.kind.PRESSE{background:var(--card)}
+.tab.rouge .kind.PRESSE{background:var(--l3);color:#fff;border-color:transparent}
 .kind.EDITEUR,.kind.EPSS{background:var(--card)}
 .tab.rouge{box-shadow:inset 3px 0 0 var(--l3)}.tab.orange{box-shadow:inset 3px 0 0 var(--l2)}
 .tab.rouge.on,.tab.orange.on{box-shadow:inset 4px 0 0 var(--acc)}
-.envt{display:inline-block;font:600 10px Geist,system-ui,sans-serif;padding:1px 5px;margin-left:4px;border-radius:3px;background:var(--ink);color:var(--bg);vertical-align:1px}
+.envt{display:inline-block;font:600 10px Geist,system-ui,sans-serif;padding:0 5px;margin-left:6px;border-radius:3px;border:1px solid var(--rule);color:var(--mute);line-height:15px;vertical-align:1px}
 .majt{font-size:11px;color:var(--acc)}
 .csel{display:flex;gap:6px;margin-top:8px}
 .csel select{flex:1;min-width:0;font:14px Geist,system-ui,sans-serif;padding:7px 8px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
@@ -67,7 +68,8 @@ h1{font-size:24px;line-height:1.1;margin:0 0 12px;font-weight:600;letter-spacing
 .day b{font-size:22px;font-weight:600}
 .day small{font-size:12px;color:var(--mute)}
 .what b{display:block;font-weight:600;font-size:15px}
-.what span{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.what>span{display:block;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab .cveid{color:var(--ink)}
 .lvl{font-size:12px;font-weight:600;padding:2px 7px;border-radius:4px;color:#fff;white-space:nowrap}
 :root[data-theme=dark] .lvl{color:#111}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lvl{color:#111}}

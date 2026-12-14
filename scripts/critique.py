@@ -56,13 +56,50 @@ CVE_RE = re.compile(r"CVE-\d{4}-\d{4,7}")
 EXPLOIT_RE = re.compile(r"\b(actively exploited|exploited|exploitation (detected|attempts|activity|in the wild)|under (active )?attack|"
                         r"zero[- ]day|0-day|in[- ]the[- ]wild|hackers? (target|exploit|abuse|hijack)|attackers? (target|exploit|abuse)|"
                         r"exploitée?s?|activement exploitée)\b", re.I)
+# Formulations hypothétiques ou négatives : ne prouvent aucune exploitation
+HYPO_RE = re.compile(r"\b(could|can|may|might|would|if|once|when|successfully|be)\s+(be\s+)?(actively\s+)?exploit(ed|able)\b|\bexploitable\b|"
+                     r"\bexploitation (is )?(less|more) likely\b|\bexploitation unlikely\b", re.I)
+NEG_RE = re.compile(r"\b(not|no sign|no evidence|no indication|no reports?|aren't|isn't|wasn't|weren't|non|pas)\b[^.\n]{0,40}\bexploit|"
+                    r"\bexploited\s*[:=|]\s*no\b|\bexploited\W+no\b", re.I)
+
+
+def _exploit_hit(seg):
+    return bool(EXPLOIT_RE.search(HYPO_RE.sub(" ", seg))) and not NEG_RE.search(seg)
+
+
+def exploited_cves(title, body):
+    """CVE dont l'exploitation est affirmée DANS LA MÊME phrase ou ligne de tableau (et non ailleurs dans l'article).
+    Exception : article mono-sujet (≤ 2 CVE) dont le titre affirme l'exploitation. Renvoie (cves exploitées, toutes les cves, article « exploitation »)."""
+    segs = [x for x in re.split(r"(?<=[.!?])\s+|\n", body[:12000]) if x.strip()]
+    found, any_hit = set(), _exploit_hit(title)
+    for seg in segs:
+        if _exploit_hit(seg):
+            any_hit = True
+            found.update(CVE_RE.findall(seg))
+    every = set(CVE_RE.findall(title + " " + body))
+    if _exploit_hit(title) and len(every) <= 2:
+        found |= every
+    return found, every, any_hit
+
+
+def tidy_name(name):
+    """« Microsoft Microsoft Teams » → « Microsoft Teams »."""
+    return re.sub(r"^(\S+)\s+\1\b", r"\1", (name or "").strip(), flags=re.I)
+
+
+def tidy_version(v):
+    """« Win 11 24H2 10.0.26100.0 → < 10.0.26100.10248 (corrigé en 10.0.26100.10248) » → « Win 11 24H2 : corrigé en 10.0.26100.10248 »."""
+    v = tidy_name(v)
+    return re.sub(r"\s+(?:\S+\s+→\s+)?<\s+(\S+)\s+\(corrigé en \1\)$", r" : corrigé en \1", v)
+
+
 GENERIC = {"windows", "linux", "server", "software", "cms", "plugin", "firmware", "web", "app", "application", "client", "core", "n/a"}
 URL_OK = re.compile(r"^https?://[^\s\"'<>`]+$")
 NOISE = re.compile(r"(plugin|theme|add-on|extension) for (wordpress|joomla|drupal)|wordpress (plugin|theme)|joomla (component|extension)|drupal module", re.I)
 ENV = [("Windows", r"\bwindows\b|\bmicrosoft (office|exchange|sharepoint)\b|\bwin32k\b|\bntlm\b"),
        ("Linux", r"\blinux\b|\bubuntu\b|\bdebian\b|\bred hat\b|\bfedora\b|\bsuse\b|\barch linux\b|\bglibc\b|\bopenssh\b|\bsudo\b|\bsystemd\b|\bopenssl\b"),
        ("Navigateur", r"\bchrome\b|\bchromium\b|\bfirefox\b|\bsafari\b|\bwebkit\b|\bmicrosoft edge\b")]
-KIND_TAG = {"KEV": "KEV", "CERT-FR": "CERT-FR", "PRESSE": "exploitation signalée", "EDITEUR": "avis éditeur",
+KIND_TAG = {"KEV": "KEV", "CERT-FR": "CERT-FR", "PRESSE": "signalée par la presse", "EDITEUR": "avis éditeur",
             "EPSS": "EPSS en hausse", "NVD": "nouvelle CVE"}
 
 
@@ -234,7 +271,7 @@ def versions_of(cid, nvd_rec=None):
 def products(cid, nvd_rec=None, kev=None):
     """Produits réellement touchés : KEV > CVE List (éditeur) > CPE NVD. Jamais la description entière."""
     if kev:
-        return [f'{kev["vendorProject"]} {kev["product"]}']
+        return [tidy_name(f'{kev["vendorProject"]} {kev["product"]}')]
     names = []
     for a in (cvelist(cid) or {}).get("containers", {}).get("cna", {}).get("affected", []) or []:
         n = " ".join(x for x in (a.get("vendor"), a.get("product")) if x and x.lower() not in ("n/a", "unknown"))
@@ -246,7 +283,7 @@ def products(cid, nvd_rec=None, kev=None):
                 p = m.get("criteria", "").split(":")
                 if len(p) > 5 and m.get("vulnerable"):
                     names.append(f"{p[3]} {p[4]}".replace("_", " ").title())
-    return list(dict.fromkeys(names))
+    return list(dict.fromkeys(tidy_name(n) for n in names))
 
 
 def product_keys(cid):
@@ -322,7 +359,8 @@ def rss(url):
         d = parse_date(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date"))
         body = (it.findtext("description") or "") + " " + (it.findtext("{http://purl.org/rss/1.0/modules/content/}encoded") or "")
         out.append({"titre": html.unescape(re.sub(r"<[^>]+>", " ", it.findtext("title") or "")).strip(),
-                    "url": (it.findtext("link") or "").strip(), "date": d, "texte": html.unescape(re.sub(r"<[^>]+>", " ", body))})
+                    "url": (it.findtext("link") or "").strip(), "date": d, "texte": html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?i)<\s*/?\s*(td|th)\b[^>]*>", " | ",
+                    re.sub(r"(?i)<\s*(br|/p|/tr|/li|/h\d|/div|/blockquote)\b[^>]*>", "\n", body))))})
     return out
 
 
@@ -371,7 +409,7 @@ def render(it):
                      f'<a href="https://github.com/nomi-sec/PoC-in-GitHub/blob/master/{cid.split("-")[1]}/{cid}.json">{pc} dépôt(s) GitHub</a> (non vérifiés)'))
         rows.append("<p>" + "<br>".join(facts) + "</p>")
         if d.get("versions"):
-            rows.append("<p><strong>Versions touchées :</strong><br>" + "<br>".join(e(v) for v in d["versions"]) + "</p>")
+            rows.append("<p><strong>Versions touchées :</strong><br>" + "<br>".join(e(tidy_version(v)) for v in d["versions"]) + "</p>")
         if d.get("vector"):
             rows.append(f"<p><small>Vecteur : <code>{e(d['vector'])}</code></small></p>")
         if d.get("desc"):
@@ -390,11 +428,12 @@ def title_of(it):
     cves = it.get("cves", [])
     ids = (cves[0] + (f" +{len(cves) - 1}" if len(cves) > 1 else "")) if cves else it.get("ref", "")
     best = max((it.get("data", {}).get(c, {}).get("cvss") or 0 for c in cves), default=0) or it.get("cvss_titre", 0)
-    return f"{lvl} · {it['produit']} — {ids} · {KIND_TAG[it['kind']]}" + (f" · CVSS {fr_num(best)}" if best else "")
+    return f"{lvl} · {tidy_name(it['produit'])} — {ids}" + (f" · CVSS {fr_num(best)}" if best else "") + f" ({KIND_TAG[it['kind']]})"
 
 
 def make_item(kind, niveau, produit, cves, why, data, extra=None):
     extra = extra or {}
+    produit = tidy_name(produit)
     it = {"id": f"{kind}:{cves[0] if cves else extra.get('ref')}", "kind": kind, "niveau": niveau, "produit": produit,
           "editeur": produit.split(" ")[0], "cves": cves, "data": data, "why": why, "date": NOW.isoformat(), "maj": None,
           "link": f"https://nvd.nist.gov/vuln/detail/{cves[0]}" if cves else extra.get("source_url") or BASE}
@@ -460,14 +499,14 @@ def main():
         for a in rss(url):
             if a["date"] and a["date"] < window:
                 continue
-            text = a["titre"] + " " + a["texte"][:4000]
-            if not EXPLOIT_RE.search(text):
+            ids, every, hit = exploited_cves(a["titre"], a["texte"])
+            if not hit:
                 continue
-            ids = set(CVE_RE.findall(text))
+            text = a["titre"] + " " + a["texte"][:4000]
             for cid in ids:
                 presse.setdefault(cid, {"sources": {}, "first": NOW.isoformat()})["sources"].setdefault(
                     src, {"titre": a["titre"][:200], "url": safe_url(a["url"])})
-            if not ids:
+            if not every:
                 sans_cve.append((src, a, text.lower()))
     for cid in list(presse):  # rapprochement par nom de produit
         keys = product_keys(cid)
@@ -481,9 +520,9 @@ def main():
                 continue
             text = a["titre"] + " " + a["texte"][:4000]
             cves = sorted(set(CVE_RE.findall(text)))
-            exploited = bool(EXPLOIT_RE.search(text))
+            ex_ids, _, exploited = exploited_cves(a["titre"], a["texte"])
             if exploited:
-                for cid in cves:
+                for cid in sorted(ex_ids):
                     presse.setdefault(cid, {"sources": {}, "first": NOW.isoformat()})["sources"].setdefault(
                         f"avis {vendor}", {"titre": a["titre"][:200], "url": safe_url(a["url"]), "editeur": True})
             if vendor != "Microsoft":  # le flux Microsoft liste toutes les révisions : seules les exploitations comptent
