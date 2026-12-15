@@ -39,6 +39,7 @@ FEEDS = {
     "HIBP": "https://feeds.feedburner.com/HaveIBeenPwnedLatestBreaches",
     "LeMagIT": "https://www.lemagit.fr/rss/ContentSyndication.xml",
     "Next": "https://next.ink/feed/",
+    "Numerama": "https://www.numerama.com/cyberguerre/feed/",
     "CERT-FR (flux)": "https://cert.cyber.gouv.fr/feed/",
     "oss-security": "https://seclists.org/rss/oss-sec.rss",
     "Microsoft MSRC": "https://api.msrc.microsoft.com/update-guide/rss",
