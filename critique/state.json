@@ -1,5 +1,5 @@
 {
-"last": "2026-12-14T10:13:16+00:00",
+"last": "2026-12-15T07:45:20+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -152,45 +152,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-139934": {
-"sources": {
-"BleepingComputer": {
-"titre": "CISA warns of actively exploited Microsoft Azure vulnerability",
-"url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-actively-exploited-microsoft-azure-vulnerability/"
-},
-"SecurityWeek": {
-"titre": "CISA Adds Exploited Azure API Management Vulnerability to KEV",
-"url": "https://www.securityweek.com/cisa-adds-exploited-azure-api-management-vulnerability-to-kev/"
-},
-"SANS ISC": {
-"titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
-"url": "https://isc.sans.edu/diary/rss/33588"
-}
-},
-"first": "2026-12-07T12:41:57+00:00"
-},
-"CVE-2026-145693": {
-"sources": {
-"The Hacker News": {
-"titre": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
-"url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html"
-},
-"SANS ISC": {
-"titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
-"url": "https://isc.sans.edu/diary/rss/33588"
-}
-},
-"first": "2026-12-07T12:41:57+00:00"
-},
-"CVE-2026-129817": {
-"sources": {
-"The Hacker News": {
-"titre": "Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned",
-"url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html"
-}
-},
-"first": "2026-12-07T12:41:57+00:00"
-},
 "CVE-2026-145705": {
 "sources": {
 "SANS ISC": {
@@ -337,6 +298,10 @@
 "The Hacker News": {
 "titre": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
 "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+},
+"SecurityWeek": {
+"titre": "Critical Vite Vulnerability Exploited Before CVE Publication",
+"url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/"
 }
 },
 "first": "2026-12-12T02:09:48+00:00"
