@@ -234,6 +234,10 @@ def clean_alert(it, crit_mod):
     it = dict(it)
     if it.get("data") and crit_mod:
         try:
+            if it.get("produit"):
+                it["produit"] = crit_mod.tidy_name(it["produit"])
+            if it.get("kind") in crit_mod.KIND_TAG and it.get("niveau") in ("rouge", "orange") and it.get("cves"):
+                it["title"] = crit_mod.title_of(it)
             it["html"] = crit_mod.render(it)
         except Exception:  # noqa: BLE001
             it["html"] = clean_html(it.get("html"))

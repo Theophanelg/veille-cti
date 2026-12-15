@@ -19,11 +19,12 @@ const syncFav=()=>{const on=sel&&FAV.has(sel);$('fav').setAttribute('aria-presse
 const H=id=>id.replace(/[^A-Za-z0-9-]/g,'-');
 const okUrl=u=>/^https?:\/\/[^\s"'<>`]+$/i.test(String(u||''));
 const fmtDay=d=>`${J[d.getDay()]} ${d.getDate()} ${M[d.getMonth()]}`;
-const KLAB={KEV:'KEV',"CERT-FR":'CERT-FR',PRESSE:'Exploit. signalée',EDITEUR:'Éditeur',NVD:'NVD',EPSS:'EPSS'};
+const KSRC={KEV:'Catalogue CISA KEV','CERT-FR':'Alerte CERT-FR',PRESSE:'Exploitation signalée par la presse',EDITEUR:'Avis éditeur',NVD:'Nouvelle CVE (NVD)',EPSS:'EPSS en forte hausse'};
+const KLAB={KEV:'KEV',"CERT-FR":'CERT-FR',PRESSE:'Presse',EDITEUR:'Éditeur',NVD:'NVD',EPSS:'EPSS'};
 const cInfo=c=>{
  const cv=c.cves&&c.cves.length?c.cves:null;
  const ref=cv?cv[0]+(cv.length>1?` +${cv.length-1}`:''):(c.ref||c.id.split(':').pop());
- const prod=c.produit||((c.title.split(' — ')[0]||'').split(' · ').slice(-1)[0]);
+ const prod=(c.produit||((c.title.split(' — ')[0]||'').split(' · ').slice(-1)[0])).replace(/^(\S+)\s+\1\b/i,'$1');
  const sc=cv?Math.max(0,...cv.map(x=>((c.data||{})[x]||{}).cvss||0)):0;
  const t=(c.title.match(/CVSS ([\d,]+)/)||[])[1];
  return {ref,prod,cv:sc?String(sc.toFixed(1)).replace('.',','):t,d:new Date(c.date),niv:c.niveau||(c.kind==='KEV'||c.kind==='CERT-FR'?'rouge':'orange'),env:c.env||[]};
@@ -37,10 +38,13 @@ h1{font-size:clamp(26px,4vw,36px);line-height:1.1;letter-spacing:-.01em;margin:0
 a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 blockquote{margin:14px 0;padding:10px 14px;border-left:3px solid var(--rule);background:color-mix(in srgb,var(--bg) 60%,transparent);border-radius:0 8px 8px 0}
 code{font:500 13px "Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere}
-small{color:var(--mute);font-size:14px}p{margin:0 0 12px}`;
+small{color:var(--mute);font-size:14px}p{margin:0 0 12px}
+.pill{display:inline-block;font:600 13px Geist,system-ui,sans-serif;padding:3px 10px;border-radius:999px;margin-bottom:10px;border:1px solid var(--rule)}
+.ids{font:500 15px "Geist Mono",ui-monospace,monospace;color:var(--mute);margin:-4px 0 8px;overflow-wrap:anywhere}
+h1{overflow-wrap:anywhere}`;
 const showCrit=c=>{
  const i=cInfo(c);
- const doc=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><base target="_blank"><link rel="stylesheet" href="/veille-cti/assets/fonts.css"><style>${SRC_CSS}</style></head><body><div class="w"><h1>${e(c.title)}</h1><div class="meta"><span>${i.niv==='rouge'?'🔴 Exploitée':'🟠 Critique'} · ${e(KLAB[c.kind]||c.kind)}</span><span>Détectée le ${i.d.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})}</span>${okUrl(c.link)?`<a href="${e(c.link)}">Source officielle →</a>`:''}</div><div class="card">${c.html}</div></div></body></html>`;
+ const doc=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><base target="_blank"><link rel="stylesheet" href="/veille-cti/assets/fonts.css"><style>${SRC_CSS}</style></head><body><div class="w"><div class="pill ${i.niv}">${i.niv==='rouge'?'🔴 Exploitée':'🟠 Critique'}</div><h1>${e(i.prod)}</h1><div class="ids">${e(i.ref)}${i.cv?` · CVSS ${e(i.cv)}`:''} · ${e(KSRC[c.kind]||c.kind)}</div><div class="meta"><span>Détectée le ${i.d.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})}</span>${okUrl(c.link)?`<a href="${e(c.link)}">${/nvd\.nist\.gov/.test(c.link)?'Fiche NVD':'Source officielle'} →</a>`:''}</div><div class="card">${c.html}</div></div></body></html>`;
  const v=$('view');v.removeAttribute('src');v.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');v.srcdoc=doc;
  $('cur').textContent=i.ref;$('open').href=okUrl(c.link)?c.link:'#';
  document.title=i.ref+' — CVE critiques';
