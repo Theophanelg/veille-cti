@@ -78,9 +78,9 @@
     "publiee": "2026-12-08T17:52:34.031Z"
    }
   },
-  "why": "correction du 14/12 : exploitation NON confirmée. Le classement « exploitée » venait d'une erreur de détection (l'article SANS du Patch Tuesday cite deux autres failles exploitées ; pour celle-ci il indique « Exploited : No »). The Hacker News signale en revanche des scans visant cette faille sur des honeypots : correctif prioritaire sur les serveurs IIS exposés.",
+  "why": "exploitation signalée par Previdian (scans et activité observés sur honeypots), non confirmée par Microsoft ni par la CISA. Code d'exploitation public : correctif prioritaire sur les serveurs IIS exposés à Internet. Correction du 14/12 : l'alerte avait d'abord été classée « exploitée » à tort.",
   "date": "2026-12-12T02:09:48+00:00",
-  "maj": "2026-12-14T06:00:00+00:00",
+  "maj": "2026-12-15T10:00:00+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
   "source_url": "https://isc.sans.edu/diary/rss/33588",
   "source_titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
@@ -89,7 +89,13 @@
   ],
   "title": "🔴 Exploitée · Microsoft Windows — CVE-2026-145705 · exploitation signalée · CVSS 7,5",
   "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par SANS ISC, The Hacker News, avant toute entrée au KEV.</p>\n<p><a href=\"https://isc.sans.edu/diary/rss/33588\">Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th) →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145705\">CVE-2026-145705</a><br><strong>CVSS</strong> 7,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,129 · p96,5<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145705.json\">13 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 1809 10.0.17763.0 → &lt; 10.0.17763.9623 (corrigé en 10.0.17763.9623)<br>Microsoft Windows 10 Version 21H2 10.0.19044.0 → &lt; 10.0.19044.7940 (corrigé en 10.0.19044.7940)<br>Microsoft Windows 10 Version 22H2 10.0.19045.0 → &lt; 10.0.19045.7940 (corrigé en 10.0.19045.7940)<br>Microsoft Windows 11 Version 24H2 10.0.26100.0 → &lt; 10.0.26100.10248 (corrigé en 10.0.26100.10248)<br>Microsoft Windows 11 Version 25H2 10.0.26200.0 → &lt; 10.0.26200.10248 (corrigé en 10.0.26200.10248)<br>Microsoft Windows 11 version 26H1 10.0.28000.0 → &lt; 10.0.28000.3779 (corrigé en 10.0.28000.3779)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705\">msrc.microsoft.com</a></small></p>",
-  "maj_note": "niveau abaissé (exploitation non confirmée)"
+  "maj_note": "statut d'exploitation précisé (signalée, non confirmée) et contournement ajouté",
+  "statut_force": [
+   "signalee",
+   "Signalée, non confirmée",
+   "Previdian (scans et activité sur honeypots, ajoutée à son propre catalogue KEV) ; non confirmée par Microsoft ni par la CISA (KEV, SSVC : none)"
+  ],
+  "contournement": "désactiver HTTP/2 et HTTP/3 dans HTTP.sys puis redémarrer, en attendant la mise à jour de décembre."
  },
  {
   "id": "KEV:CVE-2026-105519",
