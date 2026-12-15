@@ -22,11 +22,12 @@ const T=[[V.filter(v=>v.prio===1).length,'vulnérabilités P1'],[V.filter(v=>v.k
 $('tally').innerHTML=T.map(t=>`<div><strong>${e(t[0])}</strong><span>${e(t[1])}</span></div>`).join('');
 $('bluf').innerHTML=(D.bluf||[]).map(b=>`<li><i class="dot p${b.p}"></i><div><b>${e(b.sujet)} :</b> ${e(b.texte)}</div></li>`).join('');
 
-const chips=v=>`<div class="chips"><span class="chip">CVSS <b>${e(v.cvss)}</b> (${e(v.cvssv)})</span><span class="chip">EPSS <b>${e(v.epss)}</b>${v.pct?' · p'+e(v.pct):''}</span>${v.kev?'<span class="chip hot"><b>KEV</b></span>':''}<span class="chip ${/^oui/i.test(v.exploit)?'hot':'dash'}">Exploitation : ${e(v.exploit)}</span><span class="chip">PoC : ${e(v.poc)}</span></div>`;
+const STATUT={confirmee:'Confirmée',signalee:'Signalée, non confirmée',scans:'Scans observés',poc:'PoC public',aucune:'Aucune connue'};
+const chips=v=>`<div class="chips"><span class="chip">CVSS <b>${e(v.cvss)}</b> (${e(v.cvssv)})</span><span class="chip">EPSS <b>${e(v.epss)}</b>${v.pct?' · p'+e(v.pct):''}</span>${v.kev?'<span class="chip hot"><b>KEV</b></span>':''}${v.statut&&STATUT[v.statut]?`<span class="chip ${v.statut==='confirmee'?'hot':v.statut==='aucune'?'dash':''}" title="${e(v.statut_source||'')}">Exploitation : <b>${STATUT[v.statut]}</b>${v.statut_source?' · '+e(v.statut_source):''}</span>`:`<span class="chip ${/^oui/i.test(v.exploit)?'hot':'dash'}">Exploitation : ${e(v.exploit)}</span>`}<span class="chip">PoC : ${e(v.poc)}</span></div>`;
 const vcard=v=>{
  const ids=v.cves.map(c=>`<span class="cve">${e(c)}</span>`).join(', ');
  const head=`<div class="head"><span class="pill p${v.prio}">P${v.prio}</span>${ids}</div><h3>${e(v.titre)}</h3>`;
- const facts=`<dl class="row"><div><dt>Produit / versions</dt><dd>${e(v.produit)}</dd></div><div><dt>Type</dt><dd>${e(v.type)}</dd></div><div><dt>Correctif</dt><dd>${e(v.correctif)}</dd></div></dl>`;
+ const facts=`<dl class="row"><div><dt>Produit / versions</dt><dd>${e(v.produit)}</dd></div><div><dt>Type</dt><dd>${e(v.type)}</dd></div><div><dt>Correctif</dt><dd>${e(v.correctif)}</dd></div>${v.contournement?`<div><dt>Contournement</dt><dd>${e(v.contournement)}</dd></div>`:''}</dl>`;
  if(v.quoi) return `<article class="card p${v.prio}" data-cves="${e(v.cves.join(' '))}">${head}${chips(v)}<div class="qcp"><div><h4>Quoi ?</h4><p>${e(v.quoi)}</p></div><div><h4>Comment ?</h4><p>${e(v.comment)}</p></div><div><h4>Pourquoi c'est important ?</h4><p>${e(v.pourquoi)}</p></div></div><div class="act"><div><h4>Détection</h4>${e(v.detection)}</div><div><h4>Remédiation</h4>${e(v.remediation)}</div></div><details><summary>Produit, type et correctif</summary>${facts}</details>${v.sources?`<div class="src">Sources : ${src(v.sources)}</div>`:''}</article>`;
  return `<article class="card p${v.prio}" data-cves="${e(v.cves.join(' '))}">${head}${chips(v)}${facts}${v.resume?`<p class="note" style="margin:6px 0 0">${e(v.resume)}</p>`:''}${v.sources?`<div class="src">Sources : ${src(v.sources)}</div>`:''}</article>`;
 };
@@ -40,6 +41,7 @@ const mini=M.filter(m=>!(m.comment||m.pourquoi)&&!(m.ttps||[]).length);
 const big=M.filter(m=>!mini.includes(m));
 
 const S=[];
+if((D.corrections||[]).length) S.push(['corrections','✏️ Corrections',`<div class="list">${D.corrections.map(x=>`<div class="item"><div class="name">${e(x.sujet)}</div><div class="sub sub2">${e(x.correction)}</div><div class="sub">${x.source?src([x.source]):''}</div></div>`).join('')}</div>`]);
 const H=id=>id.replace(/[^A-Za-z0-9-]/g,'-');
 if(D.semaine){const st=(D.calc||{}).semaine||{};const jj=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
  S.push(['semaine','La semaine écoulée',`${(st.jours||[]).length?`<div class="days">${st.jours.map(j=>{const d=new Date(j.id.slice(0,10)+'T12:00');return `<span><i class="l${j.niveau}" title="${L[j.niveau]}"></i>${jj[d.getDay()]} ${d.getDate()}</span>`}).join('')}</div>`:''}<div class="stats"><div><strong>${e(st.p1??'–')}</strong><span>failles P1</span></div><div><strong>${e(st.kev??'–')}</strong><span>CVE au KEV</span></div><div><strong>${e(st.victimes_fr??'–')}</strong><span>victimes ransomware FR</span></div><div><strong>${e((st.groupes||[])[0]?st.groupes[0][0]:'–')}</strong><span>groupe le plus actif</span></div></div><div class="card"><ul class="plain">${(D.semaine.points||[]).map(x=>`<li>${e(x)}</li>`).join('')}</ul>${D.semaine.tendance?`<p class="note" style="margin:8px 0 0">${e(D.semaine.tendance)}</p>`:''}${(st.cves||[]).length?`<p class="note" style="margin:8px 0 0">CVE revenues plusieurs fois : ${st.cves.map(e).join(', ')}</p>`:''}</div>`]);}

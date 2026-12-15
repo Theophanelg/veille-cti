@@ -82,6 +82,77 @@ def exploited_cves(title, body):
     return found, every, any_hit
 
 
+SCAN_RE = re.compile(r"\b(probing|probes?|scann(ing|ed)|scans?\s+(for|targeting)|reconnaissance|honeypots?|mass[- ]scan|recherche de cibles|sondages?)\b", re.I)
+
+
+def scanned_cves(body):
+    """CVE citées dans la même phrase qu'une activité de scan / sondage observée (sans exploitation affirmée)."""
+    out = set()
+    for seg in re.split(r"(?<=[.!?])\s+|\n", body[:12000]):
+        if SCAN_RE.search(seg) and not NEG_RE.search(seg):
+            out.update(CVE_RE.findall(seg))
+    return out
+
+
+def ssvc_of(cid):
+    """Évaluation CISA (enrichissement « Vulnrichment » du dépôt CVE) : exploitation none / poc / active."""
+    for adp in (cvelist(cid) or {}).get("containers", {}).get("adp", []) or []:
+        for m in adp.get("metrics", []) or []:
+            other = m.get("other") or {}
+            if other.get("type") == "ssvc":
+                for opt in (other.get("content") or {}).get("options", []) or []:
+                    if "Exploitation" in opt:
+                        return str(opt["Exploitation"]).lower()
+    return None
+
+
+STATUTS = {"confirmee": "Confirmée", "signalee": "Signalée, non confirmée", "scans": "Scans observés",
+           "poc": "PoC public", "aucune": "Aucune connue"}
+
+
+def statut_of(it):
+    """Statut d'exploitation gradué [code, libellé, source], du plus fort au plus faible, toutes CVE de l'alerte confondues."""
+    sf = it.get("statut_force")
+    if isinstance(sf, list) and len(sf) == 3 and sf[0] in STATUTS and all(isinstance(x, str) and len(x) < 300 for x in sf):
+        return [sf[0], STATUTS[sf[0]], sf[2]]
+    data = it.get("data", {})
+    kind, rouge = it.get("kind"), it.get("niveau") == "rouge"
+    if kind == "KEV" or any(d.get("kev") for d in data.values()):
+        return ["confirmee", STATUTS["confirmee"], "catalogue CISA KEV"]
+    if kind == "CERT-FR":
+        return ["confirmee", STATUTS["confirmee"], "alerte CERT-FR"]
+    if kind == "EDITEUR" and rouge:
+        return ["confirmee", STATUTS["confirmee"], "avis de l'éditeur"]
+    if any(d.get("ssvc") == "active" for d in data.values()):
+        return ["confirmee", STATUTS["confirmee"], "CISA (SSVC : exploitation active)"]
+    if kind == "PRESSE" and rouge:
+        return ["signalee", STATUTS["signalee"], "presse et éditeurs de sécurité, pas encore au KEV ni confirmée par l'éditeur"]
+    sc = next((d["scans"] for d in data.values() if d.get("scans")), None)
+    if sc:
+        return ["scans", STATUTS["scans"], f"{sc.get('src', 'presse')} : activité de scan, pas d'exploitation confirmée"]
+    if any((d.get("poc") or 0) > 0 or d.get("ssvc") == "poc" for d in data.values()):
+        return ["poc", STATUTS["poc"], "code d'exploitation public (non vérifié)"]
+    if not data:
+        return ["inconnu", "Non évaluée", "alerte antérieure aux données détaillées"]
+    return ["aucune", STATUTS["aucune"], ""]
+
+
+def correctif_of(it):
+    """[état, détail] : « Disponible » si des versions corrigées sont publiées ou si l'éditeur a publié un correctif."""
+    data = it.get("data", {})
+    fixed = [v for d in data.values() for v in d.get("versions", []) if "corrigé en" in v]
+    if fixed:
+        return ["Disponible", "versions corrigées listées ci-dessous"]
+    ref = next((d["patch_ref"] for d in data.values() if d.get("patch_ref")), None)
+    if ref:
+        return ["Avis éditeur publié", ref]
+    if it.get("kind") == "CERT-FR":
+        return ["Voir l'alerte CERT-FR", "solutions et contournements détaillés par le CERT-FR"]
+    if any(d.get("kev_action") for d in data.values()):
+        return ["Voir l'action requise", "consigne CISA ci-dessous"]
+    return ["Non indiqué", "vérifier l'avis de l'éditeur"]
+
+
 def tidy_name(name):
     """« Microsoft Microsoft Teams » → « Microsoft Teams »."""
     return re.sub(r"^(\S+)\s+\1\b", r"\1", (name or "").strip(), flags=re.I)
@@ -303,12 +374,16 @@ def cve_info(cid, nvd_rec=None, kev=None, ep=None):
     met = best_metrics(cid, nvd_rec)
     desc = next((d["value"] for d in (nvd_rec or {}).get("descriptions", []) if d.get("lang") == "en"), "") or \
         next((d["value"] for d in cna.get("descriptions", []) if d.get("lang", "").startswith("en")), "")
-    refs = [safe_url(r.get("url")) for r in ((nvd_rec or {}).get("references") or cna.get("references") or [])]
+    raw_refs = (nvd_rec or {}).get("references") or cna.get("references") or []
+    refs = [safe_url(r.get("url")) for r in raw_refs]
+    patch_ref = next((safe_url(r.get("url")) for r in raw_refs
+                      if {"patch", "vendor-advisory", "Patch", "Vendor Advisory"} & set(r.get("tags") or []) and safe_url(r.get("url"))), None)
     info = {"cvss": met["score"] if met else None, "cvss_v": met["version"] if met else None,
             "cvss_src": met.get("source") if met else None, "vector": met["vector"] if met else "",
             "epss": ep[0] if ep else None, "pct": ep[1] if ep else None, "poc": poc_count(cid),
             "versions": versions_of(cid, nvd_rec), "desc": desc[:900], "refs": [r for r in refs if r][:5],
-            "publiee": (nvd_rec or {}).get("published") or rec.get("cveMetadata", {}).get("datePublished")}
+            "publiee": (nvd_rec or {}).get("published") or rec.get("cveMetadata", {}).get("datePublished"),
+            "ssvc": ssvc_of(cid), "patch_ref": patch_ref, "scans": SCANS.get(cid)}
     if kev:
         info.update({"kev": kev.get("dateAdded"), "kev_name": kev.get("vulnerabilityName"), "kev_action": kev.get("requiredAction"),
                      "kev_due": kev.get("dueDate"), "kev_ransom": kev.get("knownRansomwareCampaignUse")})
@@ -387,7 +462,11 @@ def certfr_title(url, ref):
 # ---------- rendu ----------
 def render(it):
     """HTML de l'alerte (flux RSS et interface), reconstruit à chaque mise à jour."""
-    rows = [f'<p><strong>Pourquoi cette alerte :</strong> {e(it["why"])}</p>']
+    st, co = statut_of(it), correctif_of(it)
+    rows = [f'<p><strong>Exploitation :</strong> {e(st[1])}{" — " + e(st[2]) if st[2] else ""}<br>'
+            f'<strong>Correctif :</strong> {e(co[0])}' + (f' — <a href="{e(co[1])}">avis</a>' if co[1].startswith("http") else f" — {e(co[1])}")
+            + (f'<br><strong>Contournement :</strong> {e(it["contournement"])}' if it.get("contournement") else "") + "</p>",
+            f'<p><strong>Pourquoi cette alerte :</strong> {e(it["why"])}</p>']
     if it.get("maj"):
         rows.append(f'<p><small>Mise à jour le {e(it["maj"][:16].replace("T", " à "))} UTC : {e(it.get("maj_note", ""))}</small></p>')
     if it.get("source_url"):
@@ -443,10 +522,14 @@ def make_item(kind, niveau, produit, cves, why, data, extra=None):
     return it
 
 
+SCANS = {}
+
+
 # ---------- passage ----------
 def main():
     DIR.mkdir(exist_ok=True)
     state = load(STATE, {})
+    SCANS.update({c: v for c, v in state.get("scans", {}).items() if v.get("date", "") >= (NOW - dt.timedelta(days=30)).isoformat()})
     items = load(ITEMS, [])
     seen = set(state.get("seen", []))
     presse = state.get("presse", {})
@@ -500,6 +583,8 @@ def main():
             if a["date"] and a["date"] < window:
                 continue
             ids, every, hit = exploited_cves(a["titre"], a["texte"])
+            for cid in scanned_cves(a["titre"] + ". " + a["texte"]) - ids:
+                SCANS.setdefault(cid, {"src": src, "titre": a["titre"][:200], "url": safe_url(a["url"]), "date": NOW.isoformat()})
             if not hit:
                 continue
             text = a["titre"] + " " + a["texte"][:4000]
@@ -643,6 +728,14 @@ def main():
             if not d.get("kev") and c in kev:
                 d["kev"] = kev[c].get("dateAdded")
                 notes.append(f"{c} entrée au KEV")
+            if d.get("ssvc") != "active":
+                sv = ssvc_of(c)
+                if sv and sv != d.get("ssvc"):
+                    d["ssvc"] = sv
+                    notes.append(f"CISA évalue l'exploitation de {c} : {sv}")
+            if not d.get("scans") and c in SCANS:
+                d["scans"] = SCANS[c]
+                notes.append(f"scans observés pour {c} ({SCANS[c].get('src')})")
         if notes:
             x["maj"], x["maj_note"] = NOW.isoformat(), " ; ".join(notes)
             x["title"], x["html"] = title_of(x), render(x)
@@ -653,7 +746,7 @@ def main():
     archive(items[60:])
     items = items[:60]
 
-    state = {"last": NOW.isoformat(), "seen": sorted(seen)[-8000:], "presse": presse, "log": LOG[-10:]}
+    state = {"last": NOW.isoformat(), "seen": sorted(seen)[-8000:], "presse": presse, "scans": SCANS, "log": LOG[-10:]}
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=0), encoding="utf-8")
     ITEMS.write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(new)} nouvelle(s) alerte(s) ; {len(items)} dans le flux ; erreurs : {LOG or 'aucune'}")
@@ -684,7 +777,7 @@ def write_feed(items, path):
            f'<atom:link href="{BASE}critique.xml" rel="self" type="application/rss+xml"/>',
            "<description>🔴 failles exploitées (KEV, CERT-FR, exploitation signalée, avis éditeur) et 🟠 failles critiques "
            "(nouvelles CVE CVSS ≥ 9 sur produits surveillés, hausse de l'EPSS).</description>",
-           "<language>fr-fr</language>", "<ttl>20</ttl>", f"<lastBuildDate>{format_datetime(NOW)}</lastBuildDate>"]
+           "<language>fr-fr</language>", "<copyright>TLP:CLEAR — diffusion libre</copyright>", "<ttl>20</ttl>", f"<lastBuildDate>{format_datetime(NOW)}</lastBuildDate>"]
     for it in items:
         out += ["<item>", f"<title>{e(it['title'])}</title>", f"<link>{e(it['link'])}</link>",
                 f'<guid isPermaLink="false">critique-{e(it["id"])}</guid>',

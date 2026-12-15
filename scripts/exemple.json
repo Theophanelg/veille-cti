@@ -64,7 +64,10 @@
      "t": "CISA KEV",
      "u": "https://github.com/cisagov/kev-data"
     }
-   ]
+   ],
+   "statut": "confirmee",
+   "statut_source": "CISA KEV",
+   "contournement": "Aucun : restreindre l'accès réseau à vCenter en attendant le correctif."
   },
   {
    "prio": 1,
@@ -96,7 +99,9 @@
      "t": "CISA KEV",
      "u": "https://github.com/cisagov/kev-data"
     }
-   ]
+   ],
+   "statut": "confirmee",
+   "statut_source": "CISA KEV"
   },
   {
    "prio": 1,
@@ -128,7 +133,9 @@
      "t": "CISA KEV",
      "u": "https://github.com/cisagov/kev-data"
     }
-   ]
+   ],
+   "statut": "confirmee",
+   "statut_source": "CISA KEV"
   },
   {
    "prio": 1,
@@ -160,7 +167,9 @@
      "t": "CISA KEV",
      "u": "https://github.com/cisagov/kev-data"
     }
-   ]
+   ],
+   "statut": "confirmee",
+   "statut_source": "CISA KEV"
   },
   {
    "prio": 2,
@@ -182,7 +191,8 @@
    "poc": "Inconnu",
    "exploit": "Non signalée",
    "correctif": "Hotfix F5 K000163937 à K000163946",
-   "resume": "iRules concernées : PEM::subscriber, MR::message, PSC::ip_address, GENERICMESSAGE::route."
+   "resume": "iRules concernées : PEM::subscriber, MR::message, PSC::ip_address, GENERICMESSAGE::route.",
+   "statut": "aucune"
   },
   {
    "prio": 2,
@@ -199,7 +209,8 @@
    "kev": false,
    "poc": "Inconnu",
    "exploit": "Non",
-   "correctif": "Hotfix ingénierie K000163942"
+   "correctif": "Hotfix ingénierie K000163942",
+   "statut": "aucune"
   },
   {
    "prio": 2,
@@ -216,7 +227,8 @@
    "kev": false,
    "poc": "Inconnu",
    "exploit": "Non",
-   "correctif": "3.3.14 / 3.4.13 / 4.0.10"
+   "correctif": "3.3.14 / 3.4.13 / 4.0.10",
+   "statut": "aucune"
   },
   {
    "prio": 3,
@@ -233,7 +245,8 @@
    "kev": false,
    "poc": "Inconnu",
    "exploit": "Possible (Meta : campagne d'arnaques)",
-   "correctif": "2.26.17.4"
+   "correctif": "2.26.17.4",
+   "statut": "aucune"
   }
  ],
  "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre. CERTFR-2026-ALE-016 (Oracle Java SE) et ALE-017 (F5 NGINX), publiées le 18/11, restent ouvertes. Le 20/11 : 10 avis (AVI-1589 à 1598), dont VMware, GitLab et les noyaux Linux Ubuntu, Debian, SUSE et Red Hat.",
@@ -674,5 +687,15 @@
    "Les attaques assistées par IA passent du discours aux cas observés (MONAI Label, Bell Canada)."
   ],
   "tendance": "Pression continue sur les équipements de bordure ; à surveiller : nouvelles alertes CERT-FR sur la virtualisation."
- }
+ },
+ "corrections": [
+  {
+   "sujet": "CVE-2026-145705 (IIS2Bleed), bulletin du 14/12",
+   "correction": "présentée à tort comme exploitée : Microsoft et la CISA ne la signalent pas comme exploitée ; seuls des scans sont rapportés.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/"
+   }
+  }
+ ]
 }

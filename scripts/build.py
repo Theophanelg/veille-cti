@@ -52,10 +52,10 @@ def src_md(lst):
 SCHEMA = {
     "": {"date", "periode", "niveau", "justification", "bluf", "vulns", "alertes", "menaces", "ransomware", "fuites",
          "iocs", "regl", "concepts", "lab", "consultees", "indispo",
-         "environnement", "suivi", "echeances", "en_bref", "semaine", "ale_nouvelles"},
+         "environnement", "suivi", "echeances", "en_bref", "semaine", "ale_nouvelles", "corrections"},
     "bluf": {"p", "sujet", "texte"},
     "vulns": {"prio", "cves", "titre", "produit", "type", "cvss", "cvssv", "epss", "pct", "kev", "poc", "exploit", "correctif",
-              "quoi", "comment", "pourquoi", "detection", "remediation", "resume", "sources"},
+              "statut", "statut_source", "contournement", "quoi", "comment", "pourquoi", "detection", "remediation", "resume", "sources"},
     "menaces": {"titre", "quoi", "comment", "pourquoi", "acteur", "confiance", "ttps", "sources"},
     "ransomware": {"victimes", "tendance", "groupes"},
     "victimes": {"victime", "groupe", "secteur", "date", "statut", "verif", "note"},
@@ -65,6 +65,7 @@ SCHEMA = {
     "lab": {"concept", "piste"},  # ancien format (bulletins jusqu'au 02/12/2026), affiché sans la piste
     "environnement": {"systeme", "titre", "action", "source"},
     "suivi": {"sujet", "nouveau", "source"},
+    "corrections": {"sujet", "correction", "source"},
     "echeances": {"cve", "produit", "echeance"},
     "en_bref": {"texte", "source"},
     "semaine": {"points", "tendance"},
@@ -73,7 +74,10 @@ SCHEMA = {
 }
 NOUVEAU_FORMAT = "2026-12-03"  # plafonds de longueur appliqués à partir de cette date
 PLAFONDS = {"bluf": (3, 5), "en_bref": (0, 8), "environnement": (0, 6), "suivi": (0, 5), "concepts": (3, 5),
-            "menaces": (0, 8), "iocs": (0, 10), "echeances": (0, 15), "regl": (0, 4)}
+            "menaces": (0, 8), "iocs": (0, 10), "echeances": (0, 15), "regl": (0, 4),
+            "corrections": (0, 5)}
+STATUTS = {"confirmee": "Confirmée", "signalee": "Signalée, non confirmée", "scans": "Scans observés",
+           "poc": "PoC public", "aucune": "Aucune connue"}
 DANGER = re.compile(r"<\s*/|<\s*(script|iframe|img|svg|object|embed|style|link|meta|a|form|input|base)\b|javascript:|vbscript:|data:text|\bon[a-z]+\s*=|"
                     r"`{3}|obsidian:|<%|\[\[|dataviewjs", re.I)  # {{ }} reste permis (syntaxe citée dans les articles), neutralisé dans les notes
 POC_REPO = re.compile(r"^https?://(www\.)?github\.com/(?!advisories/|nomi-sec/PoC-in-GitHub)[^/]+/[^/?#]*(cve-\d|poc|exploit|rce)", re.I)
@@ -128,6 +132,9 @@ def validate(d, where="bulletin"):
             n = len(d.get(k) or [])
             if (d.get(k) is not None or lo) and not lo <= n <= hi:
                 errs.append(f"{k} : {n} élément(s), attendu de {lo} à {hi}")
+        for i, v in enumerate(d.get("vulns", [])):
+            if v.get("statut") is not None and v["statut"] not in STATUTS:
+                errs.append(f"vulns[{i}].statut : « {v['statut']} » inconnu, attendu : {', '.join(STATUTS)}")
         n_p1 = sum(1 for v in d.get("vulns", []) if v.get("quoi"))
         if n_p1 > 5:
             errs.append(f"vulns : {n_p1} fiches détaillées (P1), 5 maximum — passe les autres en résumé ou dans en_bref")
@@ -158,7 +165,7 @@ def compute_level(d):
     if d.get("ale_nouvelles"):
         return 3, f"Critique : nouvelle alerte CERT-FR ({', '.join(d['ale_nouvelles'][:3])})"
     for v in p1:
-        expl = v.get("kev") or str(v.get("exploit", "")).lower().startswith("oui")
+        expl = v.get("kev") or v.get("statut") == "confirmee" or str(v.get("exploit", "")).lower().startswith("oui")
         if v.get("kev") and expl and edge_hit(v):
             nom = re.split(r"\s(?:v?\d|<|≤|jusqu|avant|before)", v["produit"])[0].strip(" ,;:(")[:50]
             return 3, f"Critique : faille exploitée (KEV) sur un équipement exposé à Internet ({nom})"
@@ -243,6 +250,11 @@ def clean_alert(it, crit_mod):
             it["html"] = clean_html(it.get("html"))
     else:
         it["html"] = clean_html(it.get("html"))
+    if crit_mod and it.get("kind") in getattr(crit_mod, "KIND_TAG", {}):
+        try:
+            it["statut"], it["correctif"] = crit_mod.statut_of(it), crit_mod.correctif_of(it)
+        except Exception:  # noqa: BLE001
+            pass
     it["link"] = safe_url(it.get("link")) or BASE
     if it.get("source_url"):
         it["source_url"] = safe_url(it["source_url"])
@@ -283,6 +295,10 @@ def fragment(d, day=""):
          "<h2>L'essentiel</h2><ul>"]
     o += [f'<li>{PRIO.get(b["p"], "")[:2]} <strong>{e(b["sujet"])}</strong> — {e(b["texte"])}</li>' for b in d["bluf"]]
     o.append("</ul>")
+    if d.get("corrections"):
+        o.append("<h2>✏️ Corrections</h2><ul>" + "".join(
+            f'<li><strong>{e(x["sujet"])}</strong> — {e(x["correction"])}{" · " + src_html([x["source"]]) if x.get("source") else ""}</li>'
+            for x in d["corrections"]) + "</ul>")
     sem = d.get("semaine")
     if sem:
         st = d.get("calc", {}).get("semaine", {})
@@ -308,7 +324,8 @@ def fragment(d, day=""):
     for v in d["vulns"]:
         o.append(f'<h3>{PRIO.get(v["prio"], "")} · {e(v["titre"])}</h3>')
         ids = ", ".join(f'<a href="https://nvd.nist.gov/vuln/detail/{e(c)}">{e(c)}</a>' for c in v["cves"]) or "Pas de CVE"
-        expl = "oui" if str(v.get("exploit", "")).lower().startswith("oui") else e(v.get("exploit", "N/A"))
+        expl = (e(STATUTS[v["statut"]]) + (f' ({e(v["statut_source"])})' if v.get("statut_source") else "")) if v.get("statut") in STATUTS \
+            else "oui" if str(v.get("exploit", "")).lower().startswith("oui") else e(v.get("exploit", "N/A"))
         o.append(f'<p>{ids}<br><strong>CVSS</strong> {e(v["cvss"])} · <strong>EPSS</strong> {e(v["epss"])} · '
                  f'<strong>KEV</strong> {"oui" if v.get("kev") else "non"}<br><strong>Exploitée</strong> : {expl} · '
                  f'<strong>PoC</strong> : {e(v["poc"])}</p>')
@@ -321,6 +338,7 @@ def fragment(d, day=""):
         elif v.get("resume"):
             o.append(f'<p>{e(v["resume"])}</p>')
         o.append(f'<p><small><strong>Produit :</strong> {e(v["produit"])}<br><strong>Correctif :</strong> {e(v["correctif"])}'
+                 f'{"<br><strong>Contournement :</strong> " + e(v["contournement"]) if v.get("contournement") else ""}'
                  f'{"<br>Sources : " + src_html(v["sources"]) if v.get("sources") else ""}</small></p>')
 
     if d.get("suivi") or d.get("echeances"):
@@ -421,6 +439,9 @@ def markdown(d, day):
          f"> *{d.get('calc', {}).get('regle', '')}* · lecture ~{d.get('calc', {}).get('lecture', '?')} min", "",
          "## L'essentiel (BLUF)"]
     o += [f"- {PRIO.get(b['p'], '')} **{b['sujet']} :** {b['texte']}" for b in d["bluf"]]
+    if d.get("corrections"):
+        o += ["", "## ✏️ Corrections"] + [f"- **{x['sujet']}** — {x['correction']}{' · ' + src_md([x['source']]) if x.get('source') else ''}"
+                                         for x in d["corrections"]]
     if d.get("semaine"):
         st = d.get("calc", {}).get("semaine", {})
         o += ["", "## La semaine écoulée"] + [f"- {x}" for x in d["semaine"].get("points", [])]
@@ -440,8 +461,10 @@ def markdown(d, day):
         o += ["", f"> [!{kind}] {PRIO.get(v['prio'], '')} · {v['titre']}",
               f"> `{', '.join(v['cves'])}` · CVSS **{v['cvss']}** ({v['cvssv']}) · EPSS {v['epss']}"
               f"{' (p' + v['pct'] + ')' if v.get('pct') else ''} · KEV {'**oui**' if v.get('kev') else 'non'} · "
-              f"Exploitation : {v['exploit']} · PoC : {v['poc']}",
+              f"Exploitation : {STATUTS.get(v.get('statut')) or v['exploit']}{' (' + v['statut_source'] + ')' if v.get('statut_source') else ''} · PoC : {v['poc']}",
               f"> **Produit :** {v['produit']}", f"> **Type :** {v['type']}", f"> **Correctif :** {v['correctif']}"]
+        if v.get("contournement"):
+            o += [f"> **Contournement :** {v['contournement']}"]
         if v.get("quoi"):
             for lab, k in [("Quoi ?", "quoi"), ("Comment ?", "comment"), ("Pourquoi c'est important ?", "pourquoi"),
                            ("Détection", "detection"), ("Remédiation", "remediation")]:
