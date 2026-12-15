@@ -1,0 +1,726 @@
+{
+ "date": "Mardi 15 décembre 2026",
+ "periode": "lun. 14/12 06:35 → mar. 15/12 06:35 (heure de Paris)",
+ "justification": "Aucune nouvelle faille P1, aucun ajout KEV ni nouvelle alerte CERT-FR dans la fenêtre. Une vulnérabilité P2 sans correctif (fastcore), des fuites confirmées en France (dont Cerballiance) et deux revendications de rançongiciel. Les failles Vite et IIS, déjà traitées, restent exploitées.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Vite et IIS, exploitation en cours",
+   "texte": "failles déjà traitées, mais toujours actives : une nouvelle porte dérobée vole les jetons d'assistants de code via Vite (CVE-2026-140097), et NemesIIS a touché des serveurs publics américains et Etherscan. Traiter comme potentiellement compromis tout serveur IIS exposé et non corrigé avant le 09/12."
+  },
+  {
+   "p": 2,
+   "sujet": "Mailbird Next (Windows)",
+   "texte": "des installeurs et mises à jour officiels 4.38.2 contenaient un malware ouvrant un accès au poste ; passer en 4.39.1 et examiner les machines ayant installé la 4.38.2, car le numéro de version ne distingue pas les paquets sains."
+  },
+  {
+   "p": 2,
+   "sujet": "Popup Maker (WordPress)",
+   "texte": "le flux de notifications officiel de l'extension a diffusé du JavaScript malveillant installant une porte dérobée ; rechercher des comptes administrateurs et extensions inconnus."
+  },
+  {
+   "p": 2,
+   "sujet": "Cerballiance",
+   "texte": "fuite confirmée de données de patients, avec numéros de sécurité sociale ; s'attendre à de l'hameçonnage imitant laboratoires et Assurance maladie."
+  },
+  {
+   "p": 2,
+   "sujet": "fastcore (CVE-2026-65320)",
+   "texte": "traversée de répertoire sans correctif cinq mois après le signalement, PoC public ; ne pas extraire d'archives TAR non fiables avec untar_dir."
+  }
+ ],
+ "environnement": [
+  {
+   "systeme": "Windows",
+   "titre": "Mailbird Next 4.38.2 : installeurs et mises à jour officiels piégés par un malware",
+   "action": "Passer en 4.39.1 ; en cas d'installation de la 4.38.2, analyser le poste et changer les mots de passe depuis une machine saine.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "OpenSSH (CVE-2026-123158, « SSHole ») : contournement du mot de passe sur les systèmes utilisant musl sans PAM, comme Alpine Linux ; faille de novembre, déjà signalée exploitée, rappelée par un avis Fortinet du 14/12",
+   "action": "Sur les systèmes à base de musl, passer en OpenSSH 10.6p2 ou plus et privilégier l'authentification par clé. Les systèmes sous glibc ne sont pas concernés par cette description.",
+   "source": {
+    "t": "Fortinet PSIRT",
+    "u": "https://fortiguard.fortinet.com/psirt/FG-IR-26-297"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "MIT Kerberos 5 : la version 1.22.4 corrige notamment un contournement du verrouillage de compte (CVE-2026-138338)",
+   "action": "Mettre à jour les paquets krb5 via le gestionnaire de la distribution (apt, dnf, pacman, zypper…), en priorité sur les serveurs KDC.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1159"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Modules Perl File::Path < 2.21 et Module::Load < 0.40 : changement de droits sur des fichiers arbitraires, injection de code",
+   "action": "Mettre à jour Perl et ses modules via le gestionnaire de la distribution ou CPAN.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1158"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "rsyslog : lecture et écriture hors limites du tas dans les modules mmanon et pmdb2diag",
+   "action": "Appliquer la mise à jour rsyslog dès sa disponibilité dans la distribution ; vérifier si ces modules sont chargés.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1151"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "WeeChat (client de messagerie IRC) : faille du composant Relay corrigée en 4.10.6",
+   "action": "Mettre à jour WeeChat en 4.10.6 ; désactiver le relais s'il n'est pas utilisé.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1160"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-65320"
+   ],
+   "titre": "fastcore (Python) : écriture de fichiers hors du dossier prévu, sans correctif",
+   "produit": "fastcore jusqu'à 2.2.44 (fonction untar_dir)",
+   "type": "Traversée de répertoire (CWE-22)",
+   "cvss": "8,1",
+   "cvssv": "N/A",
+   "epss": "N/A (non collecté)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui (signalé par BleepingComputer)",
+   "exploit": "Non signalée",
+   "correctif": "Aucun à ce jour",
+   "resume": "Une archive TAR piégée, extraite par untar_dir, écrit des fichiers hors du répertoire de destination, ce qui peut mener à l'exécution de code. Bibliothèque très utilisée, signalement resté sans correctif depuis cinq mois. En attendant : n'extraire que des archives fiables ou utiliser le filtre d'extraction « data » de tarfile.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/"
+    },
+    {
+     "t": "VulnCheck",
+     "u": "https://www.vulncheck.com/advisories/fastcore-through-2.2.44-path-traversal-via-untar-dir-tar-extraction"
+    },
+    {
+     "t": "Strix (score)",
+     "u": "https://www.strix.ai/cve/CVE-2026-65320"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-79062"
+   ],
+   "titre": "MediaTek Wi-Fi : écriture hors limites exploitable à portée radio",
+   "produit": "Pilote wlan MediaTek (modèles : voir le bulletin MediaTek du 07/12)",
+   "type": "Débordement de tas (CWE-122)",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "Correctif MediaTek WCNCR00549997",
+   "resume": "Un attaquant à portée Wi-Fi peut exécuter du code sans privilège ni interaction. La fiche CVE, restée réservée une semaine après le bulletin MediaTek, est enfin publiée ; le chercheur indiquait que TP-Link attendait cette publication pour diffuser son avis. Surveiller les mises à jour de micrologiciel des routeurs.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-79062"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1156"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-138338"
+   ],
+   "titre": "MIT Kerberos 5 : contournement du verrouillage de compte",
+   "produit": "krb5 1.8 à < 1.22.4",
+   "type": "Limitation insuffisante des tentatives d'authentification (CWE-307)",
+   "cvss": "5,3",
+   "cvssv": "N/A",
+   "epss": "N/A (non collecté)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "correctif": "1.22.4",
+   "resume": "Le mécanisme qui bloque un compte après plusieurs échecs peut être contourné, ce qui facilite la recherche de mot de passe par force brute. La version 1.22.4 corrige aussi d'autres défauts ; consulter les notes de version.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1159"
+    },
+    {
+     "t": "Strix (score)",
+     "u": "https://www.strix.ai/cve/CVE-2026-138338"
+    },
+    {
+     "t": "OffSeq",
+     "u": "https://radar.offseq.com/threat/cve-2026-138338-cwe-307-improper-restriction-of-excessive-authentication-attempts-in-mit-krb5-59b260ee37b20731"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-144929",
+    "CVE-2026-144932"
+   ],
+   "titre": "Apache OFBiz : deux XSS visant le back-office",
+   "produit": "Apache OFBiz 24.09 à < 24.09.08",
+   "type": "Autorisation manquante et XSS (CWE-425, CWE-79)",
+   "cvss": "6,1 (CVE-2026-144932)",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "24.09.08",
+   "resume": "Un utilisateur limité à la lecture peut stocker du JavaScript exécuté chez tous les utilisateurs du back-office, administrateurs compris (CVE-2026-144929, pas encore notée). La seconde faille est une XSS réfléchie dans la recherche de commandes (CVSS 6,1).",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1153"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1154"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-111983"
+   ],
+   "titre": "Apache JSPWiki : pages protégées lisibles par les flux RSS",
+   "produit": "Apache JSPWiki ≤ 2.12.5 et 3.0.0",
+   "type": "Contournement de contrôle d'accès (CWE-288)",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "2.12.6 ou 3.0.1",
+   "resume": "Si les flux RSS ou ATOM sont activés, ils peuvent exposer des contenus dont la page est protégée par une liste de contrôle d'accès. Désactiver les flux si la mise à jour tarde.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1152"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-139841",
+    "CVE-2026-151128",
+    "CVE-2026-151129"
+   ],
+   "titre": "Perl : File::Path et Module::Load",
+   "produit": "File::Path < 2.21 ; Module::Load < 0.40",
+   "type": "Condition de course (CWE-363), injection de code (CWE-95)",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "correctif": "File::Path 2.21 ; Module::Load 0.40",
+   "resume": "File::Path peut modifier les droits d'un fichier arbitraire si un utilisateur local remplace à temps un dossier par un lien symbolique. Module::Load exécute du code injecté dans les noms de module transmis à load_remote. Six CVE au total.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1158"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1155"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre (dernière : CERTFR-2026-ALE-022, Cisco Secure Email Gateway, 10/12). ALE-018 (Mitel MiCollab), ALE-020 (.NET et IIS) et ALE-021 (FortiManager/FortiAnalyzer) figurent toujours dans la liste. Le 14/12 : avis CERTFR-2026-AVI-1737 (multiples vulnérabilités dans Xen) et bulletin d'actualité CERTFR-2026-ACT-052.",
+ "suivi": [
+  {
+   "sujet": "Vite (CVE-2026-140097)",
+   "nouveau": "Une seconde campagne installe un implant qui vole identifiants et jetons de Claude Code, Codex, Antigravity et Gemini CLI. SecurityWeek précise que l'exploitation a précédé la publication de la CVE. Corriger, puis révoquer les jetons présents sur les machines exposées.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+   }
+  },
+  {
+   "sujet": "NemesIIS et IIS2Bleed",
+   "nouveau": "Des serveurs du gouvernement américain ont été compromis, probablement par un acteur sinophone utilisant ARTEX, et des groupes de rançongiciel exploitent désormais NemesIIS. Etherscan confirme l'intrusion sur certains de ses serveurs par ces deux failles.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/"
+   }
+  },
+  {
+   "sujet": "Mitel MiCollab et MiVB SVI",
+   "nouveau": "Mitel publie une version révisée de son script de durcissement, toujours dans l'attente des correctifs. Relancer la nouvelle version sur les systèmes accessibles depuis des réseaux non fiables.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html"
+   }
+  },
+  {
+   "sujet": "Allocations chômage aux États-Unis",
+   "nouveau": "La Social Security Administration suspend temporairement ses connexions avec les systèmes des États pour éviter toute propagation.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/social-security-cuts-links-to-state-systems-unemployment"
+   }
+  },
+  {
+   "sujet": "APEXX Global",
+   "nouveau": "La fuite chez ce prestataire de paiement touche plus de 575 000 clients de trois compagnies aériennes européennes ; cinq compagnies au total déclarent des fuites.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-87887",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "17/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Mailbird : installeur Windows officiel piégé",
+   "quoi": "Des installeurs et mises à jour intégrées de Mailbird Next, client de messagerie Windows, ont été modifiés pour inclure un malware donnant accès au poste.",
+   "comment": "Les paquets sains et piégés portent le même numéro, 4.38.2. L'éditeur ne peut pas dire si l'accès a été utilisé. Le vecteur de compromission est N/A dans l'extrait.",
+   "pourquoi": "Le canal officiel était piégé : vérifier la provenance ne suffisait pas, et un client de messagerie donne accès à tous les comptes configurés.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html"
+    }
+   ]
+  },
+  {
+   "titre": "Popup Maker : flux de notifications WordPress empoisonné",
+   "quoi": "Attaque par chaîne d'approvisionnement contre l'extension WordPress Popup Maker, afin d'installer une porte dérobée sur les sites.",
+   "comment": "Le flux d'annonces de l'éditeur, affiché dans l'administration, a servi du JavaScript malveillant. Le script s'exécute dans la session de l'administrateur qui ouvre le tableau de bord.",
+   "pourquoi": "Le code de l'extension n'a pas besoin d'être modifié : le contrôle d'intégrité des fichiers peut ne rien signaler.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ],
+    [
+     "T1059.007",
+     "JavaScript"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/"
+    },
+    {
+     "t": "Wordfence",
+     "u": "https://www.wordfence.com/blog/2026/12/popup-maker-supply-chain-compromise/"
+    }
+   ]
+  },
+  {
+   "titre": "zotero-mcp-server : paquet Python détourné",
+   "quoi": "Une version officielle de ce paquet, qui relie des assistants IA au gestionnaire de références Zotero, a livré un chargeur de malware pour Windows et macOS.",
+   "comment": "La version 0.18.1 est signalée comme malveillante. Selon Socket, le malware livré fonctionne mal.",
+   "pourquoi": "Un serveur MCP tourne avec les droits de l'utilisateur, à côté de ses jetons et documents. Désinstaller la version touchée et renouveler les secrets du poste.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.001",
+     "Compromise Software Dependencies and Development Tools"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html"
+    },
+    {
+     "t": "Socket",
+     "u": "https://socket.dev/blog/zotero-mcp-compromise"
+    },
+    {
+     "t": "Ostorlab",
+     "u": "https://blog.ostorlab.co/zotero-mcp-server-malicious-release.html"
+    }
+   ]
+  },
+  {
+   "titre": "SoftSeal : plus de 100 marques usurpées via Microsoft 365",
+   "quoi": "Depuis octobre, une campagne d'hameçonnage exploite une faille de Microsoft 365 pour usurper GitHub, Cisco, UBS et d'autres marques. Volume estimé à plus de 10 millions de messages.",
+   "comment": "Les messages passent par Microsoft 365 et franchissent les contrôles d'authentification des e-mails. Selon des reprises de l'étude Guardio, Microsoft a corrigé la faille.",
+   "pourquoi": "Un e-mail « authentifié » n'est pas forcément légitime : chercher rétroactivement les messages reçus depuis octobre et non signalés.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1566",
+     "Phishing"
+    ],
+    [
+     "T1672",
+     "Email Spoofing"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/"
+    },
+    {
+     "t": "Guardio",
+     "u": "https://guard.io/labs/softseal---microsoft-365-flaw-let-attackers-forge-emails-from-major-brands"
+    }
+   ]
+  },
+  {
+   "titre": "Akira : opération policière internationale « Dystopia »",
+   "quoi": "Plus de 300 serveurs et domaines saisis ou perturbés, plus de 3 millions d'euros saisis et un suspect arrêté en Roumanie.",
+   "comment": "L'opération, menée le 09/12 et coordonnée par Europol et Eurojust, vise l'infrastructure du groupe et ses hébergeurs.",
+   "pourquoi": "Akira est l'un des rançongiciels les plus actifs. Six revendications à son nom apparaissent encore le 14/12 dans les données collectées : maintenir la vigilance.",
+   "acteur": "Akira",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1486",
+     "Data Encrypted for Impact"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/"
+    },
+    {
+     "t": "LeMagIT",
+     "u": "https://www.lemagit.fr/actualites/366655861/Ransomware-Akira-frappe-par-une-operation-judiciaire-internationale"
+    }
+   ]
+  },
+  {
+   "titre": "Iran : froid commercial saboté dans environ 700 supermarchés français",
+   "quoi": "L'Union européenne sanctionne une unité cyber des Gardiens de la révolution et trois officiers pour des attaques ayant perturbé la réfrigération d'environ 700 supermarchés en France.",
+   "comment": "Le mode opératoire est N/A dans l'extrait.",
+   "pourquoi": "L'attribution officielle illustre le risque sur les systèmes techniques connectés (froid, bâtiment), souvent administrés à distance et peu surveillés.",
+   "acteur": "Unité cyber du Corps des gardiens de la révolution islamique (attribution UE)",
+   "confiance": 3,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/iran-cyberattacks-france-eu"
+    }
+   ]
+  },
+  {
+   "titre": "Predator : Kryptos Logic identifié comme fournisseur de zero-days",
+   "quoi": "Selon Amnesty International et Lighthouse Reports, cette société américaine a fourni des exploits utilisés par le logiciel espion Predator d'Intellexa, de 2021 à 2024 au moins.",
+   "comment": "Les exploits zero-day servaient à compromettre des téléphones. La société confirme la collaboration et dit l'avoir cessée après les sanctions américaines contre Intellexa.",
+   "pourquoi": "L'affaire éclaire la chaîne commerciale des logiciels espions, où recherche de failles et surveillance ciblée se croisent.",
+   "acteur": "Intellexa (éditeur de Predator)",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1588.005",
+     "Exploits"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Globecast",
+    "groupe": "qilin",
+    "secteur": "Technologie (diffusion audiovisuelle, filiale d'Orange)",
+    "date": "14/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Piratage présumé relayé par la presse spécialisée ; aucune confirmation trouvée"
+   },
+   {
+    "victime": "MASTERRESE",
+    "groupe": "Booba Project",
+    "secteur": "N/A",
+    "date": "14/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "85 revendications mondiales dans l'échantillon collecté, dominées par 2027 Dataleaks. Côté répression, deux groupes visés : Akira et Kazu.",
+  "groupes": [
+   [
+    "2027 Dataleaks",
+    15
+   ],
+   [
+    "Gorgona",
+    12
+   ],
+   [
+    "ven0m",
+    9
+   ],
+   [
+    "qilin",
+    8
+   ],
+   [
+    "akira",
+    6
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Cerballiance",
+   "pays": "FR",
+   "volume": "N/A (plus de 2,1 millions de patients selon le pirate, non vérifié)",
+   "donnees": "Nom, prénom, date de naissance, genre, adresse, e-mail, téléphone, numéro de sécurité sociale",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Ouest-France",
+    "u": "https://www.ouest-france.fr/societe/cyberattaque/une-fuite-de-donnee-signalee-par-le-reseau-de-laboratoires-cerballiance-apres-une-faille-de-securite-b1c67888-f7d7-11f1-a42a-9e0dd52ecb90"
+   }
+  },
+  {
+   "victime": "Alltricks (via Bazaarvoice)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "E-mail, référence client, ville, produits achetés, dates et montants",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Alpine (via Triple Whale)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse, e-mail, téléphone, montant des achats",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "123 Magnet",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse, e-mail, téléphone, date de naissance, commandes, messages, mot de passe chiffré",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "COS Méditerranée",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, e-mail, téléphone, date de naissance, mot de passe (entrée datée du 13/12)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Deloitte",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Données de paie et informations personnelles d'employés (accès en septembre)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/deloitte-discloses-data-breach-affecting-employee-payroll-info/"
+   }
+  },
+  {
+   "victime": "MedCom Solutions",
+   "pays": "US",
+   "volume": "500 000 personnes",
+   "donnees": "Données de patients, sur des serveurs gérés par un prestataire",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/medcom-solutions-data-breach-affects-500000-people/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Un opérateur présumé du rançongiciel Kazu est arrêté au Maroc ; le groupe a touché au moins 42 organisations depuis mi-2025.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/suspected-kazu-ransomware-operator-arrested-in-morocco/"
+   }
+  },
+  {
+   "texte": "Cisco met à jour son avis sur les failles NGINX de novembre dans ses produits, dont CVE-2026-113425 (CVSS 4.0 9,2 ; EPSS 0,135).",
+   "source": {
+    "t": "Cisco PSIRT",
+    "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s"
+   }
+  },
+  {
+   "texte": "Windows Server 2016 ne recevra plus de correctifs de sécurité à partir du mois prochain : recenser et planifier la migration des serveurs restants.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/"
+   }
+  },
+  {
+   "texte": "Microsoft enquête sur des échecs d'installation des mises à jour de sécurité de décembre : vérifier que les correctifs sont réellement appliqués.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-says-december-windows-updates-may-fail-on-some-pcs/"
+   }
+  },
+  {
+   "texte": "Intrusion Rhysida décortiquée : 36 jours, environ 3 To exfiltrés, aucune faille inédite, mais des identifiants valides et des alertes sans réponse.",
+   "source": {
+    "t": "LeMagIT",
+    "u": "https://www.lemagit.fr/etude/De-ClickFix-a-Rhysida-une-litanie-doccasions-manquees"
+   }
+  },
+  {
+   "texte": "Les premiers rapports de l'INESIA décrivent des agents IA capables d'attaques à coût modique, mais encore peu fiables.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/273814/inesia-des-agents-ia-permettent-des-attaques-pour-des-prix-modiques/"
+   }
+  },
+  {
+   "texte": "Le Royaume-Uni attribue à la Russie une cyberattaque de juin contre son secteur énergétique, à l'impact limité.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/british-leader-says-russia-was-behind-a-cyberattack-on-the-uk-energy-sector-in-june/"
+   }
+  },
+  {
+   "texte": "Apache Airflow 3.4.1 corrige cinq failles de gravité faible, dont des secrets de tâches différées stockés en clair (CVE-2026-146862).",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1150"
+   }
+  }
+ ],
+ "iocs": [
+  {
+   "type": "Domaine",
+   "valeur": "wildwoodlandingfl[.]com",
+   "contexte": "Cité dans l'analyse d'un hameçonnage « December Salaris Bonus » à pièce jointe HTML voleuse d'identifiants (14/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "Domaine",
+   "valeur": "file-share-detail[.]web[.]app",
+   "contexte": "Cité dans l'analyse d'un hameçonnage « December Salaris Bonus » à pièce jointe HTML voleuse d'identifiants (14/12)",
+   "source": "SANS ISC"
+  }
+ ],
+ "regl": [
+  "Union européenne : sanctions contre une unité cyber des Gardiens de la révolution iraniens et trois officiers, pour des attaques menées en France.",
+  "États-Unis : un mémorandum présidentiel ordonne une revue de la cybersécurité fédérale, avec recours à des outils d'IA avancés.",
+  "Inde : WhatsApp, Telegram et Signal devront lier chaque compte à une carte SIM à partir du 1er janvier 2027.",
+  "France : Bruxelles laisse se poursuivre le projet de restriction des réseaux sociaux avant 15 ans."
+ ],
+ "concepts": [
+  {
+   "terme": "Traversée de répertoire par archive (tar slip)",
+   "definition": "Faille où l'extraction d'une archive écrit des fichiers en dehors du dossier de destination.",
+   "fonctionnement": "Une archive contient le chemin de chaque fichier. Si ce chemin est absolu, ou remonte l'arborescence avec « ../ », un programme qui le suit sans contrôle écrit ailleurs que prévu. L'attaquant peut alors remplacer un script ou un fichier de configuration exécuté ensuite. La parade consiste à résoudre chaque chemin et à refuser ceux qui sortent du dossier.",
+   "dans_actu": "La fonction untar_dir de fastcore (CVE-2026-65320) est touchée et reste sans correctif."
+  },
+  {
+   "terme": "SPF et DMARC",
+   "definition": "Deux mécanismes DNS qui aident à vérifier qu'un e-mail provient bien du domaine affiché.",
+   "fonctionnement": "SPF liste les serveurs autorisés à envoyer pour un domaine. DMARC exige que le domaine validé par SPF ou DKIM corresponde à celui de l'expéditeur visible, et indique quoi faire en cas d'échec. Ces contrôles prouvent le chemin, pas l'intention : si une plateforme partagée et autorisée laisse passer un expéditeur usurpé, le message paraît authentique.",
+   "dans_actu": "La campagne SoftSeal a franchi les contrôles d'authentification en passant par Microsoft 365."
+  },
+  {
+   "terme": "Serveur MCP (Model Context Protocol)",
+   "definition": "Programme qui donne à un assistant IA l'accès à un outil ou à des données, selon un protocole commun.",
+   "fonctionnement": "L'assistant démarre ou contacte le serveur, qui lui décrit les actions disponibles puis les exécute à sa demande. Un serveur local est un programme ordinaire, lancé avec les droits de l'utilisateur. S'il est piégé, son code s'exécute dès le démarrage, sans que l'assistant ait à faire quoi que ce soit.",
+   "dans_actu": "Une version officielle de zotero-mcp-server a livré un chargeur de malware."
+  },
+  {
+   "terme": "TOCTOU par lien symbolique",
+   "definition": "Faille de type « vérification puis utilisation » : la ressource change entre le moment où elle est préparée et celui où elle est utilisée.",
+   "fonctionnement": "Un programme crée un dossier, puis modifie ses droits en le désignant par son chemin. Entre les deux, un utilisateur local remplace le dossier par un lien symbolique vers un fichier sensible, et l'opération s'applique à ce fichier. La parade est de travailler sur un descripteur déjà ouvert, qui désigne toujours le même objet, plutôt que sur un chemin.",
+   "dans_actu": "File::Path (CVE-2026-139841) peut ainsi changer les droits de fichiers arbitraires."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, SANS ISC, HIBP, oss-security, Microsoft MSRC, Cisco PSIRT, Fortinet PSIRT, CERT-FR, CISA KEV, NVD, FIRST EPSS, nomi-sec PoC-in-GitHub, ransomware.live, Bonjour La Fuite ; compléments WebSearch (VulnCheck, Strix, OffSeq, Wordfence, Socket, Ostorlab, Guardio, Ouest-France)",
+ "indispo": "Flux HIBP et flux CERT-FR figés (pages CERT-FR consultées) ; contenu du bulletin CERTFR-2026-ACT-052 N/A ; produits Fortinet touchés par SSHole N/A dans l'extrait ; compléments WebSearch limités aux titres des résultats ; EPSS de fastcore et krb5 non collectés. IOC SANS ISC écartés : services légitimes (ip-api, API Telegram, Adobe)."
+}
