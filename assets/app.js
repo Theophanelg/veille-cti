@@ -41,10 +41,10 @@ code{font:500 13px "Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 small{color:var(--mute);font-size:14px}p{margin:0 0 12px}
 .pill{display:inline-block;font:600 13px Geist,system-ui,sans-serif;padding:3px 10px;border-radius:999px;margin-bottom:10px;border:1px solid var(--rule)}
 .ids{font:500 15px "Geist Mono",ui-monospace,monospace;color:var(--mute);margin:-4px 0 8px;overflow-wrap:anywhere}
-h1{overflow-wrap:anywhere}`;
+h1{overflow-wrap:anywhere}\n.tlp{font:600 11px Geist,system-ui,sans-serif;letter-spacing:.04em;border:1px solid var(--rule);border-radius:3px;padding:0 5px}`;
 const showCrit=c=>{
  const i=cInfo(c);
- const doc=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><base target="_blank"><link rel="stylesheet" href="/veille-cti/assets/fonts.css"><style>${SRC_CSS}</style></head><body><div class="w"><div class="pill ${i.niv}">${i.niv==='rouge'?'🔴 Exploitée':'🟠 Critique'}</div><h1>${e(i.prod)}</h1><div class="ids">${e(i.ref)}${i.cv?` · CVSS ${e(i.cv)}`:''} · ${e(KSRC[c.kind]||c.kind)}</div><div class="meta"><span>Détectée le ${i.d.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})}</span>${okUrl(c.link)?`<a href="${e(c.link)}">${/nvd\.nist\.gov/.test(c.link)?'Fiche NVD':'Source officielle'} →</a>`:''}</div><div class="card">${c.html}</div></div></body></html>`;
+ const doc=`<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><base target="_blank"><link rel="stylesheet" href="/veille-cti/assets/fonts.css"><style>${SRC_CSS}</style></head><body><div class="w"><div class="pill ${i.niv}">${i.niv==='rouge'?'🔴 Exploitée':'🟠 Critique'}</div><h1>${e(i.prod)}</h1><div class="ids">${e(i.ref)}${i.cv?` · CVSS ${e(i.cv)}`:''} · ${e(KSRC[c.kind]||c.kind)}</div><div class="meta"><span class="tlp">TLP:CLEAR</span><span>Détectée le ${i.d.toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})}</span>${okUrl(c.link)?`<a href="${e(c.link)}">${/nvd\.nist\.gov/.test(c.link)?'Fiche NVD':'Source officielle'} →</a>`:''}</div><div class="card">${c.html}</div></div></body></html>`;
  const v=$('view');v.removeAttribute('src');v.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');v.srcdoc=doc;
  $('cur').textContent=i.ref;$('open').href=okUrl(c.link)?c.link:'#';
  document.title=i.ref+' — CVE critiques';
