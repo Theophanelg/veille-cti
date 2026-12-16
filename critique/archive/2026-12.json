@@ -1,0 +1,528 @@
+[
+ {
+  "id": "NVD:CVE-2026-120171",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "SAP_SE SAP Commerce Cloud (yForms)",
+  "editeur": "SAP_SE",
+  "cves": [
+   "CVE-2026-120171"
+  ],
+  "data": {
+   "CVE-2026-120171": {
+    "cvss": 10.0,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "epss": 0.00402,
+    "pct": 0.36506,
+    "poc": 0,
+    "versions": [
+     "SAP_SE SAP Commerce Cloud (yForms) COM_CLOUD 2211-JDK21"
+    ],
+    "desc": "A configuration issue in affected SAP Commerce Cloud deployments resulted in unintended external access to a component within the environment. An unauthenticated attacker could use this access to perform unauthorized operations, including modifications to content, potentially resulting in a high impact on the Confidentiality, Integrity, and Availability of the application.",
+    "refs": [
+     "https://me.sap.com/notes/3847861",
+     "https://url.sap/sapsecuritypatchday"
+    ],
+    "publiee": "2026-12-08T02:18:38.223"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
+  "date": "2026-12-08T02:47:12+00:00",
+  "maj": "2026-12-09T00:34:57+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120171",
+  "env": [],
+  "title": "🟠 Critique · SAP_SE SAP Commerce Cloud (yForms) — CVE-2026-120171 · nouvelle CVE · CVSS 10,0",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,004 pour CVE-2026-120171</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120171\">CVE-2026-120171</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,004 · p36,5<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Commerce Cloud (yForms) COM_CLOUD 2211-JDK21</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A configuration issue in affected SAP Commerce Cloud deployments resulted in unintended external access to a component within the environment. An unauthenticated attacker could use this access to perform unauthorized operations, including modifications to content, potentially resulting in a high impact on the Confidentiality, Integrity, and Availability of the application.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3847861\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "EPSS 0,004 pour CVE-2026-120171"
+ },
+ {
+  "id": "NVD:CVE-2026-120172",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "SAP_SE SAP HANA (network protocol handler)",
+  "editeur": "SAP_SE",
+  "cves": [
+   "CVE-2026-120172"
+  ],
+  "data": {
+   "CVE-2026-120172": {
+    "cvss": 9.1,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+    "epss": 0.0108,
+    "pct": 0.66377,
+    "poc": 0,
+    "versions": [
+     "SAP_SE SAP HANA (network protocol handler) HDB 2.00"
+    ],
+    "desc": "SAP HANA allows an unauthenticated attacker with access to the SQL port(s) to leverage logical errors in memory management to cause a memory corruption. An unauthenticated attacker could exploit a crafted network request, resulting in an indexserver crash and could disclose up to 256 bytes from the network receive buffer causing high impact on confidentiality and availability. Integrity is not impacted.",
+    "refs": [
+     "https://me.sap.com/notes/3804938",
+     "https://url.sap/sapsecuritypatchday"
+    ],
+    "publiee": "2026-12-08T02:18:38.383"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
+  "date": "2026-12-08T02:47:12+00:00",
+  "maj": "2026-12-09T00:34:57+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120172",
+  "env": [],
+  "title": "🟠 Critique · SAP_SE SAP HANA (network protocol handler) — CVE-2026-120172 · nouvelle CVE · CVSS 9,1",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,011 pour CVE-2026-120172</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120172\">CVE-2026-120172</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> 0,011 · p66,4<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP HANA (network protocol handler) HDB 2.00</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H</code></small></p>\n<blockquote><p>SAP HANA allows an unauthenticated attacker with access to the SQL port(s) to leverage logical errors in memory management to cause a memory corruption. An unauthenticated attacker could exploit a crafted network request, resulting in an indexserver crash and could disclose up to 256 bytes from the network receive buffer causing high impact on confidentiality and availability. Integrity is not impacted.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3804938\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "EPSS 0,011 pour CVE-2026-120172"
+ },
+ {
+  "id": "CERTFR-2026-ALE-019",
+  "kind": "CERT-FR",
+  "niveau": "rouge",
+  "produit": "Vulnérabilité dans Microsoft Exchange Server Subscription Edition RTM",
+  "editeur": "CERT-FR",
+  "cves": [],
+  "data": {},
+  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
+  "date": "2026-12-08T02:47:12+00:00",
+  "maj": null,
+  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/",
+  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/",
+  "source_titre": "CERTFR-2026-ALE-019 — Vulnérabilité dans Microsoft Exchange Server Subscription Edition RTM",
+  "ref": "CERTFR-2026-ALE-019",
+  "env": [
+   "Windows"
+  ],
+  "title": "🔴 Exploitée · Vulnérabilité dans Microsoft Exchange Server Subscription Edition RTM — CERTFR-2026-ALE-019 · CERT-FR",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-019/\">CERTFR-2026-ALE-019 — Vulnérabilité dans Microsoft Exchange Server Subscription Edition RTM →</a></p>"
+ },
+ {
+  "id": "PRESSE:CVE-2023-50387",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "Produit à confirmer",
+  "editeur": "Produit",
+  "cves": [
+   "CVE-2023-50387"
+  ],
+  "data": {
+   "CVE-2023-50387": {
+    "cvss": 7.5,
+    "cvss_v": "3.1",
+    "cvss_src": "CISA-ADP",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+    "epss": 0.9999,
+    "pct": 0.99984,
+    "poc": 3,
+    "versions": [
+     " n/a"
+    ],
+    "desc": "Certain DNSSEC aspects of the DNS protocol (in RFC 4033, 4034, 4035, 6840, and related RFCs) allow remote attackers to cause a denial of service (CPU consumption) via one or more DNSSEC responses, aka the \"KeyTrap\" issue. One of the concerns is that, when there is a zone with many DNSKEY and RRSIG records, the protocol specification implies that an algorithm must evaluate all combinations of DNSKEY and RRSIG records.",
+    "refs": [
+     "https://www.athene-center.de/aktuelles/key-trap",
+     "https://nlnetlabs.nl/news/2024/Feb/13/unbound-1.19.1-released/",
+     "https://kb.isc.org/docs/cve-2023-50387",
+     "https://docs.powerdns.com/recursor/security-advisories/powerdns-advisory-2024-01.html",
+     "https://www.theregister.com/2024/02/13/dnssec_vulnerability_internet/"
+    ],
+    "publiee": "2024-02-14T00:00:00.000Z"
+   }
+  },
+  "why": "exploitation signalée par avis Microsoft, avant toute entrée au KEV.",
+  "date": "2026-12-06T13:39:15+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2023-50387",
+  "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387",
+  "source_titre": "CVE-2023-50387 MITRE: CVE-2023-50387 DNSSEC verification complexity can be exploited to exhaust CPU resources and stall DNS resolvers",
+  "env": [],
+  "title": "🔴 Exploitée · Produit à confirmer — CVE-2023-50387 · exploitation signalée · CVSS 7,5",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par avis Microsoft, avant toute entrée au KEV.</p>\n<p><a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-50387\">CVE-2023-50387 MITRE: CVE-2023-50387 DNSSEC verification complexity can be exploited to exhaust CPU resources and stall DNS resolvers →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2023-50387\">CVE-2023-50387</a><br><strong>CVSS</strong> 7,5 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 1,000 · p100,0<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2023/CVE-2023-50387.json\">3 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br> n/a</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</code></small></p>\n<blockquote><p>Certain DNSSEC aspects of the DNS protocol (in RFC 4033, 4034, 4035, 6840, and related RFCs) allow remote attackers to cause a denial of service (CPU consumption) via one or more DNSSEC responses, aka the &quot;KeyTrap&quot; issue. One of the concerns is that, when there is a zone with many DNSKEY and RRSIG records, the protocol specification implies that an algorithm must evaluate all combinations of DNSKEY and RRSIG records.</p></blockquote>\n<p><small>Références : <a href=\"https://www.athene-center.de/aktuelles/key-trap\">www.athene-center.de</a> · <a href=\"https://nlnetlabs.nl/news/2024/Feb/13/unbound-1.19.1-released/\">nlnetlabs.nl</a> · <a href=\"https://kb.isc.org/docs/cve-2023-50387\">kb.isc.org</a> · <a href=\"https://docs.powerdns.com/recursor/security-advisories/powerdns-advisory-2024-01.html\">docs.powerdns.com</a> · <a href=\"https://www.theregister.com/2024/02/13/dnssec_vulnerability_internet/\">www.theregister.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-139934",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Microsoft Azure API Management (APIM)",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-139934"
+  ],
+  "data": {
+   "CVE-2026-139934": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "epss": 0.01499,
+    "pct": 0.75151,
+    "poc": 0,
+    "versions": [
+     "Microsoft Azure API Management (APIM) -"
+    ],
+    "desc": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"
+    ],
+    "publiee": "2026-12-03T23:20:54.796Z",
+    "kev": "2026-12-04",
+    "kev_name": "Microsoft Azure API Management Incorrect Authorization Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-07",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-05T00:10:16+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934",
+  "env": [],
+  "title": "🔴 Exploitée · Microsoft Azure API Management (APIM) — CVE-2026-139934 · KEV · CVSS 9,8",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Microsoft Azure API Management Incorrect Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-139934\">CVE-2026-139934</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,015 · p75,2<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Azure API Management (APIM) -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934\">msrc.microsoft.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-80325",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Ping Identity PingIDM",
+  "editeur": "Ping",
+  "cves": [
+   "CVE-2026-80325",
+   "CVE-2026-80326"
+  ],
+  "data": {
+   "CVE-2026-80325": {
+    "cvss": 9.9,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "epss": 0.00697,
+    "pct": 0.54434,
+    "poc": 1,
+    "versions": [
+     "pingidentity pingidm ≤ 7.3.3",
+     "pingidentity pingidm ≤ 7.4.3",
+     "pingidentity pingidm ≤ 7.5.3",
+     "pingidentity pingidm ≤ 8.0.2",
+     "pingidentity pingidm ≤ 8.1.1"
+    ],
+    "desc": "Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update.",
+    "refs": [
+     "https://product-downloads.pingidentity.com/browse/idm/featured",
+     "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
+     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80325"
+    ],
+    "publiee": "2026-12-02T21:18:17.430",
+    "kev": "2026-12-04",
+    "kev_name": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-07",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-80326": {
+    "cvss": 9.3,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N",
+    "epss": 0.00605,
+    "pct": 0.5041,
+    "poc": 0,
+    "versions": [
+     "Ping Identity PingIDM 8.1.0 → ≤ 8.1.1",
+     "Ping Identity PingIDM 8.0.0 → ≤ 8.0.2",
+     "Ping Identity PingIDM 7.5.0 → ≤ 7.5.3",
+     "Ping Identity PingIDM 7.4.0 → ≤ 7.4.3",
+     "Ping Identity PingIDM 7.3.0 → ≤ 7.3.3",
+     "Ping Identity PingIDM 7.2.0 → ≤ 7.2.2"
+    ],
+    "desc": "Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.",
+    "refs": [
+     "https://support.pingidentity.com/s/article/PingIDM-SECADV202607",
+     "https://product-downloads.pingidentity.com/browse/idm/featured"
+    ],
+    "publiee": "2026-12-02T20:48:10.053Z",
+    "kev": "2026-12-04",
+    "kev_name": "Ping Identity PingIDM Improper Preservation of Permissions Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-07",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-05T00:10:16+00:00",
+  "maj": "2026-12-08T13:56:45+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325",
+  "env": [],
+  "title": "🔴 Exploitée · Ping Identity PingIDM — CVE-2026-80325 +1 · KEV · CVSS 9,9",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-08 à 13:56 UTC : PoC public pour CVE-2026-80325</small></p>\n<h3>Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80325\">CVE-2026-80325</a><br><strong>CVSS</strong> 9,9 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p54,4<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-80325.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>pingidentity pingidm ≤ 7.3.3<br>pingidentity pingidm ≤ 7.4.3<br>pingidentity pingidm ≤ 7.5.3<br>pingidentity pingidm ≤ 8.0.2<br>pingidentity pingidm ≤ 8.1.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Incorrect Permission Assignment for Critical Resource vulnerability in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application. New installations of versions 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrading to one of these versions requires a configuration update.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://product-downloads.pingidentity.com/browse/idm/featured\">product-downloads.pingidentity.com</a> · <a href=\"https://support.pingidentity.com/s/article/PingIDM-SECADV202607\">support.pingidentity.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80325\">www.cisa.gov</a></small></p>\n<h3>Ping Identity PingIDM Improper Preservation of Permissions Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-80326\">CVE-2026-80326</a><br><strong>CVSS</strong> 9,3 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,006 · p50,4<br><strong>KEV</strong> oui, ajout le 2026-12-04<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Ping Identity PingIDM 8.1.0 → ≤ 8.1.1<br>Ping Identity PingIDM 8.0.0 → ≤ 8.0.2<br>Ping Identity PingIDM 7.5.0 → ≤ 7.5.3<br>Ping Identity PingIDM 7.4.0 → ≤ 7.4.3<br>Ping Identity PingIDM 7.3.0 → ≤ 7.3.3<br>Ping Identity PingIDM 7.2.0 → ≤ 7.2.2</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:N</code></small></p>\n<blockquote><p>Improper Preservation of Permissions vulnerability in PingIDM allows a lower privileged user to bypass field-level access controls through managed object copying. This could allow a user to obtain elevated privileges or gain unauthorized control over the application.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-07<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.pingidentity.com/s/article/PingIDM-SECADV202607\">support.pingidentity.com</a> · <a href=\"https://product-downloads.pingidentity.com/browse/idm/featured\">product-downloads.pingidentity.com</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-80325"
+ },
+ {
+  "id": "EDITEUR:ot%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
+  "kind": "EDITEUR",
+  "niveau": "orange",
+  "produit": "Cisco Informational for Emergency Distrust of eMudhra Ro",
+  "editeur": "Cisco",
+  "cves": [],
+  "data": {},
+  "why": "avis critique publié par Cisco.",
+  "date": "2026-12-05T00:10:16+00:00",
+  "maj": null,
+  "link": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Informational%20for%20Emergency%20Distrust%20of%20eMudhra%20Root%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
+  "ref": "ot%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
+  "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Informational%20for%20Emergency%20Distrust%20of%20eMudhra%20Root%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
+  "source_titre": "Cisco Informational for Emergency Distrust of eMudhra Root and Intermediate Certificate Authorities",
+  "env": [],
+  "title": "🟠 Critique · Cisco Informational for Emergency Distrust of eMudhra Ro — ot%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1 · avis éditeur",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-emudhra-info-ScS22A1r?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Informational%20for%20Emergency%20Distrust%20of%20eMudhra%20Root%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1\">Cisco Informational for Emergency Distrust of eMudhra Root and Intermediate Certificate Authorities →</a></p>"
+ },
+ {
+  "id": "PRESSE:CVE-2026-136858",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "JetBrains TeamCity",
+  "editeur": "JetBrains",
+  "cves": [
+   "CVE-2026-136858"
+  ],
+  "data": {
+   "CVE-2026-136858": {
+    "cvss": 9.1,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "epss": 0.01352,
+    "pct": 0.72506,
+    "poc": 1,
+    "versions": [
+     "JetBrains TeamCity < 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)"
+    ],
+    "desc": "In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents",
+    "refs": [
+     "https://www.jetbrains.com/privacy-security/issues-fixed/"
+    ],
+    "publiee": "2026-12-02T21:18:46.066Z",
+    "kev": "2026-12-10"
+   }
+  },
+  "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
+  "date": "2026-12-04T17:24:29+00:00",
+  "maj": "2026-12-10T17:43:56+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
+  "source_url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+  "source_titre": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
+  "env": [],
+  "title": "🔴 Exploitée · JetBrains TeamCity — CVE-2026-136858 · exploitation signalée · CVSS 9,1",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-10 à 17:43 UTC : CVE-2026-136858 entrée au KEV</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html\">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a><br><strong>CVSS</strong> 9,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,014 · p72,5<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>JetBrains TeamCity &lt; 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents</p></blockquote>\n<p><small>Références : <a href=\"https://www.jetbrains.com/privacy-security/issues-fixed/\">www.jetbrains.com</a></small></p>",
+  "maj_note": "CVE-2026-136858 entrée au KEV"
+ },
+ {
+  "id": "KEV:CVE-2026-87887",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Acronis Acronis Backup",
+  "editeur": "Acronis",
+  "cves": [
+   "CVE-2026-87887"
+  ],
+  "data": {
+   "CVE-2026-87887": {
+    "cvss": 7.5,
+    "cvss_v": "3.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+    "epss": 0.01841,
+    "pct": 0.79733,
+    "poc": 0,
+    "versions": [
+     "Acronis Acronis Backup plugin for cPanel & WHM unspecified → < 1.9.3.1031 (corrigé en 1.9.3.1031)",
+     "Acronis Acronis Backup plugin for cPanel & WHM 1.9.4 → ≤ 1.9.4.1022",
+     "Acronis Acronis Backup extension for Plesk unspecified → < 1.8.12.659 (corrigé en 1.8.12.659)"
+    ],
+    "desc": "Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel & WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.",
+    "refs": [
+     "https://security-advisory.acronis.com/advisories/SEC-12645"
+    ],
+    "publiee": "2026-12-03T14:18:45.408Z",
+    "kev": "2026-12-03",
+    "kev_name": "Acronis Acronis Backup Incorrect Authorization Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-17",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-04T08:28:26+00:00",
+  "maj": "2026-12-04T17:24:29+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887",
+  "env": [],
+  "title": "🔴 Exploitée · Acronis Acronis Backup — CVE-2026-87887 · KEV · CVSS 7,5",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-04 à 17:24 UTC : EPSS 0,018 pour CVE-2026-87887</small></p>\n<h3>Acronis Acronis Backup Incorrect Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-87887\">CVE-2026-87887</a><br><strong>CVSS</strong> 7,5 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,018 · p79,7<br><strong>KEV</strong> oui, ajout le 2026-12-03<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Acronis Acronis Backup plugin for cPanel &amp; WHM unspecified → &lt; 1.9.3.1031 (corrigé en 1.9.3.1031)<br>Acronis Acronis Backup plugin for cPanel &amp; WHM 1.9.4 → ≤ 1.9.4.1022<br>Acronis Acronis Backup extension for Plesk unspecified → &lt; 1.8.12.659 (corrigé en 1.8.12.659)</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</code></small></p>\n<blockquote><p>Sensitive information disclosure due to improper authorization. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1031, Acronis Backup plugin for cPanel &amp; WHM (Linux) version 1.9.4 (affected users can downgrade to 1.9.3), Acronis Backup extension for Plesk (Linux) before build 1.8.12.659.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-17<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12645\">security-advisory.acronis.com</a></small></p>",
+  "maj_note": "EPSS 0,018 pour CVE-2026-87887"
+ },
+ {
+  "id": "NVD:CVE-2026-133300",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Azure Center for SAP Solutions",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-133300"
+  ],
+  "data": {
+   "CVE-2026-133300": {
+    "cvss": 10.0,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "epss": 0.01391,
+    "pct": 0.73275,
+    "poc": 0,
+    "versions": [
+     "Microsoft Azure Center for SAP Solutions -"
+    ],
+    "desc": "Incorrect authorization in Azure Center for SAP Solutions allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300"
+    ],
+    "publiee": "2026-12-04T00:19:11.157"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-04.",
+  "date": "2026-12-04T08:28:26+00:00",
+  "maj": "2026-12-04T17:24:29+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133300",
+  "env": [],
+  "title": "🟠 Critique · Microsoft Azure Center for SAP Solutions — CVE-2026-133300 · nouvelle CVE · CVSS 10,0",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-04.</p>\n<p><small>Mise à jour le 2026-12-04 à 17:24 UTC : EPSS 0,014 pour CVE-2026-133300</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133300\">CVE-2026-133300</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,014 · p73,3<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Azure Center for SAP Solutions -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Incorrect authorization in Azure Center for SAP Solutions allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133300\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "EPSS 0,014 pour CVE-2026-133300"
+ },
+ {
+  "id": "NVD:CVE-2026-13136",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Synology Synology MailPlus Server",
+  "editeur": "Synology",
+  "cves": [
+   "CVE-2026-13136"
+  ],
+  "data": {
+   "CVE-2026-13136": {
+    "cvss": 10.0,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "epss": 0.01637,
+    "pct": 0.77142,
+    "poc": 0,
+    "versions": [
+     "Synology Synology MailPlus Server < 4.0.1-31663 (corrigé en 4.0.1-31663)",
+     "Synology Synology MailPlus Server < 4.0.1-21663 (corrigé en 4.0.1-21663)"
+    ],
+    "desc": "An incorrect authorization in the remote service of Synology MailPlus Server before 4.0.1-21663 and 4.0.1-31663 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM.",
+    "refs": [
+     "https://www.synology.com/en-global/security/advisory/Synology_SA_26_11"
+    ],
+    "publiee": "2026-12-03T02:18:53.950"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (synology), publiée le 2026-12-03.",
+  "date": "2026-12-03T13:50:58+00:00",
+  "maj": "2026-12-04T08:28:26+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-13136",
+  "env": [],
+  "title": "🟠 Critique · Synology Synology MailPlus Server — CVE-2026-13136 · nouvelle CVE · CVSS 10,0",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (synology), publiée le 2026-12-03.</p>\n<p><small>Mise à jour le 2026-12-04 à 08:28 UTC : EPSS 0,016 pour CVE-2026-13136</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-13136\">CVE-2026-13136</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,016 · p77,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Synology Synology MailPlus Server &lt; 4.0.1-31663 (corrigé en 4.0.1-31663)<br>Synology Synology MailPlus Server &lt; 4.0.1-21663 (corrigé en 4.0.1-21663)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>An incorrect authorization in the remote service of Synology MailPlus Server before 4.0.1-21663 and 4.0.1-31663 allows remote attackers to read or write arbitrary files and conduct denial-of-service attacks in DSM.</p></blockquote>\n<p><small>Références : <a href=\"https://www.synology.com/en-global/security/advisory/Synology_SA_26_11\">www.synology.com</a></small></p>",
+  "maj_note": "EPSS 0,016 pour CVE-2026-13136"
+ },
+ {
+  "id": "CERTFR-2026-ALE-018",
+  "kind": "CERT-FR",
+  "niveau": "rouge",
+  "produit": "Multiples vulnérabilités dans Mitel MiCollab",
+  "editeur": "CERT-FR",
+  "cves": [],
+  "data": {},
+  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
+  "date": "2026-12-03T13:50:58+00:00",
+  "maj": null,
+  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/",
+  "source_titre": "CERTFR-2026-ALE-018 — Multiples vulnérabilités dans Mitel MiCollab",
+  "ref": "CERTFR-2026-ALE-018",
+  "env": [],
+  "title": "🔴 Exploitée · Multiples vulnérabilités dans Mitel MiCollab — CERTFR-2026-ALE-018 · CERT-FR",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-018/\">CERTFR-2026-ALE-018 — Multiples vulnérabilités dans Mitel MiCollab →</a></p>"
+ },
+ {
+  "id": "PRESSE:CVE-2026-125812",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "WP Media WP Rocket",
+  "editeur": "WP",
+  "cves": [
+   "CVE-2026-125812"
+  ],
+  "data": {
+   "CVE-2026-125812": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.07323,
+    "pct": 0.94512,
+    "poc": 3,
+    "versions": [
+     "WP Media WP Rocket < 3.24.2 (corrigé en 3.24.2)"
+    ],
+    "desc": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.",
+    "refs": [
+     "https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability?_s_id=cve"
+    ],
+    "publiee": "2026-11-25T12:09:18.662Z"
+   }
+  },
+  "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
+  "date": "2026-12-02T11:08:53+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812",
+  "source_url": "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html",
+  "source_titre": "Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution",
+  "env": [],
+  "title": "🔴 Exploitée · WP Media WP Rocket — CVE-2026-125812 · exploitation signalée · CVSS 9,8",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><a href=\"https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html\">Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-125812\">CVE-2026-125812</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,073 · p94,5<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-125812.json\">3 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>WP Media WP Rocket &lt; 3.24.2 (corrigé en 3.24.2)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper Limitation of a Pathname to a Restricted Directory (&#x27;Path Traversal&#x27;) vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.</p></blockquote>\n<p><small>Références : <a href=\"https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability?_s_id=cve\">patchstack.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-61500",
+  "title": "🔴 Exploitée · Rejetto HTTP File Server (HFS) — CVE-2026-61500 · KEV · CVSS 9,8",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-61500",
+  "date": "2026-12-01T06:40:46+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Rejetto HTTP File Server (HFS) Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-61500\">CVE-2026-61500</a><br><strong>CVSS</strong> 9,8 (v3.1)<br><strong>EPSS</strong> 0,023 · p83,8<br><strong>KEV</strong> oui, ajout le 2026-11-30</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Rejetto HFS 3.0.0 through 3.2.0 derives its session-cookie signing key from the non-cryptographic Math.random() generator and discloses outputs of the same generator to unauthenticated clients during login. A remote attacker can collect a small number of login responses, reconstruct the generator&#x27;s state, recover the signing key, and forge a valid administrator session cookie, leading to full administrative access and remote code execution via the server_code configuration feature.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-03<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/rejetto/hfs/releases/tag/v3.2.1\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/rejetto-hfs-session-forgery-via-predictable-signing-key\">www.vulncheck.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-61500\">www.cisa.gov</a> · <a href=\"https://www.greynoise.io/blog/check-point-security-management-servers-intrusion-campaign\">www.greynoise.io</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-61500"
+  ],
+  "produit": "Rejetto HTTP File Server (HFS)",
+  "editeur": "Rejetto",
+  "cvss_titre": 9.8,
+  "env": [],
+  "maj": null
+ },
+ {
+  "id": "KEV:CVE-2026-125160",
+  "title": "🔴 Exploitée · TYPO3 TYPO3 CMS — CVE-2026-125160 · KEV · CVSS 6,3",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125160",
+  "date": "2026-12-01T06:40:46+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>TYPO3 CMS Information Disclosure Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-125160\">CVE-2026-125160</a><br><strong>CVSS</strong> 6,3 (v4.0)<br><strong>EPSS</strong> 0,005 · p37,8<br><strong>KEV</strong> oui, ajout le 2026-11-30</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:A/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>Files uploaded through FileUpload or ImageUpload elements are stored in an unguessable sub-folder that remains the same for the whole form session. If storing an uploaded file failed, for example because of a file name exceeding the file system&#x27;s length limit, the raw error message was shown to the frontend user disclosing the storage path including the unguessable folder name and the server&#x27;s temporary upload directory. With this information, attackers could determine the public URL of files they upload through the form.\n\nIf a form allows uploading files that browsers can execute, such as HTML documents, this could lead to Cross-Site Scripting on web servers that do not apply the Content-Security-Policy recommended by TYPO3 to the form upload target folder. This vulnerability is known to be actively exploited.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-14<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/TYPO3/typo3/commit/9a6ee621672ab2b5cdf49dd9f32ff83dc69b941e\">github.com</a> · <a href=\"https://github.com/TYPO3/typo3/commit/a85657b507e3f4c6fb62a94c1a41ad13441af655\">github.com</a> · <a href=\"https://github.com/TYPO3/typo3/commit/aecfd9afaffdb9c924df7b62ef39aacd26a34c3c\">github.com</a> · <a href=\"https://news.typo3.com/security/advisory/typo3-core-sa-2026-029\">news.typo3.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-125160\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-125160"
+  ],
+  "produit": "TYPO3 TYPO3 CMS",
+  "editeur": "TYPO3",
+  "cvss_titre": 6.3,
+  "env": [],
+  "maj": null
+ }
+]

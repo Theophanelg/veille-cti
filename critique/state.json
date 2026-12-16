@@ -1,5 +1,5 @@
 {
-"last": "2026-12-16T14:49:51+00:00",
+"last": "2026-12-16T22:29:51+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -18,28 +18,46 @@
 "ALE:CERTFR-2026-ALE-022",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
+"EDITEUR:Cisco:26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1",
 "EDITEUR:Cisco:S%26vs_p=Vulnerability%20in%20Oracle%20OpenJDK%20(Java4Shell)%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:_type=RSS%26vs_p=Vulnerabilities%20in%20Node.js%20and%20Brotli%20Affecting%20Cisco%20Products:%20October%202026%26vs_k=1",
+"EDITEUR:Cisco:ecure%20Firewall%20Threat%20Defense%20Software%20VPN%20Web%20Server%20Remote%20Code%20Execution%20Vulnerability%26vs_k=1",
 "EDITEUR:Cisco:ecurity%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1",
 "EDITEUR:Cisco:formational%20for%20Emergency%20Distrust%20of%20eMudhra%20Root%20and%20Intermediate%20Certificate%20Authorities%26vs_k=1",
 "EDITEUR:Cisco:ntelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Fortinet:https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
 "EPSS:CVE-2026-125812",
 "EPSS:CVE-2026-145705",
+"KEV:CVE-2022-0342",
+"KEV:CVE-2022-26771",
+"KEV:CVE-2022-32793",
 "KEV:CVE-2023-25914",
 "KEV:CVE-2023-25915",
+"KEV:CVE-2023-45648",
 "KEV:CVE-2024-10441",
+"KEV:CVE-2024-25608",
+"KEV:CVE-2024-3157",
+"KEV:CVE-2024-37152",
+"KEV:CVE-2024-38474",
+"KEV:CVE-2025-29927",
+"KEV:CVE-2025-4123",
 "KEV:CVE-2025-41450",
 "KEV:CVE-2025-42884",
+"KEV:CVE-2025-4388",
+"KEV:CVE-2025-4576",
+"KEV:CVE-2025-46337",
+"KEV:CVE-2025-54249",
 "KEV:CVE-2026-0342",
 "KEV:CVE-2026-103406",
 "KEV:CVE-2026-105519",
+"KEV:CVE-2026-120017",
 "KEV:CVE-2026-120705",
 "KEV:CVE-2026-123890",
 "KEV:CVE-2026-123903",
 "KEV:CVE-2026-125160",
 "KEV:CVE-2026-129243",
 "KEV:CVE-2026-129448",
+"KEV:CVE-2026-131524",
 "KEV:CVE-2026-131530",
 "KEV:CVE-2026-131914",
 "KEV:CVE-2026-132165",
@@ -57,18 +75,24 @@
 "KEV:CVE-2026-139934",
 "KEV:CVE-2026-140097",
 "KEV:CVE-2026-142119",
+"KEV:CVE-2026-142383",
 "KEV:CVE-2026-142748",
 "KEV:CVE-2026-144435",
 "KEV:CVE-2026-145693",
+"KEV:CVE-2026-145705",
 "KEV:CVE-2026-145717",
 "KEV:CVE-2026-147577",
 "KEV:CVE-2026-23871",
 "KEV:CVE-2026-40217",
+"KEV:CVE-2026-41225",
 "KEV:CVE-2026-52910",
+"KEV:CVE-2026-58072",
+"KEV:CVE-2026-58073",
 "KEV:CVE-2026-61500",
 "KEV:CVE-2026-76466",
 "KEV:CVE-2026-80325",
 "KEV:CVE-2026-80326",
+"KEV:CVE-2026-86934",
 "KEV:CVE-2026-87887",
 "KEV:CVE-2026-90436",
 "KEV:CVE-2026-90817",
@@ -142,17 +166,33 @@
 "NVD:CVE-2026-76466",
 "NVD:CVE-2026-90436",
 "NVD:CVE-2026-90817",
+"PRESSE:CVE-2022-0342",
+"PRESSE:CVE-2022-26771",
+"PRESSE:CVE-2022-32793",
+"PRESSE:CVE-2023-45648",
 "PRESSE:CVE-2023-50387",
+"PRESSE:CVE-2024-25608",
+"PRESSE:CVE-2024-3157",
+"PRESSE:CVE-2024-37152",
+"PRESSE:CVE-2024-38474",
+"PRESSE:CVE-2025-29927",
+"PRESSE:CVE-2025-4123",
+"PRESSE:CVE-2025-4388",
+"PRESSE:CVE-2025-4576",
+"PRESSE:CVE-2025-46337",
+"PRESSE:CVE-2025-54249",
 "PRESSE:CVE-2026-0342",
 "PRESSE:CVE-2026-105519",
 "PRESSE:CVE-2026-120017",
 "PRESSE:CVE-2026-123903",
 "PRESSE:CVE-2026-125812",
+"PRESSE:CVE-2026-131524",
 "PRESSE:CVE-2026-131530",
 "PRESSE:CVE-2026-136858",
 "PRESSE:CVE-2026-139934",
 "PRESSE:CVE-2026-140097",
 "PRESSE:CVE-2026-142119",
+"PRESSE:CVE-2026-142383",
 "PRESSE:CVE-2026-142719",
 "PRESSE:CVE-2026-142748",
 "PRESSE:CVE-2026-144435",
@@ -161,9 +201,13 @@
 "PRESSE:CVE-2026-145717",
 "PRESSE:CVE-2026-147577",
 "PRESSE:CVE-2026-23871",
+"PRESSE:CVE-2026-41225",
 "PRESSE:CVE-2026-52910",
+"PRESSE:CVE-2026-58072",
+"PRESSE:CVE-2026-58073",
 "PRESSE:CVE-2026-80325",
 "PRESSE:CVE-2026-80326",
+"PRESSE:CVE-2026-86934",
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
@@ -300,6 +344,11 @@
 "titre": "Critical VMware vCenter Flaw Exploited in AI-Assisted Attack",
 "url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
 "par_produit": true
+},
+"BleepingComputer": {
+"titre": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
+"url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
+"par_produit": true
 }
 },
 "first": "2026-12-16T14:49:51+00:00"
@@ -318,9 +367,32 @@
 "SecurityWeek": {
 "titre": "Recently Patched FortiWeb Vulnerability Comes Under Attack",
 "url": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/"
+},
+"BleepingComputer": {
+"titre": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
+"url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
+"par_produit": true
 }
 },
 "first": "2026-12-16T14:49:51+00:00"
+},
+"CVE-2026-131524": {
+"sources": {
+"The Hacker News": {
+"titre": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
+"url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+}
+},
+"first": "2026-12-16T22:29:51+00:00"
+},
+"CVE-2026-142748": {
+"sources": {
+"The Hacker News": {
+"titre": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+"url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+}
+},
+"first": "2026-12-16T22:29:51+00:00"
 }
 },
 "scans": {
@@ -331,5 +403,7 @@
 "date": "2026-12-16T03:28:30+00:00"
 }
 },
-"log": []
+"log": [
+"échec https://api.first.org/data/v1/epss : The read operation timed out"
+]
 }
