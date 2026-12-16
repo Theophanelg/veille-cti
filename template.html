@@ -26,7 +26,9 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+img,table,pre{max-width:100%}
 a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
 header{padding:28px 0 8px}
@@ -74,7 +76,7 @@ h2.sec{font-size:26px;line-height:1.1;letter-spacing:-.01em;margin:0 0 14px;font
 .cve{font:500 14px/1.4 "Geist Mono",ui-monospace,monospace;overflow-wrap:anywhere}
 h3{font-size:19px;line-height:1.25;margin:4px 0 10px;font-weight:600;text-wrap:balance}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.chip{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--tint);white-space:nowrap}
+.chip{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--tint);max-width:100%;overflow-wrap:anywhere}
 .chip b{font-weight:600}
 .chip.hot{background:var(--acc);color:#fff}
 .chip.dash{background:none;border:1px dashed var(--mute)}
