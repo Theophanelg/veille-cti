@@ -1,0 +1,945 @@
+{
+ "date": "Mercredi 16 décembre 2026",
+ "periode": "mar. 15/12 06:35 → mer. 16/12 06:35 (heure de Paris)",
+ "justification": "Deux ajouts au KEV le 15/12, dont VMware vCenter (CVE-2026-123903), équipement souvent ciblé, avec échéance CISA au 18/12. S'y ajoutent une exploitation signalée de NetScaler SVM et un ver qui exploite NemesIIS. Aucune nouvelle alerte CERT-FR.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "VMware vCenter (CVE-2026-123903)",
+   "texte": "contournement d'authentification (CVSS 9,8) ajouté au KEV le 15/12, PoC publics ; corriger avant le 18/12 et rechercher des comptes administrateurs inconnus. Cette faille est distincte de CVE-2026-123890, corrigée en novembre."
+  },
+  {
+   "p": 1,
+   "sujet": "ONLYOFFICE Workspace (CVE-2026-142119)",
+   "texte": "exécution de commandes sans authentification, exploitation confirmée par la CISA ; quitter les versions 12.8 et antérieures ou retirer le service d'Internet."
+  },
+  {
+   "p": 1,
+   "sujet": "NemesIIS (CVE-2026-142748)",
+   "texte": "ESET décrit un ver qui infecte seul les serveurs IIS non corrigés, et Trend Micro confirme un vol de données par cette faille ; un serveur resté exposé sans correctif doit être examiné, pas seulement mis à jour."
+  },
+  {
+   "p": 1,
+   "sujet": "Citrix NetScaler SVM (CVE-2026-141110)",
+   "texte": "exploitation signalée par Defused Cyber, attribuée à un agent IA présumé, avec vol de configurations ; corriger et isoler l'interface de gestion."
+  },
+  {
+   "p": 2,
+   "sujet": "Cdiscount",
+   "texte": "fuite de données de clients incluant des mots de passe ; changer le mot de passe du compte et tout mot de passe identique utilisé ailleurs."
+  }
+ ],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "Noyau (pile TCP/IP) : « Use-After-Rebirth » (CVE-2026-143204 et CVE-2026-143466), un compte local peut devenir root, PoC publics",
+   "action": "Installer le noyau corrigé dès sa parution via le gestionnaire de la distribution (apt, dnf, pacman, zypper…), puis redémarrer ; prioriser les machines multi-utilisateurs et les hôtes de conteneurs.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1213"
+   }
+  },
+  {
+   "systeme": "Navigateur",
+   "titre": "Chrome 159 : mise à jour de sécurité du 15/12",
+   "action": "Mettre à jour Chrome vers la dernière version 159 proposée et relancer le navigateur ; surveiller la mise à jour équivalente des navigateurs basés sur Chromium.",
+   "source": {
+    "t": "Brandefense",
+    "u": "https://brandefense.io/security-news/chrome-159-december-15-security-update/"
+   }
+  },
+  {
+   "systeme": "Navigateur",
+   "titre": "Firefox : 19 extensions malveillantes du catalogue officiel volent des accès bancaires (clients entreprises de Banco do Brasil)",
+   "action": "Passer en revue les extensions installées, supprimer les outils de « diagnostic » inconnus et limiter les extensions par liste d'autorisation en entreprise.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Correctif d'urgence (hotpatch) pour les échecs de démarrage liés à KB5135659, KB5143587 et KB5143900",
+   "action": "Sur les postes gérés par hotpatch ayant reçu l'une de ces mises à jour de décembre, déployer le correctif hors cycle.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues/"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Ralentissements et blocages possibles sur les PC sans TPM 2.0 depuis les mises à jour de novembre",
+   "action": "Recenser les postes sans TPM 2.0 (puce de sécurité matérielle) et suivre l'avis de Microsoft ; ne pas désinstaller les correctifs de sécurité par réflexe.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates/"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-123903"
+   ],
+   "titre": "VMware vCenter : contournement d'authentification exploité",
+   "produit": "VMware vCenter Server 8.0 < 8.0 U3m, 9.0 < 9.0.2.0300, 9.1 < 9.1.2 ; Cloud Foundation 5.x < 5.2.5 ; Telco Cloud",
+   "type": "Authentification incorrecte (CWE-287)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,207",
+   "pct": "97,6",
+   "kev": true,
+   "poc": "Oui (2 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui, ajout au KEV le 15/12",
+   "statut": "confirmee",
+   "statut_source": "catalogue CISA KEV (15/12)",
+   "correctif": "8.0 U3m, 9.0.2.0300, 9.1.2 ; VCF 5.2.5 ; KB463501 pour Telco Cloud",
+   "quoi": "Contournement d'authentification dans le service d'annuaire de vCenter (vmdir), qui gère les comptes de la console de virtualisation. Faille publiée en novembre ; l'élément nouveau est l'exploitation confirmée.",
+   "comment": "Selon les analyses publiques, une tentative d'authentification LDAP échouée laisse à la connexion les droits du compte revendiqué. Un attaquant distant sans identifiants peut alors agir en administrateur.",
+   "pourquoi": "vCenter pilote toutes les machines virtuelles : le compromettre revient à contrôler le parc. Les versions 9.0.2.0200 et 9.1.1.0200, recommandées pour CVE-2026-123890, ne corrigent pas celle-ci.",
+   "detection": "Rechercher les comptes récemment créés ou ajoutés au groupe Administrators de l'annuaire SSO, et les connexions LDAP vers vCenter venant de machines hors administration, surtout après un échec d'authentification.",
+   "remediation": "Installer la version corrigée et restreindre l'accès réseau de vCenter aux postes d'administration. Vérifier l'absence de compromission avant de clore : le correctif ne supprime pas un compte déjà créé.",
+   "sources": [
+    {
+     "t": "CISA",
+     "u": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903"
+    },
+    {
+     "t": "Rapid7",
+     "u": "https://www.rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter/"
+    },
+    {
+     "t": "Ostorlab",
+     "u": "https://blog.ostorlab.co/vmware-vcenter-ldap-sasl-auth-bypass-cve-2026-123903.html"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-123903.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-142119"
+   ],
+   "titre": "ONLYOFFICE Workspace : commandes à distance sans authentification, exploitée",
+   "produit": "ONLYOFFICE Workspace 12.8 et antérieures (exécution sur Mono)",
+   "type": "Intégrité non vérifiée et désérialisation (CWE-345, CWE-502)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,059",
+   "pct": "93,5",
+   "kev": true,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "Oui, ajout au KEV le 15/12",
+   "statut": "confirmee",
+   "statut_source": "catalogue CISA KEV (15/12)",
+   "correctif": "Version 12.9 (annonce de l'éditeur)",
+   "quoi": "La page d'authentification d'ONLYOFFICE Workspace, suite collaborative auto-hébergée, ne vérifie pas l'intégrité des données ViewState (état de page renvoyé par le navigateur).",
+   "comment": "Un attaquant distant sans compte envoie un ViewState falsifié. Le serveur le traite comme légitime et exécute des commandes avec les droits du compte de service ONLYOFFICE.",
+   "pourquoi": "La suite est souvent accessible depuis Internet et contient documents, messagerie et contacts. L'exploitation est confirmée, avec une échéance CISA de trois jours.",
+   "detection": "Examiner les requêtes POST anormalement volumineuses vers la page d'authentification et les processus inattendus (interpréteur de commandes, outil de téléchargement) lancés par le compte de service ONLYOFFICE.",
+   "remediation": "Passer en version 12.9 ou ultérieure ; à défaut, retirer le service d'Internet. Sur une instance exposée, rechercher des traces d'intrusion et renouveler les secrets accessibles au service.",
+   "sources": [
+    {
+     "t": "CISA",
+     "u": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-142119"
+    },
+    {
+     "t": "ONLYOFFICE",
+     "u": "https://www.onlyoffice.com/blog/2026/11/onlyoffice-workspace-12-9"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-142119.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-141110"
+   ],
+   "titre": "Citrix NetScaler SVM : contournement d'authentification, exploitation signalée",
+   "produit": "NetScaler SVM (Service Virtual Machine) avant 14.1-73.64 et avant 13.1-64.43",
+   "type": "Authentification incorrecte (CWE-287)",
+   "cvss": "9,4",
+   "cvssv": "4.0",
+   "epss": "0,008",
+   "pct": "57,6",
+   "kev": false,
+   "poc": "Oui (3 dépôts GitHub, non vérifiés)",
+   "exploit": "Signalée par Defused Cyber, non confirmée officiellement",
+   "statut": "signalee",
+   "statut_source": "Defused Cyber ; absente du KEV, pas de confirmation de Citrix trouvée",
+   "correctif": "14.1-73.64 et 13.1-64.43",
+   "quoi": "Faille corrigée le 10/12 dans la SVM, la machine virtuelle qui administre les boîtiers NetScaler. Defused Cyber signale maintenant une attaque qui l'utilise.",
+   "comment": "L'attaquant contourne l'authentification et accède à des ressources restreintes. Dans le cas décrit, un agent IA présumé a volé des configurations pendant environ six heures à l'aide d'un exploit public.",
+   "pourquoi": "Les configurations contiennent souvent secrets et topologie réseau. Le vecteur CVSS suppose un accès au réseau adjacent : le risque est maximal si l'interface de gestion est trop largement joignable.",
+   "detection": "Contrôler les accès à l'interface SVM depuis des adresses inhabituelles, les exports de configuration et les sessions shell ouvertes depuis le 10/12.",
+   "remediation": "Mettre à jour la SVM et réserver son interface à un réseau d'administration isolé. En cas d'accès suspect, renouveler mots de passe, clés et certificats présents dans les configurations.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-141110"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-141110.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-142748"
+   ],
+   "titre": "NemesIIS (ASP.NET sur IIS) : exploitation automatisée par un ver",
+   "produit": "Microsoft .NET Framework (ASP.NET classique) sur serveurs IIS",
+   "type": "Injection de code (CWE-94)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,9999",
+   "pct": "99,985",
+   "kev": true,
+   "poc": "Oui (249 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui, au KEV depuis le 09/12",
+   "statut": "confirmee",
+   "statut_source": "catalogue CISA KEV ; alerte CERT-FR ALE-020",
+   "correctif": "Mises à jour .NET Framework du 08/12",
+   "resume": "Déjà traitée le 10/12. Nouveau : un ver autonome (voir Menaces), un EPSS passé de 0,092 à près de 1 et 249 dépôts de PoC contre 55. Tout serveur exposé et non corrigé est à considérer comme potentiellement compromis.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+    },
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-142748.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-127507"
+   ],
+   "titre": "Oracle Database : « Oracle24Shell », prise de contrôle de XML Database sans authentification",
+   "produit": "Oracle Database Server 19.3 à 19.32, 21.3 à 21.24, 23.4.0 à 23.26.3",
+   "type": "Contrôle d'accès incorrect (CWE-284)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "Correctifs Oracle de décembre 2026 (CSPU)",
+   "resume": "Exploitable par HTTPS. Les chercheurs de Xint la décrivent comme une exécution de code sans authentification, vieille de 24 ans et présente en configuration par défaut. Corriger en priorité les bases joignables depuis des réseaux non fiables.",
+   "sources": [
+    {
+     "t": "Oracle",
+     "u": "https://www.oracle.com/security-alerts/cspudec2026.html"
+    },
+    {
+     "t": "Xint",
+     "u": "https://xint.io/blog/oracle24shell-remote-code-execution"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-127507"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-127438",
+    "CVE-2026-127448",
+    "CVE-2026-127451",
+    "CVE-2026-127454",
+    "CVE-2026-127463",
+    "CVE-2026-127468",
+    "CVE-2026-127566"
+   ],
+   "titre": "Oracle Fusion Middleware et Analytics : sept failles critiques sans authentification",
+   "produit": "Managed File Transfer, Internet Directory, Forms, Business Intelligence Enterprise Edition",
+   "type": "Compromission à distance sans authentification",
+   "cvss": "9,8 (9,1 pour CVE-2026-127566)",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "Correctifs Oracle de décembre 2026 (CSPU)",
+   "resume": "Failles jugées faciles à exploiter par Oracle, via SOAP, LDAP, HTTP ou TLS selon le produit. Traiter d'abord les serveurs de transfert de fichiers et les portails exposés.",
+   "sources": [
+    {
+     "t": "Oracle",
+     "u": "https://www.oracle.com/security-alerts/cspudec2026.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-127438"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-127448"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-127468"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-127566"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-152979"
+   ],
+   "titre": "mcp-atlassian : outils Jira et Confluence accessibles sans authentification",
+   "produit": "mcp-atlassian 0.22.0 à < 0.23.1 (transport SSE)",
+   "type": "Contournement d'authentification (CWE-288)",
+   "cvss": "10,0",
+   "cvssv": "4.0",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "0.23.1",
+   "resume": "Ce serveur relie des assistants IA à Jira et Confluence. Si l'option ALLOW_GLOBAL_CRED_FALLBACK est active, un inconnu peut lire, créer et supprimer du contenu avec les identifiants de l'opérateur.",
+   "sources": [
+    {
+     "t": "VulnCheck",
+     "u": "https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-152979"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-143204",
+    "CVE-2026-143466"
+   ],
+   "titre": "Noyau Linux « Use-After-Rebirth » : élévation locale vers root",
+   "produit": "Noyau Linux, pile TCP/IP (toutes distributions, selon la version du noyau)",
+   "type": "Élévation de privilèges locale",
+   "cvss": "7,8",
+   "cvssv": "3.1",
+   "epss": "0,003 à 0,004",
+   "pct": "29,9 à 31,4",
+   "kev": false,
+   "poc": "Oui (3 dépôts GitHub par CVE, non vérifiés)",
+   "exploit": "PoC public, aucune exploitation rapportée",
+   "statut": "poc",
+   "statut_source": "dépôts publics non vérifiés",
+   "correctif": "Corrigé en amont ; paquets encore attendus sur certaines distributions",
+   "resume": "Dans l'attente des noyaux corrigés, un administrateur partage sur oss-security un filtre BPF LSM (contrôle de sécurité chargé dans le noyau). Cette mesure communautaire n'est pas validée par un éditeur : la tester avant tout déploiement.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1213"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-143204"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-143466"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-143204.json"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-140028",
+    "CVE-2026-136989",
+    "CVE-2026-137918",
+    "CVE-2026-137115",
+    "CVE-2026-137599",
+    "CVE-2026-138046"
+   ],
+   "titre": "Apache Tomcat : six failles, dont un mélange de réponses HTTP/2",
+   "produit": "Apache Tomcat 11.0 ≤ 11.0.29, 10.1 ≤ 10.1.62, 9.0 ≤ 9.0.124 (selon la CVE)",
+   "type": "Intégrité des messages de cluster, mélange de réponses, déni de service, contournement de contraintes WebDAV",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "11.0.30, 10.1.63 et 9.0.125",
+   "resume": "Quatre failles sont classées « importantes » par Apache. CVE-2026-136989 peut mélanger les réponses de plusieurs requêtes ; CVE-2026-140028 fait accepter des messages de cluster non chiffrés malgré TLS.",
+   "sources": [
+    {
+     "t": "oss-security (cluster)",
+     "u": "https://seclists.org/oss-sec/2026/q4/1204"
+    },
+    {
+     "t": "oss-security (HTTP/2)",
+     "u": "https://seclists.org/oss-sec/2026/q4/1199"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-136989"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "Plone : hotfix 20261215, suppression anonyme de contenu et sortie de bac à sable",
+   "produit": "CMS Plone (versions : voir l'avis)",
+   "type": "Contrôle d'accès manquant, évasion de bac à sable",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "Products.PloneHotfix20261215",
+   "resume": "Deux failles critiques et neuf moins graves. Un visiteur anonyme peut notamment supprimer ou renommer du contenu : appliquer le hotfix rapidement sur les sites publics.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1210"
+    },
+    {
+     "t": "Plone",
+     "u": "https://plone.org/security/announcements/plone-security-advisory-20261215"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-151127"
+   ],
+   "titre": "Net::SAML2 (Perl) : authentification SAML contournée par assertion forgée",
+   "produit": "Net::SAML2 0.86 à < 0.90",
+   "type": "Vérification de signature incorrecte (CWE-347)",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "0.90",
+   "resume": "Avec une seule réponse légitimement signée, un attaquant peut y glisser une fausse assertion que la bibliothèque accepte. Recenser les applications Perl qui assurent une connexion SSO.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1212"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-151127"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre (dernière : CERTFR-2026-ALE-022, Cisco Secure Email Gateway, 10/12). L'alerte ALE-020 (.NET et IIS) reste la plus pressante, avec l'apparition d'un ver. Aucun nouvel avis visible sur la page du CERT-FR depuis CERTFR-2026-AVI-1737 (Xen, 14/12). Côté CISA, deux ajouts au KEV le 15/12 : VMware vCenter et ONLYOFFICE Workspace.",
+ "suivi": [
+  {
+   "sujet": "Noyau Linux, deux failles TCP/IP (bulletin du 11/12)",
+   "nouveau": "Les identifiants, absents des sources le 11/12, sont CVE-2026-143204 et CVE-2026-143466 (CVSS 7,8). Trois dépôts de PoC sont référencés pour chacune, et certaines distributions attendent encore leur noyau corrigé.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1213"
+   }
+  },
+  {
+   "sujet": "IIS2Bleed (CVE-2026-145705)",
+   "nouveau": "L'EPSS passe de 0,013 à 0,729 en sept jours et 16 dépôts de PoC sont référencés. Le statut reste « scans observés » : aucune exploitation confirmée par Microsoft ni la CISA.",
+   "source": {
+    "t": "NVD",
+    "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705"
+   }
+  },
+  {
+   "sujet": "Woolworths (Australie)",
+   "nouveau": "Le distributeur chiffre à 180 millions de dollars les ventes perdues après la cyberattaque qui a coupé ses achats en ligne.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks/"
+   }
+  },
+  {
+   "sujet": "Akira, opération « Dystopia »",
+   "nouveau": "Bilan précisé : un suspect arrêté en Roumanie, plus de 300 serveurs et domaines saisis ou perturbés, et plus de 3,2 millions de dollars saisis.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/akira-ransomware-disrupted-bulletproof-hosting-provider-arrested/"
+   }
+  },
+  {
+   "sujet": "Projet de loi Résilience (NIS2)",
+   "nouveau": "Le Sénat a voté le 15/12 la version de la commission mixte paritaire : le texte est définitivement adopté par le Parlement.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/cybersecurite-le-projet-de-loi-resilience-passe-letape-de-la-commission-mixte-paritaire/"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-87887",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "17/12/2026"
+  },
+  {
+   "cve": "CVE-2026-123903",
+   "produit": "Broadcom VMware vCenter Server",
+   "echeance": "18/12/2026"
+  },
+  {
+   "cve": "CVE-2026-142119",
+   "produit": "ONLYOFFICE Workspace",
+   "echeance": "18/12/2026"
+  },
+  {
+   "cve": "CVE-2026-23871",
+   "produit": "Meta Platforms WhatsApp",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-144435",
+   "produit": "F5 AI Guardrails and Red Team",
+   "echeance": "23/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "NemesIIS Autohunt : un ver infecte les serveurs IIS vulnérables",
+   "quoi": "ESET décrit un ver, nommé ainsi par ses auteurs, qui découvre et exploite seul les serveurs IIS exposés et vulnérables à CVE-2026-142748.",
+   "comment": "Chaque serveur infecté cherche de nouvelles cibles et tente de les exploiter. La charge est un téléchargeur qui récupère le malware suivant. Les messages internes sont en chinois simplifié.",
+   "pourquoi": "La propagation ne dépend plus d'un opérateur : un serveur oublié peut être touché sans être visé. LeMagIT rapporte aussi deux rançongiciels déployés par cette faille.",
+   "acteur": "Auteur sinophone présumé (ESET)",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1595",
+     "Active Scanning"
+    ],
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1105",
+     "Ingress Tool Transfer"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html"
+    },
+    {
+     "t": "ESET Research",
+     "u": "https://infosec.exchange/@ESETresearch/117785889975120696"
+    },
+    {
+     "t": "LeMagIT",
+     "u": "https://www.lemagit.fr/actualites/366655822/NemesIIS-apres-les-rancongiciels-place-au-ver"
+    }
+   ]
+  },
+  {
+   "titre": "DEUTZ SerDia : mises à jour officielles détournées pour voler des données",
+   "quoi": "L'infrastructure de mise à jour de SerDia, logiciel de diagnostic des moteurs DEUTZ, a diffusé un voleur d'informations. Des centaines d'organisations sont touchées.",
+   "comment": "L'attaquant a compromis l'hébergement utilisé pour les mises à jour, à l'aide d'un framework offensif piloté par des agents IA, selon l'analyse de Microsoft.",
+   "pourquoi": "Ces logiciels tournent sur des postes d'atelier souvent peu surveillés. Rechercher SerDia dans l'inventaire et renouveler les identifiants enregistrés sur les postes concernés.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ],
+    [
+     "T1555",
+     "Credentials from Password Stores"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/supply-chain-attack-on-engine-manufacturer-impacts-hundreds-of-organizations/"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/"
+    },
+    {
+     "t": "Microsoft",
+     "u": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    }
+   ]
+  },
+  {
+   "titre": "Hostile Harbor : 2 800 comptes Microsoft 365 détournés automatiquement",
+   "quoi": "Ce kit d'hameçonnage a servi à détourner plus de 2 800 comptes Microsoft 365 dans 265 organisations.",
+   "comment": "Le kit vole la session puis enregistre un appareil MFA contrôlé par l'attaquant. L'accès persistant est établi en 18 secondes dans les cas les plus rapides.",
+   "pourquoi": "Changer le mot de passe ne suffit pas : révoquer les sessions, supprimer les méthodes MFA inconnues et vérifier les règles de messagerie. Une MFA résistante à l'hameçonnage limite le risque.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1566",
+     "Phishing"
+    ],
+    [
+     "T1539",
+     "Steal Web Session Cookie"
+    ],
+    [
+     "T1098.005",
+     "Device Registration"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/phishing-kit-hijacks-2-800-microsoft-365-accounts-in-automated-attacks/"
+    },
+    {
+     "t": "Huntress",
+     "u": "https://www.huntress.com/blog/hostile-harbor-phishing-kit"
+    }
+   ]
+  },
+  {
+   "titre": "Bex : des secrets de production exposés dans des journaux GitHub Actions publics",
+   "quoi": "Des commits malveillants dans le dépôt bex-co/bex ont piégé sa chaîne d'intégration continue pour exfiltrer des secrets.",
+   "comment": "Le code ajouté collecte les identifiants dans quatre scripts de CI et modifie l'outil de masquage des journaux, afin que les secrets y apparaissent en clair.",
+   "pourquoi": "Aucun serveur externe n'est nécessaire : les journaux publics servent de canal de sortie. Tout secret accessible à ces exécutions est à renouveler.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ],
+    [
+     "T1552",
+     "Unsecured Credentials"
+    ],
+    [
+     "T1567",
+     "Exfiltration Over Web Service"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html"
+    }
+   ]
+  },
+  {
+   "titre": "RadNet : trois intrusions en trois mois, menées avec l'aide de l'IA",
+   "quoi": "Le groupe américain d'imagerie médicale déclare à la SEC des incidents en octobre, novembre et décembre, chacun ayant probablement exposé des données de patients.",
+   "comment": "Intrusions décrites comme appuyées par l'IA ; vecteur d'accès N/A dans l'extrait.",
+   "pourquoi": "La répétition rappelle qu'un incident clos trop vite peut laisser un accès ou une faiblesse exploitable.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/radnet-radiology-company-reports-cyberattacks"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Fives Group",
+    "groupe": "takahashi",
+    "secteur": "Industrie",
+    "date": "15/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Près de 10 000 documents revendiqués selon FrenchBreaches ; aucune confirmation de l'entreprise trouvée"
+   },
+   {
+    "victime": "ABB interieurs",
+    "groupe": "rhysida",
+    "secteur": "Commerce de détail",
+    "date": "15/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Aucune confirmation trouvée ; à ne pas confondre avec le groupe industriel ABB"
+   }
+  ],
+  "tendance": "98 revendications mondiales dans l'échantillon collecté. BrainCipher en publie 22 en quelques heures le 15/12, surtout aux États-Unis : une publication groupée ne reflète pas forcément des attaques simultanées.",
+  "groupes": [
+   [
+    "BrainCipher",
+    22
+   ],
+   [
+    "2027 Dataleaks",
+    15
+   ],
+   [
+    "Gorgona",
+    6
+   ],
+   [
+    "emperador",
+    5
+   ],
+   [
+    "qilin",
+    5
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Cdiscount",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse, e-mail, téléphone, date de naissance, mot de passe",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "franceinfo",
+    "u": "https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-site-internet-de-cdiscount-vise-par-une-cyberattaque-des-donnees-personnelles-d-utilisateurs-derobees_8330928.html"
+   }
+  },
+  {
+   "victime": "Cotral Lab",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse, e-mail, téléphone",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Darjeeling (via Yotpo)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Prénom, initiale du nom, e-mail, détails des achats",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Trend Micro",
+   "pays": "JP",
+   "volume": "N/A",
+   "donnees": "Informations de clients, dont des identifiants du portail partenaires (exploitation de NemesIIS)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/"
+   }
+  },
+  {
+   "victime": "Redsys",
+   "pays": "ES",
+   "volume": "500 000 cartes selon la presse",
+   "donnees": "Données de cartes de paiement (passerelle e-commerce)",
+   "statut": "Intrusion confirmée, volume rapporté",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/"
+   }
+  },
+  {
+   "victime": "MetLife",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Données de portails d'avantages salariaux",
+   "statut": "Confirmée (SEC)",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/metlife-confirms-cyberattack-that-exposed-data-on-employee-benefits-portals"
+   }
+  },
+  {
+   "victime": "RadNet",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Données de patients, exposition probable",
+   "statut": "Confirmée (SEC)",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/radnet-radiology-company-reports-cyberattacks"
+   }
+  },
+  {
+   "victime": "Barnes & Noble (via un prestataire)",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Informations de clients",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Apple publie ses systèmes 27.3 avec 347 failles corrigées selon SecurityWeek (331 selon le SANS ISC), dont une déjà exploitée dans Chrome ; Apple n'en signale aucune comme exploitée sur ses produits.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/vulnerability-exploited-in-chrome-among-347-fixed-by-apple/"
+   }
+  },
+  {
+   "texte": "iOS 27.3 réintroduit un défaut du Relais privé iCloud qui peut révéler l'adresse IP réelle.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html"
+   }
+  },
+  {
+   "texte": "Des chercheurs retrouvent 678 clés privées Bitcoin Taproot à partir de signatures défectueuses ; elles contrôlaient environ 103 BTC en août.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html"
+   }
+  },
+  {
+   "texte": "Apache Wicket corrige dix CVE en 10.13.0 et 11.1.0 ; les branches 9.x et antérieures ne reçoivent plus de correctif.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1207"
+   }
+  },
+  {
+   "texte": "Xen publie l'avis XSA-552 (CVE-2026-142569), une condition de course x86 sur la zone de temps des processeurs virtuels.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1205"
+   }
+  },
+  {
+   "texte": "Le SANS ISC invite à décider dès maintenant qui pourra ordonner une coupure d'urgence pendant les fêtes, quand les décideurs seront absents.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33628"
+   }
+  },
+  {
+   "texte": "Ukraine : des dizaines d'interpellations dans deux réseaux de centres d'appels frauduleux utilisant deepfakes et fausses rencontres.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/ukraine-sbu-operation-against-scam-centers"
+   }
+  },
+  {
+   "texte": "La prochaine version de Windows ne prendra plus en charge les anciens BIOS : recenser les machines sans UEFI.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/la-prochaine-version-de-windows-ne-prendra-plus-en-charge-les-anciens-bios/"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "France : le projet de loi Résilience, qui transpose NIS2, est définitivement adopté par le Parlement le 15/12 ; il précise aussi l'information du public après une fuite de données.",
+  "France : l'Autorité de la concurrence inflige 275 millions d'euros d'amende à Meta pour pratiques abusives dans la publicité.",
+  "États-Unis : un ressortissant chinois est inculpé pour avoir fourni des accès Internet à des centres d'arnaque en Birmanie."
+ ],
+ "concepts": [
+  {
+   "terme": "ViewState et contrôle d'intégrité",
+   "definition": "Champ caché d'une page ASP.NET qui transporte l'état de la page entre le navigateur et le serveur.",
+   "fonctionnement": "Le serveur sérialise l'état de la page et l'envoie au navigateur, qui le renvoie à la requête suivante. Comme le client peut le modifier, le serveur doit y joindre un code d'authentification calculé avec une clé secrète, puis le vérifier. Sans cette vérification, il désérialise des données choisies par l'attaquant, ce qui peut mener à l'exécution de code.",
+   "dans_actu": "ONLYOFFICE Workspace (CVE-2026-142119) ne vérifie pas cette intégrité sur sa page d'authentification."
+  },
+  {
+   "terme": "Bind LDAP et état de connexion",
+   "definition": "Opération par laquelle un client s'authentifie auprès d'un annuaire LDAP et associe une identité à sa connexion.",
+   "fonctionnement": "Après un bind réussi, le serveur applique les droits de cette identité à toutes les requêtes de la connexion. Un bind échoué doit remettre la connexion à l'état anonyme. Si le serveur enregistre l'identité avant d'avoir vérifié la preuve et ne l'efface pas après l'échec, les requêtes suivantes héritent de droits jamais accordés.",
+   "dans_actu": "C'est le mécanisme décrit par les analyses publiques de la faille vCenter (CVE-2026-123903)."
+  },
+  {
+   "terme": "Ver informatique",
+   "definition": "Malware qui se propage seul d'une machine à l'autre, sans action d'un utilisateur.",
+   "fonctionnement": "Chaque machine infectée cherche d'autres cibles, teste la présence d'une faille, l'exploite puis y dépose une copie. Le nombre de sources d'attaque augmente avec les infections, d'où une croissance rapide. Une faille s'y prête si elle est exploitable à distance, sans authentification ni interaction, sur un service très répandu. Correctifs et segmentation réseau freinent la propagation.",
+   "dans_actu": "NemesIIS Autohunt se propage ainsi entre serveurs IIS par CVE-2026-142748."
+  },
+  {
+   "terme": "Enveloppement de signature XML (XML Signature Wrapping)",
+   "definition": "Attaque qui ajoute un contenu falsifié à un document XML signé sans invalider sa signature.",
+   "fonctionnement": "Une signature XML ne couvre que certaines parties du document. Si l'application vérifie une partie mais lit les données dans une autre, l'attaquant conserve l'élément signé et place le sien là où l'application ira chercher. La vérification réussit, mais l'identité lue est fausse. La parade consiste à n'utiliser que l'élément réellement vérifié.",
+   "dans_actu": "Net::SAML2 (CVE-2026-151127) lit une assertion placée dans le bloc de signature, qui n'est pas couvert par celle-ci."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, Numerama, SANS ISC, HIBP, oss-security, Microsoft MSRC, Cisco PSIRT, Fortinet PSIRT, CERT-FR, CISA KEV, NVD, FIRST EPSS, nomi-sec PoC-in-GitHub, ransomware.live, Bonjour La Fuite ; compléments WebSearch (CISA, Oracle, Xint, Rapid7, Ostorlab, ESET, Huntress, Microsoft, Brandefense, franceinfo, FrenchBreaches)",
+ "indispo": "Copie du catalogue KEV de la collecte arrêtée au 11/12 : les deux ajouts du 15/12 viennent des alertes CVE critiques et du site de la CISA. Flux HIBP, CERT-FR, Cisco et Fortinet sans article dans la fenêtre ; avis Cisco annoncés pour le 16/12 (ASA, Firepower) non parus à l'heure de la collecte. Compléments WebSearch limités aux titres des résultats. Defused Cyber : nature de la cible NetScaler (production ou leurre) N/A. Aucun IOC collecté."
+}
