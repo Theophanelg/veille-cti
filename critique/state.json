@@ -1,5 +1,5 @@
 {
-"last": "2026-12-15T07:45:20+00:00",
+"last": "2026-12-16T03:28:30+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -25,6 +25,7 @@
 "EDITEUR:Cisco:ntelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Fortinet:https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
 "EPSS:CVE-2026-125812",
+"EPSS:CVE-2026-145705",
 "KEV:CVE-2023-25914",
 "KEV:CVE-2023-25915",
 "KEV:CVE-2024-10441",
@@ -35,6 +36,7 @@
 "KEV:CVE-2026-105519",
 "KEV:CVE-2026-120705",
 "KEV:CVE-2026-123890",
+"KEV:CVE-2026-123903",
 "KEV:CVE-2026-125160",
 "KEV:CVE-2026-129243",
 "KEV:CVE-2026-129448",
@@ -54,6 +56,7 @@
 "KEV:CVE-2026-136858",
 "KEV:CVE-2026-139934",
 "KEV:CVE-2026-140097",
+"KEV:CVE-2026-142119",
 "KEV:CVE-2026-142748",
 "KEV:CVE-2026-144435",
 "KEV:CVE-2026-145693",
@@ -96,6 +99,14 @@
 "NVD:CVE-2026-123890",
 "NVD:CVE-2026-125160",
 "NVD:CVE-2026-127238",
+"NVD:CVE-2026-127438",
+"NVD:CVE-2026-127448",
+"NVD:CVE-2026-127451",
+"NVD:CVE-2026-127454",
+"NVD:CVE-2026-127463",
+"NVD:CVE-2026-127468",
+"NVD:CVE-2026-127507",
+"NVD:CVE-2026-127566",
 "NVD:CVE-2026-128173",
 "NVD:CVE-2026-129243",
 "NVD:CVE-2026-129448",
@@ -122,6 +133,7 @@
 "NVD:CVE-2026-138223",
 "NVD:CVE-2026-139933",
 "NVD:CVE-2026-145700",
+"NVD:CVE-2026-152979",
 "NVD:CVE-2026-40217",
 "NVD:CVE-2026-61500",
 "NVD:CVE-2026-62841",
@@ -133,11 +145,13 @@
 "PRESSE:CVE-2023-50387",
 "PRESSE:CVE-2026-0342",
 "PRESSE:CVE-2026-105519",
+"PRESSE:CVE-2026-123903",
 "PRESSE:CVE-2026-125812",
 "PRESSE:CVE-2026-131530",
 "PRESSE:CVE-2026-136858",
 "PRESSE:CVE-2026-139934",
 "PRESSE:CVE-2026-140097",
+"PRESSE:CVE-2026-142119",
 "PRESSE:CVE-2026-142719",
 "PRESSE:CVE-2026-142748",
 "PRESSE:CVE-2026-144435",
@@ -152,29 +166,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-145705": {
-"sources": {
-"SANS ISC": {
-"titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
-"url": "https://isc.sans.edu/diary/rss/33588"
-},
-"The Hacker News": {
-"titre": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers",
-"url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html"
-}
-},
-"first": "2026-12-09T00:34:57+00:00"
-},
-"CVE-2026-142719": {
-"sources": {
-"avis Microsoft": {
-"titre": "CVE-2026-142719 Windows NDIS Elevation of Privilege Vulnerability",
-"url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719",
-"editeur": true
-}
-},
-"first": "2026-12-09T00:34:57+00:00"
-},
 "CVE-2026-142748": {
 "sources": {
 "BleepingComputer": {
@@ -305,6 +296,14 @@
 }
 },
 "first": "2026-12-12T02:09:48+00:00"
+}
+},
+"scans": {
+"CVE-2026-142748": {
+"src": "BleepingComputer",
+"titre": "Hackers automate NemesIIS exploitation with self-spreading malware",
+"url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+"date": "2026-12-16T03:28:30+00:00"
 }
 },
 "log": []
