@@ -1,5 +1,47 @@
 [
  {
+  "id": "PRESSE:CVE-2026-120017",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Servic",
+  "editeur": "SAP_SE",
+  "cves": [
+   "CVE-2026-120017"
+  ],
+  "data": {
+   "CVE-2026-120017": {
+    "cvss": 10.0,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "epss": 0.0044,
+    "pct": 0.39881,
+    "poc": 0,
+    "versions": [
+     "SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider) SAP_BASIS 702 … SAP_BASIS 922 (16 versions listées)"
+    ],
+    "desc": "SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthenticated attacker could submit specially crafted data to bypass authentication and impersonate arbitrary users, including privileged accounts. Successful exploitation could cause a full system compromise, with the impact potentially extending to connected components and systems beyond the affected system. This results in a high impact on confidentiality, integrity, and availability of the application.",
+    "refs": [
+     "https://me.sap.com/notes/3849308",
+     "https://url.sap/sapsecuritypatchday"
+    ],
+    "publiee": "2026-11-10T00:43:09.084Z",
+    "ssvc": "none",
+    "patch_ref": null,
+    "scans": null
+   }
+  },
+  "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
+  "date": "2026-12-16T14:49:51+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
+  "source_url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+  "source_titre": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+  "env": [],
+  "title": "🔴 Exploitée · SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Servic — CVE-2026-120017 · CVSS 10,0 (signalée par la presse)",
+  "html": "<p><strong>Exploitation :</strong> Signalée, non confirmée — presse et éditeurs de sécurité, pas encore au KEV ni confirmée par l&#x27;éditeur<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><a href=\"https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html\">Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120017\">CVE-2026-120017</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,004 · p39,9<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider) SAP_BASIS 702 … SAP_BASIS 922 (16 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthenticated attacker could submit specially crafted data to bypass authentication and impersonate arbitrary users, including privileged accounts. Successful exploitation could cause a full system compromise, with the impact potentially extending to connected components and systems beyond the affected system. This results in a high impact on confidentiality, integrity, and availability of the application.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3849308\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>"
+ },
+ {
   "id": "KEV:CVE-2026-142119",
   "kind": "KEV",
   "niveau": "rouge",
@@ -107,8 +149,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00812,
+    "pct": 0.58698,
     "poc": 0,
     "versions": [
      "Oracle Corporation Oracle Managed File Transfer 12.2.1.4.0 … 14.1.2.0.0 (2 versions listées)"
@@ -125,11 +167,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.",
   "date": "2026-12-16T03:28:30+00:00",
-  "maj": null,
+  "maj": "2026-12-16T14:49:51+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127438",
   "env": [],
   "title": "🟠 Critique · Oracle Corporation Oracle Managed File Transfer — CVE-2026-127438 · CVSS 9,8 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127438\">CVE-2026-127438</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Managed File Transfer 12.2.1.4.0 … 14.1.2.0.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Managed File Transfer product of Oracle Fusion Middleware (component: MFT Runtime Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via SOAP to compromise Oracle Managed File Transfer.  Successful attacks of this vulnerability can result in takeover of Oracle Managed File Transfer. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,008 pour CVE-2026-127438</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127438\">CVE-2026-127438</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,008 · p58,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Managed File Transfer 12.2.1.4.0 … 14.1.2.0.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Managed File Transfer product of Oracle Fusion Middleware (component: MFT Runtime Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via SOAP to compromise Oracle Managed File Transfer.  Successful attacks of this vulnerability can result in takeover of Oracle Managed File Transfer. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
+  "maj_note": "EPSS 0,008 pour CVE-2026-127438"
  },
  {
   "id": "NVD:CVE-2026-127448",
@@ -149,8 +192,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00812,
+    "pct": 0.58698,
     "poc": 0,
     "versions": [
      "Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)"
@@ -169,8 +212,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00739,
+    "pct": 0.56298,
     "poc": 0,
     "versions": [
      "Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)"
@@ -189,8 +232,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00739,
+    "pct": 0.56298,
     "poc": 0,
     "versions": [
      "Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)"
@@ -209,8 +252,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00739,
+    "pct": 0.56298,
     "poc": 0,
     "versions": [
      "Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)"
@@ -227,11 +270,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.",
   "date": "2026-12-16T03:28:30+00:00",
-  "maj": null,
+  "maj": "2026-12-16T14:49:51+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127448",
   "env": [],
   "title": "🟠 Critique · Oracle Corporation Oracle Internet Directory — CVE-2026-127448 +3 · CVSS 9,8 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<h3>CVE-2026-127448</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127448\">CVE-2026-127448</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>\n<h3>CVE-2026-127451</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127451\">CVE-2026-127451</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>\n<h3>CVE-2026-127454</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127454\">CVE-2026-127454</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>\n<h3>CVE-2026-127463</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127463\">CVE-2026-127463</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,008 pour CVE-2026-127448 ; EPSS 0,007 pour CVE-2026-127451 ; EPSS 0,007 pour CVE-2026-127454 ; EPSS 0,007 pour CVE-2026-127463</small></p>\n<h3>CVE-2026-127448</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127448\">CVE-2026-127448</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,008 · p58,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>\n<h3>CVE-2026-127451</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127451\">CVE-2026-127451</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p56,3<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>\n<h3>CVE-2026-127454</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127454\">CVE-2026-127454</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p56,3<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>\n<h3>CVE-2026-127463</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127463\">CVE-2026-127463</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p56,3<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
+  "maj_note": "EPSS 0,008 pour CVE-2026-127448 ; EPSS 0,007 pour CVE-2026-127451 ; EPSS 0,007 pour CVE-2026-127454 ; EPSS 0,007 pour CVE-2026-127463"
  },
  {
   "id": "NVD:CVE-2026-127468",
@@ -248,8 +292,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00812,
+    "pct": 0.58698,
     "poc": 0,
     "versions": [
      "Oracle Corporation Oracle Forms 12.2.1.19.0 … 14.1.2.0.0 (2 versions listées)"
@@ -266,11 +310,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.",
   "date": "2026-12-16T03:28:30+00:00",
-  "maj": null,
+  "maj": "2026-12-16T14:49:51+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127468",
   "env": [],
   "title": "🟠 Critique · Oracle Corporation Oracle Forms — CVE-2026-127468 · CVSS 9,8 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127468\">CVE-2026-127468</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Forms 12.2.1.19.0 … 14.1.2.0.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Forms product of Oracle Fusion Middleware (component: Forms Services, C/S, Charmode).  Supported versions that are affected are 12.2.1.19.0 and  14.1.2.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Forms.  Successful attacks of this vulnerability can result in takeover of Oracle Forms. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,008 pour CVE-2026-127468</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127468\">CVE-2026-127468</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,008 · p58,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Forms 12.2.1.19.0 … 14.1.2.0.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Forms product of Oracle Fusion Middleware (component: Forms Services, C/S, Charmode).  Supported versions that are affected are 12.2.1.19.0 and  14.1.2.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Forms.  Successful attacks of this vulnerability can result in takeover of Oracle Forms. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
+  "maj_note": "EPSS 0,008 pour CVE-2026-127468"
  },
  {
   "id": "NVD:CVE-2026-127507",
@@ -287,9 +332,9 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
-    "poc": 0,
+    "epss": 0.00923,
+    "pct": 0.62031,
+    "poc": 7,
     "versions": [
      "Oracle Corporation Oracle Database Server 19.3 → ≤ 19.32",
      "Oracle Corporation Oracle Database Server 21.3 → ≤ 21.24",
@@ -307,11 +352,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.",
   "date": "2026-12-16T03:28:30+00:00",
-  "maj": null,
+  "maj": "2026-12-16T14:49:51+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127507",
   "env": [],
   "title": "🟠 Critique · Oracle Corporation Oracle Database Server — CVE-2026-127507 · CVSS 9,8 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127507\">CVE-2026-127507</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Database Server 19.3 → ≤ 19.32<br>Oracle Corporation Oracle Database Server 21.3 → ≤ 21.24<br>Oracle Corporation Oracle Database Server 23.4.0 → ≤ 23.26.3</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the XML Database component of Oracle Database Server.  Supported versions that are affected are 19.3-19.32,   21.3-21.24 and   23.4.0-23.26.3. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTPS to compromise XML Database.  Successful attacks of this vulnerability can result in takeover of XML Database. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,009 pour CVE-2026-127507 ; PoC public pour CVE-2026-127507</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127507\">CVE-2026-127507</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,009 · p62,0<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-127507.json\">7 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Database Server 19.3 → ≤ 19.32<br>Oracle Corporation Oracle Database Server 21.3 → ≤ 21.24<br>Oracle Corporation Oracle Database Server 23.4.0 → ≤ 23.26.3</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the XML Database component of Oracle Database Server.  Supported versions that are affected are 19.3-19.32,   21.3-21.24 and   23.4.0-23.26.3. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTPS to compromise XML Database.  Successful attacks of this vulnerability can result in takeover of XML Database. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
+  "maj_note": "EPSS 0,009 pour CVE-2026-127507 ; PoC public pour CVE-2026-127507"
  },
  {
   "id": "NVD:CVE-2026-127566",
@@ -328,8 +374,8 @@
     "cvss_v": "3.1",
     "cvss_src": "NVD",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00615,
+    "pct": 0.51075,
     "poc": 0,
     "versions": [
      "Oracle Corporation Oracle Business Intelligence Enterprise Edition 8.2.0.0.0 … 26.01.0.0.0 (3 versions listées)"
@@ -346,11 +392,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.",
   "date": "2026-12-16T03:28:30+00:00",
-  "maj": null,
+  "maj": "2026-12-16T14:49:51+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127566",
   "env": [],
   "title": "🟠 Critique · Oracle Corporation Oracle Business Intelligence Enterprise E — CVE-2026-127566 · CVSS 9,1 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127566\">CVE-2026-127566</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Business Intelligence Enterprise Edition 8.2.0.0.0 … 26.01.0.0.0 (3 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Business Intelligence Enterprise Edition product of Oracle Analytics (component: BI Platform Security).  Supported versions that are affected are 8.2.0.0.0, 12.2.1.4.0 and  26.01.0.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via TLS to compromise Oracle Business Intelligence Enterprise Edition.  Successful attacks of this vulnerability can result in  unauthorized creation, deletion or modification access to critical data or all Oracle Business Intelligence Enterprise Edition accessible data as well as  unauthorized access to critical data or complete access to all Oracle Business Intelligence Enterprise Edition accessible data. CVSS 3.1 Base Score 9.1 (Confidentiality and Integrity impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,006 pour CVE-2026-127566</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127566\">CVE-2026-127566</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> 0,006 · p51,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Business Intelligence Enterprise Edition 8.2.0.0.0 … 26.01.0.0.0 (3 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Business Intelligence Enterprise Edition product of Oracle Analytics (component: BI Platform Security).  Supported versions that are affected are 8.2.0.0.0, 12.2.1.4.0 and  26.01.0.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via TLS to compromise Oracle Business Intelligence Enterprise Edition.  Successful attacks of this vulnerability can result in  unauthorized creation, deletion or modification access to critical data or all Oracle Business Intelligence Enterprise Edition accessible data as well as  unauthorized access to critical data or complete access to all Oracle Business Intelligence Enterprise Edition accessible data. CVSS 3.1 Base Score 9.1 (Confidentiality and Integrity impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
+  "maj_note": "EPSS 0,006 pour CVE-2026-127566"
  },
  {
   "id": "NVD:CVE-2026-152979",
@@ -367,8 +414,8 @@
     "cvss_v": "4.0",
     "cvss_src": "NVD",
     "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-    "epss": null,
-    "pct": null,
+    "epss": 0.0068,
+    "pct": 0.54087,
     "poc": 0,
     "versions": [
      "sooperset mcp-atlassian 0.22.0 → < 0.23.1 (corrigé en 0.23.1)"
@@ -386,11 +433,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.",
   "date": "2026-12-16T03:28:30+00:00",
-  "maj": null,
+  "maj": "2026-12-16T14:49:51+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152979",
   "env": [],
   "title": "🟠 Critique · sooperset mcp-atlassian — CVE-2026-152979 · CVSS 10,0 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152979\">CVE-2026-152979</a><br><strong>CVSS</strong> 10,0 (v4.0, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>sooperset mcp-atlassian : corrigé en 0.23.1</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>mcp-atlassian from 0.22.0 before 0.23.1 contains an authentication bypass vulnerability that allows unauthenticated attackers to execute tools because UserTokenMiddleware never matches the /sse and /messages paths under SSE transport. With ALLOW_GLOBAL_CRED_FALLBACK enabled, attackers can call tools like jira_search over SSE sessions to read, create, and delete Jira and Confluence content using the operator&#x27;s credentials.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport\">www.vulncheck.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,007 pour CVE-2026-152979</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152979\">CVE-2026-152979</a><br><strong>CVSS</strong> 10,0 (v4.0, NVD)<br><strong>EPSS</strong> 0,007 · p54,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>sooperset mcp-atlassian : corrigé en 0.23.1</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>mcp-atlassian from 0.22.0 before 0.23.1 contains an authentication bypass vulnerability that allows unauthenticated attackers to execute tools because UserTokenMiddleware never matches the /sse and /messages paths under SSE transport. With ALLOW_GLOBAL_CRED_FALLBACK enabled, attackers can call tools like jira_search over SSE sessions to read, create, and delete Jira and Confluence content using the operator&#x27;s credentials.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport\">www.vulncheck.com</a></small></p>",
+  "maj_note": "EPSS 0,007 pour CVE-2026-152979"
  },
  {
   "id": "EPSS:CVE-2026-145705",
@@ -2280,23 +2328,6 @@
   "produit": "Mitel MiCollab",
   "editeur": "Mitel",
   "cvss_titre": 9.8,
-  "env": [],
-  "maj": null
- },
- {
-  "id": "KEV:CVE-2026-133311",
-  "title": "🔴 Exploitée · Mitel MiCollab — CVE-2026-133311 · KEV · CVSS 5,9",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133311",
-  "date": "2026-11-25T23:34:43+00:00",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Mitel MiCollab Weak Authentication Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133311\">CVE-2026-133311</a><br><strong>CVSS</strong> 5,9 (v3.1)<br><strong>EPSS</strong> 0,004 · p25,4<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker, with knowledge of a specific system-generated random identifier or pre-staged content, to conduct an unauthorized access attack due to improper authentication mechanisms. A successful exploit could allow an attacker to obtain sensitive information. The vulnerability is limited to the affected functionality and does not provide unrestricted access to arbitrary files elsewhere on the system. This is MTLVULN-1863.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-09<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : mitel micollab</small></p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012\">www.mitel.com</a> · <a href=\"https://accenture.github.io/cyber-intelligence/micollab-exploitation/\">accenture.github.io</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133311\">www.cisa.gov</a></small></p>",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "cves": [
-   "CVE-2026-133311"
-  ],
-  "produit": "Mitel MiCollab",
-  "editeur": "Mitel",
-  "cvss_titre": 5.9,
   "env": [],
   "maj": null
  }

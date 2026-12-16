@@ -119,6 +119,23 @@
   "maj": null
  },
  {
+  "id": "KEV:CVE-2026-133311",
+  "title": "🔴 Exploitée · Mitel MiCollab — CVE-2026-133311 · KEV · CVSS 5,9",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133311",
+  "date": "2026-11-25T23:34:43+00:00",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><strong>Mitel MiCollab Weak Authentication Vulnerability</strong></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133311\">CVE-2026-133311</a><br><strong>CVSS</strong> 5,9 (v3.1)<br><strong>EPSS</strong> 0,004 · p25,4<br><strong>KEV</strong> oui, ajout le 2026-11-25</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker, with knowledge of a specific system-generated random identifier or pre-staged content, to conduct an unauthorized access attack due to improper authentication mechanisms. A successful exploit could allow an attacker to obtain sensitive information. The vulnerability is limited to the affected functionality and does not provide unrestricted access to arbitrary files elsewhere on the system. This is MTLVULN-1863.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-09<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Produits (CPE) : mitel micollab</small></p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012\">www.mitel.com</a> · <a href=\"https://accenture.github.io/cyber-intelligence/micollab-exploitation/\">accenture.github.io</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133311\">www.cisa.gov</a></small></p>",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "cves": [
+   "CVE-2026-133311"
+  ],
+  "produit": "Mitel MiCollab",
+  "editeur": "Mitel",
+  "cvss_titre": 5.9,
+  "env": [],
+  "maj": null
+ },
+ {
   "id": "KEV:CVE-2026-131914",
   "title": "🔴 Exploitée · Idunno AntiCsrf — CVE-2026-131914 · KEV · CVSS 9,8",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131914",

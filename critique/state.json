@@ -1,5 +1,5 @@
 {
-"last": "2026-12-16T03:28:30+00:00",
+"last": "2026-12-16T14:49:51+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -145,6 +145,7 @@
 "PRESSE:CVE-2023-50387",
 "PRESSE:CVE-2026-0342",
 "PRESSE:CVE-2026-105519",
+"PRESSE:CVE-2026-120017",
 "PRESSE:CVE-2026-123903",
 "PRESSE:CVE-2026-125812",
 "PRESSE:CVE-2026-131530",
@@ -166,27 +167,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-142748": {
-"sources": {
-"BleepingComputer": {
-"titre": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
-"url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"
-},
-"The Hacker News": {
-"titre": "Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure",
-"url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html"
-},
-"SecurityWeek": {
-"titre": "Microsoft ‘NemesIIS’ Vulnerability Exploited Within Hours of Disclosure",
-"url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
-},
-"SANS ISC": {
-"titre": "NemesIIS Update: What are our honeypots seeing so far (CVE-2026-142748), (Thu, Dec 10th)",
-"url": "https://isc.sans.edu/diary/rss/33600"
-}
-},
-"first": "2026-12-09T11:57:30+00:00"
-},
 "CVE-2026-147577": {
 "sources": {
 "BleepingComputer": {
@@ -296,6 +276,51 @@
 }
 },
 "first": "2026-12-12T02:09:48+00:00"
+},
+"CVE-2026-120017": {
+"sources": {
+"The Hacker News": {
+"titre": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
+"url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
+},
+"SecurityWeek": {
+"titre": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks",
+"url": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/"
+}
+},
+"first": "2026-12-16T14:49:51+00:00"
+},
+"CVE-2026-123903": {
+"sources": {
+"The Hacker News": {
+"titre": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
+"url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
+},
+"SecurityWeek": {
+"titre": "Critical VMware vCenter Flaw Exploited in AI-Assisted Attack",
+"url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
+"par_produit": true
+}
+},
+"first": "2026-12-16T14:49:51+00:00"
+},
+"CVE-2026-145705": {
+"sources": {
+"The Hacker News": {
+"titre": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
+"url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+}
+},
+"first": "2026-12-16T14:49:51+00:00"
+},
+"CVE-2026-142383": {
+"sources": {
+"SecurityWeek": {
+"titre": "Recently Patched FortiWeb Vulnerability Comes Under Attack",
+"url": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/"
+}
+},
+"first": "2026-12-16T14:49:51+00:00"
 }
 },
 "scans": {
