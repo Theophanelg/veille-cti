@@ -697,5 +697,27 @@
     "u": "https://www.bleepingcomputer.com/"
    }
   }
+ ],
+ "a_venir": [
+  {
+   "date": "jeu. 17/12, 14:00-14:30 UTC",
+   "produit": "PHP (toutes versions supportées)",
+   "annonce": "versions de sécurité annoncées, gravité maximale CRITIQUE (configurations non par défaut ou peu courantes).",
+   "action": "Préparer la mise à jour des serveurs PHP pour le jour même.",
+   "source": {
+    "t": "php.net",
+    "u": "https://www.php.net/archive/2026.php#2026-12-16-1"
+   }
+  },
+  {
+   "date": "mar. 12/01",
+   "produit": "Patch Tuesday : Microsoft, Adobe, SAP, Siemens, Schneider Electric, Fortinet, Ivanti",
+   "annonce": "correctifs mensuels (date fixe).",
+   "action": "Planifier la fenêtre de maintenance.",
+   "source": {
+    "t": "Calendrier des correctifs",
+    "u": "https://msrc.microsoft.com/update-guide"
+   }
+  }
  ]
 }

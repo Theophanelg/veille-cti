@@ -41,6 +41,7 @@ const mini=M.filter(m=>!(m.comment||m.pourquoi)&&!(m.ttps||[]).length);
 const big=M.filter(m=>!mini.includes(m));
 
 const S=[];
+if((D.a_venir||[]).length) S.push(['avenir','📅 À venir',`<div class="list">${D.a_venir.map(x=>`<div class="item"><div class="name"><b>${e(x.date)}</b> — ${e(x.produit)}</div><div class="sub sub2">${e(x.annonce)}${x.action?` <em>${e(x.action)}</em>`:''}</div><div class="sub">${x.source?src([x.source]):''}</div></div>`).join('')}</div>`]);
 if((D.corrections||[]).length) S.push(['corrections','✏️ Corrections',`<div class="list">${D.corrections.map(x=>`<div class="item"><div class="name">${e(x.sujet)}</div><div class="sub sub2">${e(x.correction)}</div><div class="sub">${x.source?src([x.source]):''}</div></div>`).join('')}</div>`]);
 const H=id=>id.replace(/[^A-Za-z0-9-]/g,'-');
 if(D.semaine){const st=(D.calc||{}).semaine||{};const jj=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
