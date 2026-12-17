@@ -1,5 +1,111 @@
 [
  {
+  "id": "NVD:CVE-2026-133386",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft SQL Server",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-133386"
+  ],
+  "data": {
+   "CVE-2026-133386": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.01093,
+    "pct": 0.67123,
+    "poc": 0,
+    "versions": [
+     "microsoft sql server 2017 < 14.0.2160.6 (corrigé en 14.0.2160.6)",
+     "microsoft sql server 2017 < 14.0.3580.5 (corrigé en 14.0.3580.5)",
+     "microsoft sql server 2019 < 15.0.2220.5 (corrigé en 15.0.2220.5)",
+     "microsoft sql server 2019 < 15.0.4520.7 (corrigé en 15.0.4520.7)",
+     "microsoft sql server 2022 < 16.0.1230.4 (corrigé en 16.0.1230.4)",
+     "microsoft sql server 2022 < 16.0.4335.5 (corrigé en 16.0.4335.5)"
+    ],
+    "desc": "Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133386"
+    ],
+    "publiee": "2026-12-08T18:22:12.733",
+    "ssvc": "none",
+    "patch_ref": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133386",
+    "scans": null
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
+  "date": "2026-12-17T15:53:18+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133386",
+  "env": [],
+  "title": "🟠 Critique · Microsoft SQL Server — CVE-2026-133386 · CVSS 9,8 (nouvelle CVE)",
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133386\">CVE-2026-133386</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,011 · p67,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>microsoft sql server 2017 : corrigé en 14.0.2160.6<br>microsoft sql server 2017 : corrigé en 14.0.3580.5<br>microsoft sql server 2019 : corrigé en 15.0.2220.5<br>microsoft sql server 2019 : corrigé en 15.0.4520.7<br>microsoft sql server 2022 : corrigé en 16.0.1230.4<br>microsoft sql server 2022 : corrigé en 16.0.4335.5</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Heap-based buffer overflow in SQL Server allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-133386\">msrc.microsoft.com</a></small></p>"
+ },
+ {
+  "id": "NVD:CVE-2026-154729",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "nette php-generator",
+  "editeur": "nette",
+  "cves": [
+   "CVE-2026-154729"
+  ],
+  "data": {
+   "CVE-2026-154729": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.00954,
+    "pct": 0.63102,
+    "poc": 0,
+    "versions": [
+     "nette php-generator < 4.2.5 (corrigé en 4.2.5)"
+    ],
+    "desc": "Nette php-generator before 4.2.5 contains a code injection vulnerability in Dumper::dumpArguments() that allows attackers to inject PHP code by supplying unvalidated array keys used as named-argument names. Attackers controlling array keys passed through the ...?: placeholder of Dumper::format(), Literal::new(), or attribute arguments can inject PHP code that executes when the generated source runs.",
+    "refs": [
+     "https://github.com/nette/php-generator/blob/v4.2.4/src/PhpGenerator/Dumper.php#L261-L270",
+     "https://github.com/nette/php-generator/commit/2211be41b0fda754138538830e0a7b0280607c56",
+     "https://github.com/nette/php-generator/releases/tag/v4.2.5",
+     "https://github.com/nette/php-generator/security/advisories/GHSA-mp5c-9gfw-hcpj",
+     "https://www.vulncheck.com/advisories/nette-php-generator-before-4.2.5-code-injection-via-named-argument-keys"
+    ],
+    "publiee": "2026-12-17T15:25:48.293",
+    "ssvc": null,
+    "patch_ref": null,
+    "scans": null
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (php), publiée le 2026-12-17.",
+  "date": "2026-12-17T15:53:18+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154729",
+  "env": [],
+  "title": "🟠 Critique · nette php-generator — CVE-2026-154729 · CVSS 9,8 (nouvelle CVE)",
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (php), publiée le 2026-12-17.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-154729\">CVE-2026-154729</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,010 · p63,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>nette php-generator : corrigé en 4.2.5</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Nette php-generator before 4.2.5 contains a code injection vulnerability in Dumper::dumpArguments() that allows attackers to inject PHP code by supplying unvalidated array keys used as named-argument names. Attackers controlling array keys passed through the ...?: placeholder of Dumper::format(), Literal::new(), or attribute arguments can inject PHP code that executes when the generated source runs.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/nette/php-generator/blob/v4.2.4/src/PhpGenerator/Dumper.php#L261-L270\">github.com</a> · <a href=\"https://github.com/nette/php-generator/commit/2211be41b0fda754138538830e0a7b0280607c56\">github.com</a> · <a href=\"https://github.com/nette/php-generator/releases/tag/v4.2.5\">github.com</a> · <a href=\"https://github.com/nette/php-generator/security/advisories/GHSA-mp5c-9gfw-hcpj\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/nette-php-generator-before-4.2.5-code-injection-via-named-argument-keys\">www.vulncheck.com</a></small></p>"
+ },
+ {
+  "id": "CERTFR-2026-ALE-023",
+  "kind": "CERT-FR",
+  "niveau": "rouge",
+  "produit": "Vulnérabilité dans Cisco ASA et FTD",
+  "editeur": "CERT-FR",
+  "cves": [],
+  "data": {},
+  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
+  "date": "2026-12-17T15:53:18+00:00",
+  "maj": null,
+  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-023/",
+  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-023/",
+  "source_titre": "CERTFR-2026-ALE-023 — Vulnérabilité dans Cisco ASA et FTD",
+  "ref": "CERTFR-2026-ALE-023",
+  "env": [],
+  "title": "🔴 Exploitée · Vulnérabilité dans Cisco ASA et FTD — CERTFR-2026-ALE-023 · CERT-FR",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — alerte CERT-FR<br><strong>Correctif :</strong> Voir l&#x27;alerte CERT-FR — solutions et contournements détaillés par le CERT-FR</p>\n<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-023/\">CERTFR-2026-ALE-023 — Vulnérabilité dans Cisco ASA et FTD →</a></p>"
+ },
+ {
   "id": "KEV:CVE-2022-32793",
   "kind": "KEV",
   "niveau": "rouge",
@@ -911,8 +1017,8 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.09441,
+    "pct": 0.95638,
     "poc": 1,
     "versions": [
      "Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.20.4.235 (133 versions listées)",
@@ -935,11 +1041,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-16T22:29:51+00:00",
-  "maj": null,
+  "maj": "2026-12-17T15:53:18+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
   "env": [],
   "title": "🔴 Exploitée · Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software — CVE-2026-131524 · CVSS 10,0 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131524\">CVE-2026-131524</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131524.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.20.4.235 (133 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.7 (60 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.\r\n\r\nThis vulnerability is due to improper handling of an internal buffer. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-19<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV\">sec.cloudapps.cisco.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-17 à 15:53 UTC : EPSS 0,094 pour CVE-2026-131524</small></p>\n<h3>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Secure Firewall Threat Defense (FTD) Software Heap-based Buffer Overflow Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131524\">CVE-2026-131524</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,094 · p95,6<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131524.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.20.4.235 (133 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.7 (60 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.\r\n\r\nThis vulnerability is due to improper handling of an internal buffer. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-19<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV\">sec.cloudapps.cisco.com</a></small></p>",
+  "maj_note": "EPSS 0,094 pour CVE-2026-131524"
  },
  {
   "id": "KEV:CVE-2026-145705",
@@ -1012,8 +1119,8 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.09441,
+    "pct": 0.95638,
     "poc": 1,
     "versions": [
      "Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.20.4.235 (133 versions listées)",
@@ -1034,8 +1141,8 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "epss": null,
-    "pct": null,
+    "epss": 0.01119,
+    "pct": 0.67782,
     "poc": 0,
     "versions": [
      "Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)",
@@ -1055,8 +1162,8 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00943,
+    "pct": 0.62769,
     "poc": 0,
     "versions": [
      "Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)",
@@ -1076,8 +1183,8 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
-    "epss": null,
-    "pct": null,
+    "epss": 0.00916,
+    "pct": 0.61924,
     "poc": 0,
     "versions": [
      "Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)",
@@ -1097,8 +1204,8 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-    "epss": null,
-    "pct": null,
+    "epss": 0.01396,
+    "pct": 0.73835,
     "poc": 0,
     "versions": [
      "Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)",
@@ -1116,14 +1223,15 @@
   },
   "why": "avis critique publié par Cisco.",
   "date": "2026-12-16T22:29:51+00:00",
-  "maj": null,
+  "maj": "2026-12-17T15:53:18+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
   "ref": "of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1",
   "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1",
   "source_titre": "Cisco Advance Notification for Publication of December 16, 2026, Security Advisories",
   "env": [],
   "title": "🟠 Critique · Cisco Advance Notification for Publication of December — CVE-2026-131524 +4 · CVSS 10,0 (avis éditeur)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1\">Cisco Advance Notification for Publication of December 16, 2026, Security Advisories →</a></p>\n<h3>CVE-2026-131524</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131524\">CVE-2026-131524</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131524.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.20.4.235 (133 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.7 (60 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.\r\n\r\nThis vulnerability is due to improper handling of an internal buffer. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV\">sec.cloudapps.cisco.com</a></small></p>\n<h3>CVE-2026-131525</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131525\">CVE-2026-131525</a><br><strong>CVSS</strong> 7,4 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.12 (76 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>A vulnerability in the remote access SSL VPN user authentication process of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to obtain a remote VPN SSL connection with no authentication required.\r\n\r\nThis vulnerability is due to a logic error during user authentication. An attacker could exploit this vulnerability by authenticating with a password that could be rejected and leave a stale remote access VPN authentication handle. A successful exploit could allow the attacker to reuse the remote access VPN authentication handle and connect with no authentication.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x\">sec.cloudapps.cisco.com</a></small></p>\n<h3>CVE-2026-131526</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131526\">CVE-2026-131526</a><br><strong>CVSS</strong> 6,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.12 (76 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>A vulnerability in the remote access SSL VPN login process of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to cancel the in-progress multifactor authentication or password challenge login of another user.\r\n\r\nThis vulnerability is due to predictable fields in the authentication request. An attacker could exploit this vulnerability by starting a malicious remote access SSL VPN login for reconnaissance purposes. A successful exploit could allow the attacker to predict login authentication fields and cancel future login requests, resulting in a denial of service (DoS) condition for the targeted user.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x\">sec.cloudapps.cisco.com</a></small></p>\n<h3>CVE-2026-131527</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131527\">CVE-2026-131527</a><br><strong>CVSS</strong> 6,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.12 (76 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>A vulnerability in the remote access SSL VPN login process of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to hijack an in-progress login attempt by another user and successfully connect with no password.\r\n\r\nThis vulnerability is due to incorrect generation and validation of the login request. An attacker could exploit this vulnerability by generating a login request that refers to a previously staged remote access SSL VPN authentication handle. A successful exploit could allow the attacker to hijack the connection of another user without authentication.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x\">sec.cloudapps.cisco.com</a></small></p>\n<h3>CVE-2026-131529</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131529\">CVE-2026-131529</a><br><strong>CVSS</strong> 5,3 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.12 (76 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the remote access SSL VPN authentication feature of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to hijack a pending VPN session of another user.\r\n\r\nThis vulnerability is due to an insufficient string comparison. An attacker could exploit this vulnerability by sending crafted HTTP traffic to an affected device. A successful exploit could allow the attacker to hijack a pending VPN session of another user.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x\">sec.cloudapps.cisco.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><small>Mise à jour le 2026-12-17 à 15:53 UTC : EPSS 0,094 pour CVE-2026-131524 ; EPSS 0,011 pour CVE-2026-131525 ; EPSS 0,009 pour CVE-2026-131526 ; EPSS 0,009 pour CVE-2026-131527 ; EPSS 0,014 pour CVE-2026-131529</small></p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-notice-j8koP0jH?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1\">Cisco Advance Notification for Publication of December 16, 2026, Security Advisories →</a></p>\n<h3>CVE-2026-131524</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131524\">CVE-2026-131524</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,094 · p95,6<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131524.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.20.4.235 (133 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.7 (60 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.\r\n\r\nThis vulnerability is due to improper handling of an internal buffer. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV\">sec.cloudapps.cisco.com</a></small></p>\n<h3>CVE-2026-131525</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131525\">CVE-2026-131525</a><br><strong>CVSS</strong> 7,4 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,011 · p67,8<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.12 (76 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>A vulnerability in the remote access SSL VPN user authentication process of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to obtain a remote VPN SSL connection with no authentication required.\r\n\r\nThis vulnerability is due to a logic error during user authentication. An attacker could exploit this vulnerability by authenticating with a password that could be rejected and leave a stale remote access VPN authentication handle. A successful exploit could allow the attacker to reuse the remote access VPN authentication handle and connect with no authentication.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x\">sec.cloudapps.cisco.com</a></small></p>\n<h3>CVE-2026-131526</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131526\">CVE-2026-131526</a><br><strong>CVSS</strong> 6,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,009 · p62,8<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.12 (76 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>A vulnerability in the remote access SSL VPN login process of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to cancel the in-progress multifactor authentication or password challenge login of another user.\r\n\r\nThis vulnerability is due to predictable fields in the authentication request. An attacker could exploit this vulnerability by starting a malicious remote access SSL VPN login for reconnaissance purposes. A successful exploit could allow the attacker to predict login authentication fields and cancel future login requests, resulting in a denial of service (DoS) condition for the targeted user.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x\">sec.cloudapps.cisco.com</a></small></p>\n<h3>CVE-2026-131527</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131527\">CVE-2026-131527</a><br><strong>CVSS</strong> 6,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,009 · p61,9<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.12 (76 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>A vulnerability in the remote access SSL VPN login process of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to hijack an in-progress login attempt by another user and successfully connect with no password.\r\n\r\nThis vulnerability is due to incorrect generation and validation of the login request. An attacker could exploit this vulnerability by generating a login request that refers to a previously staged remote access SSL VPN authentication handle. A successful exploit could allow the attacker to hijack the connection of another user without authentication.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x\">sec.cloudapps.cisco.com</a></small></p>\n<h3>CVE-2026-131529</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131529\">CVE-2026-131529</a><br><strong>CVSS</strong> 5,3 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,014 · p73,8<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.22.3.48 (150 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.12 (76 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the remote access SSL VPN authentication feature of Cisco Secure Firewall ASA Software and Cisco Secure FTD Software could allow an unauthenticated, remote attacker to hijack a pending VPN session of another user.\r\n\r\nThis vulnerability is due to an insufficient string comparison. An attacker could exploit this vulnerability by sending crafted HTTP traffic to an affected device. A successful exploit could allow the attacker to hijack a pending VPN session of another user.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-authbypass-h79qD82x\">sec.cloudapps.cisco.com</a></small></p>",
+  "maj_note": "EPSS 0,094 pour CVE-2026-131524 ; EPSS 0,011 pour CVE-2026-131525 ; EPSS 0,009 pour CVE-2026-131526 ; EPSS 0,009 pour CVE-2026-131527 ; EPSS 0,014 pour CVE-2026-131529"
  },
  {
   "id": "EDITEUR:CVE-2026-131524",
@@ -1140,8 +1248,8 @@
     "cvss_v": "3.1",
     "cvss_src": "éditeur (CNA)",
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "epss": null,
-    "pct": null,
+    "epss": 0.09441,
+    "pct": 0.95638,
     "poc": 1,
     "versions": [
      "Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.20.4.235 (133 versions listées)",
@@ -1160,14 +1268,15 @@
   },
   "why": "avis critique publié par Cisco.",
   "date": "2026-12-16T22:29:51+00:00",
-  "maj": null,
+  "maj": "2026-12-17T15:53:18+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524",
   "ref": "0Server%20Remote%20Code%20Execution%20Vulnerability%26vs_k=1",
   "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Firewall%20Adaptive%20Security%20Appliance%20and%20Secure%20Firewall%20Threat%20Defense%20Software%20VPN%20Web%20Server%20Remote%20Code%20Execution%20Vulnerability%26vs_k=1",
   "source_titre": "Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability",
   "env": [],
   "title": "🟠 Critique · Cisco Secure Firewall Adaptive Security Appliance and Se — CVE-2026-131524 · CVSS 10,0 (avis éditeur)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Firewall%20Adaptive%20Security%20Appliance%20and%20Secure%20Firewall%20Threat%20Defense%20Software%20VPN%20Web%20Server%20Remote%20Code%20Execution%20Vulnerability%26vs_k=1\">Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131524\">CVE-2026-131524</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131524.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.20.4.235 (133 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.7 (60 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.\r\n\r\nThis vulnerability is due to improper handling of an internal buffer. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV\">sec.cloudapps.cisco.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><small>Mise à jour le 2026-12-17 à 15:53 UTC : EPSS 0,094 pour CVE-2026-131524</small></p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Firewall%20Adaptive%20Security%20Appliance%20and%20Secure%20Firewall%20Threat%20Defense%20Software%20VPN%20Web%20Server%20Remote%20Code%20Execution%20Vulnerability%26vs_k=1\">Cisco Secure Firewall Adaptive Security Appliance and Secure Firewall Threat Defense Software VPN Web Server Remote Code Execution Vulnerability →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131524\">CVE-2026-131524</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,094 · p95,6<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131524.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Firewall Adaptive Security Appliance (ASA) Software 9.16.1 … 9.20.4.235 (133 versions listées)<br>Cisco Secure Firewall Threat Defense (FTD) Software 7.0.0 … 7.4.7 (60 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device.\r\n\r\nThis vulnerability is due to improper handling of an internal buffer. An attacker could exploit this vulnerability by sending crafted HTTP requests to an affected device. A successful exploit could allow the attacker to trigger a crash, resulting in a denial of service (DoS) condition, or to execute arbitrary code as root, possibly resulting in the complete compromise of the affected device.</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV\">sec.cloudapps.cisco.com</a></small></p>",
+  "maj_note": "EPSS 0,094 pour CVE-2026-131524"
  },
  {
   "id": "PRESSE:CVE-2026-120017",
@@ -2775,125 +2884,5 @@
   "title": "🟠 Critique · SAP_SE SAP Kyma API Gateway — CVE-2026-120164 · nouvelle CVE · CVSS 10,0",
   "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,005 pour CVE-2026-120164</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120164\">CVE-2026-120164</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,005 · p47,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Kyma API Gateway &lt;= 3.12.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>SAP Kyma API Gateway does not correctly enforce authorization rules when certain routing configurations overlap. An unauthenticated attacker could send specially crafted requests to reach protected functionality that should otherwise require authentication. Successful exploitation could allow the attacker to read sensitive backend data and modify records, resulting in a high impact on confidentiality and integrity. There is no impact on availability.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/kyma-project/api-gateway/security/advisories/GHSA-5gqh-vj87-4rjhhttps://me.sap.com/notes/380693\">github.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
   "maj_note": "EPSS 0,005 pour CVE-2026-120164"
- },
- {
-  "id": "KEV:CVE-2026-145693",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "produit": "Microsoft Exchange Server",
-  "editeur": "Microsoft",
-  "cves": [
-   "CVE-2026-145693"
-  ],
-  "data": {
-   "CVE-2026-145693": {
-    "cvss": 9.3,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N/E:F/RL:O/RC:C",
-    "epss": 0.03058,
-    "pct": 0.88066,
-    "poc": 2,
-    "versions": [
-     "Microsoft Microsoft Exchange Server Subscription Edition RTM -"
-    ],
-    "desc": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.",
-    "refs": [
-     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693"
-    ],
-    "publiee": "2026-12-07T18:51:33.669Z",
-    "kev": "2026-12-07",
-    "kev_name": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability",
-    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-    "kev_due": "2026-12-10",
-    "kev_ransom": "Unknown"
-   }
-  },
-  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
-  "date": "2026-12-08T02:47:12+00:00",
-  "maj": "2026-12-09T00:34:57+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145693",
-  "env": [
-   "Windows"
-  ],
-  "title": "🔴 Exploitée · Microsoft Exchange Server — CVE-2026-145693 · KEV · CVSS 9,3",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,031 pour CVE-2026-145693</small></p>\n<h3>Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145693\">CVE-2026-145693</a><br><strong>CVSS</strong> 9,3 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,031 · p88,1<br><strong>KEV</strong> oui, ajout le 2026-12-07<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145693.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Exchange Server Subscription Edition RTM -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>Improper neutralization of input during web page generation (&#x27;cross-site scripting&#x27;) in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-10<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693\">msrc.microsoft.com</a></small></p>",
-  "maj_note": "EPSS 0,031 pour CVE-2026-145693"
- },
- {
-  "id": "NVD:CVE-2026-120161",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "SAP_SE SAP Web Dispatcher (SAP Extended Passport (EPP) Proce",
-  "editeur": "SAP_SE",
-  "cves": [
-   "CVE-2026-120161"
-  ],
-  "data": {
-   "CVE-2026-120161": {
-    "cvss": 9.0,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
-    "epss": 0.00729,
-    "pct": 0.55686,
-    "poc": 0,
-    "versions": [
-     "SAP_SE SAP Web Dispatcher (SAP Extended Passport (EPP) Processing) HDB 2.00 … CONTSERV 7.53 (9 versions listées)"
-    ],
-    "desc": "A memory corruption vulnerability in the Extended Passport Protocol (EPP) processing library also exists in SAP Web Dispatcher. With a specific undocumented configuration, under specific conditions, an unauthenticated attacker could exploit a crafted network request containing a malformed EPP header, potentially resulting in undefined behavior and abnormal program termination. Successful exploitation may have a high impact on the confidentiality, integrity, and availability of the application.",
-    "refs": [
-     "https://me.sap.com/notes/3808549",
-     "https://url.sap/sapsecuritypatchday"
-    ],
-    "publiee": "2026-12-08T02:18:36.890"
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
-  "date": "2026-12-08T02:47:12+00:00",
-  "maj": "2026-12-09T00:34:57+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120161",
-  "env": [],
-  "title": "🟠 Critique · SAP_SE SAP Web Dispatcher (SAP Extended Passport (EPP) Proce — CVE-2026-120161 · nouvelle CVE · CVSS 9,0",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,007 pour CVE-2026-120161</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120161\">CVE-2026-120161</a><br><strong>CVSS</strong> 9,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p55,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Web Dispatcher (SAP Extended Passport (EPP) Processing) HDB 2.00 … CONTSERV 7.53 (9 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A memory corruption vulnerability in the Extended Passport Protocol (EPP) processing library also exists in SAP Web Dispatcher. With a specific undocumented configuration, under specific conditions, an unauthenticated attacker could exploit a crafted network request containing a malformed EPP header, potentially resulting in undefined behavior and abnormal program termination. Successful exploitation may have a high impact on the confidentiality, integrity, and availability of the application.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3808549\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
-  "maj_note": "EPSS 0,007 pour CVE-2026-120161"
- },
- {
-  "id": "NVD:CVE-2026-120166",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "SAP_SE SAP Cloud SDK for JavaScript OpenAPI Generator",
-  "editeur": "SAP_SE",
-  "cves": [
-   "CVE-2026-120166"
-  ],
-  "data": {
-   "CVE-2026-120166": {
-    "cvss": 9.6,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-    "epss": 0.00758,
-    "pct": 0.56721,
-    "poc": 0,
-    "versions": [
-     "SAP_SE SAP Cloud SDK for JavaScript OpenAPI Generator >=1.41.0 <4.9.2"
-    ],
-    "desc": "The SAP Cloud SDK for JavaScript OpenAPI Generator contains a code injection vulnerability when processing specially crafted OpenAPI specifications. The operation.pathPattern value is interpolated directly into a generated JavaScript string without escaping, allowing arbitrary JavaScript injection. This vulnerability can lead to OS command execution, access to environment variables and credentials, and modification of accessible files.",
-    "refs": [
-     "https://github.com/SAP/cloud-sdk-js/security/advisories/GHSA-8h93-fq5g-cghx",
-     "https://url.sap/sapsecuritypatchday"
-    ],
-    "publiee": "2026-12-08T02:18:37.567"
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
-  "date": "2026-12-08T02:47:12+00:00",
-  "maj": "2026-12-09T00:34:57+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120166",
-  "env": [],
-  "title": "🟠 Critique · SAP_SE SAP Cloud SDK for JavaScript OpenAPI Generator — CVE-2026-120166 · nouvelle CVE · CVSS 9,6",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,008 pour CVE-2026-120166</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120166\">CVE-2026-120166</a><br><strong>CVSS</strong> 9,6 (v3.1, NVD)<br><strong>EPSS</strong> 0,008 · p56,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Cloud SDK for JavaScript OpenAPI Generator &gt;=1.41.0 &lt;4.9.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The SAP Cloud SDK for JavaScript OpenAPI Generator contains a code injection vulnerability when processing specially crafted OpenAPI specifications. The operation.pathPattern value is interpolated directly into a generated JavaScript string without escaping, allowing arbitrary JavaScript injection. This vulnerability can lead to OS command execution, access to environment variables and credentials, and modification of accessible files.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/SAP/cloud-sdk-js/security/advisories/GHSA-8h93-fq5g-cghx\">github.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
-  "maj_note": "EPSS 0,008 pour CVE-2026-120166"
  }
 ]

@@ -1,5 +1,5 @@
 {
-"last": "2026-12-17T09:17:13+00:00",
+"last": "2026-12-17T15:53:18+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -16,6 +16,7 @@
 "ALE:CERTFR-2026-ALE-020",
 "ALE:CERTFR-2026-ALE-021",
 "ALE:CERTFR-2026-ALE-022",
+"ALE:CERTFR-2026-ALE-023",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1",
@@ -145,6 +146,7 @@
 "NVD:CVE-2026-133311",
 "NVD:CVE-2026-133323",
 "NVD:CVE-2026-133324",
+"NVD:CVE-2026-133386",
 "NVD:CVE-2026-133469",
 "NVD:CVE-2026-133968",
 "NVD:CVE-2026-134624",
@@ -158,6 +160,7 @@
 "NVD:CVE-2026-139933",
 "NVD:CVE-2026-145700",
 "NVD:CVE-2026-152979",
+"NVD:CVE-2026-154729",
 "NVD:CVE-2026-40217",
 "NVD:CVE-2026-61500",
 "NVD:CVE-2026-62841",
@@ -358,6 +361,10 @@
 "The Hacker News": {
 "titre": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
 "url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
+},
+"SecurityWeek": {
+"titre": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
+"url": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/"
 }
 },
 "first": "2026-12-16T14:49:51+00:00"
@@ -385,6 +392,10 @@
 "The Hacker News": {
 "titre": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
 "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
+},
+"SecurityWeek": {
+"titre": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
+"url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
 }
 },
 "first": "2026-12-16T22:29:51+00:00"
@@ -408,7 +419,9 @@
 }
 },
 "log": [
-"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2024/12xxx/CVE-2024-12912.json : HTTP Error 429: Too Many Requests",
-"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2025/2xxx/CVE-2025-2492.json : HTTP Error 429: Too Many Requests"
+"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/154xxx/CVE-2026-154719.json : HTTP Error 429: Too Many Requests",
+"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2025/2xxx/CVE-2025-2492.json : HTTP Error 429: Too Many Requests",
+"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/41xxx/CVE-2023-41345.json : HTTP Error 429: Too Many Requests",
+"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/127xxx/CVE-2026-127451.json : HTTP Error 429: Too Many Requests"
 ]
 }
