@@ -1,5 +1,5 @@
 {
-"last": "2026-12-16T22:29:51+00:00",
+"last": "2026-12-17T02:46:41+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -403,7 +403,5 @@
 "date": "2026-12-16T03:28:30+00:00"
 }
 },
-"log": [
-"échec https://api.first.org/data/v1/epss : The read operation timed out"
-]
+"log": []
 }
