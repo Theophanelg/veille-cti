@@ -1,5 +1,165 @@
 [
  {
+  "id": "NVD:CVE-2026-128173",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Microsoft Exchange Online",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-128173"
+  ],
+  "data": {
+   "CVE-2026-128173": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.0474,
+    "pct": 0.92189,
+    "poc": 0,
+    "versions": [
+     "Microsoft Microsoft Exchange Online -"
+    ],
+    "desc": "Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128173"
+    ],
+    "publiee": "2026-12-08T18:20:59.810"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
+  "date": "2026-12-09T00:34:57+00:00",
+  "maj": "2026-12-10T02:42:39+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-128173",
+  "env": [
+   "Windows"
+  ],
+  "title": "🟠 Critique · Microsoft Microsoft Exchange Online — CVE-2026-128173 · nouvelle CVE · CVSS 9,8",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-10 à 02:42 UTC : EPSS 0,047 pour CVE-2026-128173</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-128173\">CVE-2026-128173</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,047 · p92,2<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Exchange Online -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Heap-based buffer overflow in Microsoft Exchange Online allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-128173\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "EPSS 0,047 pour CVE-2026-128173"
+ },
+ {
+  "id": "NVD:CVE-2026-145700",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Microsoft Tunnel VPN Gateway",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-145700"
+  ],
+  "data": {
+   "CVE-2026-145700": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.0162,
+    "pct": 0.77141,
+    "poc": 0,
+    "versions": [
+     "Microsoft Microsoft Tunnel VPN Gateway 20261026.0 → < 20261028.3 (corrigé en 20261028.3)"
+    ],
+    "desc": "Heap-based buffer overflow in Microsoft Intune allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145700"
+    ],
+    "publiee": "2026-12-08T18:24:04.760"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
+  "date": "2026-12-09T00:34:57+00:00",
+  "maj": "2026-12-10T02:42:39+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145700",
+  "env": [],
+  "title": "🟠 Critique · Microsoft Microsoft Tunnel VPN Gateway — CVE-2026-145700 · nouvelle CVE · CVSS 9,8",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-10 à 02:42 UTC : EPSS 0,016 pour CVE-2026-145700</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145700\">CVE-2026-145700</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,016 · p77,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Tunnel VPN Gateway 20261026.0 → &lt; 20261028.3 (corrigé en 20261028.3)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Heap-based buffer overflow in Microsoft Intune allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145700\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "EPSS 0,016 pour CVE-2026-145700"
+ },
+ {
+  "id": "PRESSE:CVE-2026-142719",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "Microsoft Windows",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-142719"
+  ],
+  "data": {
+   "CVE-2026-142719": {
+    "cvss": 7.0,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C",
+    "epss": 0.00276,
+    "pct": 0.21338,
+    "poc": 0,
+    "versions": [
+     "Microsoft Windows 10 Version 21H2 10.0.19044.0 → < 10.0.19044.7940 (corrigé en 10.0.19044.7940)",
+     "Microsoft Windows 10 Version 22H2 10.0.19045.0 → < 10.0.19045.7940 (corrigé en 10.0.19045.7940)",
+     "Microsoft Windows 11 Version 24H2 10.0.26100.0 → < 10.0.26100.10248 (corrigé en 10.0.26100.10248)",
+     "Microsoft Windows 11 Version 25H2 10.0.26200.0 → < 10.0.26200.10248 (corrigé en 10.0.26200.10248)",
+     "Microsoft Windows 11 version 26H1 10.0.28000.0 → < 10.0.28000.3779 (corrigé en 10.0.28000.3779)",
+     "Microsoft Windows 11 Version 26H2 10.0.26300.0 → < 10.0.26300.10248 (corrigé en 10.0.26300.10248)"
+    ],
+    "desc": "An elevation of privilege vulnerability exists in the Network Driver Interface Specification (NDIS) when ndis.sys fails to check the length of a buffer prior to copying memory to it.\nTo exploit the vulnerability, in a local attack scenario, an attacker could run a specially crafted application to elevate the attacker's privilege level. An attacker who successfully exploited this vulnerability could run processes in an elevated context. However, an attacker must first gain access to the local system with the ability to execute a malicious application in order to exploit this vulnerability.\nThe security update addresses the vulnerability by changing how ndis.sys validates buffer length.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719"
+    ],
+    "publiee": "2026-12-08T17:51:34.324Z"
+   }
+  },
+  "why": "exploitation signalée par avis Microsoft, avant toute entrée au KEV.",
+  "date": "2026-12-09T00:34:57+00:00",
+  "maj": "2026-12-10T02:42:39+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142719",
+  "source_url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719",
+  "source_titre": "CVE-2026-142719 Windows NDIS Elevation of Privilege Vulnerability",
+  "env": [
+   "Windows"
+  ],
+  "title": "🔴 Exploitée · Microsoft Windows — CVE-2026-142719 · exploitation signalée · CVSS 7,0",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par avis Microsoft, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-10 à 02:42 UTC : EPSS 0,003 pour CVE-2026-142719</small></p>\n<p><a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719\">CVE-2026-142719 Windows NDIS Elevation of Privilege Vulnerability →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-142719\">CVE-2026-142719</a><br><strong>CVSS</strong> 7,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,003 · p21,3<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 21H2 10.0.19044.0 → &lt; 10.0.19044.7940 (corrigé en 10.0.19044.7940)<br>Microsoft Windows 10 Version 22H2 10.0.19045.0 → &lt; 10.0.19045.7940 (corrigé en 10.0.19045.7940)<br>Microsoft Windows 11 Version 24H2 10.0.26100.0 → &lt; 10.0.26100.10248 (corrigé en 10.0.26100.10248)<br>Microsoft Windows 11 Version 25H2 10.0.26200.0 → &lt; 10.0.26200.10248 (corrigé en 10.0.26200.10248)<br>Microsoft Windows 11 version 26H1 10.0.28000.0 → &lt; 10.0.28000.3779 (corrigé en 10.0.28000.3779)<br>Microsoft Windows 11 Version 26H2 10.0.26300.0 → &lt; 10.0.26300.10248 (corrigé en 10.0.26300.10248)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>An elevation of privilege vulnerability exists in the Network Driver Interface Specification (NDIS) when ndis.sys fails to check the length of a buffer prior to copying memory to it.\nTo exploit the vulnerability, in a local attack scenario, an attacker could run a specially crafted application to elevate the attacker&#x27;s privilege level. An attacker who successfully exploited this vulnerability could run processes in an elevated context. However, an attacker must first gain access to the local system with the ability to execute a malicious application in order to exploit this vulnerability.\nThe security update addresses the vulnerability by changing how ndis.sys validates buffer length.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142719\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "EPSS 0,003 pour CVE-2026-142719"
+ },
+ {
+  "id": "NVD:CVE-2026-120164",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "SAP_SE SAP Kyma API Gateway",
+  "editeur": "SAP_SE",
+  "cves": [
+   "CVE-2026-120164"
+  ],
+  "data": {
+   "CVE-2026-120164": {
+    "cvss": 10.0,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N",
+    "epss": 0.00543,
+    "pct": 0.47147,
+    "poc": 0,
+    "versions": [
+     "SAP_SE SAP Kyma API Gateway <= 3.12.1"
+    ],
+    "desc": "SAP Kyma API Gateway does not correctly enforce authorization rules when certain routing configurations overlap. An unauthenticated attacker could send specially crafted requests to reach protected functionality that should otherwise require authentication. Successful exploitation could allow the attacker to read sensitive backend data and modify records, resulting in a high impact on confidentiality and integrity. There is no impact on availability.",
+    "refs": [
+     "https://github.com/kyma-project/api-gateway/security/advisories/GHSA-5gqh-vj87-4rjhhttps://me.sap.com/notes/380693",
+     "https://url.sap/sapsecuritypatchday"
+    ],
+    "publiee": "2026-12-08T07:17:38.337"
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.",
+  "date": "2026-12-08T13:56:45+00:00",
+  "maj": "2026-12-09T00:34:57+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120164",
+  "env": [],
+  "title": "🟠 Critique · SAP_SE SAP Kyma API Gateway — CVE-2026-120164 · nouvelle CVE · CVSS 10,0",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (sap), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-09 à 00:34 UTC : EPSS 0,005 pour CVE-2026-120164</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120164\">CVE-2026-120164</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,005 · p47,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP Kyma API Gateway &lt;= 3.12.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>SAP Kyma API Gateway does not correctly enforce authorization rules when certain routing configurations overlap. An unauthenticated attacker could send specially crafted requests to reach protected functionality that should otherwise require authentication. Successful exploitation could allow the attacker to read sensitive backend data and modify records, resulting in a high impact on confidentiality and integrity. There is no impact on availability.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/kyma-project/api-gateway/security/advisories/GHSA-5gqh-vj87-4rjhhttps://me.sap.com/notes/380693\">github.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "EPSS 0,005 pour CVE-2026-120164"
+ },
+ {
   "id": "NVD:CVE-2026-120171",
   "kind": "NVD",
   "niveau": "orange",

@@ -1,5 +1,5 @@
 {
-"last": "2026-12-17T15:53:18+00:00",
+"last": "2026-12-17T20:17:55+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -63,6 +63,7 @@
 "KEV:CVE-2026-131914",
 "KEV:CVE-2026-132165",
 "KEV:CVE-2026-132224",
+"KEV:CVE-2026-133146",
 "KEV:CVE-2026-133275",
 "KEV:CVE-2026-133303",
 "KEV:CVE-2026-133311",
@@ -83,6 +84,8 @@
 "KEV:CVE-2026-145705",
 "KEV:CVE-2026-145717",
 "KEV:CVE-2026-147577",
+"KEV:CVE-2026-151754",
+"KEV:CVE-2026-154269",
 "KEV:CVE-2026-23871",
 "KEV:CVE-2026-40217",
 "KEV:CVE-2026-41225",
@@ -123,6 +126,7 @@
 "NVD:CVE-2026-120705",
 "NVD:CVE-2026-123890",
 "NVD:CVE-2026-125160",
+"NVD:CVE-2026-125554",
 "NVD:CVE-2026-127238",
 "NVD:CVE-2026-127438",
 "NVD:CVE-2026-127448",
@@ -191,6 +195,7 @@
 "PRESSE:CVE-2026-125812",
 "PRESSE:CVE-2026-131524",
 "PRESSE:CVE-2026-131530",
+"PRESSE:CVE-2026-133146",
 "PRESSE:CVE-2026-136858",
 "PRESSE:CVE-2026-139934",
 "PRESSE:CVE-2026-140097",
@@ -203,6 +208,8 @@
 "PRESSE:CVE-2026-145705",
 "PRESSE:CVE-2026-145717",
 "PRESSE:CVE-2026-147577",
+"PRESSE:CVE-2026-151754",
+"PRESSE:CVE-2026-154269",
 "PRESSE:CVE-2026-23871",
 "PRESSE:CVE-2026-41225",
 "PRESSE:CVE-2026-52910",
@@ -214,45 +221,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-147577": {
-"sources": {
-"BleepingComputer": {
-"titre": "Fortinet warns of critical FortiManager flaw exploited in attacks",
-"url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
-},
-"SecurityWeek": {
-"titre": "Fortinet Warns of Exploited FortiManager Vulnerability",
-"url": "https://www.securityweek.com/fortinet-warns-of-exploited-fortimanager-vulnerability/"
-},
-"The Hacker News": {
-"titre": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
-"url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html"
-}
-},
-"first": "2026-12-10T17:43:56+00:00"
-},
-"CVE-2026-144435": {
-"sources": {
-"The Hacker News": {
-"titre": "F5 Warns of Two Actively Exploited Flaws, Including Critical BIG-IP RCE Vulnerability",
-"url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html"
-}
-},
-"first": "2026-12-10T17:43:56+00:00"
-},
-"CVE-2026-131530": {
-"sources": {
-"The Hacker News": {
-"titre": "Hackers Exploit Cisco Secure Email Gateway Flaw That Can Grant Full Root Access",
-"url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html"
-},
-"SecurityWeek": {
-"titre": "Cisco Warns of Another Exploited Secure Email Gateway Vulnerability",
-"url": "https://www.securityweek.com/cisco-warns-of-another-exploited-secure-email-gateway-vulnerability/"
-}
-},
-"first": "2026-12-10T17:43:56+00:00"
-},
 "CVE-2026-105519": {
 "sources": {
 "The Hacker News": {
@@ -418,10 +386,5 @@
 "date": "2026-12-16T03:28:30+00:00"
 }
 },
-"log": [
-"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/154xxx/CVE-2026-154719.json : HTTP Error 429: Too Many Requests",
-"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2025/2xxx/CVE-2025-2492.json : HTTP Error 429: Too Many Requests",
-"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2023/41xxx/CVE-2023-41345.json : HTTP Error 429: Too Many Requests",
-"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/127xxx/CVE-2026-127451.json : HTTP Error 429: Too Many Requests"
-]
+"log": []
 }
