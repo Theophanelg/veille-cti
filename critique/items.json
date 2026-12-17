@@ -1,5 +1,83 @@
 [
  {
+  "id": "NVD:CVE-2026-122186",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Dataverse",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-122186"
+  ],
+  "data": {
+   "CVE-2026-122186": {
+    "cvss": 9.3,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Microsoft Microsoft Dataverse -"
+    ],
+    "desc": "Improper neutralization of special elements used in an sql command ('sql injection') in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122186"
+    ],
+    "publiee": "2026-12-17T23:18:24.527",
+    "ssvc": null,
+    "patch_ref": null,
+    "scans": null
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-17.",
+  "date": "2026-12-17T23:41:14+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-122186",
+  "env": [],
+  "title": "🟠 Critique · Microsoft Dataverse — CVE-2026-122186 · CVSS 9,3 (nouvelle CVE)",
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-17.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-122186\">CVE-2026-122186</a><br><strong>CVSS</strong> 9,3 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Dataverse -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:L/A:N</code></small></p>\n<blockquote><p>Improper neutralization of special elements used in an sql command (&#x27;sql injection&#x27;) in Microsoft Dataverse allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122186\">msrc.microsoft.com</a></small></p>"
+ },
+ {
+  "id": "NVD:CVE-2026-125148",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft Purview",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-125148"
+  ],
+  "data": {
+   "CVE-2026-125148": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Microsoft Microsoft Purview -"
+    ],
+    "desc": "Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148"
+    ],
+    "publiee": "2026-12-17T23:19:14.153",
+    "ssvc": null,
+    "patch_ref": null,
+    "scans": null
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-17.",
+  "date": "2026-12-17T23:41:14+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125148",
+  "env": [],
+  "title": "🟠 Critique · Microsoft Purview — CVE-2026-125148 · CVSS 9,8 (nouvelle CVE)",
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-17.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-125148\">CVE-2026-125148</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Purview -</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Authentication bypass by spoofing in Microsoft Purview allows an unauthorized attacker to elevate privileges over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148\">msrc.microsoft.com</a></small></p>"
+ },
+ {
   "id": "KEV:CVE-2026-151754",
   "kind": "KEV",
   "niveau": "rouge",
@@ -55,18 +133,23 @@
   ],
   "data": {
    "CVE-2026-154269": {
-    "cvss": null,
-    "cvss_v": null,
-    "cvss_src": null,
-    "vector": "",
+    "cvss": 5.3,
+    "cvss_v": "3.1",
+    "cvss_src": "CISA-ADP",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
     "epss": null,
     "pct": null,
     "poc": 2,
-    "versions": [],
+    "versions": [
+     "Drupal Drupal core 0.0.0 → < 10.6.24 (corrigé en 10.6.24)",
+     "Drupal Drupal core 11.0.0 → < 11.4.15 (corrigé en 11.4.15)",
+     "Drupal Drupal core 11.5.0 → < 11.5.1 (corrigé en 11.5.1)",
+     "Drupal Drupal core 12.0.0 → < 12.0.1 (corrigé en 12.0.1)"
+    ],
     "desc": "",
     "refs": [],
     "publiee": null,
-    "ssvc": null,
+    "ssvc": "active",
     "patch_ref": null,
     "scans": null,
     "kev": "2026-12-17",
@@ -78,11 +161,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-17T20:17:55+00:00",
-  "maj": null,
+  "maj": "2026-12-17T23:41:14+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269",
   "env": [],
-  "title": "🔴 Exploitée · Drupal Core — CVE-2026-154269 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Drupal Core Missing Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-154269\">CVE-2026-154269</a><br><strong>CVSS</strong> pas encore noté<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-17<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-154269.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-20<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>"
+  "title": "🔴 Exploitée · Drupal Core — CVE-2026-154269 · CVSS 5,3 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-17 à 23:41 UTC : CVSS 5,3 pour CVE-2026-154269 ; versions touchées pour CVE-2026-154269 ; CISA évalue l&#x27;exploitation de CVE-2026-154269 : active</small></p>\n<h3>Drupal Core Missing Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-154269\">CVE-2026-154269</a><br><strong>CVSS</strong> 5,3 (v3.1, CISA-ADP)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-17<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-154269.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Drupal core : corrigé en 10.6.24<br>Drupal core : corrigé en 11.4.15<br>Drupal core : corrigé en 11.5.1<br>Drupal core : corrigé en 12.0.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></small></p>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-20<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>",
+  "maj_note": "CVSS 5,3 pour CVE-2026-154269 ; versions touchées pour CVE-2026-154269 ; CISA évalue l'exploitation de CVE-2026-154269 : active"
  },
  {
   "id": "KEV:CVE-2026-133146",
@@ -116,7 +200,7 @@
      "https://product-downloads.pingidentity.com/browse/am/all/productId:am"
     ],
     "publiee": "2026-12-17T16:05:59.261Z",
-    "ssvc": "none",
+    "ssvc": "active",
     "patch_ref": null,
     "scans": null,
     "kev": "2026-12-17",
@@ -128,11 +212,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-17T20:17:55+00:00",
-  "maj": null,
+  "maj": "2026-12-17T23:41:14+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146",
   "env": [],
   "title": "🔴 Exploitée · Ping Identity PingAM — CVE-2026-133146 · CVSS 9,5 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133146\">CVE-2026-133146</a><br><strong>CVSS</strong> 9,5 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-17<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Ping Identity PingAM 8.1.0 → ≤ 8.1.1<br>Ping Identity PingAM 8.0.0 → ≤ 8.0.2<br>Ping Identity PingAM 7.5.0 → ≤ 7.5.3<br>Ping Identity PingAM 7.4.0 → ≤ 7.4.2<br>Ping Identity PingAM 7.3.0 → ≤ 7.3.3<br>Ping Identity PingAM 7.2.0 → ≤ 7.2.2</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:A</code></small></p>\n<blockquote><p>An improper validation vulnerability exists in default, unhardened self-hosted deployments of PingAM (including standalone PingAM with PingIDM and ForgeOps deployments) when self-service registration journeys are exposed in the top-level realm. Under these conditions, an attacker can register a username that collides with a reserved identity to gain temporary, unintended elevated access.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-20<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments\">support.pingidentity.com</a> · <a href=\"https://product-downloads.pingidentity.com/browse/am/all/productId:am\">product-downloads.pingidentity.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-17 à 23:41 UTC : CISA évalue l&#x27;exploitation de CVE-2026-133146 : active</small></p>\n<h3>Ping Identity PingAM Incomplete List of Disallowed Inputs Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-133146\">CVE-2026-133146</a><br><strong>CVSS</strong> 9,5 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-17<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Ping Identity PingAM 8.1.0 → ≤ 8.1.1<br>Ping Identity PingAM 8.0.0 → ≤ 8.0.2<br>Ping Identity PingAM 7.5.0 → ≤ 7.5.3<br>Ping Identity PingAM 7.4.0 → ≤ 7.4.2<br>Ping Identity PingAM 7.3.0 → ≤ 7.3.3<br>Ping Identity PingAM 7.2.0 → ≤ 7.2.2</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:L/E:A</code></small></p>\n<blockquote><p>An improper validation vulnerability exists in default, unhardened self-hosted deployments of PingAM (including standalone PingAM with PingIDM and ForgeOps deployments) when self-service registration journeys are exposed in the top-level realm. Under these conditions, an attacker can register a username that collides with a reserved identity to gain temporary, unintended elevated access.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-20<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments\">support.pingidentity.com</a> · <a href=\"https://product-downloads.pingidentity.com/browse/am/all/productId:am\">product-downloads.pingidentity.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-133146 : active"
  },
  {
   "id": "NVD:CVE-2026-125554",
@@ -2810,101 +2895,5 @@
   "env": [],
   "title": "🔴 Exploitée · Vulnérabilité dans Microsoft .NET — CERTFR-2026-ALE-020 · CERT-FR",
   "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/\">CERTFR-2026-ALE-020 — Vulnérabilité dans Microsoft .NET →</a></p>"
- },
- {
-  "id": "NVD:CVE-2026-109470",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "Microsoft Windows App Client for Windows Desktop",
-  "editeur": "Microsoft",
-  "cves": [
-   "CVE-2026-109470"
-  ],
-  "data": {
-   "CVE-2026-109470": {
-    "cvss": 9.6,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
-    "epss": 0.01666,
-    "pct": 0.77776,
-    "poc": 0,
-    "versions": [
-     "Microsoft Windows App Client for Windows Desktop 1.00 → < 2.0.1750.0 (corrigé en 2.0.1750.0)"
-    ],
-    "desc": "Trust boundary violation in Remote Desktop Client allows an unauthorized attacker to execute code over a network.",
-    "refs": [
-     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109470"
-    ],
-    "publiee": "2026-12-08T18:18:39.327"
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
-  "date": "2026-12-09T00:34:57+00:00",
-  "maj": "2026-12-10T02:42:39+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-109470",
-  "env": [
-   "Windows"
-  ],
-  "title": "🟠 Critique · Microsoft Windows App Client for Windows Desktop — CVE-2026-109470 · nouvelle CVE · CVSS 9,6",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-10 à 02:42 UTC : EPSS 0,017 pour CVE-2026-109470</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-109470\">CVE-2026-109470</a><br><strong>CVSS</strong> 9,6 (v3.1, NVD)<br><strong>EPSS</strong> 0,017 · p77,8<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows App Client for Windows Desktop 1.00 → &lt; 2.0.1750.0 (corrigé en 2.0.1750.0)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Trust boundary violation in Remote Desktop Client allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-109470\">msrc.microsoft.com</a></small></p>",
-  "maj_note": "EPSS 0,017 pour CVE-2026-109470"
- },
- {
-  "id": "NVD:CVE-2026-118158",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "Microsoft Microsoft Exchange Server Subscription Edition RTM",
-  "editeur": "Microsoft",
-  "cves": [
-   "CVE-2026-118158",
-   "CVE-2026-132573"
-  ],
-  "data": {
-   "CVE-2026-118158": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.0554,
-    "pct": 0.93119,
-    "poc": 0,
-    "versions": [
-     "Microsoft Microsoft Exchange Server Subscription Edition RTM 15.02.0.0 → < 15.02.2562.058 (corrigé en 15.02.2562.058)"
-    ],
-    "desc": "Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.",
-    "refs": [
-     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158"
-    ],
-    "publiee": "2026-12-08T18:18:48.563"
-   },
-   "CVE-2026-132573": {
-    "cvss": 9.3,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N",
-    "epss": 0.01021,
-    "pct": 0.64861,
-    "poc": 0,
-    "versions": [
-     "Microsoft Microsoft Exchange Server Subscription Edition RTM 15.02.0.0 → < 15.02.2562.058 (corrigé en 15.02.2562.058)"
-    ],
-    "desc": "Improper neutralization of input during web page generation ('cross-site scripting') in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.",
-    "refs": [
-     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132573"
-    ],
-    "publiee": "2026-12-08T18:22:04.710"
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
-  "date": "2026-12-09T00:34:57+00:00",
-  "maj": "2026-12-10T02:42:39+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118158",
-  "env": [
-   "Windows"
-  ],
-  "title": "🟠 Critique · Microsoft Microsoft Exchange Server Subscription Edition RTM — CVE-2026-118158 +1 · nouvelle CVE · CVSS 9,8",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<p><small>Mise à jour le 2026-12-10 à 02:42 UTC : EPSS 0,055 pour CVE-2026-118158 ; EPSS 0,010 pour CVE-2026-132573</small></p>\n<h3>CVE-2026-118158</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-118158\">CVE-2026-118158</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,055 · p93,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Exchange Server Subscription Edition RTM 15.02.0.0 → &lt; 15.02.2562.058 (corrigé en 15.02.2562.058)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Use after free in Microsoft Exchange Server allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118158\">msrc.microsoft.com</a></small></p>\n<h3>CVE-2026-132573</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-132573\">CVE-2026-132573</a><br><strong>CVSS</strong> 9,3 (v3.1, NVD)<br><strong>EPSS</strong> 0,010 · p64,9<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Microsoft Exchange Server Subscription Edition RTM 15.02.0.0 → &lt; 15.02.2562.058 (corrigé en 15.02.2562.058)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Improper neutralization of input during web page generation (&#x27;cross-site scripting&#x27;) in Microsoft Exchange Server allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-132573\">msrc.microsoft.com</a></small></p>",
-  "maj_note": "EPSS 0,055 pour CVE-2026-118158 ; EPSS 0,010 pour CVE-2026-132573"
  }
 ]
