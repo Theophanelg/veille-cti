@@ -41,7 +41,7 @@ Le titre résume la journée : `🟠 Élevé · lun. 23 nov. — VMware vCenter,
 13. **Concepts à approfondir** : 3 à 5 notions techniques croisées dans l'actualité du jour, chacune expliquée : ce que c'est, comment ça fonctionne, et où elle apparaît dans le bulletin.
 
 ### Sources consultées
-BleepingComputer · The Hacker News · The Record · SecurityWeek · ZATAZ · LeMagIT · Next · Numerama (Cyberguerre) · CERT-FR (alertes, avis, actualités, CTI) · oss-security (Openwall) · Microsoft MSRC · Cisco PSIRT · Fortinet PSIRT · PoC-in-GitHub · CISA KEV · NVD · FIRST EPSS · ransomware.live · Have I Been Pwned · Bonjour La Fuite · SANS Internet Storm Center.
+BleepingComputer · The Hacker News · The Record · SecurityWeek · ZATAZ · LeMagIT · Next · Numerama (Cyberguerre) · pré-annonces de sécurité PHP, Node.js, OpenSSL (et Go via oss-security) · CERT-FR (alertes, avis, actualités, CTI) · oss-security (Openwall) · Microsoft MSRC · Cisco PSIRT · Fortinet PSIRT · PoC-in-GitHub · CISA KEV · NVD · FIRST EPSS · ransomware.live · Have I Been Pwned · Bonjour La Fuite · SANS Internet Storm Center.
 
 ### Règles de rédaction
 - Aucun chiffre, CVE, score ou attribution inventé : une donnée introuvable est notée `N/A`.

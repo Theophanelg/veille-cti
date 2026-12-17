@@ -52,7 +52,7 @@ def src_md(lst):
 SCHEMA = {
     "": {"date", "periode", "niveau", "justification", "bluf", "vulns", "alertes", "menaces", "ransomware", "fuites",
          "iocs", "regl", "concepts", "lab", "consultees", "indispo",
-         "environnement", "suivi", "echeances", "en_bref", "semaine", "ale_nouvelles", "corrections"},
+         "environnement", "suivi", "echeances", "en_bref", "semaine", "ale_nouvelles", "corrections", "a_venir"},
     "bluf": {"p", "sujet", "texte"},
     "vulns": {"prio", "cves", "titre", "produit", "type", "cvss", "cvssv", "epss", "pct", "kev", "poc", "exploit", "correctif",
               "statut", "statut_source", "contournement", "quoi", "comment", "pourquoi", "detection", "remediation", "resume", "sources"},
@@ -66,6 +66,7 @@ SCHEMA = {
     "environnement": {"systeme", "titre", "action", "source"},
     "suivi": {"sujet", "nouveau", "source"},
     "corrections": {"sujet", "correction", "source"},
+    "a_venir": {"date", "produit", "annonce", "action", "source"},
     "echeances": {"cve", "produit", "echeance"},
     "en_bref": {"texte", "source"},
     "semaine": {"points", "tendance"},
@@ -75,7 +76,7 @@ SCHEMA = {
 NOUVEAU_FORMAT = "2026-12-03"  # plafonds de longueur appliqués à partir de cette date
 PLAFONDS = {"bluf": (3, 5), "en_bref": (0, 8), "environnement": (0, 6), "suivi": (0, 5), "concepts": (3, 5),
             "menaces": (0, 8), "iocs": (0, 10), "echeances": (0, 15), "regl": (0, 4),
-            "corrections": (0, 5)}
+            "corrections": (0, 5), "a_venir": (0, 5)}
 STATUTS = {"confirmee": "Confirmée", "signalee": "Signalée, non confirmée", "scans": "Scans observés",
            "poc": "PoC public", "aucune": "Aucune connue"}
 DANGER = re.compile(r"<\s*/|<\s*(script|iframe|img|svg|object|embed|style|link|meta|a|form|input|base)\b|javascript:|vbscript:|data:text|\bon[a-z]+\s*=|"
@@ -295,6 +296,11 @@ def fragment(d, day=""):
          "<h2>L'essentiel</h2><ul>"]
     o += [f'<li>{PRIO.get(b["p"], "")[:2]} <strong>{e(b["sujet"])}</strong> — {e(b["texte"])}</li>' for b in d["bluf"]]
     o.append("</ul>")
+    if d.get("a_venir"):
+        o.append("<h2>📅 À venir</h2><ul>" + "".join(
+            f'<li><strong>{e(x["date"])} — {e(x["produit"])}</strong> : {e(x["annonce"])}'
+            f'{" <em>" + e(x["action"]) + "</em>" if x.get("action") else ""}{" · " + src_html([x["source"]]) if x.get("source") else ""}</li>'
+            for x in d["a_venir"]) + "</ul>")
     if d.get("corrections"):
         o.append("<h2>✏️ Corrections</h2><ul>" + "".join(
             f'<li><strong>{e(x["sujet"])}</strong> — {e(x["correction"])}{" · " + src_html([x["source"]]) if x.get("source") else ""}</li>'
@@ -439,6 +445,9 @@ def markdown(d, day):
          f"> *{d.get('calc', {}).get('regle', '')}* · lecture ~{d.get('calc', {}).get('lecture', '?')} min", "",
          "## L'essentiel (BLUF)"]
     o += [f"- {PRIO.get(b['p'], '')} **{b['sujet']} :** {b['texte']}" for b in d["bluf"]]
+    if d.get("a_venir"):
+        o += ["", "## 📅 À venir"] + [f"- **{x['date']} — {x['produit']}** : {x['annonce']}{' *' + x['action'] + '*' if x.get('action') else ''}"
+                                     f"{' · ' + src_md([x['source']]) if x.get('source') else ''}" for x in d["a_venir"]]
     if d.get("corrections"):
         o += ["", "## ✏️ Corrections"] + [f"- **{x['sujet']}** — {x['correction']}{' · ' + src_md([x['source']]) if x.get('source') else ''}"
                                          for x in d["corrections"]]
