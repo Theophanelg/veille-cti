@@ -1,5 +1,5 @@
 {
-"last": "2026-12-17T02:46:41+00:00",
+"last": "2026-12-17T09:17:13+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -372,6 +372,10 @@
 "titre": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
 "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
 "par_produit": true
+},
+"The Hacker News": {
+"titre": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
+"url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
 }
 },
 "first": "2026-12-16T14:49:51+00:00"
@@ -403,5 +407,8 @@
 "date": "2026-12-16T03:28:30+00:00"
 }
 },
-"log": []
+"log": [
+"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2024/12xxx/CVE-2024-12912.json : HTTP Error 429: Too Many Requests",
+"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2025/2xxx/CVE-2025-2492.json : HTTP Error 429: Too Many Requests"
+]
 }
