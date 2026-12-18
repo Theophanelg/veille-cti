@@ -1,5 +1,337 @@
 [
  {
+  "id": "KEV:CVE-2026-152070",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Acronis Backup",
+  "editeur": "Acronis",
+  "cves": [
+   "CVE-2026-152070",
+   "CVE-2026-152079"
+  ],
+  "data": {
+   "CVE-2026-152070": {
+    "cvss": 8.8,
+    "cvss_v": "3.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "epss": 0.0014,
+    "pct": 0.03416,
+    "poc": 0,
+    "versions": [
+     "Acronis Acronis Backup plugin for cPanel & WHM unspecified → < 1.9.3.1039 (corrigé en 1.9.3.1039)"
+    ],
+    "desc": "Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039.",
+    "refs": [
+     "https://security-advisory.acronis.com/advisories/SEC-12765"
+    ],
+    "publiee": "2026-12-17T14:59:32.537Z",
+    "ssvc": "none",
+    "patch_ref": "https://security-advisory.acronis.com/advisories/SEC-12765",
+    "scans": null,
+    "kev": "2026-12-18",
+    "kev_name": "Acronis Backup Improper Authorization Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-01",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-152079": {
+    "cvss": 8.8,
+    "cvss_v": "3.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "epss": 0.00818,
+    "pct": 0.59009,
+    "poc": 0,
+    "versions": [
+     "Acronis Acronis Backup plugin for cPanel & WHM unspecified → < 1.9.3.1039 (corrigé en 1.9.3.1039)"
+    ],
+    "desc": "Local privilege escalation due to OS command injection vulnerability. The following products are affected: Acronis Backup plugin for cPanel & WHM (Linux) before build 1.9.3.1039.",
+    "refs": [
+     "https://security-advisory.acronis.com/advisories/SEC-12778"
+    ],
+    "publiee": "2026-12-17T14:56:53.480Z",
+    "ssvc": "none",
+    "patch_ref": "https://security-advisory.acronis.com/advisories/SEC-12778",
+    "scans": null,
+    "kev": "2026-12-18",
+    "kev_name": "Acronis Backup OS Command Injection Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-01",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-18T20:47:05+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+  "env": [],
+  "title": "🔴 Exploitée · Acronis Backup — CVE-2026-152070 +1 · CVSS 8,8 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Acronis Backup Improper Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152070\">CVE-2026-152070</a><br><strong>CVSS</strong> 8,8 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,001 · p3,4<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Acronis Backup plugin for cPanel &amp; WHM : corrigé en 1.9.3.1039</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1039.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12765\">security-advisory.acronis.com</a></small></p>\n<h3>Acronis Backup OS Command Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152079\">CVE-2026-152079</a><br><strong>CVSS</strong> 8,8 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,008 · p59,0<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Acronis Backup plugin for cPanel &amp; WHM : corrigé en 1.9.3.1039</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Local privilege escalation due to OS command injection vulnerability. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1039.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12778\">security-advisory.acronis.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-146888",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Mitel MiCollab",
+  "editeur": "Mitel",
+  "cves": [
+   "CVE-2026-146888",
+   "CVE-2026-146879",
+   "CVE-2026-146859",
+   "CVE-2026-146857",
+   "CVE-2026-155117",
+   "CVE-2026-155111"
+  ],
+  "data": {
+   "CVE-2026-146888": {
+    "cvss": 9.0,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Mitel MiCollab < 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))"
+    ],
+    "desc": "A command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker with prior knowledge of an active conference call identifier to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
+    "refs": [
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    ],
+    "publiee": "2026-12-18T15:19:58.488Z",
+    "ssvc": "none",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-18",
+    "kev_name": "Mitel MiCollab OS Command Injection Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-21",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-146879": {
+    "cvss": 6.5,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Mitel MiCollab < 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))"
+    ],
+    "desc": "A use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to the embedded service account credentials. A successful exploit could allow an attacker to create and schedule conferences, which may result in unauthorized use of conferencing resources and access to conference metadata. It was exploited in the wild in December 2026.",
+    "refs": [
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    ],
+    "publiee": "2026-12-18T15:34:25.350Z",
+    "ssvc": "none",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-18",
+    "kev_name": "Mitel MiCollab Use of Hard-coded Credentials Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-21",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-146859": {
+    "cvss": 7.2,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Mitel MiCollab < 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))"
+    ],
+    "desc": "A command injection vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.",
+    "refs": [
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    ],
+    "publiee": "2026-12-18T15:29:06.451Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-18",
+    "kev_name": "Mitel MiCollab OS Command Injection Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-21",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-146857": {
+    "cvss": 7.2,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Mitel MiCollab < 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))"
+    ],
+    "desc": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. A successful exploit could let the attacker run arbitrary operating system commands with potential impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
+    "refs": [
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    ],
+    "publiee": "2026-12-18T15:26:32.633Z",
+    "ssvc": null,
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-18",
+    "kev_name": "Mitel MiCollab SQL Injection Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-21",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-155117": {
+    "cvss": 7.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Mitel MiCollab < 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))"
+    ],
+    "desc": "A vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with local access to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files. A successful exploit could allow the attacker to access sensitive information, modify system configuration and application data, and disrupt services, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.",
+    "refs": [
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    ],
+    "publiee": "2026-12-18T15:11:59.426Z",
+    "ssvc": null,
+    "patch_ref": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+    "scans": null,
+    "kev": "2026-12-18",
+    "kev_name": "Mitel MiCollab Untrusted Search Path Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-21",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-155111": {
+    "cvss": 8.1,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Mitel MiCollab < 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))"
+    ],
+    "desc": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. A successful exploit could allow the attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.",
+    "refs": [
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    ],
+    "publiee": "2026-12-18T15:23:48.595Z",
+    "ssvc": null,
+    "patch_ref": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015",
+    "scans": null,
+    "kev": "2026-12-18",
+    "kev_name": "Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-21",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-18T20:47:05+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888",
+  "env": [],
+  "title": "🔴 Exploitée · Mitel MiCollab — CVE-2026-146888 +5 · CVSS 9,0 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Mitel MiCollab OS Command Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146888\">CVE-2026-146888</a><br><strong>CVSS</strong> 9,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Mitel MiCollab &lt; 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker with prior knowledge of an active conference call identifier to execute arbitrary commands within the context of the system due to insufficient parameter sanitization. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015\">www.mitel.com</a></small></p>\n<h3>Mitel MiCollab Use of Hard-coded Credentials Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146879\">CVE-2026-146879</a><br><strong>CVSS</strong> 6,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Mitel MiCollab &lt; 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>A use of hard-coded credentials vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker to gain unauthorized access to conferencing functionality due to the embedded service account credentials. A successful exploit could allow an attacker to create and schedule conferences, which may result in unauthorized use of conferencing resources and access to conference metadata. It was exploited in the wild in December 2026.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015\">www.mitel.com</a></small></p>\n<h3>Mitel MiCollab OS Command Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146859\">CVE-2026-146859</a><br><strong>CVSS</strong> 7,2 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Mitel MiCollab &lt; 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A command injection vulnerability in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to execute arbitrary commands within the context of the system due to improper handling of user-controlled input. A successful exploit could allow the attacker to achieve remote code execution, with impacts to the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015\">www.mitel.com</a></small></p>\n<h3>Mitel MiCollab SQL Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146857\">CVE-2026-146857</a><br><strong>CVSS</strong> 7,2 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Mitel MiCollab &lt; 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with administrative privileges to conduct a SQL injection attack due to insufficient input validation. A successful exploit could let the attacker run arbitrary operating system commands with potential impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015\">www.mitel.com</a></small></p>\n<h3>Mitel MiCollab Untrusted Search Path Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-155117\">CVE-2026-155117</a><br><strong>CVSS</strong> 7,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Mitel MiCollab &lt; 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an authenticated attacker with local access to execute arbitrary commands with elevated privileges due to improper validation of externally supplied configuration files. A successful exploit could allow the attacker to access sensitive information, modify system configuration and application data, and disrupt services, with impacts to the confidentiality, integrity, and availability of the system. It was exploited in the wild in December 2026.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015\">www.mitel.com</a></small></p>\n<h3>Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-155111\">CVE-2026-155111</a><br><strong>CVSS</strong> 8,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Mitel MiCollab &lt; 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. A successful exploit could allow the attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015\">www.mitel.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-146868",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Mitel MiCollab and MiVoice",
+  "editeur": "Mitel",
+  "cves": [
+   "CVE-2026-146868"
+  ],
+  "data": {
+   "CVE-2026-146868": {
+    "cvss": 9.9,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "Mitel MiCollab < 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))",
+     "Mitel MiVoice Business Solution Virtual Instance (MiVB SVI) < R2.1.0.9-6 (corrigé en R2.1.0.9-6)"
+    ],
+    "desc": "An arbitrary file upload vulnerability in the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) could allow an authenticated attacker to upload a crafted file due to insufficient validation of uploaded content. A successful exploit could allow an attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. This vulnerability affects MiCollab through 10.3 (10.3.0.18) and MiVoice Business Solution Virtual Instance (MiVB SVI) through 2.1 (2.1.0.9). It was exploited in the wild in December 2026.",
+    "refs": [
+     "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    ],
+    "publiee": "2026-12-18T15:00:01.958Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-18",
+    "kev_name": "Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-21",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-18T20:47:05+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
+  "env": [],
+  "title": "🔴 Exploitée · Mitel MiCollab and MiVoice — CVE-2026-146868 · CVSS 9,9 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Mitel MiCollab and MiVoice Unrestricted Upload of File with Dangerous Type Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-146868\">CVE-2026-146868</a><br><strong>CVSS</strong> 9,9 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Mitel MiCollab &lt; 10.3 HF1 (10.3.0.105) (corrigé en 10.3 HF1 (10.3.0.105))<br>Mitel MiVoice Business Solution Virtual Instance (MiVB SVI) : corrigé en R2.1.0.9-6</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>An arbitrary file upload vulnerability in the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) could allow an authenticated attacker to upload a crafted file due to insufficient validation of uploaded content. A successful exploit could allow an attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. This vulnerability affects MiCollab through 10.3 (10.3.0.18) and MiVoice Business Solution Virtual Instance (MiVB SVI) through 2.1 (2.1.0.9). It was exploited in the wild in December 2026.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-21<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015\">www.mitel.com</a></small></p>"
+ },
+ {
+  "id": "NVD:CVE-2026-129213",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Microsoft",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-129213"
+  ],
+  "data": {
+   "CVE-2026-129213": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.00723,
+    "pct": 0.55792,
+    "poc": 0,
+    "versions": [
+     "Microsoft Microsoft 365 Apps for Enterprise 16.0.1 → < https://aka.ms/OfficeSecurityReleases (corrigé en https://aka.ms/OfficeSecurityReleases)",
+     "Microsoft Microsoft Office LTSC 2021 16.0.1 → < 16.0.14334.21116 (corrigé en 16.0.14334.21116)",
+     "Microsoft Microsoft Office LTSC 2024 16.0.0 → < 16.0.17932.21216 (corrigé en 16.0.17932.21216)"
+    ],
+    "desc": "Out-of-bounds read in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129213"
+    ],
+    "publiee": "2026-12-08T18:21:15.137",
+    "ssvc": "none",
+    "patch_ref": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129213",
+    "scans": null
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.",
+  "date": "2026-12-18T20:47:05+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-129213",
+  "env": [
+   "Windows"
+  ],
+  "title": "🟠 Critique · Microsoft — CVE-2026-129213 · CVSS 9,8 (nouvelle CVE)",
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-08.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-129213\">CVE-2026-129213</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p55,8<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft 365 Apps for Enterprise : corrigé en https://aka.ms/OfficeSecurityReleases<br>Microsoft Office LTSC 2021 : corrigé en 16.0.14334.21116<br>Microsoft Office LTSC 2024 : corrigé en 16.0.17932.21216</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Out-of-bounds read in Microsoft Office Visio allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129213\">msrc.microsoft.com</a></small></p>"
+ },
+ {
   "id": "CERTFR-2026-ALE-024",
   "kind": "CERT-FR",
   "niveau": "rouge",
@@ -2747,156 +3079,5 @@
   "title": "🔴 Exploitée · Cisco Secure Email Gateway — CVE-2026-131530 · CVSS 6,5 (KEV)",
   "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-131530 : active</small></p>\n<h3>Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131530\">CVE-2026-131530</a><br><strong>CVSS</strong> 6,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,024 · p84,6<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131530.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW\">sec.cloudapps.cisco.com</a></small></p>",
   "maj_note": "CISA évalue l'exploitation de CVE-2026-131530 : active"
- },
- {
-  "id": "EDITEUR:CVE-2026-131530",
-  "kind": "EDITEUR",
-  "niveau": "orange",
-  "produit": "Cisco Secure Email Gateway Code Injection",
-  "editeur": "Cisco",
-  "cves": [
-   "CVE-2026-131530"
-  ],
-  "data": {
-   "CVE-2026-131530": {
-    "cvss": 6.5,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-    "epss": 0.02379,
-    "pct": 0.84616,
-    "poc": 1,
-    "versions": [
-     "Cisco Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)"
-    ],
-    "desc": "A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate",
-    "refs": [
-     "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
-    ],
-    "publiee": "2026-12-09T16:22:02.652Z",
-    "kev": "2026-12-09",
-    "ssvc": "active"
-   }
-  },
-  "why": "avis critique publié par Cisco.",
-  "date": "2026-12-10T02:42:39+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
-  "ref": "0Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1",
-  "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1",
-  "source_titre": "Cisco Secure Email Gateway Code Injection Vulnerability",
-  "env": [],
-  "title": "🟠 Critique · Cisco Secure Email Gateway Code Injection — CVE-2026-131530 · CVSS 6,5 (avis éditeur)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-131530 : active</small></p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1\">Cisco Secure Email Gateway Code Injection Vulnerability →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131530\">CVE-2026-131530</a><br><strong>CVSS</strong> 6,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,024 · p84,6<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131530.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW\">sec.cloudapps.cisco.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-131530 : active"
- },
- {
-  "id": "EDITEUR:https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
-  "kind": "EDITEUR",
-  "niveau": "rouge",
-  "produit": "Fortinet Authentication bypass in administrative interface",
-  "editeur": "Fortinet",
-  "cves": [],
-  "data": {},
-  "why": "avis signalant une exploitation publié par Fortinet.",
-  "date": "2026-12-10T02:42:39+00:00",
-  "maj": null,
-  "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
-  "ref": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
-  "source_url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
-  "source_titre": "Authentication bypass in administrative interface",
-  "env": [],
-  "title": "🔴 Exploitée · Fortinet Authentication bypass in administrative interface — https://fortiguard.fortinet.com/psirt/FG-IR-26-290 · avis éditeur",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> avis signalant une exploitation publié par Fortinet.</p>\n<p><a href=\"https://fortiguard.fortinet.com/psirt/FG-IR-26-290\">Authentication bypass in administrative interface →</a></p>"
- },
- {
-  "id": "EPSS:CVE-2026-125812",
-  "kind": "EPSS",
-  "niveau": "orange",
-  "produit": "WP Media WP Rocket",
-  "editeur": "WP",
-  "cves": [
-   "CVE-2026-125812"
-  ],
-  "data": {
-   "CVE-2026-125812": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.50443,
-    "pct": 0.98951,
-    "poc": 6,
-    "versions": [
-     "WP Media WP Rocket < 3.24.2 (corrigé en 3.24.2)"
-    ],
-    "desc": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.",
-    "refs": [
-     "https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability?_s_id=cve"
-    ],
-    "publiee": "2026-11-25T12:09:18.662Z",
-    "ssvc": "none"
-   }
-  },
-  "why": "EPSS passé de 0,073 à 0,504 en 7 jours : la faille devient une cible d'attaques.",
-  "date": "2026-12-10T02:42:39+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812",
-  "env": [],
-  "title": "🟠 Critique · WP Media WP Rocket — CVE-2026-125812 · CVSS 9,8 (EPSS en hausse)",
-  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> EPSS passé de 0,073 à 0,504 en 7 jours : la faille devient une cible d&#x27;attaques.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-125812 : none</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-125812\">CVE-2026-125812</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,504 · p99,0<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-125812.json\">6 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>WP Media WP Rocket : corrigé en 3.24.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper Limitation of a Pathname to a Restricted Directory (&#x27;Path Traversal&#x27;) vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.</p></blockquote>\n<p><small>Références : <a href=\"https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability?_s_id=cve\">patchstack.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-125812 : none"
- },
- {
-  "id": "PRESSE:CVE-2026-142748",
-  "kind": "PRESSE",
-  "niveau": "rouge",
-  "produit": "Microsoft Microsoft .NET Framework",
-  "editeur": "Microsoft",
-  "cves": [
-   "CVE-2026-142748"
-  ],
-  "data": {
-   "CVE-2026-142748": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C",
-    "epss": 0.09176,
-    "pct": 0.95507,
-    "poc": 55,
-    "versions": [
-     "Microsoft Microsoft .NET Framework 3.5 3.5.0 → < 2.0.50727.9192 (corrigé en 2.0.50727.9192)",
-     "Microsoft Microsoft .NET Framework 3.5 AND 4.6.2/4.7/4.7.1/4.7.2 3.0.0.0 → < 2.0.50727.8990 AND 4.7.4152.0 (corrigé en 2.0.50727.8990 AND 4.7.4152.0)",
-     "Microsoft Microsoft .NET Framework 3.5 AND 4.7.2 4.7.0 → < 2.0.50727.9077 AND 4.7.4152.0 (corrigé en 2.0.50727.9077 AND 4.7.4152.0)",
-     "Microsoft Microsoft .NET Framework 3.5 AND 4.8 4.8.0 → < 2.0.50727.9077 AND 4.8.4813.0 (corrigé en 2.0.50727.9077 AND 4.8.4813.0)",
-     "Microsoft Microsoft .NET Framework 3.5 AND 4.8.1 4.8.1 → < 2.0.50727.9192 AND 4.8.9366.0 (corrigé en 2.0.50727.9192 AND 4.8.9366.0)",
-     "Microsoft Microsoft .NET Framework 4.8 4.8.0 → < 4.8.4813.0 (corrigé en 4.8.4813.0)"
-    ],
-    "desc": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
-    "refs": [
-     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
-    ],
-    "publiee": "2026-12-08T17:59:34.908Z",
-    "kev": "2026-12-09",
-    "ssvc": "active",
-    "scans": {
-     "src": "BleepingComputer",
-     "titre": "Hackers automate NemesIIS exploitation with self-spreading malware",
-     "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
-     "date": "2026-12-16T03:28:30+00:00"
-    }
-   }
-  },
-  "why": "exploitation signalée par BleepingComputer, The Hacker News, SecurityWeek, avant toute entrée au KEV.",
-  "date": "2026-12-09T11:57:30+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
-  "source_url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
-  "source_titre": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
-  "env": [],
-  "title": "🔴 Exploitée · Microsoft .NET Framework — CVE-2026-142748 · CVSS 9,8 (signalée par la presse)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par BleepingComputer, The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-142748 : active ; scans observés pour CVE-2026-142748 (BleepingComputer)</small></p>\n<p><a href=\"https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/\">NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-142748\">CVE-2026-142748</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,092 · p95,5<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-142748.json\">55 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft .NET Framework 3.5 : corrigé en 2.0.50727.9192<br>Microsoft .NET Framework 3.5 AND 4.6.2/4.7/4.7.1/4.7.2 3.0.0.0 → &lt; 2.0.50727.8990 AND 4.7.4152.0 (corrigé en 2.0.50727.8990 AND 4.7.4152.0)<br>Microsoft .NET Framework 3.5 AND 4.7.2 4.7.0 → &lt; 2.0.50727.9077 AND 4.7.4152.0 (corrigé en 2.0.50727.9077 AND 4.7.4152.0)<br>Microsoft .NET Framework 3.5 AND 4.8 4.8.0 → &lt; 2.0.50727.9077 AND 4.8.4813.0 (corrigé en 2.0.50727.9077 AND 4.8.4813.0)<br>Microsoft .NET Framework 3.5 AND 4.8.1 4.8.1 → &lt; 2.0.50727.9192 AND 4.8.9366.0 (corrigé en 2.0.50727.9192 AND 4.8.9366.0)<br>Microsoft .NET Framework 4.8 : corrigé en 4.8.4813.0</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>Improper control of generation of code (&#x27;code injection&#x27;) in .NET Framework allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748\">msrc.microsoft.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-142748 : active ; scans observés pour CVE-2026-142748 (BleepingComputer)"
  }
 ]

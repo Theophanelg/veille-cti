@@ -1,5 +1,104 @@
 [
  {
+  "id": "EDITEUR:CVE-2026-131530",
+  "kind": "EDITEUR",
+  "niveau": "orange",
+  "produit": "Cisco Secure Email Gateway Code Injection",
+  "editeur": "Cisco",
+  "cves": [
+   "CVE-2026-131530"
+  ],
+  "data": {
+   "CVE-2026-131530": {
+    "cvss": 6.5,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+    "epss": 0.02379,
+    "pct": 0.84616,
+    "poc": 1,
+    "versions": [
+     "Cisco Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)"
+    ],
+    "desc": "A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate",
+    "refs": [
+     "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
+    ],
+    "publiee": "2026-12-09T16:22:02.652Z",
+    "kev": "2026-12-09",
+    "ssvc": "active"
+   }
+  },
+  "why": "avis critique publié par Cisco.",
+  "date": "2026-12-10T02:42:39+00:00",
+  "maj": "2026-12-16T03:28:30+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
+  "ref": "0Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1",
+  "source_url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1",
+  "source_titre": "Cisco Secure Email Gateway Code Injection Vulnerability",
+  "env": [],
+  "title": "🟠 Critique · Cisco Secure Email Gateway Code Injection — CVE-2026-131530 · CVSS 6,5 (avis éditeur)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> avis critique publié par Cisco.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-131530 : active</small></p>\n<p><a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW?vs_f=Cisco%20Security%20Advisory%26vs_cat=Security%20Intelligence%26vs_type=RSS%26vs_p=Cisco%20Secure%20Email%20Gateway%20Code%20Injection%20Vulnerability%26vs_k=1\">Cisco Secure Email Gateway Code Injection Vulnerability →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131530\">CVE-2026-131530</a><br><strong>CVSS</strong> 6,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,024 · p84,6<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131530.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate</p></blockquote>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW\">sec.cloudapps.cisco.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-131530 : active"
+ },
+ {
+  "id": "EDITEUR:https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+  "kind": "EDITEUR",
+  "niveau": "rouge",
+  "produit": "Fortinet Authentication bypass in administrative interface",
+  "editeur": "Fortinet",
+  "cves": [],
+  "data": {},
+  "why": "avis signalant une exploitation publié par Fortinet.",
+  "date": "2026-12-10T02:42:39+00:00",
+  "maj": null,
+  "link": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+  "ref": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+  "source_url": "https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
+  "source_titre": "Authentication bypass in administrative interface",
+  "env": [],
+  "title": "🔴 Exploitée · Fortinet Authentication bypass in administrative interface — https://fortiguard.fortinet.com/psirt/FG-IR-26-290 · avis éditeur",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> avis signalant une exploitation publié par Fortinet.</p>\n<p><a href=\"https://fortiguard.fortinet.com/psirt/FG-IR-26-290\">Authentication bypass in administrative interface →</a></p>"
+ },
+ {
+  "id": "EPSS:CVE-2026-125812",
+  "kind": "EPSS",
+  "niveau": "orange",
+  "produit": "WP Media WP Rocket",
+  "editeur": "WP",
+  "cves": [
+   "CVE-2026-125812"
+  ],
+  "data": {
+   "CVE-2026-125812": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.50443,
+    "pct": 0.98951,
+    "poc": 6,
+    "versions": [
+     "WP Media WP Rocket < 3.24.2 (corrigé en 3.24.2)"
+    ],
+    "desc": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.",
+    "refs": [
+     "https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability?_s_id=cve"
+    ],
+    "publiee": "2026-11-25T12:09:18.662Z",
+    "ssvc": "none"
+   }
+  },
+  "why": "EPSS passé de 0,073 à 0,504 en 7 jours : la faille devient une cible d'attaques.",
+  "date": "2026-12-10T02:42:39+00:00",
+  "maj": "2026-12-16T03:28:30+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125812",
+  "env": [],
+  "title": "🟠 Critique · WP Media WP Rocket — CVE-2026-125812 · CVSS 9,8 (EPSS en hausse)",
+  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> EPSS passé de 0,073 à 0,504 en 7 jours : la faille devient une cible d&#x27;attaques.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-125812 : none</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-125812\">CVE-2026-125812</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,504 · p99,0<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-125812.json\">6 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>WP Media WP Rocket : corrigé en 3.24.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Improper Limitation of a Pathname to a Restricted Directory (&#x27;Path Traversal&#x27;) vulnerability in WP Media WP Rocket wp-rocket allows Path Traversal.This issue affects WP Rocket: from n/a before 3.24.2.</p></blockquote>\n<p><small>Références : <a href=\"https://patchstack.com/database/wordpress/plugin/wp-rocket/vulnerability/wordpress-wp-rocket-plugin-3-24-2-remote-code-execution-rce-vulnerability?_s_id=cve\">patchstack.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-125812 : none"
+ },
+ {
   "id": "CERTFR-2026-ALE-020",
   "kind": "CERT-FR",
   "niveau": "rouge",
@@ -17,6 +116,58 @@
   "env": [],
   "title": "🔴 Exploitée · Vulnérabilité dans Microsoft .NET — CERTFR-2026-ALE-020 · CERT-FR",
   "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/\">CERTFR-2026-ALE-020 — Vulnérabilité dans Microsoft .NET →</a></p>"
+ },
+ {
+  "id": "PRESSE:CVE-2026-142748",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "Microsoft Microsoft .NET Framework",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-142748"
+  ],
+  "data": {
+   "CVE-2026-142748": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C",
+    "epss": 0.09176,
+    "pct": 0.95507,
+    "poc": 55,
+    "versions": [
+     "Microsoft Microsoft .NET Framework 3.5 3.5.0 → < 2.0.50727.9192 (corrigé en 2.0.50727.9192)",
+     "Microsoft Microsoft .NET Framework 3.5 AND 4.6.2/4.7/4.7.1/4.7.2 3.0.0.0 → < 2.0.50727.8990 AND 4.7.4152.0 (corrigé en 2.0.50727.8990 AND 4.7.4152.0)",
+     "Microsoft Microsoft .NET Framework 3.5 AND 4.7.2 4.7.0 → < 2.0.50727.9077 AND 4.7.4152.0 (corrigé en 2.0.50727.9077 AND 4.7.4152.0)",
+     "Microsoft Microsoft .NET Framework 3.5 AND 4.8 4.8.0 → < 2.0.50727.9077 AND 4.8.4813.0 (corrigé en 2.0.50727.9077 AND 4.8.4813.0)",
+     "Microsoft Microsoft .NET Framework 3.5 AND 4.8.1 4.8.1 → < 2.0.50727.9192 AND 4.8.9366.0 (corrigé en 2.0.50727.9192 AND 4.8.9366.0)",
+     "Microsoft Microsoft .NET Framework 4.8 4.8.0 → < 4.8.4813.0 (corrigé en 4.8.4813.0)"
+    ],
+    "desc": "Improper control of generation of code ('code injection') in .NET Framework allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    ],
+    "publiee": "2026-12-08T17:59:34.908Z",
+    "kev": "2026-12-09",
+    "ssvc": "active",
+    "scans": {
+     "src": "BleepingComputer",
+     "titre": "Hackers automate NemesIIS exploitation with self-spreading malware",
+     "url": "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+     "date": "2026-12-16T03:28:30+00:00"
+    }
+   }
+  },
+  "why": "exploitation signalée par BleepingComputer, The Hacker News, SecurityWeek, avant toute entrée au KEV.",
+  "date": "2026-12-09T11:57:30+00:00",
+  "maj": "2026-12-16T03:28:30+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+  "source_url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/",
+  "source_titre": "NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
+  "env": [],
+  "title": "🔴 Exploitée · Microsoft .NET Framework — CVE-2026-142748 · CVSS 9,8 (signalée par la presse)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par BleepingComputer, The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-142748 : active ; scans observés pour CVE-2026-142748 (BleepingComputer)</small></p>\n<p><a href=\"https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/\">NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-142748\">CVE-2026-142748</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,092 · p95,5<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-142748.json\">55 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft .NET Framework 3.5 : corrigé en 2.0.50727.9192<br>Microsoft .NET Framework 3.5 AND 4.6.2/4.7/4.7.1/4.7.2 3.0.0.0 → &lt; 2.0.50727.8990 AND 4.7.4152.0 (corrigé en 2.0.50727.8990 AND 4.7.4152.0)<br>Microsoft .NET Framework 3.5 AND 4.7.2 4.7.0 → &lt; 2.0.50727.9077 AND 4.7.4152.0 (corrigé en 2.0.50727.9077 AND 4.7.4152.0)<br>Microsoft .NET Framework 3.5 AND 4.8 4.8.0 → &lt; 2.0.50727.9077 AND 4.8.4813.0 (corrigé en 2.0.50727.9077 AND 4.8.4813.0)<br>Microsoft .NET Framework 3.5 AND 4.8.1 4.8.1 → &lt; 2.0.50727.9192 AND 4.8.9366.0 (corrigé en 2.0.50727.9192 AND 4.8.9366.0)<br>Microsoft .NET Framework 4.8 : corrigé en 4.8.4813.0</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>Improper control of generation of code (&#x27;code injection&#x27;) in .NET Framework allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-142748 : active ; scans observés pour CVE-2026-142748 (BleepingComputer)"
  },
  {
   "id": "NVD:CVE-2026-128173",
