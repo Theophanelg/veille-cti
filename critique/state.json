@@ -1,5 +1,5 @@
 {
-"last": "2026-12-18T10:26:27+00:00",
+"last": "2026-12-18T16:29:25+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -17,6 +17,7 @@
 "ALE:CERTFR-2026-ALE-021",
 "ALE:CERTFR-2026-ALE-022",
 "ALE:CERTFR-2026-ALE-023",
+"ALE:CERTFR-2026-ALE-024",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1",
@@ -326,6 +327,11 @@
 "The Hacker News": {
 "titre": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
 "url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+},
+"SecurityWeek": {
+"titre": "Critical Ping Identity Vulnerability Exploited in Attacks",
+"url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
+"par_produit": true
 }
 },
 "first": "2026-12-18T10:26:27+00:00"
@@ -358,9 +364,23 @@
 "titre": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
 "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
 "par_produit": true
+},
+"BleepingComputer": {
+"titre": "New Barracuda ESG vulnerability exploited in zero-day attacks",
+"url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
+"par_produit": true
 }
 },
 "first": "2026-12-18T10:26:27+00:00"
+},
+"CVE-2026-154269": {
+"sources": {
+"SecurityWeek": {
+"titre": "Second Anthropic-Found Drupal Flaw Comes Under Attack",
+"url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/"
+}
+},
+"first": "2026-12-18T16:29:25+00:00"
 }
 },
 "scans": {

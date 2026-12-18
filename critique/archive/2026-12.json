@@ -1,5 +1,24 @@
 [
  {
+  "id": "CERTFR-2026-ALE-020",
+  "kind": "CERT-FR",
+  "niveau": "rouge",
+  "produit": "Vulnérabilité dans Microsoft .NET",
+  "editeur": "CERT-FR",
+  "cves": [],
+  "data": {},
+  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
+  "date": "2026-12-09T11:57:30+00:00",
+  "maj": null,
+  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/",
+  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/",
+  "source_titre": "CERTFR-2026-ALE-020 — Vulnérabilité dans Microsoft .NET",
+  "ref": "CERTFR-2026-ALE-020",
+  "env": [],
+  "title": "🔴 Exploitée · Vulnérabilité dans Microsoft .NET — CERTFR-2026-ALE-020 · CERT-FR",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-020/\">CERTFR-2026-ALE-020 — Vulnérabilité dans Microsoft .NET →</a></p>"
+ },
+ {
   "id": "NVD:CVE-2026-128173",
   "kind": "NVD",
   "niveau": "orange",
