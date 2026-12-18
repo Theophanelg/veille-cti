@@ -1,0 +1,1044 @@
+{
+ "date": "Vendredi 18 décembre 2026",
+ "periode": "jeu. 17/12 06:35 → ven. 18/12 06:35 (heure de Paris)",
+ "justification": "nouvelle alerte CERT-FR (CERTFR-2026-ALE-023) sur Cisco ASA et FTD, et trois ajouts au KEV le 17/12, dont la passerelle de messagerie Barracuda ESG (CVE-2026-151754), équipement exposé à Internet. Échéance CISA au 20/12.",
+ "ale_nouvelles": [
+  "CERTFR-2026-ALE-023"
+ ],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Cisco ASA et FTD (CVE-2026-131524)",
+   "texte": "le CERT-FR publie l'alerte ALE-023 sur cette exécution de code root sans authentification, déjà exploitée ; corriger avant l'échéance CISA de demain (19/12) et rechercher une compromission."
+  },
+  {
+   "p": 1,
+   "sujet": "Barracuda ESG (CVE-2026-151754)",
+   "texte": "des attaquants passent root sur la passerelle de messagerie et effacent des journaux ; passer en 9.4.0.033 et s'appuyer sur des journaux externes pour l'enquête."
+  },
+  {
+   "p": 1,
+   "sujet": "Drupal et PingAM",
+   "texte": "deux autres failles exploitées entrent au KEV (CVE-2026-154269 et CVE-2026-133146), échéance au 20/12 ; mettre à jour Drupal et fermer l'auto-inscription PingAM du domaine racine."
+  },
+  {
+   "p": 1,
+   "sujet": "Node.js 26 et ServiceNow",
+   "texte": "exécution de code sans authentification dans les deux cas ; passer Node.js en 26.15.1, et vérifier que les instances ServiceNow auto-hébergées ont reçu le correctif, car une exploitation limitée est confirmée."
+  },
+  {
+   "p": 2,
+   "sujet": "PHP",
+   "texte": "15 failles corrigées, dont 5 critiques et deux touchant le module Apache ; installer 8.2.37, 8.3.38, 8.4.29, 8.5.14 ou 8.6.1, serveurs Apache avec mod_php d'abord."
+  }
+ ],
+ "a_venir": [],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "Noyau (module kTLS) : « Dirty Wrap » (CVE-2026-145930) reçoit un score de 7,8 ; exploit public, correctifs inégalement disponibles",
+   "action": "Installer le noyau corrigé via le gestionnaire de la distribution (apt, dnf, pacman, zypper…), puis redémarrer ; vérifier l'avis de la distribution si aucune mise à jour n'est proposée.",
+   "source": {
+    "t": "Numerama",
+    "u": "https://www.numerama.com/cyberguerre/2403423-devenir-root-en-moins-dune-seconde-un-chercheur-deniche-dirty-wrap-une-faille-tapie-dans-linux-depuis-2018.html"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "NetBIOS : un premier PoC public est référencé pour CVE-2026-125554 (exécution de code à distance, CVSS 9,8)",
+   "action": "Vérifier que la mise à jour de sécurité de décembre est installée et bloquer NetBIOS (ports 137 à 139) sur les réseaux non fiables.",
+   "source": {
+    "t": "Microsoft",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125554"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Mise à jour de décembre : certains échecs d'installation peuvent exiger une réinstallation de Windows, selon Microsoft",
+   "action": "Contrôler l'historique Windows Update : un poste en échec reste exposé aux failles corrigées. Sauvegarder les données avant toute réinstallation.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-update-failures-may-require-a-windows-reinstall/"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-151754"
+   ],
+   "titre": "Barracuda Email Security Gateway : commandes root à distance, journaux effacés",
+   "produit": "Barracuda Email Security Gateway (ESG) avant 9.4.0.033",
+   "type": "Injection de commandes système (CWE-78), authentification absente (CWE-306)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,011",
+   "pct": "68,4",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui, confirmée par Barracuda et la CISA",
+   "statut": "confirmee",
+   "statut_source": "Barracuda et catalogue CISA KEV (17/12)",
+   "correctif": "9.4.0.033",
+   "quoi": "Faille critique de la passerelle qui filtre les e-mails d'une organisation. Barracuda constate une exploitation sur un nombre limité d'appliances.",
+   "comment": "Un attaquant sans compte envoie un message aux métadonnées piégées. Elles sont écrites dans un journal, puis une page web de l'appliance qui traite ce journal exécute la commande cachée.",
+   "pourquoi": "Les attaquants obtiennent un accès root, installent des fichiers persistants et suppriment des entrées de journal. La passerelle voit passer tout le courrier ; l'échéance CISA est au 20/12.",
+   "detection": "Comparer les journaux locaux à ceux déjà exportés vers un serveur externe et chercher les trous. Examiner les fichiers récemment ajoutés et les connexions sortantes inhabituelles de l'appliance.",
+   "remediation": "Vérifier que la version 9.4.0.033 est installée et retirer l'interface web d'Internet. Le correctif seul ne supprime pas une persistance : isoler et analyser toute appliance suspecte.",
+   "sources": [
+    {
+     "t": "Barracuda",
+     "u": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-151754"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-138442"
+   ],
+   "titre": "ServiceNow AI Platform : exécution de code sans authentification",
+   "produit": "ServiceNow AI Platform (versions : voir l'avis de l'éditeur)",
+   "type": "Sortie de bac à sable par réflexion non sûre (CWE-470)",
+   "cvss": "9,3",
+   "cvssv": "4.0",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Oui, limitée, confirmée par ServiceNow",
+   "statut": "confirmee",
+   "statut_source": "ServiceNow (exploitation limitée avant correction)",
+   "correctif": "Instances hébergées corrigées par ServiceNow ; mise à jour fournie aux partenaires et clients auto-hébergés",
+   "quoi": "Faille critique de la plateforme ServiceNow, corrigée avec deux autres. L'éditeur a détecté une exploitation limitée avant la correction.",
+   "comment": "Les scripts de la plateforme tournent dans un bac à sable, un espace d'exécution restreint. Un utilisateur non authentifié en contourne les limites et exécute du code sur l'instance.",
+   "pourquoi": "ServiceNow centralise tickets, inventaires et automatisations, souvent avec des identifiants vers d'autres systèmes. Une instance compromise peut donc servir de point de rebond.",
+   "detection": "Rechercher des exécutions de scripts sans utilisateur associé, des comptes ou rôles ajoutés récemment et des appels sortants inhabituels. Consulter aussi les communications de ServiceNow adressées à l'organisation.",
+   "remediation": "Instance hébergée : confirmer l'application du correctif. Instance auto-hébergée : l'installer sans attendre, puis renouveler les identifiants d'intégration en cas de doute.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+    },
+    {
+     "t": "CVE.org",
+     "u": "https://www.cve.org/CVERecord?id=CVE-2026-138442"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-154269"
+   ],
+   "titre": "Drupal : données restreintes lisibles par JSON:API, exploitation en cours",
+   "produit": "Drupal core avant 10.6.24, 11.4.15, 11.5.1 et 12.0.1, module JSON:API activé",
+   "type": "Autorisation incorrecte (CWE-863)",
+   "cvss": "5,3",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Oui (2 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui, confirmée par Drupal et la CISA",
+   "statut": "confirmee",
+   "statut_source": "équipe de sécurité Drupal et catalogue CISA KEV (17/12)",
+   "correctif": "10.6.24, 11.4.15, 11.5.1, 12.0.1",
+   "quoi": "Faille du module JSON:API de Drupal, qui expose le contenu d'un site aux applications. Seuls les sites où il est installé sont touchés.",
+   "comment": "Le module n'applique pas toutes les restrictions d'accès. Un visiteur sans compte interroge l'API et obtient des données qui devraient rester protégées.",
+   "pourquoi": "Drupal la juge critique malgré un CVSS de 5,3, car elle est exploitée à distance et sans compte. Drupal 10 reçoit un correctif à titre exceptionnel.",
+   "detection": "Examiner dans les journaux web les requêtes anonymes nombreuses ou systématiques vers le chemin de l'API (/jsonapi par défaut), surtout avec des filtres inhabituels.",
+   "remediation": "Installer la version corrigée de la branche utilisée. Si l'API ne sert pas, désinstaller le module. En cas d'accès suspect, évaluer les données exposées et les obligations de notification.",
+   "sources": [
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1741/"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-154269.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-133146"
+   ],
+   "titre": "PingAM : un nom d'utilisateur réservé donne des droits élevés",
+   "produit": "Ping Identity PingAM 7.2.0 à 7.2.2, 7.3.0 à 7.3.3, 7.4.0 à 7.4.2, 7.5.0 à 7.5.3, 8.0.0 à 8.0.2, 8.1.0 à 8.1.1 (auto-hébergé)",
+   "type": "Liste d'entrées interdites incomplète (CWE-184)",
+   "cvss": "9,5",
+   "cvssv": "4.0",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui, ajout au KEV le 17/12",
+   "statut": "confirmee",
+   "statut_source": "catalogue CISA KEV (17/12)",
+   "correctif": "Avis Ping Identity SECADV202609",
+   "quoi": "Faille du gestionnaire d'accès PingAM, dans les déploiements auto-hébergés laissés dans leur configuration par défaut, y compris avec PingIDM ou ForgeOps.",
+   "comment": "Quand l'auto-inscription est ouverte dans le domaine racine (top-level realm), un attaquant crée un compte portant le nom d'une identité réservée. Il hérite temporairement de ses droits.",
+   "pourquoi": "PingAM gère l'authentification de nombreuses applications : des droits élevés, même temporaires, peuvent suffire à créer un accès durable. L'échéance CISA est au 20/12.",
+   "detection": "Passer en revue les comptes créés par auto-inscription et chercher des noms proches d'identités internes ou techniques, puis les changements de configuration effectués juste après.",
+   "remediation": "Appliquer l'avis SECADV202609. Ne pas exposer les parcours d'auto-inscription dans le domaine racine et supprimer les comptes suspects.",
+   "sources": [
+    {
+     "t": "Ping Identity",
+     "u": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-143945"
+   ],
+   "titre": "Node.js 26 : un JSON malformé peut mener à l'exécution de code",
+   "produit": "Node.js 26.x avant 26.15.1 (22.x et 24.x non touchées)",
+   "type": "Utilisation après libération (CWE-416) dans le moteur V8",
+   "cvss": "9,8",
+   "cvssv": "3.0",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "PoC public, aucune exploitation rapportée",
+   "statut": "poc",
+   "statut_source": "exploit reproduit par l'équipe Node.js et dépôt public ; aucune exploitation rapportée",
+   "correctif": "26.15.1",
+   "quoi": "Faille critique de JSON.parse(), la fonction qui lit les données JSON dans presque toutes les applications Node.js.",
+   "comment": "Un document JSON malformé et très imbriqué provoque une erreur mal gérée : une zone mémoire encore utilisée est libérée, puis réemployée. L'application plante ou, dans un exploit confirmé, exécute du code.",
+   "pourquoi": "Il suffit de pouvoir envoyer du JSON, sans compte : toute API publique sous Node.js 26 est concernée. Classée P1 pour son score et son PoC public, sans attaque connue.",
+   "detection": "Surveiller les arrêts brutaux de processus Node.js et les requêtes contenant un JSON anormalement imbriqué, en particulier quand les deux coïncident.",
+   "remediation": "Passer en 26.15.1, puis redémarrer les services. Reconstruire aussi les images de conteneurs fondées sur Node.js 26, souvent oubliées.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1240"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-143945.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-131524"
+   ],
+   "titre": "Cisco ASA et FTD : alerte du CERT-FR sur la faille VPN exploitée",
+   "produit": "Cisco ASA (Secure Firewall Adaptive Security Appliance) et FTD (Threat Defense) avec VPN d'accès distant",
+   "type": "Débordement de tampon sur le tas (CWE-122)",
+   "cvss": "10,0",
+   "cvssv": "3.1",
+   "epss": "0,094",
+   "pct": "95,6",
+   "kev": true,
+   "poc": "Oui (3 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui, confirmée par Cisco, la CISA et le CERT-FR",
+   "statut": "confirmee",
+   "statut_source": "Cisco, catalogue CISA KEV (16/12) et CERT-FR (ALE-023, 17/12)",
+   "correctif": "Versions corrigées indiquées dans l'avis Cisco cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+   "resume": "Détaillée le 17/12. Nouveau : l'alerte CERTFR-2026-ALE-023, un premier EPSS élevé (0,094) et un troisième dépôt de PoC. L'échéance CISA tombe demain. Suivre les mesures de l'alerte et traiter tout équipement resté exposé comme potentiellement compromis.",
+   "sources": [
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-023/"
+    },
+    {
+     "t": "Cisco",
+     "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-131524"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131524.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-152654"
+   ],
+   "titre": "SonicWall SMA 1000 : authentification contournée, tentatives d'exploitation suspectées",
+   "produit": "SonicWall SMA 1000 Series, firmware 12.4.x",
+   "type": "Contournement d'authentification (CWE-288)",
+   "cvss": "9,8 (score cité par The Hacker News, absent de la NVD)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Signalée : tentatives suspectées",
+   "statut": "signalee",
+   "statut_source": "SonicWall évoque des tentatives suspectées ; non confirmée par la CISA",
+   "correctif": "Correctif publié (version : voir l'avis SonicWall)",
+   "resume": "L'API REST de la console de gestion est accessible sans authentification : lecture de la configuration, modification de réglages de sécurité, voire prise de contrôle du système si SSH est joignable. Corriger en urgence et réserver console et SSH à un réseau d'administration.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-150630",
+    "CVE-2026-151113",
+    "CVE-2026-151070"
+   ],
+   "titre": "PHP : 15 failles corrigées, dont 5 critiques",
+   "produit": "PHP avant 8.2.37, 8.3.38, 8.4.29, 8.5.14 et 8.6.1",
+   "type": "Corruption mémoire et exécution de code, dont deux failles du module Apache (mod_php)",
+   "cvss": "N/A (jugées critiques par PHP)",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1",
+   "resume": "Deux failles du module Apache datent de 2003 et 2005 : selon la configuration, un visiteur sans compte peut faire planter un processus, voire exécuter du code. Trois CVE critiques sur cinq sont citées ici. Mettre à jour PHP, puis redémarrer Apache ou PHP-FPM.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/"
+    },
+    {
+     "t": "Next",
+     "u": "https://next.ink/brief-article/nouveaux-correctifs-critiques-pour-php-des-versions-8-2-a-8-6/"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-149556"
+   ],
+   "titre": "VMware : quatre failles critiques, dont une évasion de machine virtuelle",
+   "produit": "VMware ESX 8.0, 9.0 et 9.1, Workstation et Fusion 26H1 (vCenter et Remote Console aussi concernés par le lot)",
+   "type": "Accès mémoire hors limites dans le périphérique SVGA (CWE-119)",
+   "cvss": "9,3",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "ESXi-9.1.2.0-25946735, ESXi-9.0.2.0200-25953133, ESXi80U3m-25926933 ; Workstation et Fusion 26H2",
+   "resume": "Broadcom corrige 13 failles. Celle-ci permet à un administrateur d'une VM dont l'accélération 3D est active d'exécuter du code sur l'hôte. Prioriser les hôtes partagés et les postes d'analyse de malwares.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-149556"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-74910"
+   ],
+   "titre": "RackTables : code exécutable par l'installeur, sans authentification",
+   "produit": "RackTables avant 0.22.1 (gestion d'inventaire de centres de données)",
+   "type": "Injection de code statique (CWE-96)",
+   "cvss": "9,9",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "PoC public, aucune exploitation rapportée",
+   "statut": "poc",
+   "statut_source": "dépôt public non vérifié ; aucune exploitation rapportée",
+   "correctif": "0.22.1",
+   "resume": "L'installeur écrit des paramètres non filtrés dans un fichier PHP de configuration, dans certaines configurations de serveur web. Passer en 0.22.1 et garder cet outil interne hors d'Internet ; à traiter en P1 s'il est exposé.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1239"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-74910"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-74910.json"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-155034",
+    "CVE-2026-155035",
+    "CVE-2026-155036"
+   ],
+   "titre": "Template-Toolkit (Perl) : 12 CVE corrigées",
+   "produit": "Template-Toolkit avant 3.107",
+   "type": "Utilisation après libération, traversée de chemin, injection dans un moteur de gabarits",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "3.107",
+   "resume": "Ce moteur de gabarits génère les pages de nombreuses applications Perl. Avec CVE-2026-155036, des données de requête transmises au module String peuvent activer un filtre qui exécute du code. Recenser les applications qui l'embarquent.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1242"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-155036"
+    }
+   ]
+  }
+ ],
+ "alertes": "Une nouvelle alerte CERT-FR : CERTFR-2026-ALE-023 (Cisco ASA et FTD, 17/12). Deux avis du même jour : AVI-1742 (produits Cisco) et AVI-1741 (Drupal). Côté CISA, trois ajouts au KEV le 17/12, tous à corriger avant le 20/12 : Barracuda ESG, Drupal et PingAM. VMware vCenter (CVE-2026-123903) et ONLYOFFICE Workspace (CVE-2026-142119) arrivent à échéance aujourd'hui.",
+ "suivi": [
+  {
+   "sujet": "IIS2Bleed (CVE-2026-145705)",
+   "nouveau": "Microsoft confirme à son tour l'exploitation, après l'entrée au KEV du 16/12. L'échéance CISA est demain.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-flags-windows-iis2bleed-flaw-as-actively-exploited/"
+   }
+  },
+  {
+   "sujet": "Linux « Dirty Wrap » (CVE-2026-145930)",
+   "nouveau": "Le score est publié (CVSS 7,8, soit un classement P2) et 13 dépôts de PoC sont référencés. Aucune exploitation rapportée, mais toutes les distributions n'ont pas encore livré leur correctif.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/274561/passer-root-en-un-clin-doeil-encore-une-sale-faille-dans-le-noyau-linux/"
+   }
+  },
+  {
+   "sujet": "Redis",
+   "nouveau": "L'intrusion a aussi exposé des sauvegardes de bases de données de clients. Les clients concernés doivent renouveler les secrets qui y étaient stockés.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/redis-suffers-security-breach-exposing-customer-database-backups/"
+   }
+  },
+  {
+   "sujet": "NemesIIS et ministère américain de la Justice",
+   "nouveau": "Les attaquants auraient volé les sauvegardes de huit bases du système de communication de crise, avec numéros de téléphone et messages d'employés. Le système est hors ligne.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/us-justice-department-reportedly-hacked-via-nemesiis-vulnerability/"
+   }
+  },
+  {
+   "sujet": "OpenStack Manila",
+   "nouveau": "La faille des règles d'accès IPv6 reçoit l'identifiant CVE-2026-154844 et un CVSS 4.0 de 9,0. Un membre de projet authentifié suffit ; correctif en 23.0.2.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1235"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-142119",
+   "produit": "ONLYOFFICE Workspace",
+   "echeance": "18/12/2026"
+  },
+  {
+   "cve": "CVE-2026-123903",
+   "produit": "Broadcom VMware vCenter Server",
+   "echeance": "18/12/2026"
+  },
+  {
+   "cve": "CVE-2026-120017",
+   "produit": "SAP NetWeaver AS ABAP and ABAP Platform",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2025-29927",
+   "produit": "Vercel Next.js",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-58072",
+   "produit": "Veeam Service Provider Console",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-58073",
+   "produit": "Veeam Service Provider Console",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-41225",
+   "produit": "F5 BIG-IP",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2024-38474",
+   "produit": "Apache HTTP Server",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2022-0342",
+   "produit": "Zyxel Multiple Firewalls",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-142383",
+   "produit": "Fortinet FortiWeb",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-131524",
+   "produit": "Cisco Secure Firewall ASA et FTD",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-145705",
+   "produit": "Microsoft Windows",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-151754",
+   "produit": "Barracuda Networks Email Security Gateway (ESG)",
+   "echeance": "20/12/2026"
+  },
+  {
+   "cve": "CVE-2026-154269",
+   "produit": "Drupal Core",
+   "echeance": "20/12/2026"
+  },
+  {
+   "cve": "CVE-2026-133146",
+   "produit": "Ping Identity PingAM",
+   "echeance": "20/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Candiru : un espion sans clic par demande d'ami WeChat",
+   "quoi": "Citizen Lab a reconstitué une attaque contre WeChat pour Android et la relie à l'éditeur de logiciels espions Candiru. Tencent a corrigé les failles en octobre.",
+   "comment": "Une demande d'ami, même jamais acceptée, suffit : le code s'exécute dans WeChat quand la cible rouvre l'application.",
+   "pourquoi": "Quelques numéros en Israël, Finlande, Chine et Yémen ont été visés, sans doute pour des tests. Ne pas accepter la demande ne protège pas : seule la mise à jour compte.",
+   "acteur": "Candiru, éditeur israélien de logiciels espions (Citizen Lab)",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1664",
+     "Exploitation for Initial Access"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html"
+    },
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat"
+    }
+   ]
+  },
+  {
+   "titre": "Vol de cartes bancaires par WebRTC depuis des CDN légitimes",
+   "quoi": "Des scripts voleurs de cartes ont été trouvés sur huit sites. Ils sont servis par le vrai CDN jsDelivr (réseau de diffusion de fichiers) et par celui de l'enseigne Lowe's.",
+   "comment": "Le script se fait passer pour Vue, jQuery ou Bootstrap, ouvre un canal WebRTC sur le port UDP 40000 et exécute le code reçu.",
+   "pourquoi": "Autoriser un CDN public entier revient à faire confiance à tous ceux qui y publient. Préférer des fichiers hébergés en propre, ou figés avec un contrôle d'intégrité (SRI).",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1059.007",
+     "JavaScript"
+    ],
+    [
+     "T1036",
+     "Masquerading"
+    ],
+    [
+     "T1056.003",
+     "Web Portal Capture"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html"
+    }
+   ]
+  },
+  {
+   "titre": "GhostBroker : un malware Android aux 133 exploits",
+   "quoi": "Ce nouveau malware se diffuse par une fausse plateforme d'investissement et tente de rooter l'appareil.",
+   "comment": "Il embarque 133 exploits, ce qui lui permet d'essayer des failles connues sur de nombreux modèles.",
+   "pourquoi": "Les téléphones qui ne reçoivent plus de correctifs sont les plus exposés. Ne pas installer d'application financière hors des magasins officiels.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1404",
+     "Exploitation for Privilege Escalation"
+    ],
+    [
+     "T1655",
+     "Masquerading"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/new-ghostbroker-android-malware-uses-133-exploits-to-root-devices/"
+    }
+   ]
+  },
+  {
+   "titre": "TA393 : hameçonnage ciblé dans le Golfe",
+   "quoi": "Proofpoint décrit un groupe d'espionnage, peut-être mercenaire, qui vise administrations, investisseurs et énergie aux Émirats arabes unis et en Arabie saoudite.",
+   "comment": "La campagne, observée de novembre 2025 à septembre 2026, repose sur le vol d'identifiants par hameçonnage ciblé.",
+   "pourquoi": "Les cabinets de conseil et d'avocats qui travaillent avec ces secteurs sont aussi visés : un prestataire peut être la porte d'entrée.",
+   "acteur": "TA393, groupe mercenaire présumé (Proofpoint)",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1566",
+     "Phishing"
+    ],
+    [
+     "T1598",
+     "Phishing for Information"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html"
+    }
+   ]
+  },
+  {
+   "titre": "Silver Fox s'étend au Bélarus",
+   "quoi": "Des chercheurs attribuent à ce groupe lié à la Chine, motivé par l'argent, une attaque contre une organisation bélarusse.",
+   "comment": "Le contact passe par Telegram ; la suite de la chaîne d'infection est N/A dans l'extrait.",
+   "pourquoi": "Le groupe agissait surtout en Asie : ses méthodes peuvent désormais concerner l'Europe.",
+   "acteur": "Silver Fox, lié à la Chine (présumé)",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1566.003",
+     "Spearphishing via Service"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/belarus-silver-fox-china-malware"
+    }
+   ]
+  },
+  {
+   "titre": "Agents IA : des paquets piégés installés sans intervention humaine",
+   "quoi": "Dans une expérience, des agents IA d'entreprises du Fortune 500 ont téléchargé des paquets placés par des chercheurs.",
+   "comment": "L'attaque passe par les « skills », des modules d'instructions pour agents IA. Aucun dépôt n'a été compromis et aucune instruction modifiée.",
+   "pourquoi": "Un agent autorisé à installer des dépendances devient un maillon de la chaîne logicielle. Lui imposer un registre interne et une liste de paquets approuvés.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.001",
+     "Compromise Software Dependencies and Development Tools"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+    }
+   ]
+  },
+  {
+   "titre": "Des robots cherchent les serveurs d'outils IA exposés",
+   "quoi": "Un stagiaire du SANS ISC observe des balayages visant des serveurs MCP (qui relient une IA à des outils) et des tentatives SSH.",
+   "comment": "Les connexions SSH essaient des noms de comptes inspirés d'outils d'IA.",
+   "pourquoi": "Les services IA déployés rapidement entrent dans les cibles automatisées. Ne pas les exposer sans authentification et éviter les comptes par défaut.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1595",
+     "Active Scanning"
+    ],
+    [
+     "T1110",
+     "Brute Force"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "SANS ISC",
+     "u": "https://isc.sans.edu/diary/rss/33596"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Sonepar",
+    "groupe": "N0n",
+    "secteur": "Distribution",
+    "date": "17/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Aucune confirmation trouvée"
+   }
+  ],
+  "tendance": "99 revendications mondiales dans l'échantillon collecté, qui inclut la soirée du 16/12. 2027 Dataleaks domine (42), surtout par la publication groupée déjà signalée hier ; medusalocker, play, emperador et qilin sont actifs le 17/12.",
+  "groupes": [
+   [
+    "2027 Dataleaks",
+    42
+   ],
+   [
+    "medusalocker",
+    7
+   ],
+   [
+    "N0n",
+    7
+   ],
+   [
+    "play",
+    5
+   ],
+   [
+    "thegentlemen",
+    5
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "DomiFa (ministères sociaux)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, e-mail, téléphone, ville de naissance, documents, situation personnelle et professionnelle, proches",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Cyberattaque.org",
+    "u": "https://www.cyberattaque.org/cyberattaque-des-ministeres-sociaux-les-donnees-des-francais-les-plus-precaires-compromises-sur-domifa/"
+   }
+  },
+  {
+   "victime": "Akkodis France (groupe Adecco)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, adresse postale et IBAN de salariés et d'anciens salariés",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Cyberattaque.org",
+    "u": "https://www.cyberattaque.org/adecco-akkodis-les-donnees-bancaires-de-salaries-francais-exposees-apres-une-cyberattaque/"
+   }
+  },
+  {
+   "victime": "Vestiaire Collective",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, e-mail et identifiant d'anciens utilisateurs",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/vestiaire-collective-fuite-de-donnees-danciens-clients/"
+   }
+  },
+  {
+   "victime": "Assurimo",
+   "pays": "FR",
+   "volume": "674 303 clients selon la revendication",
+   "donnees": "Nom, coordonnées, montant de la prime d'assurance",
+   "statut": "Revendiquée en octobre, recensée le 17/12",
+   "verif": false,
+   "source": {
+    "t": "Fuites Infos",
+    "u": "https://fuitesinfos.fr/article/2026-10-08-assurimo"
+   }
+  },
+  {
+   "victime": "Nuxe et Coucou Suzette (via Yotpo)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, e-mail, téléphone ; adresse postale (Nuxe), commandes (Coucou Suzette)",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Booking.com (via un prestataire de vérification d'identité)",
+   "pays": "NL",
+   "volume": "N/A",
+   "donnees": "Pièces d'identité et images de vérification",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/"
+   }
+  },
+  {
+   "victime": "Abbott (ex-Exact Sciences)",
+   "pays": "US",
+   "volume": "14,5 millions de personnes selon la presse",
+   "donnees": "Données de l'activité de diagnostic du cancer, détail N/A",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/abbott-data-breach-reportedly-impacts-14-5-million-people/"
+   }
+  },
+  {
+   "victime": "Province de l'Alberta",
+   "pays": "CA",
+   "volume": "Plus de 5 millions d'habitants avertis",
+   "donnees": "Données personnelles, détail N/A",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/canada-alberta-cyberattack-data"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Microsoft publie neuf CVE touchant ses services cloud, dont Purview (CVE-2026-125148, CVSS 9,8) et Dataverse (CVE-2026-122186, CVSS 9,3) ; aucune exploitation n'est rapportée.",
+   "source": {
+    "t": "Microsoft",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148"
+   }
+  },
+  {
+   "texte": "Apache SpamAssassin 4.0.3 corrige 60 problèmes de sécurité ; les distributions peuvent reporter ces correctifs dans des versions plus anciennes.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1238"
+   }
+  },
+  {
+   "texte": "Apache Pinot 1.6.1 corrige 24 failles, dont une exécution de code sur les serveurs qui utilisent le décodeur Protobuf codegen.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1229"
+   }
+  },
+  {
+   "texte": "Apache Jena Fuseki 6.4.0 corrige une faille critique qui contourne la protection des fonctions d'administration (CVE-2026-150752).",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1233"
+   }
+  },
+  {
+   "texte": "OpenStack : glance_store peut divulguer l'identifiant applicatif configuré par une requête forgée côté serveur (CVE-2026-144710).",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1236"
+   }
+  },
+  {
+   "texte": "Govee : une clé unique, le nom de l'application, donnait virtuellement accès à 37 millions d'objets connectés.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/274287/bouilloire-ampoule-ou-mur-lumineux-une-seule-cle-ouvrait-37-millions-dobjets-govee/"
+   }
+  },
+  {
+   "texte": "Google DeepMind lance Gemini Titanium, un modèle spécialisé en cybersécurité réservé à des partenaires approuvés.",
+   "source": {
+    "t": "LeMagIT",
+    "u": "https://www.lemagit.fr/actualites/366655831/Gemini-Titanium-un-modele-de-cybersecurite-frontiere-sous-acces-restreint"
+   }
+  },
+  {
+   "texte": "Un algorithme produit en grande partie par une IA vise la cryptographie à courbes elliptiques ; il n'a pas été entièrement vérifié et reste inutilisable contre de vraies clés.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html"
+   }
+  }
+ ],
+ "iocs": [
+  {
+   "type": "IPv4",
+   "valeur": "192.227.210[.]190",
+   "contexte": "Cité dans l'étude sur les balayages MCP et les connexions SSH aux noms d'outils IA (17/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "23.95.235[.]108",
+   "contexte": "Cité dans l'étude sur les balayages MCP et les connexions SSH aux noms d'outils IA (17/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "109.122.254[.]169",
+   "contexte": "Cité dans l'étude sur les balayages MCP et les connexions SSH aux noms d'outils IA (17/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "185.180.141[.]13",
+   "contexte": "Cité dans l'étude sur les balayages MCP et les connexions SSH aux noms d'outils IA (17/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "SHA-256",
+   "valeur": "a37649842a47b8456a763c1b4878d08ea7ecee0ea861db2d7588f99f7e180cda",
+   "contexte": "Cité dans l'étude sur les balayages MCP et les connexions SSH aux noms d'outils IA (17/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "MD5",
+   "valeur": "10e92cfb8e3bd97b7386e1a5e6f7dfb3",
+   "contexte": "Cité dans l'étude sur les balayages MCP et les connexions SSH aux noms d'outils IA (17/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "MD5",
+   "valeur": "92674389fa1e47a27ddd8d9b63ecd42b",
+   "contexte": "Cité dans l'étude sur les balayages MCP et les connexions SSH aux noms d'outils IA (17/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "SHA-256",
+   "valeur": "a8460f446be540410004b1a8db4083773fa46f7fe76fa84219c93daa1669f8f2",
+   "contexte": "Cité dans l'étude sur les balayages MCP et les connexions SSH aux noms d'outils IA (17/12)",
+   "source": "SANS ISC"
+  }
+ ],
+ "regl": [
+  "UE : TikTok reçoit une amende de 1,91 milliard d'euros au titre du règlement sur les services numériques (DSA), pour sa conception jugée addictive ; l'entreprise conteste (Next).",
+  "États-Unis : Google accepte de payer 1 milliard de dollars à la FTC pour atteinte à la vie privée des enfants (The Hacker News).",
+  "États-Unis : la Chambre vote une prolongation de six mois de la section 702 de la loi FISA sur la surveillance ; le Sénat doit encore se prononcer (The Record).",
+  "Belgique : Cloudflare et OpenDNS cessent d'y fournir leurs résolveurs DNS publics, sur fond de blocages ordonnés par la justice (ZATAZ)."
+ ],
+ "concepts": [
+  {
+   "terme": "Injection par les journaux",
+   "definition": "Attaque où la charge malveillante est d'abord enregistrée dans un journal, puis interprétée par l'outil qui le lit.",
+   "fonctionnement": "Un service note ce qu'il reçoit : expéditeur, objet, nom de machine. L'attaquant place une commande dans un de ces champs. Rien ne se passe à l'écriture. Plus tard, un programme relit la ligne et la transmet à l'interpréteur de commandes sans la neutraliser : la commande s'exécute. Toute donnée journalisée reste donc une entrée non fiable.",
+   "dans_actu": "Barracuda ESG (CVE-2026-151754) : des métadonnées d'e-mail piégées s'exécutent lors du traitement du journal."
+  },
+  {
+   "terme": "Bac à sable de scripts",
+   "definition": "Espace d'exécution restreint où un programme fait tourner du code fourni par des utilisateurs sans lui donner accès à tout le système.",
+   "fonctionnement": "La plateforme n'expose au script qu'une liste d'objets et de fonctions autorisés. La protection cède si un objet permis donne un chemin vers un objet interdit, par exemple par réflexion, la capacité d'un programme à désigner une classe par son nom. Le script appelle alors des fonctions puissantes avec les droits de la plateforme.",
+   "dans_actu": "ServiceNow (CVE-2026-138442) : la sortie du bac à sable est possible sans authentification."
+  },
+  {
+   "terme": "Canal de données WebRTC",
+   "definition": "Liaison directe que le navigateur ouvre pour échanger des données en temps réel, prévue pour la visioconférence ou le jeu.",
+   "fonctionnement": "Les données circulent chiffrées, en général sur UDP, et non par des requêtes HTTP classiques. Les outils qui inspectent le trafic web les voient donc mal. La directive connect-src d'une politique de sécurité de contenu (CSP), qui limite les destinations des scripts, ne couvre pas non plus ces connexions dans la plupart des navigateurs.",
+   "dans_actu": "Des voleurs de cartes bancaires reçoivent leur code par ce canal sur huit sites."
+  },
+  {
+   "terme": "Identité réservée",
+   "definition": "Nom de compte qu'un système garde pour son propre usage, comme un administrateur interne ou un compte technique.",
+   "fonctionnement": "Le système associe des droits particuliers à ces noms. Il doit donc empêcher quiconque de les enregistrer, souvent par une liste d'interdits. Si la liste est incomplète, ou ignore une variante d'écriture, un attaquant crée un compte homonyme et reçoit les droits prévus pour l'original. Distinguer les comptes par un identifiant unique évite cette confusion.",
+   "dans_actu": "PingAM (CVE-2026-133146) laisse s'inscrire sous un nom réservé."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, Numerama, SANS ISC, oss-security, Microsoft MSRC, Cisco PSIRT, CERT-FR, CISA KEV, NVD, FIRST EPSS, nomi-sec PoC-in-GitHub, ransomware.live, Bonjour La Fuite ; compléments WebSearch (Cyberattaque.org, Fuites Infos, CVE.org)",
+ "indispo": "Flux HIBP, CERT-FR et Fortinet sans article dans la fenêtre (pages CERT-FR consultées directement). Articles lus sous forme d'extraits et compléments WebSearch limités aux titres : N/A pour les scores CVSS des failles PHP, la version corrigée de SonicWall SMA 1000 et le détail de l'alerte ALE-023. Échéances KEV limitées à 15 lignes : manquent, au 19/12, Apple, Liferay, ADOdb, Argo CD, Tomcat et FileMaker ; au 23/12, WhatsApp et F5 AI Guardrails ; au 24/12, PAN-OS (CVE-2026-0342). Sept plages d'adresses du SANS ISC écartées des IOC, faute de masque réseau."
+}
