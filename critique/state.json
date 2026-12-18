@@ -1,5 +1,5 @@
 {
-"last": "2026-12-18T03:58:17+00:00",
+"last": "2026-12-18T10:26:27+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -223,64 +223,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-105519": {
-"sources": {
-"The Hacker News": {
-"titre": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
-"url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html"
-},
-"SANS ISC": {
-"titre": "NemesIIS Update: What are our honeypots seeing so far (CVE-2026-142748), (Thu, Dec 10th)",
-"url": "https://isc.sans.edu/diary/rss/33600"
-}
-},
-"first": "2026-12-11T08:54:18+00:00"
-},
-"CVE-2026-0342": {
-"sources": {
-"The Hacker News": {
-"titre": "Palo Alto Networks Warns of Exploited PAN-OS SAML Flaw That Can Disrupt Firewalls",
-"url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html"
-}
-},
-"first": "2026-12-11T08:54:18+00:00"
-},
-"CVE-2024-12912": {
-"sources": {
-"SANS ISC": {
-"titre": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
-"url": "https://isc.sans.edu/diary/rss/33604"
-}
-},
-"first": "2026-12-11T08:54:18+00:00"
-},
-"CVE-2025-2492": {
-"sources": {
-"SANS ISC": {
-"titre": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
-"url": "https://isc.sans.edu/diary/rss/33604"
-}
-},
-"first": "2026-12-11T08:54:18+00:00"
-},
-"CVE-2023-41345": {
-"sources": {
-"SANS ISC": {
-"titre": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
-"url": "https://isc.sans.edu/diary/rss/33604"
-}
-},
-"first": "2026-12-11T08:54:18+00:00"
-},
-"CVE-2024-12847": {
-"sources": {
-"SANS ISC": {
-"titre": "The Best Gift You Can Give This Holiday Season: A Secure Network, (Thu, Dec 10th)",
-"url": "https://isc.sans.edu/diary/rss/33604"
-}
-},
-"first": "2026-12-11T08:54:18+00:00"
-},
 "CVE-2026-140097": {
 "sources": {
 "The Hacker News": {
@@ -378,6 +320,47 @@
 }
 },
 "first": "2026-12-16T22:29:51+00:00"
+},
+"CVE-2026-133146": {
+"sources": {
+"The Hacker News": {
+"titre": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+"url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
+}
+},
+"first": "2026-12-18T10:26:27+00:00"
+},
+"CVE-2026-138442": {
+"sources": {
+"The Hacker News": {
+"titre": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
+"url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
+}
+},
+"first": "2026-12-18T10:26:27+00:00"
+},
+"CVE-2026-152654": {
+"sources": {
+"The Hacker News": {
+"titre": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
+"url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
+}
+},
+"first": "2026-12-18T10:26:27+00:00"
+},
+"CVE-2026-151754": {
+"sources": {
+"SecurityWeek": {
+"titre": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
+"url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/"
+},
+"The Hacker News": {
+"titre": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
+"url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+"par_produit": true
+}
+},
+"first": "2026-12-18T10:26:27+00:00"
 }
 },
 "scans": {
