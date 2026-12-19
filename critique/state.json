@@ -1,5 +1,5 @@
 {
-"last": "2026-12-19T00:06:39+00:00",
+"last": "2026-12-19T05:25:34+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -245,19 +245,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-140097": {
-"sources": {
-"The Hacker News": {
-"titre": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
-"url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
-},
-"SecurityWeek": {
-"titre": "Critical Vite Vulnerability Exploited Before CVE Publication",
-"url": "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication/"
-}
-},
-"first": "2026-12-12T02:09:48+00:00"
-},
 "CVE-2026-120017": {
 "sources": {
 "The Hacker News": {
