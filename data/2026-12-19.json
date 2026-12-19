@@ -1,0 +1,843 @@
+{
+ "date": "Samedi 19 décembre 2026",
+ "periode": "ven. 18/12 06:35 → sam. 19/12 06:35 (heure de Paris)",
+ "justification": "nouvelle alerte CERT-FR (CERTFR-2026-ALE-024) sur SonicWall SMA 1000, passerelle d'accès distant exposée à Internet, et dix ajouts au KEV le 18/12, dont huit failles Mitel MiCollab et MiVoice à corriger avant le 21/12.",
+ "ale_nouvelles": [
+  "CERTFR-2026-ALE-024"
+ ],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Mitel MiCollab et MiVoice (8 CVE)",
+   "texte": "huit failles exploitées entrent au KEV, échéance lundi 21/12 ; installer MiCollab 10.3 HF1 ou MiVB SVI R2.1.0.9-6, puis rechercher une compromission antérieure au correctif."
+  },
+  {
+   "p": 2,
+   "sujet": "SonicWall SMA 1000 (CVE-2026-152654)",
+   "texte": "le CERT-FR publie l'alerte ALE-024 sur ce contournement d'authentification, que SonicWall dit visé par des attaques ; à traiter avec la même urgence qu'une P1, en fermant la console d'administration à Internet."
+  },
+  {
+   "p": 1,
+   "sujet": "Acronis Backup pour cPanel et WHM",
+   "texte": "deux élévations de privilèges exploitées dans des attaques ciblées (CVE-2026-152070 et CVE-2026-152079) ; passer au build 1.9.3.1039, hébergements mutualisés d'abord."
+  },
+  {
+   "p": 2,
+   "sujet": "Apache Traffic Server et LiteLLM",
+   "texte": "39 failles corrigées dans le premier, dont deux notées 10,0 ; dans le second, toute clé valide peut mener au contrôle total de la passerelle IA. Mettre à jour les deux."
+  },
+  {
+   "p": 2,
+   "sujet": "Échéances KEV du week-end",
+   "texte": "Cisco ASA et FTD, FortiWeb, SAP NetWeaver et IIS2Bleed arrivent à échéance aujourd'hui ; Barracuda ESG, Drupal et PingAM demain."
+  }
+ ],
+ "a_venir": [],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Navigateur",
+   "titre": "Extension 1Password : un site visité peut déduire e-mail, nom et données de carte quand le coffre est déverrouillé",
+   "action": "Mettre à jour l'extension 1Password, verrouiller le coffre hors usage et vérifier les réglages de remplissage automatique.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "WebKitGTK et WPE WebKit : avis de sécurité WSA-2026-0008 sur le moteur web intégré à de nombreuses applications",
+   "action": "Mettre à jour WebKitGTK via le gestionnaire de la distribution (apt, dnf, pacman, zypper…), puis relancer les applications qui l'utilisent.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1244"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Vim : plusieurs failles de gravité moyenne, dont une exécution de commandes par un fichier tags piégé (CVE-2026-154491)",
+   "action": "Mettre à jour Vim en 9.2.1545 ou dans la version corrigée de la distribution ; éviter la complétion C dans un projet non fiable.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1245"
+   }
+  },
+  {
+   "systeme": "Windows",
+   "titre": "Microsoft Visio : la faille CVE-2026-129213, corrigée le 8/12, est désormais notée 9,8 par la NVD (exécution de code, aucune exploitation connue)",
+   "action": "Vérifier que les mises à jour Office de décembre sont installées (LTSC 2021 : 16.0.14334.21116 ; LTSC 2024 : 16.0.17932.21216).",
+   "source": {
+    "t": "Microsoft",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-129213"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-146868",
+    "CVE-2026-146888",
+    "CVE-2026-155112",
+    "CVE-2026-155111",
+    "CVE-2026-155117",
+    "CVE-2026-146859",
+    "CVE-2026-146857",
+    "CVE-2026-146879"
+   ],
+   "titre": "Mitel MiCollab et MiVoice : huit nouvelles failles exploitées",
+   "produit": "Mitel MiCollab avant 10.3 HF1 (10.3.0.105) ; MiVoice Business Solution Virtual Instance (MiVB SVI) avant R2.1.0.9-6 pour CVE-2026-146868",
+   "type": "Envoi de fichier dangereux (CWE-434), injections de commandes et SQL (CWE-78, CWE-89), identifiants codés en dur (CWE-798)",
+   "cvss": "9,9",
+   "cvssv": "3.1 (maximum du lot, de 6,5 à 9,9)",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui, confirmée par Mitel et la CISA",
+   "statut": "confirmee",
+   "statut_source": "Mitel et catalogue CISA KEV (18/12)",
+   "correctif": "MiCollab 10.3 HF1 (10.3.0.105) ; MiVB SVI R2.1.0.9-6",
+   "quoi": "Huit failles de la suite de communications unifiées Mitel, distinctes des cinq ajoutées au KEV en novembre. Six touchent le module de conférence AWV ; une seule, CVE-2026-146868, concerne aussi MiVoice.",
+   "comment": "Sans compte, un attaquant qui connaît l'identifiant d'une conférence active peut exécuter des commandes (CVE-2026-146888, 9,0). Avec un simple compte, il peut déposer un fichier piégé que le serveur exécute (CVE-2026-146868, 9,9).",
+   "pourquoi": "Le portail de conférence est souvent ouvert à Internet. Les attaques ont précédé le correctif : jusqu'ici, seul un script de durcissement était disponible. L'échéance CISA est au 21/12.",
+   "detection": "Chercher des fichiers récents inattendus dans les répertoires web, des conférences créées sans organisateur connu et des processus système lancés par le serveur web. Remonter au moins jusqu'à début décembre.",
+   "remediation": "Installer la version corrigée et retirer le module AWV d'Internet si possible. Sur un système resté exposé, analyser avant de remettre en service et renouveler les identifiants stockés.",
+   "sources": [
+    {
+     "t": "Mitel (MISA-2026-0015)",
+     "u": "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-152079",
+    "CVE-2026-152070"
+   ],
+   "titre": "Acronis Backup pour cPanel et WHM : un compte d'hébergement peut prendre des droits élevés",
+   "produit": "Plugin Acronis Backup pour cPanel et WHM (Linux) avant le build 1.9.3.1039",
+   "type": "Injection de commandes (CWE-78) et autorisation incorrecte (CWE-863)",
+   "cvss": "8,8",
+   "cvssv": "3.0",
+   "epss": "0,008 et 0,001",
+   "pct": "59,0 et 3,4",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui, attaques limitées et ciblées",
+   "statut": "confirmee",
+   "statut_source": "Acronis et catalogue CISA KEV (18/12)",
+   "correctif": "Build 1.9.3.1039",
+   "quoi": "Deux élévations de privilèges dans l'extension qui relie Acronis à cPanel, un panneau de gestion d'hébergement web. Elles s'ajoutent à CVE-2026-87887, exploitée début décembre.",
+   "comment": "L'attaquant dispose déjà d'un compte peu privilégié sur le serveur. Il abuse d'une commande mal filtrée, ou de la collecte des journaux système mal protégée, pour obtenir davantage de droits.",
+   "pourquoi": "Sur un hébergement mutualisé, un seul site piraté peut suffire à menacer tous les autres. L'EPSS reste faible, mais l'exploitation est réelle : c'est elle qui fixe la priorité. Échéance CISA : 01/01/2027.",
+   "detection": "Rechercher des commandes lancées avec des droits élevés par les processus du plugin, des collectes de journaux non planifiées et des comptes ou clés SSH ajoutés récemment.",
+   "remediation": "Vérifier le build installé et passer en 1.9.3.1039. Le build 1.9.3.1031, conseillé début décembre, ne suffit plus. En attendant, désactiver le plugin sur les serveurs partagés si l'activité le permet.",
+   "sources": [
+    {
+     "t": "Acronis",
+     "u": "https://security-advisory.acronis.com/advisories/SEC-12778"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-152079"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-152654"
+   ],
+   "titre": "SonicWall SMA 1000 : alerte du CERT-FR sur le contournement d'authentification",
+   "produit": "SonicWall SMA 1000 Series (passerelle d'accès distant)",
+   "type": "Contournement d'authentification (CWE-288)",
+   "cvss": "9,8 (score cité par la presse)",
+   "cvssv": "N/A",
+   "epss": "N/A (non collecté)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé au 18/12",
+   "exploit": "Signalée : attaques évoquées par SonicWall",
+   "statut": "signalee",
+   "statut_source": "SonicWall, via la presse ; alerte CERT-FR ALE-024 publiée, faille absente du KEV",
+   "correctif": "Correctif publié le 17/12 (versions : voir l'alerte CERT-FR et l'avis SonicWall)",
+   "resume": "Déjà citée le 18/12. Nouveau : l'alerte CERTFR-2026-ALE-024. Un attaquant sans compte peut lire la configuration et prendre le contrôle du système. Corriger sans attendre, réserver l'administration à un réseau interne et examiner tout équipement resté exposé.",
+   "sources": [
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-024/"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/sonicwall-fixes-sma-1000-flaw-after-suspected-attacks/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-150536",
+    "CVE-2026-150577",
+    "CVE-2026-150543"
+   ],
+   "titre": "Apache Traffic Server : 39 failles corrigées, dont deux notées 10,0",
+   "produit": "Apache Traffic Server avant 9.2.17 et 10.2.2",
+   "type": "Contrebande de requêtes HTTP (CWE-444), contournement de règles d'accès par IP",
+   "cvss": "10,0",
+   "cvssv": "3.1 (maximum du lot)",
+   "epss": "N/A (non collecté)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "9.2.17 ; 10.2.2",
+   "resume": "Ce proxy cache se place devant des sites et des CDN. Deux failles laissent passer des requêtes cachées jusqu'aux serveurs protégés ; une troisième ignore les règles par adresse IP dans certaines configurations 10.2.x. Ne pas faire reposer un accès sensible sur ce seul filtrage.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html"
+    },
+    {
+     "t": "Apache",
+     "u": "https://lists.apache.org/thread/cdsdplz88jyroyxxtwsp0c5333tn5xh3"
+    },
+    {
+     "t": "CVE.org",
+     "u": "https://www.cve.org/CVERecord?id=CVE-2026-150536"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "LiteLLM : toute clé valide peut mener au contrôle de la passerelle IA",
+   "produit": "Proxy LiteLLM (versions : voir les avis du projet)",
+   "type": "Élévation de privilèges et divulgation de secrets",
+   "cvss": "9,9 (maximum cité par la presse)",
+   "cvssv": "N/A",
+   "epss": "N/A (CVE non identifiées)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "Versions corrigées indiquées dans les cinq avis du projet",
+   "resume": "Le proxy garde les clés des fournisseurs d'IA d'une organisation. Un simple utilisateur peut devenir administrateur et lire ces secrets, clé maîtresse comprise. Mettre à jour, puis renouveler la clé maîtresse et les clés des fournisseurs si des tiers avaient un accès.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html"
+    },
+    {
+     "t": "SQ Magazine (score)",
+     "u": "https://sqmagazine.co.uk/litellm-patches-five-flaws-admin-control/"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-148715"
+   ],
+   "titre": "Apache Camel Karavan : un compte supprimé garde son accès",
+   "produit": "Apache Camel Karavan 4.14.2 à avant 4.22.3",
+   "type": "Autorisation incorrecte (CWE-863)",
+   "cvss": "8,8",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "4.22.3",
+   "resume": "Désactiver ou supprimer un utilisateur ne changeait que son statut affiché : mot de passe, sessions et jetons restaient valables. Mettre à jour, puis vérifier l'activité des comptes retirés depuis l'installation.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1243"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-148715"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-111799",
+    "CVE-2026-140125"
+   ],
+   "titre": "Apache Druid et Pinot : droits de lecture détournés",
+   "produit": "Apache Druid 37.0.0 à 38.0.0 ; Apache Pinot 1.4.0 à 1.5.1",
+   "type": "Contrôle externe de la configuration menant à l'exécution de code (Druid) ; filtrage par ligne contourné (Pinot)",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "Versions corrigées : voir les avis Apache",
+   "resume": "Dans Druid, un utilisateur autorisé seulement à lire des données peut exécuter du code sur le serveur. Dans Pinot, certaines requêtes GAPFILL ignorent les restrictions par ligne. Revoir qui dispose d'un accès en lecture.",
+   "sources": [
+    {
+     "t": "oss-security (Druid)",
+     "u": "https://seclists.org/oss-sec/2026/q4/1246"
+    },
+    {
+     "t": "oss-security (Pinot)",
+     "u": "https://seclists.org/oss-sec/2026/q4/1251"
+    }
+   ]
+  }
+ ],
+ "alertes": "Une nouvelle alerte CERT-FR : CERTFR-2026-ALE-024 (SonicWall SMA 1000, 18/12). Deux avis le même jour : AVI-1746 (noyau Linux, Dirty Wrap) et AVI-1745 (Node.js). L'alerte ALE-018 sur Mitel, ouverte le 02/12, reste d'actualité avec les nouvelles failles. Côté CISA, dix ajouts au KEV le 18/12 : huit pour Mitel (échéance 21/12) et deux pour Acronis (01/01/2027).",
+ "suivi": [
+  {
+   "sujet": "Linux « Dirty Wrap » (CVE-2026-145930)",
+   "nouveau": "Le CERT-FR publie un avis dédié (AVI-1746). Installer le noyau corrigé de la distribution et redémarrer ; un exploit public circule depuis plusieurs jours.",
+   "source": {
+    "t": "CERT-FR",
+    "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1746/"
+   }
+  },
+  {
+   "sujet": "MIT Kerberos 5",
+   "nouveau": "La version 1.22.5 sort quelques jours après la 1.22.4. L'équipe Kerberos demande aux exploitants de domaines déjà passés en 1.22.4 d'installer aussi la 1.22.5.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1249"
+   }
+  },
+  {
+   "sujet": "MediaTek mt_wifi (contournement WPA2/WPA3)",
+   "nouveau": "GL.iNet publie le firmware 4.11.5, mais le chercheur à l'origine du signalement décrit encore des contournements d'authentification dans cette version corrigée.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1247"
+   }
+  },
+  {
+   "sujet": "Deloitte",
+   "nouveau": "Le volume est connu : les données de paie de près de 390 000 employés ont été volées en septembre.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/deloitte-breach-exposed-payroll-data-of-nearly-390-000-employees/"
+   }
+  },
+  {
+   "sujet": "Barracuda ESG (CVE-2026-151754)",
+   "nouveau": "SecurityWeek relève qu'il s'agit de la troisième faille ESG exploitée depuis novembre. L'échéance CISA est demain.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/"
+   }
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "1Password : tout est parti d'un faux entretien d'embauche",
+   "quoi": "Nouveau : l'éditeur publie l'analyse de l'intrusion révélée le 25/11. Aucun signe d'accès aux coffres chiffrés ni à leurs clés.",
+   "comment": "Un faux recruteur sur LinkedIn a fait installer un malware sur l'ordinateur personnel d'un développeur. Le jeton OAuth de l'outil GitHub CLI, volé, a servi à pousser du code non relu en production.",
+   "pourquoi": "Un poste personnel a suffi pour atteindre la production. Limiter la durée et la portée des jetons, et rendre la relecture de code techniquement obligatoire avant tout déploiement.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1566.003",
+     "Spearphishing via Service"
+    ],
+    [
+     "T1204.002",
+     "Malicious File"
+    ],
+    [
+     "T1528",
+     "Steal Application Access Token"
+    ],
+    [
+     "T1550.001",
+     "Application Access Token"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/fake-job-interview-led-to-1password-data-breach/"
+    },
+    {
+     "t": "Numerama",
+     "u": "https://www.numerama.com/cyberguerre/2403989-chronique-dune-cyberattaque-presque-parfaite-1password-raconte-comment-un-faux-recruteur-linkedin-a-permis-a-des-hackers-dinfiltrer-ses-serveurs.html"
+    }
+   ]
+  },
+  {
+   "titre": "CITA Lab : une fausse entreprise au service de TraderTraitor",
+   "quoi": "Le FBI alerte sur CITA Lab, société de façade utilisée depuis juillet par ce groupe nord-coréen contre le secteur de la blockchain.",
+   "comment": "Les cibles passent de faux entretiens d'embauche. Le « test de relecture de code » qui leur est remis installe discrètement un malware.",
+   "pourquoi": "Le procédé rappelle celui subi par 1Password, sans lien établi entre les deux. N'exécuter un exercice de recrutement que dans une machine virtuelle jetable, sans identifiants.",
+   "acteur": "TraderTraitor, Corée du Nord (FBI)",
+   "confiance": 3,
+   "ttps": [
+    [
+     "T1585",
+     "Establish Accounts"
+    ],
+    [
+     "T1566.003",
+     "Spearphishing via Service"
+    ],
+    [
+     "T1204.002",
+     "Malicious File"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/fbi-warns-of-fake-cita-lab-company-operating-as-north-korean-front"
+    }
+   ]
+  },
+  {
+   "titre": "Orlen et Tauron : l'énergie polonaise perturbée",
+   "quoi": "Orlen, qui exploite des milliers de stations-service en Europe, subit une cyberattaque qui perturbe ses ventes. Le fournisseur d'énergie Tauron enquête sur une fuite de données.",
+   "comment": "Le mode opératoire n'est pas précisé dans les sources consultées, et aucun lien entre les deux incidents n'est établi.",
+   "pourquoi": "Une attaque sur l'informatique commerciale suffit à gêner la distribution de carburant, sans toucher aux installations industrielles. Prévoir un mode dégradé pour l'encaissement.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/"
+    }
+   ]
+  },
+  {
+   "titre": "SUOMIRAT : une porte dérobée en Rust capable de se propager",
+   "quoi": "Elastic Security Labs décrit ce nouveau malware Windows, diffusé depuis des sites WordPress compromis.",
+   "comment": "Le système de redirection KongTuke affiche un leurre ClickFix : une fausse vérification qui pousse à exécuter soi-même une commande. Une DLL déchiffre ensuite l'agent et le charge directement en mémoire.",
+   "pourquoi": "La capacité de ver peut transformer un seul clic en incident sur tout le réseau. Surveiller les interpréteurs de commandes lancés depuis la boîte Exécuter de Windows.",
+   "acteur": "N/A (diffusion par KongTuke)",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1189",
+     "Drive-by Compromise"
+    ],
+    [
+     "T1204.004",
+     "Malicious Copy and Paste"
+    ],
+    [
+     "T1620",
+     "Reflective Code Loading"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html"
+    }
+   ]
+  },
+  {
+   "titre": "Faux sites Atlantic Council et CBS News contre des experts",
+   "quoi": "Iru décrit une campagne d'espionnage visant chercheurs de groupes de réflexion, anciens responsables et experts, active depuis juillet.",
+   "comment": "De fausses pages de ces deux organisations hébergent des portes dérobées pour macOS et Windows.",
+   "pourquoi": "Les cibles travaillent souvent sur des postes personnels peu surveillés. Vérifier toute invitation ou demande d'interview par un autre canal avant d'ouvrir un fichier.",
+   "acteur": "Acteur iranien présumé (Iru)",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1583.001",
+     "Domains"
+    ],
+    [
+     "T1566",
+     "Phishing"
+    ],
+    [
+     "T1204",
+     "User Execution"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html"
+    }
+   ]
+  },
+  {
+   "titre": "Royaume-Uni : au moins 22 marques touchées en dix jours",
+   "quoi": "Ces enseignes ont averti leurs clients d'incidents exposant des adresses postales et parfois des ordonnances médicales.",
+   "comment": "Beaucoup de ces fuites passent par des fournisseurs techniques communs, et non par les marques elles-mêmes.",
+   "pourquoi": "Un prestataire partagé multiplie les victimes. Plusieurs enseignes diffusées en France sont dans le même cas via Yotpo ; recenser les outils marketing qui détiennent des données clients.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1199",
+     "Trusted Relationship"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/british-brands-report-wave-of-christmas-breaches"
+    }
+   ]
+  },
+  {
+   "titre": "FreshBooks : comptabilité en ligne coupée plus de 24 heures",
+   "quoi": "La plateforme de facturation a mis ses systèmes hors ligne jeudi 17/12 après la détection d'une menace.",
+   "comment": "La nature de la menace et une éventuelle fuite ne sont pas précisées dans l'extrait disponible.",
+   "pourquoi": "La coupure tombe en période de clôture comptable. Conserver une copie locale des factures et écritures hébergées chez un prestataire en ligne.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Mairie de Cormeilles-en-Parisis (95)",
+    "groupe": "Majin",
+    "secteur": "Collectivité",
+    "date": "18/12",
+    "statut": "Attaque rapportée par la presse locale ; diffusion revendiquée",
+    "verif": true,
+    "note": "Nouveau : Majin revendique la diffusion de 225 979 documents (ZATAZ), volume non vérifié"
+   },
+   {
+    "victime": "Lycée Jean Moulin (Béziers)",
+    "groupe": "medusalocker",
+    "secteur": "Éducation",
+    "date": "18/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Fuites Infos évoque 1 843 fichiers revendiqués ; aucune confirmation trouvée"
+   }
+  ],
+  "tendance": "64 revendications mondiales dans l'échantillon collecté, qui couvre aussi le 17/12. medusalocker domine (14), devant rhysida (5) ; emperador, play et qilin suivent à égalité (4).",
+  "groupes": [
+   [
+    "medusalocker",
+    14
+   ],
+   [
+    "rhysida",
+    5
+   ],
+   [
+    "emperador",
+    4
+   ],
+   [
+    "play",
+    4
+   ],
+   [
+    "qilin",
+    4
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Direction générale de la cohésion sociale",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, coordonnées, réclamations et signalements des secteurs sanitaire, social et médico-social",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Cyberattaque.org",
+    "u": "https://www.cyberattaque.org/cyberattaque-au-ministere-de-la-sante-des-signalements-sensibles-exposes/"
+   }
+  },
+  {
+   "victime": "Le Jules Verne (restaurant, via son prestataire de réservation)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, adresses postale et e-mail, téléphone, pays, commentaires",
+   "statut": "Recensée ; arnaques aux clients signalées par la presse",
+   "verif": true,
+   "source": {
+    "t": "Fuites Infos",
+    "u": "https://fuitesinfos.fr/article/2026-12-18-le-jules-verne"
+   }
+  },
+  {
+   "victime": "Cycle Tyres, Le Cyclo, Patagonia et Heelys (via Yotpo)",
+   "pays": "Plusieurs",
+   "volume": "N/A",
+   "donnees": "E-mail et, selon l'enseigne, nom, téléphone, ville, détails des commandes",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Birkenstock",
+   "pays": "DE",
+   "volume": "N/A",
+   "donnees": "Nom, e-mail, téléphone, détails des commandes",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Native Instruments",
+   "pays": "DE",
+   "volume": "N/A",
+   "donnees": "Nom, adresses postale et e-mail, numéro de série de licence",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Quest Diagnostics",
+   "pays": "US",
+   "volume": "2,45 millions de personnes",
+   "donnees": "Données personnelles et médicales",
+   "statut": "Confirmée (intrusion révélée en octobre, volume nouveau)",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/quest-diagnostics-breach-exposes-health-data-of-245-million-patients/"
+   }
+  },
+  {
+   "victime": "HMRC (administration fiscale britannique)",
+   "pays": "UK",
+   "volume": "8,5 millions de personnes",
+   "donnees": "Détail N/A ; les victimes n'avaient pas été prévenues",
+   "statut": "Confirmée (autorité de protection des données)",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "France : plus de soixante domaines en .gouv.fr, dont justice.gouv.fr et logement.gouv.fr, affichaient une page de maintenance le 18/12 ; la cause n'est pas connue.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/justice-logement-dila-des-dizaines-de-domaines-officiels-sont-en-maintenance/"
+   }
+  },
+  {
+   "texte": "Une fausse mise à jour Ledger circule pour piéger les détenteurs de cryptomonnaies ; ne jamais saisir sa phrase de récupération à la demande d'un message.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/alerte-zataz-attention-a-la-fausse-mise-a-jour-ledger/"
+   }
+  },
+  {
+   "texte": "Une analyse de sécurité interne de Microsoft a réveillé un défaut dormant et mis hors ligne des serveurs Azure Storage dans plusieurs régions.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/microsoft-security-scan-triggered-major-azure-outage/"
+   }
+  },
+  {
+   "texte": "Prosody 13.0.9 corrige des failles de ce serveur de messagerie XMPP ; mettre à jour les instances de la branche 13.0.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1250"
+   }
+  },
+  {
+   "texte": "Perl : Net::SSLeay::Handle avant 2.00 permet une injection dans la requête envoyée à un proxy par un nom d'hôte piégé (CVE-2026-92292).",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1252"
+   }
+  },
+  {
+   "texte": "Go : un chercheur publie un défaut de crypto/tls dans la gestion d'ECH, qui chiffre le nom du site visité ; aucune CVE n'est citée.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1248"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "Royaume-Uni : l'autorité de protection des données adresse un blâme au fisc (HMRC), piraté faute d'avoir corrigé CVE-2017-10271 dans Oracle WebLogic, une faille connue depuis 2017 (The Record).",
+  "Italie : un projet de loi fixe à 13 ans ou moins l'âge visé par l'interdiction des réseaux sociaux aux enfants (The Record)."
+ ],
+ "concepts": [
+  {
+   "terme": "Jeton OAuth",
+   "definition": "Clé numérique qu'un service remet à une application pour agir au nom d'un utilisateur, sans lui communiquer son mot de passe.",
+   "fonctionnement": "L'utilisateur se connecte une fois, avec sa double authentification, puis le service délivre un jeton. L'application le présente à chaque requête et le service ne redemande rien. Un jeton volé permet donc d'agir sans mot de passe ni second facteur, dans la limite de ses droits et de sa durée. Il reste utilisable jusqu'à son expiration ou sa révocation.",
+   "dans_actu": "1Password : le jeton de GitHub CLI volé à un développeur a permis d'atteindre la production."
+  },
+  {
+   "terme": "Système de distribution de trafic (TDS)",
+   "definition": "Service qui trie les visiteurs d'un site et redirige chacun vers un contenu différent selon son profil.",
+   "fonctionnement": "Un script glissé dans un site compromis transmet au TDS l'adresse IP, le système et la provenance du visiteur. Les profils intéressants reçoivent le piège ; les robots d'analyse et les chercheurs voient une page normale. Le site légitime semble donc sain lors d'un contrôle, et l'opérateur peut changer de malware sans modifier les sites piratés.",
+   "dans_actu": "KongTuke joue ce rôle dans la diffusion de SUOMIRAT."
+  },
+  {
+   "terme": "Chargement manuel d'une DLL en mémoire",
+   "definition": "Technique qui place un programme Windows en mémoire et le lance sans passer par le chargeur du système.",
+   "fonctionnement": "Normalement, Windows lit la bibliothèque sur le disque, l'enregistre dans la liste des modules, puis l'exécute. Ici, le malware reproduit lui-même ces étapes à partir de données déchiffrées. Aucun fichier en clair n'apparaît sur le disque et le module manque dans la liste officielle. Les défenseurs cherchent alors des zones de mémoire exécutables rattachées à aucun fichier.",
+   "dans_actu": "Le chargeur de SUOMIRAT déchiffre et installe ainsi son agent en Rust."
+  },
+  {
+   "terme": "Passerelle IA",
+   "definition": "Intermédiaire placé entre les applications d'une organisation et ses fournisseurs de modèles d'IA.",
+   "fonctionnement": "La passerelle détient les vraies clés des fournisseurs et distribue aux équipes des clés internes, avec quotas et droits. Elle simplifie la gestion, mais concentre les secrets : si elle ne vérifie pas correctement les droits attachés à une clé interne, un utilisateur ordinaire peut atteindre l'administration, puis toutes les clés, et voir passer les échanges.",
+   "dans_actu": "LiteLLM : toute clé valide pouvait mener à la prise de contrôle du proxy."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, Numerama, oss-security, Microsoft MSRC, CERT-FR, CISA KEV, NVD, FIRST EPSS, nomi-sec PoC-in-GitHub, ransomware.live, Bonjour La Fuite ; compléments WebSearch (Cyberattaque.org, Fuites Infos, SQ Magazine, listes Apache, CVE.org)",
+ "indispo": "Flux SANS ISC, HIBP, CERT-FR, Cisco et Fortinet sans article dans la fenêtre (pages CERT-FR consultées directement) ; aucun IOC collecté. Articles lus sous forme d'extraits et compléments WebSearch limités aux titres : N/A pour le texte de l'alerte ALE-024, les versions corrigées de SonicWall SMA 1000, LiteLLM, Druid et Pinot, et les CVE de LiteLLM. SonicWall reste classée « signalée », faute d'avoir pu lire une confirmation explicite dans l'alerte CERT-FR. Échéances KEV limitées à 15 lignes : manquent, au 19/12, Apple, Next.js, Veeam (CVE-2026-58073), Liferay, ADOdb, Apache HTTP Server, Argo CD, Tomcat, Zyxel et FileMaker ; au 21/12, six autres CVE Mitel.",
+ "echeances": [
+  {
+   "cve": "CVE-2026-120017",
+   "produit": "SAP NetWeaver AS ABAP and ABAP Platform",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-58072",
+   "produit": "Veeam Service Provider Console",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-41225",
+   "produit": "F5 BIG-IP",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-142383",
+   "produit": "Fortinet FortiWeb",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-131524",
+   "produit": "Cisco Secure Firewall ASA et FTD",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-145705",
+   "produit": "Microsoft Windows",
+   "echeance": "19/12/2026"
+  },
+  {
+   "cve": "CVE-2026-151754",
+   "produit": "Barracuda Networks Email Security Gateway (ESG)",
+   "echeance": "20/12/2026"
+  },
+  {
+   "cve": "CVE-2026-154269",
+   "produit": "Drupal Core",
+   "echeance": "20/12/2026"
+  },
+  {
+   "cve": "CVE-2026-133146",
+   "produit": "Ping Identity PingAM",
+   "echeance": "20/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146888",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146868",
+   "produit": "Mitel MiCollab and MiVoice",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-23871",
+   "produit": "Meta Platforms WhatsApp",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-144435",
+   "produit": "F5 AI Guardrails and Red Team",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-0342",
+   "produit": "Palo Alto Networks PAN-OS",
+   "echeance": "24/12/2026"
+  }
+ ]
+}
