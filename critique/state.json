@@ -1,5 +1,5 @@
 {
-"last": "2026-12-20T07:03:45+00:00",
+"last": "2026-12-20T13:30:55+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -395,6 +395,11 @@
 "The Hacker News": {
 "titre": "Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs",
 "url": "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html"
+},
+"SecurityWeek": {
+"titre": "Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm",
+"url": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/",
+"par_produit": true
 }
 },
 "first": "2026-12-18T20:47:05+00:00"
