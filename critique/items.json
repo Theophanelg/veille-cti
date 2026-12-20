@@ -1,5 +1,44 @@
 [
  {
+  "id": "NVD:CVE-2026-127465",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "Oracle Corporation OpenGrok",
+  "editeur": "Oracle",
+  "cves": [
+   "CVE-2026-127465"
+  ],
+  "data": {
+   "CVE-2026-127465": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.00522,
+    "pct": 0.45827,
+    "poc": 0,
+    "versions": [
+     "Oracle Corporation OpenGrok 1.15.0"
+    ],
+    "desc": "Vulnerability in the OpenGrok product of Oracle Open Source Projects.   The supported version that is affected is 1.15.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise OpenGrok.  Successful attacks of this vulnerability can result in takeover of OpenGrok. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+    "refs": [
+     "https://www.oracle.com/security-alerts/all-oracle-cves-outside-other-oracle-public-documents.html"
+    ],
+    "publiee": "2026-12-20T20:42:52.293",
+    "ssvc": null,
+    "patch_ref": null,
+    "scans": null
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-20.",
+  "date": "2026-12-20T21:09:36+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127465",
+  "env": [],
+  "title": "🟠 Critique · Oracle Corporation OpenGrok — CVE-2026-127465 · CVSS 9,8 (nouvelle CVE)",
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-20.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127465\">CVE-2026-127465</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,005 · p45,8<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation OpenGrok 1.15.0</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the OpenGrok product of Oracle Open Source Projects.   The supported version that is affected is 1.15.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise OpenGrok.  Successful attacks of this vulnerability can result in takeover of OpenGrok. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/all-oracle-cves-outside-other-oracle-public-documents.html\">www.oracle.com</a></small></p>"
+ },
+ {
   "id": "KEV:CVE-2026-152070",
   "kind": "KEV",
   "niveau": "rouge",
@@ -17,7 +56,7 @@
     "vector": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
     "epss": 0.0014,
     "pct": 0.03416,
-    "poc": 0,
+    "poc": 1,
     "versions": [
      "Acronis Acronis Backup plugin for cPanel & WHM unspecified → < 1.9.3.1039 (corrigé en 1.9.3.1039)"
     ],
@@ -63,12 +102,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-18T20:47:05+00:00",
-  "maj": "2026-12-19T00:06:39+00:00",
+  "maj": "2026-12-20T21:09:36+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
   "env": [],
   "title": "🔴 Exploitée · Acronis Backup — CVE-2026-152070 +1 · CVSS 8,8 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-19 à 00:06 UTC : CISA évalue l&#x27;exploitation de CVE-2026-152070 : active ; CISA évalue l&#x27;exploitation de CVE-2026-152079 : active</small></p>\n<h3>Acronis Backup Improper Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152070\">CVE-2026-152070</a><br><strong>CVSS</strong> 8,8 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,001 · p3,4<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Acronis Backup plugin for cPanel &amp; WHM : corrigé en 1.9.3.1039</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1039.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12765\">security-advisory.acronis.com</a></small></p>\n<h3>Acronis Backup OS Command Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152079\">CVE-2026-152079</a><br><strong>CVSS</strong> 8,8 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,008 · p59,0<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Acronis Backup plugin for cPanel &amp; WHM : corrigé en 1.9.3.1039</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Local privilege escalation due to OS command injection vulnerability. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1039.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12778\">security-advisory.acronis.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-152070 : active ; CISA évalue l'exploitation de CVE-2026-152079 : active"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-20 à 21:09 UTC : PoC public pour CVE-2026-152070</small></p>\n<h3>Acronis Backup Improper Authorization Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152070\">CVE-2026-152070</a><br><strong>CVSS</strong> 8,8 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,001 · p3,4<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-152070.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Acronis Backup plugin for cPanel &amp; WHM : corrigé en 1.9.3.1039</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Local privilege escalation due to improper authorization in system log collection. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1039.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12765\">security-advisory.acronis.com</a></small></p>\n<h3>Acronis Backup OS Command Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152079\">CVE-2026-152079</a><br><strong>CVSS</strong> 8,8 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,008 · p59,0<br><strong>KEV</strong> oui, ajout le 2026-12-18<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Acronis Backup plugin for cPanel &amp; WHM : corrigé en 1.9.3.1039</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Local privilege escalation due to OS command injection vulnerability. The following products are affected: Acronis Backup plugin for cPanel &amp; WHM (Linux) before build 1.9.3.1039.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security-advisory.acronis.com/advisories/SEC-12778\">security-advisory.acronis.com</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-152070"
  },
  {
   "id": "KEV:CVE-2026-146888",
@@ -882,7 +921,7 @@
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
     "epss": 0.0044,
     "pct": 0.39881,
-    "poc": 0,
+    "poc": 1,
     "versions": [
      "SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider) SAP_BASIS 702 … SAP_BASIS 922 (16 versions listées)"
     ],
@@ -904,12 +943,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-16T22:29:51+00:00",
-  "maj": "2026-12-17T02:46:41+00:00",
+  "maj": "2026-12-20T21:09:36+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
   "env": [],
   "title": "🔴 Exploitée · SAP NetWeaver AS ABAP and ABAP Platform — CVE-2026-120017 · CVSS 10,0 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-17 à 02:46 UTC : EPSS 0,004 pour CVE-2026-120017</small></p>\n<h3>SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120017\">CVE-2026-120017</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,004 · p39,9<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider) SAP_BASIS 702 … SAP_BASIS 922 (16 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthenticated attacker could submit specially crafted data to bypass authentication and impersonate arbitrary users, including privileged accounts. Successful exploitation could cause a full system compromise, with the impact potentially extending to connected components and systems beyond the affected system. This results in a high impact on confidentiality, integrity, and availability of the application.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-19<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3849308\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
-  "maj_note": "EPSS 0,004 pour CVE-2026-120017"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-20 à 21:09 UTC : PoC public pour CVE-2026-120017</small></p>\n<h3>SAP NetWeaver AS ABAP and ABAP Platform Improper Verification of Cryptographic Signature Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120017\">CVE-2026-120017</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,004 · p39,9<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-120017.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider) SAP_BASIS 702 … SAP_BASIS 922 (16 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthenticated attacker could submit specially crafted data to bypass authentication and impersonate arbitrary users, including privileged accounts. Successful exploitation could cause a full system compromise, with the impact potentially extending to connected components and systems beyond the affected system. This results in a high impact on confidentiality, integrity, and availability of the application.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-19<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3849308\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-120017"
  },
  {
   "id": "KEV:CVE-2025-29927",
@@ -1919,7 +1958,7 @@
     "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
     "epss": 0.0044,
     "pct": 0.39881,
-    "poc": 0,
+    "poc": 1,
     "versions": [
      "SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider) SAP_BASIS 702 … SAP_BASIS 922 (16 versions listées)"
     ],
@@ -1937,14 +1976,14 @@
   },
   "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
   "date": "2026-12-16T14:49:51+00:00",
-  "maj": "2026-12-16T22:29:51+00:00",
+  "maj": "2026-12-20T21:09:36+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120017",
   "source_url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
   "source_titre": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
   "env": [],
   "title": "🔴 Exploitée · SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Servic — CVE-2026-120017 · CVSS 10,0 (signalée par la presse)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-16 à 22:29 UTC : CVE-2026-120017 entrée au KEV ; CISA évalue l&#x27;exploitation de CVE-2026-120017 : active</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html\">Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120017\">CVE-2026-120017</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,004 · p39,9<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider) SAP_BASIS 702 … SAP_BASIS 922 (16 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthenticated attacker could submit specially crafted data to bypass authentication and impersonate arbitrary users, including privileged accounts. Successful exploitation could cause a full system compromise, with the impact potentially extending to connected components and systems beyond the affected system. This results in a high impact on confidentiality, integrity, and availability of the application.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3849308\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
-  "maj_note": "CVE-2026-120017 entrée au KEV ; CISA évalue l'exploitation de CVE-2026-120017 : active"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-20 à 21:09 UTC : PoC public pour CVE-2026-120017</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html\">Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-120017\">CVE-2026-120017</a><br><strong>CVSS</strong> 10,0 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,004 · p39,9<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-120017.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>SAP_SE SAP NetWeaver AS ABAP and ABAP Platform (SAML2 Service Provider) SAP_BASIS 702 … SAP_BASIS 922 (16 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>SAP NetWeaver AS ABAP and ABAP Platform does not perform sufficient verification of incoming authentication assertions under certain configurations. An unauthenticated attacker could submit specially crafted data to bypass authentication and impersonate arbitrary users, including privileged accounts. Successful exploitation could cause a full system compromise, with the impact potentially extending to connected components and systems beyond the affected system. This results in a high impact on confidentiality, integrity, and availability of the application.</p></blockquote>\n<p><small>Références : <a href=\"https://me.sap.com/notes/3849308\">me.sap.com</a> · <a href=\"https://url.sap/sapsecuritypatchday\">url.sap</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-120017"
  },
  {
   "id": "KEV:CVE-2026-142119",
@@ -3039,48 +3078,5 @@
   "title": "🔴 Exploitée · F5 AI Guardrails and Red Team — CVE-2026-144435 · CVSS 8,5 (KEV)",
   "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-144435 : active</small></p>\n<h3>F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-144435\">CVE-2026-144435</a><br><strong>CVSS</strong> 8,5 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,025 · p85,3<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>F5 AI Guardrails and Red Team : corrigé en 10.160.5.1</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N</code></small></p>\n<blockquote><p>Description:\nWhen the CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL configuration is set to the non-default value of True, an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface may be able to send HTTP requests to services on the local network.\n\nImportant: We have learned that this vulnerability has been exploited.\n\nImpact: \nThis vulnerability may allow an authenticated attacker with high-level administrative access to the AI Guardrails and Red Team web interface to access HTTP services on the local network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-23<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://my.f5.com/manage/s/article/K000163962\">my.f5.com</a></small></p>",
   "maj_note": "CISA évalue l'exploitation de CVE-2026-144435 : active"
- },
- {
-  "id": "KEV:CVE-2026-131530",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "produit": "Cisco Secure Email Gateway",
-  "editeur": "Cisco",
-  "cves": [
-   "CVE-2026-131530"
-  ],
-  "data": {
-   "CVE-2026-131530": {
-    "cvss": 6.5,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-    "epss": 0.02379,
-    "pct": 0.84616,
-    "poc": 1,
-    "versions": [
-     "Cisco Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)"
-    ],
-    "desc": "A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate",
-    "refs": [
-     "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW"
-    ],
-    "publiee": "2026-12-09T16:22:02.652Z",
-    "kev": "2026-12-09",
-    "kev_name": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability",
-    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-    "kev_due": "2026-12-12",
-    "kev_ransom": "Unknown",
-    "ssvc": "active"
-   }
-  },
-  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
-  "date": "2026-12-10T02:42:39+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-131530",
-  "env": [],
-  "title": "🔴 Exploitée · Cisco Secure Email Gateway — CVE-2026-131530 · CVSS 6,5 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-131530 : active</small></p>\n<h3>Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-131530\">CVE-2026-131530</a><br><strong>CVSS</strong> 6,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,024 · p84,6<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-131530.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Cisco Secure Email 14.0.0-698 … 15.5.5-014 (25 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N</code></small></p>\n<blockquote><p>A vulnerability in the Anti-Spam engine of Cisco AsyncOS Software for Cisco Secure Email Gateway could allow an unauthenticated, remote attacker to inject arbitrary code and execute arbitrary commands with root privileges on the underlying operating system.\r\n\r\nThis vulnerability is due to insufficient protections in the email headers parsing logic. An attacker could exploit this vulnerability by sending a crafted email message that contains arbitrary code hidden in certain SMTP headers through an affected device. A successful exploit could allow the attacker to inject arbitrary code, leading to command execution with root privileges on the underlying operating system.\r\nNote: Cisco has assigned this security advisory a Security Impact Rating (SIR) of Critical rather than Medium as the score indicates. The overall impact is the result of a chain of weaknesses that are individually evaluate</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW\">sec.cloudapps.cisco.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-131530 : active"
  }
 ]
