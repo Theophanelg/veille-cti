@@ -1,0 +1,407 @@
+{
+ "date": "Dimanche 20 décembre 2026",
+ "periode": "sam. 19/12 06:35 → dim. 20/12 06:35 (heure de Paris)",
+ "justification": "une vulnérabilité P1 : la faille TCP du noyau Linux (CVE-2026-98432, CVSS jusqu'à 9,8, PoC public) peut être déclenchée sans Multipath TCP. Ni nouvelle alerte CERT-FR ni ajout au KEV dans la fenêtre, mais deux fuites confirmées en France (E.Leclerc et Leocare).",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Échéances KEV d'aujourd'hui et de demain",
+   "texte": "Barracuda ESG, Drupal et PingAM arrivent à échéance ce dimanche, huit failles Mitel MiCollab et MiVoice lundi 21/12 ; toutes sont exploitées. Corriger, puis rechercher une compromission antérieure au correctif."
+  },
+  {
+   "p": 1,
+   "sujet": "Noyau Linux (CVE-2026-98432)",
+   "texte": "Google Project Zero déclenche cette faille TCP avec une seule connexion ordinaire, en laboratoire et sur un noyau modifié. Désactiver Multipath TCP ne suffit donc plus : installer le noyau corrigé et redémarrer, serveurs exposés d'abord."
+  },
+  {
+   "p": 2,
+   "sujet": "E.Leclerc et Leocare",
+   "texte": "deux fuites confirmées, avec coordonnées et numéros de carte de fidélité pour l'enseigne, IBAN et immatriculations pour le courtier ; se méfier des faux conseillers et surveiller les prélèvements."
+  },
+  {
+   "p": 2,
+   "sujet": "Faux correctifs sur GitHub",
+   "texte": "des réponses adaptées à chaque rapport de bug, notamment chez OpenAI Codex et Claude Code, font exécuter une commande PowerShell qui installe un malware ; n'appliquer que les correctifs publiés par les mainteneurs."
+  }
+ ],
+ "a_venir": [],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "Noyau : la faille TCP CVE-2026-98432, corrigée en amont depuis octobre, ne dépend plus de l'activation de Multipath TCP",
+   "action": "Mettre à jour le noyau via le gestionnaire de la distribution (apt, dnf, pacman, zypper…), puis redémarrer pour charger la nouvelle version.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-98432"
+   ],
+   "titre": "Noyau Linux : la faille TCP critique se déclenche aussi sans Multipath TCP",
+   "produit": "Noyau Linux, pile TCP sur IPv4 (versions touchées : voir le bulletin de sécurité de la distribution)",
+   "type": "Utilisation après libération (CWE-416)",
+   "cvss": "9,8",
+   "cvssv": "N/A (de 5,9 à 9,8 selon les éditeurs)",
+   "epss": "N/A (non collecté)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui (PoC public signalé par Deepwatch ; contenu non vérifié)",
+   "exploit": "Scans rapportés par la presse ; aucune exploitation réussie trouvée dans les sources consultées",
+   "statut": "scans",
+   "statut_source": "presse spécialisée (Cyber Security News) ; aucune confirmation officielle d'exploitation trouvée",
+   "correctif": "Corrigé en amont depuis octobre ; installer le noyau corrigé de la distribution",
+   "quoi": "Une zone mémoire du code TCP du noyau peut être réutilisée après avoir été libérée. La faille est connue depuis octobre ; l'élément nouveau est un second chemin de déclenchement, publié le 18/12 par Google Project Zero.",
+   "comment": "Le scénario connu visait les serveurs acceptant Multipath TCP, une extension qui répartit une connexion sur plusieurs chemins. Le nouveau test n'utilise qu'une connexion TCP ordinaire, mais sur un noyau modifié pour faciliter l'attaque.",
+   "pourquoi": "Des serveurs jugés hors d'atteinte parce que Multipath TCP y est désactivé ne le sont plus en théorie. Le test ne prouve pas une attaque praticable sur un noyau standard, mais il retire un argument pour différer le correctif.",
+   "detection": "Comparer le noyau réellement chargé, et pas seulement le paquet installé, à la version corrigée de la distribution. Examiner les plantages ou erreurs noyau inexpliqués sur les serveurs exposés.",
+   "remediation": "Mettre à jour le noyau et redémarrer, en commençant par les serveurs joignables depuis Internet. Désactiver Multipath TCP réduit l'exposition au premier scénario, sans remplacer le correctif.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+    },
+    {
+     "t": "Akamai",
+     "u": "https://www.akamai.com/blog/security-research/cve-2026-98432-remote-uaf-linux-kernels-tcp-stack"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/critical-linux-kernel-flaw-allows-remote-root-attacks-on-mptcp-servers/"
+    },
+    {
+     "t": "Phoenix Security (scores)",
+     "u": "https://phoenix.security/cve-2026-98432-linux-tcp-use-after-free-cvss-scoring/"
+    },
+    {
+     "t": "Deepwatch (PoC)",
+     "u": "https://www.deepwatch.com/labs/ca-26-044-linux-kernel-ipv4-tcp-remote-code-execution-cve-2026-98432-public-poc-available/"
+    },
+    {
+     "t": "Cyber Security News (scans)",
+     "u": "https://cybersecuritynews.com/linux-kernel-rce-flaw-ubuntu-fixes/"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR et aucun ajout au KEV dans la fenêtre. Les alertes ALE-024 (SonicWall SMA 1000, 18/12), ALE-023 (Cisco ASA et FTD, 17/12) et ALE-018 (Mitel) restent à traiter en priorité. Échéances CISA : Barracuda ESG, Drupal et PingAM aujourd'hui, Mitel demain.",
+ "suivi": [
+  {
+   "sujet": "Mitel MiCollab et MiVoice (8 CVE)",
+   "nouveau": "Les premiers scores EPSS connus vont de 0,006 à 0,034. Ils restent bas alors que l'exploitation est confirmée : l'EPSS estime une probabilité future et ne doit pas faire différer le correctif, attendu par la CISA demain.",
+   "source": {
+    "t": "NVD",
+    "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-151754",
+   "produit": "Barracuda Networks Email Security Gateway (ESG)",
+   "echeance": "20/12/2026"
+  },
+  {
+   "cve": "CVE-2026-154269",
+   "produit": "Drupal Core",
+   "echeance": "20/12/2026"
+  },
+  {
+   "cve": "CVE-2026-133146",
+   "produit": "Ping Identity PingAM",
+   "echeance": "20/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146888",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146879",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146868",
+   "produit": "Mitel MiCollab and MiVoice",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146859",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146857",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-155117",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-155111",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-155112",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-23871",
+   "produit": "Meta Platforms WhatsApp",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-144435",
+   "produit": "F5 AI Guardrails and Red Team",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-0342",
+   "produit": "Palo Alto Networks PAN-OS",
+   "echeance": "24/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "GitHub : de faux correctifs sur mesure installent un malware",
+   "quoi": "Des attaquants répondent à des rapports de bugs publics avec de fausses solutions. Les dépôts d'OpenAI Codex et de Claude Code sont touchés, parmi des dizaines d'autres projets.",
+   "comment": "Chaque réponse est adaptée au problème décrit, ce qui la rend crédible. Elle invite à lancer une commande PowerShell, qui télécharge et installe le malware.",
+   "pourquoi": "Le poste d'un développeur contient souvent jetons et clés d'accès. Vérifier que l'auteur d'un correctif est bien mainteneur du projet, et renouveler les secrets de toute machine où la commande a été lancée.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1204.004",
+     "Malicious Copy and Paste"
+    ],
+    [
+     "T1059.001",
+     "PowerShell"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+    }
+   ]
+  },
+  {
+   "titre": "Cinq fausses applications Meta Muse sur l'App Store",
+   "quoi": "Ces applications imitaient l'agent IA de Meta et détournaient des comptes Facebook, malgré la double authentification. La presse indique qu'elles ont été retirées.",
+   "comment": "Elles s'emparent de la session Facebook de la victime. Le code de double authentification, demandé seulement à la connexion, ne bloque donc plus rien.",
+   "pourquoi": "La présence sur une boutique officielle ne garantit pas l'identité de l'éditeur. Après installation : supprimer l'application, fermer toutes les sessions Facebook, puis changer le mot de passe.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1036",
+     "Masquerading"
+    ],
+    [
+     "T1539",
+     "Steal Web Session Cookie"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/five-fake-meta-muse-apps-on-apples-app.html"
+    },
+    {
+     "t": "TLDR Daily News (retrait)",
+     "u": "https://tldrdailynews.com/news/security/security/five-fake-meta-muse-apps-removed-after-hijacking-facebook-accounts-via-bait-and-switch-ib3edxxlmz"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Office public de l'habitat d'Aubervilliers (93)",
+    "groupe": "qilin",
+    "secteur": "Logement social",
+    "date": "20/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication relevée par ransomware.live ; aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "20 revendications mondiales dans la fenêtre, selon l'échantillon collecté. ven0m en publie sept, toutes attribuées à des organisations suisses, dont deux du secteur public : une publication groupée ne reflète pas forcément des attaques simultanées.",
+  "groupes": [
+   [
+    "ven0m",
+    7
+   ],
+   [
+    "Sanguis",
+    3
+   ],
+   [
+    "metaencryptor",
+    3
+   ],
+   [
+    "qilin",
+    2
+   ],
+   [
+    "Falcon",
+    2
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "E.Leclerc (programme de fidélité)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, adresses postale et e-mail, téléphone, numéro de carte de fidélité",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Ouest-France",
+    "u": "https://www.ouest-france.fr/societe/cyberattaque/e-leclerc-victime-dune-cyberattaque-touchant-les-donnees-personnelles-des-clients-detenteurs-dune-carte-de-fidelite-831c8090-fba1-11f1-a606-fb5dc38b9a4b"
+   }
+  },
+  {
+   "victime": "Leocare (courtier en assurance)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Données personnelles, IBAN, immatriculations",
+   "statut": "Confirmée (page d'incident publiée par Leocare)",
+   "verif": true,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/leocare-pirate-les-donnees-dassures-derobees/"
+   }
+  },
+  {
+   "victime": "Les Jours (média)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, adresses postale et e-mail, mot de passe chiffré",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Rolex France",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, adresses postale et e-mail",
+   "statut": "Recensée le 18/12 par Bonjour La Fuite ; contacts alertés selon la presse",
+   "verif": true,
+   "source": {
+    "t": "We Love Watches",
+    "u": "https://www.welovewatches.fr/rolex-france-alerte-ses-contacts-apres-un-vol-de-donnees-personnelles.html"
+   }
+  },
+  {
+   "victime": "Banque alimentaire",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Données personnelles et sociales attribuées à des bénéficiaires",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/banque-alimentaire-pirate/"
+   }
+  },
+  {
+   "victime": "Jacquie et Michel",
+   "pays": "FR",
+   "volume": "176 000 profils selon la presse, non vérifié",
+   "donnees": "Profils d'utilisateurs, détail non vérifié ; risque de chantage",
+   "statut": "Non vérifiée (deux fuites revendiquées)",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/jacquie-et-michel-deux-fuites-affichees/"
+   }
+  },
+  {
+   "victime": "Konami (boutique japonaise Konami Style)",
+   "pays": "JP",
+   "volume": "Jusqu'à 2,24 millions de comptes",
+   "donnees": "Données de comptes remontant jusqu'à 2003",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Le Journal du Dimanche confirme une cyberattaque contre son site ; aucune information sur une éventuelle fuite de données dans les sources consultées.",
+   "source": {
+    "t": "Cyberattaque.org",
+    "u": "https://www.cyberattaque.org/le-journal-du-dimanche-confirme-avoir-ete-victime-dune-cyberattaque/"
+   }
+  },
+  {
+   "texte": "Des données attribuées à Auchan et Waltio réapparaissent en ligne, sur fond de règlement de comptes selon ZATAZ (non confirmé).",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/pirate-informatique-waltio-auchan/"
+   }
+  },
+  {
+   "texte": "Un chercheur retrouve à l'aide de l'IA des clés secrètes de HDCP, la protection anticopie des flux vidéo, dans des centaines de mises à jour d'écrans, dont des modèles Samsung et LG.",
+   "source": {
+    "t": "Numerama",
+    "u": "https://www.numerama.com/cyberguerre/2404737-des-agents-ia-ratent-leur-piratage-a-cause-dun-jeu-de-donjon-des-ecrans-samsung-et-lg-laissent-trainer-de-quoi-intercepter-netflix-annas-archive-annonce-sa-fermeture-on-vous-raconte-la-semaine.html"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "États-Unis : un Russe lié au groupe Sector16, présenté comme soutenu par Moscou, est condamné à 100 mois de prison pour des piratages de systèmes industriels du pétrole et du gaz (SecurityWeek, CyberScoop)."
+ ],
+ "concepts": [
+  {
+   "terme": "Utilisation après libération (use-after-free)",
+   "definition": "Erreur de gestion de la mémoire : un programme continue d'utiliser une zone qu'il a déjà rendue au système.",
+   "fonctionnement": "Un programme réserve une zone mémoire, puis la libère. S'il en garde l'adresse, il peut y revenir alors qu'elle contient déjà autre chose. Un attaquant cherche à y placer ses propres données au bon moment. Le programme les traite comme légitimes, ce qui provoque un plantage ou, dans le pire des cas, l'exécution de code.",
+   "dans_actu": "C'est la nature de CVE-2026-98432 dans le code TCP du noyau Linux."
+  },
+  {
+   "terme": "Situation de compétition (race condition)",
+   "definition": "Défaut où le résultat dépend de l'ordre, normalement imprévisible, dans lequel deux opérations simultanées s'exécutent.",
+   "fonctionnement": "Deux processeurs manipulent la même donnée sans se coordonner. Si l'un la modifie pendant que l'autre la lit, l'état devient incohérent. La fenêtre vulnérable dure souvent très peu de temps : il faut de nombreux essais pour tomber dessus. En laboratoire, élargir cette fenêtre prouve que le défaut existe, pas que l'attaque est facile.",
+   "dans_actu": "Le test de Google Project Zero sur CVE-2026-98432 utilise un noyau modifié, d'où une portée pratique encore incertaine."
+  },
+  {
+   "terme": "Multipath TCP (MPTCP)",
+   "definition": "Extension de TCP qui permet à une même connexion d'emprunter plusieurs chemins réseau, par exemple le Wi-Fi et la 4G.",
+   "fonctionnement": "Les deux machines annoncent leur compatibilité à l'ouverture de la connexion. Elles peuvent ensuite y rattacher des sous-connexions, chacune sur un chemin différent, et le système réassemble les données dans l'ordre. Ce mécanisme ajoute du code et des états à gérer dans le noyau, donc une surface d'attaque supplémentaire.",
+   "dans_actu": "Les premiers scénarios contre CVE-2026-98432 visaient les serveurs MPTCP ; le nouveau s'en passe."
+  },
+  {
+   "terme": "Détournement de session",
+   "definition": "Prise de contrôle d'un compte en volant la preuve qu'un utilisateur est déjà connecté, plutôt que son mot de passe.",
+   "fonctionnement": "Après la connexion, le service remet au navigateur ou à l'application un identifiant de session, souvent un cookie. Il est présenté à chaque requête et dispense de se reconnecter. Qui le copie est traité comme l'utilisateur, sans mot de passe ni second facteur. Fermer les sessions côté service rend cet identifiant inutilisable.",
+   "dans_actu": "Les fausses applications Meta Muse contournent ainsi la double authentification de Facebook."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, SecurityWeek, ZATAZ, Next, Numerama, CERT-FR (pages), CISA KEV, ransomware.live, Bonjour La Fuite ; compléments WebSearch (Akamai, Deepwatch, Phoenix Security, Cyber Security News, CyberScoop, Ouest-France, Cyberattaque.org, TLDR Daily News)",
+ "indispo": "Flux The Record, SANS ISC, HIBP, LeMagIT, CERT-FR, oss-security, Cisco et Fortinet sans article dans la fenêtre ; aucun avis Microsoft, aucun IOC ni aucune CVE enrichie dans la collecte. Articles lus sous forme d'extraits et compléments WebSearch limités aux titres : N/A pour l'EPSS et les versions corrigées de CVE-2026-98432, la charge finale des faux correctifs GitHub, et les volumes E.Leclerc et Leocare. Absence de CVE-2026-98432 au KEV déduite des sources consultées, sans lecture du catalogue complet. Aucune pré-annonce ni échéance de correctifs récurrents sur 7 jours."
+}
