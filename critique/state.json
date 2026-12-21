@@ -1,5 +1,5 @@
 {
-"last": "2026-12-21T06:16:14+00:00",
+"last": "2026-12-21T15:46:52+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -404,6 +404,15 @@
 }
 },
 "first": "2026-12-18T20:47:05+00:00"
+},
+"CVE-2025-55182": {
+"sources": {
+"SANS ISC": {
+"titre": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
+"url": "https://isc.sans.edu/diary/rss/33644"
+}
+},
+"first": "2026-12-21T15:46:52+00:00"
 }
 },
 "scans": {
