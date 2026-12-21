@@ -1,0 +1,458 @@
+{
+ "date": "Lundi 21 décembre 2026",
+ "periode": "ven. 18/12 06:35 → lun. 21/12 06:35 (heure de Paris)",
+ "justification": "une vulnérabilité P1 : les huit failles Mitel MiCollab exploitées (KEV) arrivent à échéance CISA aujourd'hui, et un premier PoC public est référencé pour CVE-2026-146888. Pas de nouvelle alerte CERT-FR depuis ALE-024 (18/12, déjà traitée) ; une faille Keycloak est signalée exploitée.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Mitel MiCollab (8 CVE au KEV)",
+   "texte": "échéance CISA aujourd'hui ; un premier PoC public est référencé depuis le 20/12 pour l'injection de commandes sans authentification CVE-2026-146888. Passer en 10.3 HF1 et sortir le module AWV d'Internet."
+  },
+  {
+   "p": 2,
+   "sujet": "Keycloak (CVE-2026-127227)",
+   "texte": "prise de contrôle de comptes, administrateurs compris, via la connexion par fournisseur d'identité externe ; exploitation signalée par la presse, non confirmée officiellement. Passer en 26.8.3."
+  },
+  {
+   "p": 2,
+   "sujet": "Samba 4.25.4, 4.24.11, 4.23.15",
+   "texte": "nouvelle série de 15 correctifs, dont plusieurs prises de contrôle de domaine sur les contrôleurs AD Samba, une semaine après la précédente ; mettre à jour les DC."
+  },
+  {
+   "p": 2,
+   "sujet": "France : Toyota France, LNB, Auto Contrôle Savoyard",
+   "texte": "deux revendications de vol de données (ZATAZ) et une revendication Alduin, toutes non vérifiées ; anticiper l'hameçonnage ciblé des clients et partenaires."
+  }
+ ],
+ "a_venir": [],
+ "corrections": [],
+ "environnement": [],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-146888",
+    "CVE-2026-146868",
+    "CVE-2026-155112",
+    "CVE-2026-155111",
+    "CVE-2026-155117",
+    "CVE-2026-146859",
+    "CVE-2026-146857",
+    "CVE-2026-146879"
+   ],
+   "titre": "Mitel MiCollab et MiVoice : échéance KEV aujourd'hui, premier PoC public",
+   "produit": "Mitel MiCollab jusqu'à 10.3 (10.3.0.18) ; MiVoice Business SVI pour CVE-2026-146868",
+   "type": "Injection de commandes (CWE-78), envoi de fichier dangereux (CWE-434), identifiants codés en dur (CWE-798)",
+   "cvss": "9,0",
+   "cvssv": "3.1 (CVE-2026-146888 ; 9,9 pour CVE-2026-146868)",
+   "epss": "0,031",
+   "pct": "88,3",
+   "kev": true,
+   "poc": "Oui (1 dépôt GitHub, non vérifié) pour CVE-2026-146888",
+   "exploit": "Oui, confirmée par Mitel et la CISA ; PoC public depuis le 20/12",
+   "statut": "confirmee",
+   "statut_source": "Mitel et catalogue CISA KEV (ajout du 18/12)",
+   "correctif": "MiCollab 10.3 HF1 (10.3.0.105) ; MiVB SVI R2.1.0.9-6",
+   "resume": "Fiche détaillée dans le bulletin du 19/12. Élément nouveau : un dépôt de PoC public référencé le 20/12 pour CVE-2026-146888 (exécution de commandes sans compte, avec un identifiant de conférence actif) et des EPSS jusqu'à 0,034. Échéance CISA aujourd'hui.",
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-146888"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-146888.json"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://github.com/cisagov/kev-data"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-127227"
+   ],
+   "titre": "Keycloak : prise de contrôle de comptes par courtage d'identité, exploitation signalée",
+   "produit": "Keycloak avant 26.8.3 et Red Hat build of Keycloak, avec courtage d'identité (fournisseur externe) configuré",
+   "type": "Contournement d'authentification (état de connexion réutilisable)",
+   "cvss": "N/A (qualifiée de critique par la presse)",
+   "cvssv": "N/A",
+   "epss": "N/A (non collecté)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui (code public signalé sur GitHub, non vérifié)",
+   "exploit": "Signalée par BleepingComputer, sans confirmation officielle",
+   "statut": "signalee",
+   "statut_source": "BleepingComputer ; non confirmée par Red Hat, le CERT-FR ni la CISA",
+   "correctif": "Keycloak 26.8.3 ; correctifs Red Hat (avis CERTFR-2026-AVI-1744)",
+   "quoi": "Contournement d'authentification dans Keycloak, serveur open source de gestion d'identités et d'authentification unique (SSO), lié au courtage d'identité : la connexion déléguée à un fournisseur externe (Google, autre IdP SAML ou OIDC).",
+   "comment": "L'état de fin de connexion après passage par le fournisseur externe peut être réutilisé : un utilisateur arrivé par ce chemin s'authentifie comme n'importe quel compte local, sans mot de passe ni MFA.",
+   "pourquoi": "Keycloak protège souvent de nombreuses applications à la fois : un compte administrateur de royaume (realm) usurpé ouvre l'accès à toutes. L'exploitation est rapportée et du code public circule.",
+   "detection": "Connexions par fournisseur externe aboutissant à des comptes locaux sans lien fédéré préexistant ; nouvelles sessions administrateur inattendues ; création de clients, rôles ou utilisateurs dans les journaux d'événements d'administration.",
+   "remediation": "Passer en 26.8.3 ou appliquer le correctif Red Hat. Ensuite, révoquer les sessions actives, auditer les comptes administrateurs et les liens fédérés créés récemment.",
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/"
+    },
+    {
+     "t": "CERT-FR (CERTFR-2026-AVI-1744)",
+     "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1744/"
+    },
+    {
+     "t": "Outpost24",
+     "u": "https://outpost24.com/blog/keycloak-cve-2026-127227-who-is-exposed/"
+    },
+    {
+     "t": "Rescana",
+     "u": "https://www.rescana.com/post/keycloak-cve-2026-127227-identity-brokering-account-takeover-upgrade-now"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "Samba : 15 failles corrigées, dont plusieurs prises de contrôle de domaine AD",
+   "produit": "Samba avant 4.25.4, 4.24.11 et 4.23.15 (composant contrôleur de domaine AD surtout)",
+   "type": "Multiples (élévation de privilèges dans le domaine, selon l'avis)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Non signalée",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation rapportée dans les sources consultées",
+   "correctif": "Samba 4.25.4, 4.24.11, 4.23.15",
+   "quoi": "Série de sécurité publiée le 17/12 et relayée le 20/12 sur oss-security, distincte de celle du 10/12 (4.25.3). Plusieurs failles permettent de prendre le contrôle du domaine quand Samba joue le rôle de contrôleur de domaine Active Directory.",
+   "comment": "Les identifiants CVE et les conditions précises figurent dans les avis Samba ; les sources consultées ne les détaillent pas.",
+   "pourquoi": "Un contrôleur de domaine compromis donne la main sur tous les comptes et postes du domaine. Deux séries en une semaine imposent de vérifier que la seconde est bien appliquée.",
+   "detection": "Vérifier la version de Samba sur chaque contrôleur de domaine ; surveiller créations de comptes, ajouts aux groupes privilégiés et modifications d'objets AD inattendus.",
+   "remediation": "Mettre à jour le paquet Samba via le gestionnaire de la distribution (apt, dnf, pacman, zypper…) ou compiler 4.25.4, 4.24.11 ou 4.23.15, en commençant par les contrôleurs de domaine.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1255"
+    },
+    {
+     "t": "Warp2Search",
+     "u": "https://www.warp2search.net/story/samba-4254-42411-and-42315-patches-15-flaws-several-enabling-full-domain-takeover/"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-127465"
+   ],
+   "titre": "Oracle OpenGrok : prise de contrôle sans authentification",
+   "produit": "OpenGrok 1.15.0 (moteur de recherche de code source)",
+   "type": "Non précisé par Oracle (CWE N/A)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,005",
+   "pct": "45,8",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "statut": "aucune",
+   "statut_source": "aucune exploitation ni PoC rapportés",
+   "correctif": "N/A dans les sources (voir l'avis Oracle)",
+   "resume": "CVE publiée le 20/12 : un attaquant non authentifié avec accès HTTP peut prendre le contrôle d'OpenGrok. Les instances internes indexent souvent tout le code source de l'organisation : ne pas les exposer à Internet.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-127465"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-151779"
+   ],
+   "titre": "Perl Cache::FileCache : exécution de commandes par noms de fichiers piégés",
+   "produit": "Cache::FileCache (distribution Cache-Cache) avant 2.00",
+   "type": "Injection de commandes locale",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Non signalée",
+   "statut": "aucune",
+   "statut_source": "CPAN Security Group, aucune exploitation rapportée",
+   "correctif": "Cache-Cache 2.00",
+   "resume": "Un utilisateur local qui peut écrire dans le répertoire du cache y dépose des fichiers au nom piégé et fait exécuter des commandes shell avec les droits du propriétaire du cache.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1256"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR depuis CERTFR-2026-ALE-024 (SonicWall SMA 1000, 18/12, traitée le 19/12) et aucun ajout au KEV depuis le 18/12 (catalogue lu au 18/12 19:46 UTC). Avis CERT-FR à noter : AVI-1744 (Keycloak). Échéances CISA : les huit Mitel aujourd'hui, WhatsApp et F5 AI Guardrails le 23/12, PAN-OS le 24/12.",
+ "suivi": [
+  {
+   "sujet": "Ping Identity PingAM (CVE-2026-133146)",
+   "nouveau": "Un premier dépôt de PoC public est référencé depuis le 20/12 pour cette faille exploitée (KEV) des déploiements auto-hébergés non durcis ; l'échéance CISA est passée le 20/12.",
+   "source": {
+    "t": "Index PoC (nomi-sec)",
+    "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-133146.json"
+   }
+  },
+  {
+   "sujet": "Acronis Backup pour cPanel et WHM (CVE-2026-152070)",
+   "nouveau": "Un dépôt de PoC public est référencé depuis le 20/12 pour cette élévation de privilèges locale exploitée (KEV). Corrigé au build 1.9.3.1039 ; échéance CISA au 01/01.",
+   "source": {
+    "t": "Index PoC (nomi-sec)",
+    "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-152070.json"
+   }
+  },
+  {
+   "sujet": "Nestlé",
+   "nouveau": "Have I Been Pwned ajoute 1 048 287 comptes : le groupe d'extorsion The Cabal a publié une copie de l'annuaire Microsoft Entra ID de Nestlé (salariés et invités externes, adresses e-mail).",
+   "source": {
+    "t": "Have I Been Pwned",
+    "u": "https://haveibeenpwned.com/Breach/Nestle"
+   }
+  },
+  {
+   "sujet": "Section 702 de la loi FISA (États-Unis)",
+   "nouveau": "Après la Chambre, le Sénat approuve le renouvellement par 73 voix contre 25 ; le texte part à la signature présidentielle.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-146888",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146879",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146868",
+   "produit": "Mitel MiCollab and MiVoice",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146859",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-146857",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-155117",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-155111",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-155112",
+   "produit": "Mitel MiCollab",
+   "echeance": "21/12/2026"
+  },
+  {
+   "cve": "CVE-2026-23871",
+   "produit": "Meta Platforms WhatsApp",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-144435",
+   "produit": "F5 AI Guardrails and Red Team",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-0342",
+   "produit": "Palo Alto Networks PAN-OS",
+   "echeance": "24/12/2026"
+  }
+ ],
+ "menaces": [],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Auto Contrôle Savoyard",
+    "groupe": "Alduin",
+    "secteur": "Industrie / services automobiles",
+    "date": "20/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication relevée par ransomware.live ; aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "99 revendications mondiales dans l'échantillon collecté. N0n en publie 20 en une dizaine de minutes dans la nuit du 20 au 21/12, surtout aux États-Unis : une salve de publication ne reflète pas des attaques simultanées. medusalocker (13) et rhysida (8) suivent.",
+  "groupes": [
+   [
+    "N0n",
+    20
+   ],
+   [
+    "medusalocker",
+    13
+   ],
+   [
+    "rhysida",
+    8
+   ],
+   [
+    "ven0m",
+    6
+   ],
+   [
+    "Barracuda",
+    4
+   ],
+   [
+    "emperador",
+    4
+   ],
+   [
+    "play",
+    4
+   ],
+   [
+    "qilin",
+    3
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Toyota France (non confirmé)",
+   "pays": "FR",
+   "volume": "15 000 enregistrements revendiqués",
+   "donnees": "Données personnelles, commerciales et transactionnelles B2B (selon le pirate)",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/toyota-france-15-000-donnees-b2b-revendiquees-par-un-pirate/"
+   }
+  },
+  {
+   "victime": "LNB (Ligue nationale de basket) et NBA (non confirmé)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Documents confidentiels du basket professionnel (selon les pirates)",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/fuites-de-donnees-la-nba-et-la-lnb-dans-le-viseur/"
+   }
+  },
+  {
+   "victime": "Meet5 (réseau social de rencontres amicales)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, âge, photos de profil, statut premium, texte du profil, centres d'intérêt, ville",
+   "statut": "Confirmée (avis de sécurité publié par Meet5)",
+   "verif": true,
+   "source": {
+    "t": "Meet5",
+    "u": "https://www.meet5.com/fr/avis-de-securite"
+   }
+  },
+  {
+   "victime": "Itch.io (plateforme de jeux indépendants)",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Base complète de 2015 : nom, e-mail, mot de passe haché, historique d'achats",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": false,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "ZATAZ signale une annonce cybercriminelle visant les comptes Leboncoin ; changer un mot de passe réutilisé ailleurs reste la première mesure.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/leboncoin-pourquoi-changer-votre-mot-de-passe/"
+   }
+  },
+  {
+   "texte": "De fausses ventes d'iPhone 18 Pro Max circulent en ligne, selon ZATAZ, à l'approche des fêtes.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/faux-iphone-18-pro-max-attention-a-larnaque/"
+   }
+  },
+  {
+   "texte": "La nomination du futur National Cyber Director américain n'a pas été examinée avant la fin de session du Congrès et reste incertaine.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/cyber-czar-nominee-in-jeopardy-as-congress-adjourns"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [],
+ "concepts": [
+  {
+   "terme": "Courtage d'identité (identity brokering)",
+   "definition": "Fonction d'un serveur d'identité qui délègue l'authentification à un fournisseur externe (Google, Microsoft, autre IdP SAML ou OIDC) puis rattache le résultat à un compte local.",
+   "fonctionnement": "L'utilisateur est redirigé vers le fournisseur externe, qui renvoie une assertion signée. Le serveur vérifie l'assertion, cherche ou crée le compte local correspondant, puis termine la connexion et émet sa propre session. Chaque étape intermédiaire conserve un état temporaire qui doit être lié à un seul utilisateur et consommé une seule fois.",
+   "dans_actu": "La faille Keycloak CVE-2026-127227 vient d'un état de fin de connexion réutilisable."
+  },
+  {
+   "terme": "Contrôleur de domaine Active Directory",
+   "definition": "Serveur qui héberge l'annuaire d'un domaine Windows et authentifie comptes et machines ; Samba peut jouer ce rôle sous Linux.",
+   "fonctionnement": "Il stocke comptes, groupes, mots de passe hachés et stratégies, délivre les tickets Kerberos et réplique l'annuaire avec les autres contrôleurs. Toute machine jointe au domaine lui fait confiance pour décider qui est qui et qui a quels droits. Le compromettre revient à contrôler l'ensemble du domaine.",
+   "dans_actu": "Samba 4.25.4 corrige plusieurs failles de prise de contrôle de domaine sur ce rôle."
+  },
+  {
+   "terme": "Catalogue KEV de la CISA",
+   "definition": "Liste publique, tenue par l'agence américaine CISA, des vulnérabilités dont l'exploitation réelle est prouvée.",
+   "fonctionnement": "Chaque entrée porte une date d'ajout, une action requise et une échéance de correction, obligatoire pour les agences fédérales civiles américaines (souvent trois semaines, parfois trois jours). Un champ indique un usage connu par des rançongiciels. Hors des États-Unis, le catalogue sert de signal de priorité.",
+   "dans_actu": "Les huit failles Mitel MiCollab ajoutées le 18/12 arrivent à échéance aujourd'hui."
+  },
+  {
+   "terme": "Annuaire Microsoft Entra ID",
+   "definition": "Service d'identité cloud de Microsoft (ex-Azure AD) qui recense utilisateurs, groupes, invités et applications d'une organisation.",
+   "fonctionnement": "Il authentifie les accès à Microsoft 365 et aux applications fédérées. Tout compte membre peut souvent lire une grande partie de l'annuaire (noms, adresses, fonctions), et les invités externes y figurent aussi. Une copie fuitée fournit une carte complète des cibles pour l'hameçonnage et l'ingénierie sociale.",
+   "dans_actu": "The Cabal a publié l'annuaire Entra ID de Nestlé, près d'un million de comptes."
+  }
+ ],
+ "semaine": {
+  "points": [
+   "Vague d'exploitation des équipements exposés : 22 ajouts au KEV le 16/12 (dont Cisco ASA/FTD, CVSS 10,0, et FortiWeb), puis Barracuda ESG, PingAM, Drupal, Acronis et huit failles Mitel ; le CERT-FR publie deux alertes (ALE-023 Cisco ASA/FTD, ALE-024 SonicWall SMA 1000).",
+   "Serveurs IIS et .NET sous pression : le ver NemesIIS se propage, l'exploitation d'IIS2Bleed (HTTP.sys) est confirmée et un rançongiciel est déployé en moins d'une minute après intrusion.",
+   "Noyau Linux : « Dirty Wrap » (module kTLS) reçoit un PoC public et la faille TCP CVE-2026-98432 se déclenche aussi sans Multipath TCP ; corriger puis redémarrer.",
+   "France : série de fuites confirmées (Cdiscount, Linxo, Floa, E.Leclerc, Leocare, DGCS, DomiFa), dont plusieurs via des prestataires d'avis clients comme Yotpo et Bazaarvoice.",
+   "Chaîne d'approvisionnement logicielle visée : installeur Mailbird piégé, comptes GitHub de Redis détournés, faux correctifs GitHub et paquets piégés installés par des agents IA."
+  ],
+  "tendance": "Les attaquants exploitent les équipements de bordure en quelques jours et les fuites françaises passent de plus en plus par des prestataires SaaS tiers."
+ },
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, Numerama, SANS ISC, HIBP, oss-security, CERT-FR (pages), CISA KEV, NVD, ransomware.live, Bonjour La Fuite ; compléments WebSearch (Outpost24, Rescana, Warp2Search)",
+ "indispo": "Flux CERT-FR, Cisco PSIRT et Fortinet PSIRT figés ; aucun avis Microsoft ; aucun IOC dans la collecte (Stormcast SANS sans contenu). Les bulletins des 19 et 20/12 couvrent déjà le début de la fenêtre : leurs sujets ne sont repris qu'avec un élément nouveau. CVSS et EPSS de CVE-2026-127227 et identifiants CVE de Samba 4.25.4 non trouvés (N/A) ; version corrigée d'OpenGrok non précisée. Aucune pré-annonce de sécurité ni correctif récurrent dans les 7 prochains jours (bulletin Android le 04/01)."
+}
