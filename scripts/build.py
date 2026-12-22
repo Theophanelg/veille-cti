@@ -10,7 +10,7 @@ Usage :
 Entrées : DOSSIER/data/AAAA-MM-JJ[-HHMM].json, DOSSIER/critique/items.json, DOSSIER/critique/archive/*.json
 Sorties : site complet dans --sortie ; notes Obsidian neutralisées dans --notes.
 """
-import argparse, json, re, html, pathlib, datetime, shutil, sys
+import argparse, hashlib, json, re, html, pathlib, datetime, shutil, sys
 from html.parser import HTMLParser
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
@@ -534,6 +534,17 @@ def load_critique_module():
     return mod
 
 
+
+def bust(html_text):
+    """Ajoute ?v=<empreinte> aux scripts et feuilles de style du site : une page et son script restent
+    toujours de la même version, même si le navigateur a gardé l'une des deux en cache."""
+    for rel in ("assets/bulletin.js", "assets/app.js", "assets/fonts.css"):
+        f = ROOT / rel
+        if f.exists():
+            h = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+            html_text = html_text.replace(f'/veille-cti/{rel}"', f'/veille-cti/{rel}?v={h}"')
+    return html_text
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--donnees", default=str(ROOT), help="dossier de la branche donnees")
@@ -565,7 +576,7 @@ def main():
         if NOTES.exists():
             shutil.rmtree(NOTES)
         NOTES.mkdir(parents=True)
-    tpl = (ROOT / "template.html").read_text(encoding="utf-8")
+    tpl = bust((ROOT / "template.html").read_text(encoding="utf-8"))
 
     items, refus = [], []
     for f in sorted((D / "data").glob("????-??-??*.json")):
@@ -628,7 +639,7 @@ def main():
                     "resume": " · ".join(b["sujet"] for b in d["bluf"][:3]),
                     "cves": sorted({c for v in d["vulns"] for c in v["cves"]}),
                     "search": " ".join(texts).lower()})
-    shell = (ROOT / "scripts" / "index_template.html").read_text(encoding="utf-8")
+    shell = bust((ROOT / "scripts" / "index_template.html").read_text(encoding="utf-8"))
     (OUT / "index.html").write_text(shell.replace("__DATA__", json.dumps(idx, ensure_ascii=False).replace("</", "<\\/")), encoding="utf-8")
 
     # Alertes CVE critiques : régénérées / assainies, puis flux RSS
