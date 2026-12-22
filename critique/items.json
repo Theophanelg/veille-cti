@@ -1,5 +1,97 @@
 [
  {
+  "id": "KEV:CVE-2026-138442",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "ServiceNow AI Platform",
+  "editeur": "ServiceNow",
+  "cves": [
+   "CVE-2026-138442"
+  ],
+  "data": {
+   "CVE-2026-138442": {
+    "cvss": 10.0,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+    "epss": 0.01582,
+    "pct": 0.7693,
+    "poc": 0,
+    "versions": [
+     "servicenow servicenow australia",
+     "servicenow servicenow brazil",
+     "servicenow servicenow zurich",
+     "servicenow servicenow yokohama"
+    ],
+    "desc": "ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code on the affected instance. \n \nServiceNow deployed an update to hosted instances, and provided the update to our partners and self-hosted customers. ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly. We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so.",
+    "refs": [
+     "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442"
+    ],
+    "publiee": "2026-12-17T20:18:10.357",
+    "ssvc": "active",
+    "patch_ref": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765",
+    "scans": null,
+    "kev": "2026-12-22",
+    "kev_name": "ServiceNow AI Platform Unsafe Reflection Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-25",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-22T22:44:53+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442",
+  "env": [],
+  "title": "🔴 Exploitée · ServiceNow AI Platform — CVE-2026-138442 · CVSS 10,0 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Avis éditeur publié — <a href=\"https://support.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB3241765\">avis</a></p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>ServiceNow AI Platform Unsafe Reflection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-138442\">CVE-2026-138442</a><br><strong>CVSS</strong> 10,0 (v3.1, NVD)<br><strong>EPSS</strong> 0,016 · p76,9<br><strong>KEV</strong> oui, ajout le 2026-12-22<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>servicenow australia<br>servicenow brazil<br>servicenow zurich<br>servicenow yokohama</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H</code></small></p>\n<blockquote><p>ServiceNow has remediated a sandbox escape security issue that was identified in the ServiceNow AI Platform. This issue could enable an unauthenticated user to bypass script sandbox restrictions and execute arbitrary code on the affected instance. \n \nServiceNow deployed an update to hosted instances, and provided the update to our partners and self-hosted customers. ServiceNow detected limited exploitation of this vulnerability prior to remediation, and customers identified as affected were notified directly. We recommend customers promptly apply appropriate updates or upgrade to a patched release if they have not already done so.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-25<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.servicenow.com/kb?id=kb_article_view&amp;sysparm_article=KB3241765\">support.servicenow.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442\">www.cisa.gov</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-145459",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Apple iOS and iPadOS",
+  "editeur": "Apple",
+  "cves": [
+   "CVE-2026-145459"
+  ],
+  "data": {
+   "CVE-2026-145459": {
+    "cvss": 7.0,
+    "cvss_v": "3.1",
+    "cvss_src": "CISA-ADP",
+    "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+    "epss": 0.00355,
+    "pct": 0.30893,
+    "poc": 0,
+    "versions": [
+     "Apple iOS and iPadOS < 27.3.1 (corrigé en 27.3.1)"
+    ],
+    "desc": "The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.",
+    "refs": [
+     "https://support.apple.com/en-us/150281"
+    ],
+    "publiee": "2026-12-21T20:46:03.450Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-22",
+    "kev_name": "Apple iOS and iPadOS SQL Injection Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-25",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-22T22:44:53+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
+  "env": [],
+  "title": "🔴 Exploitée · Apple iOS and iPadOS — CVE-2026-145459 · CVSS 7,0 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Apple iOS and iPadOS SQL Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145459\">CVE-2026-145459</a><br><strong>CVSS</strong> 7,0 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 0,004 · p30,9<br><strong>KEV</strong> oui, ajout le 2026-12-22<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Apple iOS and iPadOS : corrigé en 27.3.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-25<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.apple.com/en-us/150281\">support.apple.com</a></small></p>"
+ },
+ {
   "id": "PRESSE:CVE-2026-145459",
   "kind": "PRESSE",
   "niveau": "rouge",
@@ -25,21 +117,22 @@
      "https://support.apple.com/en-us/150281"
     ],
     "publiee": "2026-12-21T20:46:03.450Z",
-    "ssvc": "none",
+    "ssvc": "active",
     "patch_ref": null,
-    "scans": null
+    "scans": null,
+    "kev": "2026-12-22"
    }
   },
   "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
   "date": "2026-12-22T10:59:21+00:00",
-  "maj": "2026-12-22T17:55:21+00:00",
+  "maj": "2026-12-22T22:44:53+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
   "source_url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
   "source_titre": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
   "env": [],
   "title": "🔴 Exploitée · Apple iOS and iPadOS — CVE-2026-145459 · CVSS 7,0 (signalée par la presse)",
-  "html": "<p><strong>Exploitation :</strong> Signalée, non confirmée — presse et éditeurs de sécurité, pas encore au KEV ni confirmée par l&#x27;éditeur<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-22 à 17:55 UTC : EPSS 0,004 pour CVE-2026-145459</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html\">Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145459\">CVE-2026-145459</a><br><strong>CVSS</strong> 7,0 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 0,004 · p30,9<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Apple iOS and iPadOS : corrigé en 27.3.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.</p></blockquote>\n<p><small>Références : <a href=\"https://support.apple.com/en-us/150281\">support.apple.com</a></small></p>",
-  "maj_note": "EPSS 0,004 pour CVE-2026-145459"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-22 à 22:44 UTC : CVE-2026-145459 entrée au KEV ; CISA évalue l&#x27;exploitation de CVE-2026-145459 : active</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html\">Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145459\">CVE-2026-145459</a><br><strong>CVSS</strong> 7,0 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 0,004 · p30,9<br><strong>KEV</strong> oui, ajout le 2026-12-22<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Apple iOS and iPadOS : corrigé en 27.3.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.</p></blockquote>\n<p><small>Références : <a href=\"https://support.apple.com/en-us/150281\">support.apple.com</a></small></p>",
+  "maj_note": "CVE-2026-145459 entrée au KEV ; CISA évalue l'exploitation de CVE-2026-145459 : active"
  },
  {
   "id": "NVD:CVE-2026-157031",
@@ -71,19 +164,19 @@
      "https://github.com/joeferner/redis-commander/security/advisories/GHSA-ffqj-cp2f-gx9w"
     ],
     "publiee": "2026-12-22T03:18:02.717",
-    "ssvc": null,
+    "ssvc": "none",
     "patch_ref": null,
     "scans": null
    }
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (redis), publiée le 2026-12-22.",
   "date": "2026-12-22T03:41:21+00:00",
-  "maj": "2026-12-22T17:55:21+00:00",
+  "maj": "2026-12-22T22:44:53+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-157031",
   "env": [],
   "title": "🟠 Critique · joeferner redis-commander — CVE-2026-157031 · CVSS 9,8 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (redis), publiée le 2026-12-22.</p>\n<p><small>Mise à jour le 2026-12-22 à 17:55 UTC : EPSS 0,010 pour CVE-2026-157031</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-157031\">CVE-2026-157031</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,010 · p64,8<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-157031.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>joeferner redis-commander : corrigé en 1.0.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Redis-commander 0.7.0 before 1.0.2 contains a missing authentication vulnerability in createApp() that disables authentication when only SSO JWT sign-in is configured without static HTTP Basic credentials. Unauthenticated attackers can call API v3 and legacy routes directly or obtain session tokens via /api/v3/auth/sso or empty-credential signin to read, modify, delete keys and run Redis commands.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/joeferner/redis-commander/blob/v1.0.1/packages/server/lib/app.ts#L52-L54\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/blob/v1.0.1/packages/server/lib/services/auth.ts#L44-L52\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/commit/4c6b2c7903207462e4c70cc3f2633c3b50cb3792\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/releases/tag/v1.0.2\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/security/advisories/GHSA-ffqj-cp2f-gx9w\">github.com</a></small></p>",
-  "maj_note": "EPSS 0,010 pour CVE-2026-157031"
+  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (redis), publiée le 2026-12-22.</p>\n<p><small>Mise à jour le 2026-12-22 à 22:44 UTC : CISA évalue l&#x27;exploitation de CVE-2026-157031 : none</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-157031\">CVE-2026-157031</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,010 · p64,8<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-157031.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>joeferner redis-commander : corrigé en 1.0.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Redis-commander 0.7.0 before 1.0.2 contains a missing authentication vulnerability in createApp() that disables authentication when only SSO JWT sign-in is configured without static HTTP Basic credentials. Unauthenticated attackers can call API v3 and legacy routes directly or obtain session tokens via /api/v3/auth/sso or empty-credential signin to read, modify, delete keys and run Redis commands.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/joeferner/redis-commander/blob/v1.0.1/packages/server/lib/app.ts#L52-L54\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/blob/v1.0.1/packages/server/lib/services/auth.ts#L44-L52\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/commit/4c6b2c7903207462e4c70cc3f2633c3b50cb3792\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/releases/tag/v1.0.2\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/security/advisories/GHSA-ffqj-cp2f-gx9w\">github.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-157031 : none"
  },
  {
   "id": "NVD:CVE-2026-124096",
@@ -2965,104 +3058,5 @@
   "env": [],
   "title": "🔴 Exploitée · Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer — CERTFR-2026-ALE-021 · CERT-FR",
   "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/\">CERTFR-2026-ALE-021 — Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer →</a></p>"
- },
- {
-  "id": "KEV:CVE-2026-23871",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "produit": "Meta Platforms WhatsApp",
-  "editeur": "Meta",
-  "cves": [
-   "CVE-2026-23871"
-  ],
-  "data": {
-   "CVE-2026-23871": {
-    "cvss": 3.5,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N",
-    "epss": 0.0048,
-    "pct": 0.43144,
-    "poc": 1,
-    "versions": [
-     "Facebook WhatsApp Business for Android 2.20.198.3 → < 2.26.17.4 (corrigé en 2.26.17.4)",
-     "Facebook WhatsApp for Android 2.20.198.3 → < 2.26.17.4 (corrigé en 2.26.17.4)"
-    ],
-    "desc": "Incomplete validation of external ad-reply URLs in WhatsApp for Android and WhatsApp Business for Android before 2.26.17.4 could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread. This issue may have been abused in conjunction with specific spam messages.",
-    "refs": [
-     "https://www.facebook.com/security/advisories/cve-2026-23871",
-     "https://www.whatsapp.com/security/advisories/2026"
-    ],
-    "publiee": "2026-11-20T16:03:41.055Z",
-    "kev": "2026-12-09",
-    "kev_name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
-    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-    "kev_due": "2026-12-23",
-    "kev_ransom": "Unknown",
-    "ssvc": "active"
-   }
-  },
-  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
-  "date": "2026-12-10T02:42:39+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
-  "env": [],
-  "title": "🔴 Exploitée · Meta Platforms WhatsApp — CVE-2026-23871 · CVSS 3,5 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-23871 : active</small></p>\n<h3>Meta Platforms WhatsApp Improper Input Validation Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-23871\">CVE-2026-23871</a><br><strong>CVSS</strong> 3,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,005 · p43,1<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-23871.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Facebook WhatsApp Business for Android : corrigé en 2.26.17.4<br>Facebook WhatsApp for Android : corrigé en 2.26.17.4</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N</code></small></p>\n<blockquote><p>Incomplete validation of external ad-reply URLs in WhatsApp for Android and WhatsApp Business for Android before 2.26.17.4 could have caused a target&#x27;s device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread. This issue may have been abused in conjunction with specific spam messages.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-23<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.facebook.com/security/advisories/cve-2026-23871\">www.facebook.com</a> · <a href=\"https://www.whatsapp.com/security/advisories/2026\">www.whatsapp.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-23871 : active"
- },
- {
-  "id": "KEV:CVE-2026-52910",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "produit": "Linux Kernel",
-  "editeur": "Linux",
-  "cves": [
-   "CVE-2026-52910"
-  ],
-  "data": {
-   "CVE-2026-52910": {
-    "cvss": 7.8,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.00157,
-    "pct": 0.04979,
-    "poc": 2,
-    "versions": [
-     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < 08264d5bba0bdd3a79bc2984fee09286aba0c4eb (corrigé en 08264d5bba0bdd3a79bc2984fee09286aba0c4eb)",
-     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < fec41484e7c2aa7ded44c541bba98872be937754 (corrigé en fec41484e7c2aa7ded44c541bba98872be937754)",
-     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < c3e3fddda6b5d9ba505d218b4055e7d8a282ac57 (corrigé en c3e3fddda6b5d9ba505d218b4055e7d8a282ac57)",
-     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < f8b8f1d4bb76098e87b8269a0631019648330e6d (corrigé en f8b8f1d4bb76098e87b8269a0631019648330e6d)",
-     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < 298db6167f81e9c470a57cf652e4e47757b4293e (corrigé en 298db6167f81e9c470a57cf652e4e47757b4293e)",
-     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < 87dfb977bdb6eaa47e9993a34e18f44970f88b1f (corrigé en 87dfb977bdb6eaa47e9993a34e18f44970f88b1f)"
-    ],
-    "desc": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Free reuseport cBPF prog after RCU grace period.\n\nEulgyu Kim reported the splat below with a repro. [0]\n\nThe repro sets up a UDP reuseport group with a cBPF prog and\nreplaces it with a new one while another thread is sending\na UDP packet to the group.\n\nThe reuseport prog is freed by sk_reuseport_prog_free().\nbpf_prog_put() is called for \"e\"BPF prog to destruct through\nmultiple stages while cBPF prog is freed immediately by\nbpf_release_orig_filter() and bpf_prog_free().\n\nIf a reuseport prog is detached from the setsockopt() path\n(reuseport_attach_prog() or reuseport_detach_prog()),\nsk_reuseport_prog_free() is called without waiting for RCU\nreaders to complete, resulting in various bugs.\n\nLet's defer freeing the reuseport cBPF prog after one RCU\ngrace period.\n\nNote \"e\"BPF prog is safe as is unless the fast path start",
-    "refs": [
-     "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb",
-     "https://git.kernel.org/stable/c/fec41484e7c2aa7ded44c541bba98872be937754",
-     "https://git.kernel.org/stable/c/c3e3fddda6b5d9ba505d218b4055e7d8a282ac57",
-     "https://git.kernel.org/stable/c/f8b8f1d4bb76098e87b8269a0631019648330e6d",
-     "https://git.kernel.org/stable/c/298db6167f81e9c470a57cf652e4e47757b4293e"
-    ],
-    "publiee": "2026-06-19T14:43:33.952Z",
-    "kev": "2026-12-09",
-    "kev_name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
-    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-    "kev_due": "2026-12-12",
-    "kev_ransom": "Unknown",
-    "ssvc": "active"
-   }
-  },
-  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
-  "date": "2026-12-10T02:42:39+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
-  "env": [
-   "Linux"
-  ],
-  "title": "🔴 Exploitée · Linux Kernel — CVE-2026-52910 · CVSS 7,8 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-52910 : active</small></p>\n<h3>Linux Kernel BPF Reuseport Race Condition Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-52910\">CVE-2026-52910</a><br><strong>CVSS</strong> 7,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,002 · p5,0<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-52910.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Linux : corrigé en 08264d5bba0bdd3a79bc2984fee09286aba0c4eb<br>Linux : corrigé en fec41484e7c2aa7ded44c541bba98872be937754<br>Linux : corrigé en c3e3fddda6b5d9ba505d218b4055e7d8a282ac57<br>Linux : corrigé en f8b8f1d4bb76098e87b8269a0631019648330e6d<br>Linux : corrigé en 298db6167f81e9c470a57cf652e4e47757b4293e<br>Linux : corrigé en 87dfb977bdb6eaa47e9993a34e18f44970f88b1f</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Free reuseport cBPF prog after RCU grace period.\n\nEulgyu Kim reported the splat below with a repro. [0]\n\nThe repro sets up a UDP reuseport group with a cBPF prog and\nreplaces it with a new one while another thread is sending\na UDP packet to the group.\n\nThe reuseport prog is freed by sk_reuseport_prog_free().\nbpf_prog_put() is called for &quot;e&quot;BPF prog to destruct through\nmultiple stages while cBPF prog is freed immediately by\nbpf_release_orig_filter() and bpf_prog_free().\n\nIf a reuseport prog is detached from the setsockopt() path\n(reuseport_attach_prog() or reuseport_detach_prog()),\nsk_reuseport_prog_free() is called without waiting for RCU\nreaders to complete, resulting in various bugs.\n\nLet&#x27;s defer freeing the reuseport cBPF prog after one RCU\ngrace period.\n\nNote &quot;e&quot;BPF prog is safe as is unless the fast path start</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb\">git.kernel.org</a> · <a href=\"https://git.kernel.org/stable/c/fec41484e7c2aa7ded44c541bba98872be937754\">git.kernel.org</a> · <a href=\"https://git.kernel.org/stable/c/c3e3fddda6b5d9ba505d218b4055e7d8a282ac57\">git.kernel.org</a> · <a href=\"https://git.kernel.org/stable/c/f8b8f1d4bb76098e87b8269a0631019648330e6d\">git.kernel.org</a> · <a href=\"https://git.kernel.org/stable/c/298db6167f81e9c470a57cf652e4e47757b4293e\">git.kernel.org</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-52910 : active"
  }
 ]

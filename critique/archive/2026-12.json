@@ -284,6 +284,105 @@
   "maj_note": "CISA évalue l'exploitation de CVE-2026-142748 : active ; scans observés pour CVE-2026-142748 (BleepingComputer)"
  },
  {
+  "id": "KEV:CVE-2026-23871",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Meta Platforms WhatsApp",
+  "editeur": "Meta",
+  "cves": [
+   "CVE-2026-23871"
+  ],
+  "data": {
+   "CVE-2026-23871": {
+    "cvss": 3.5,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N",
+    "epss": 0.0048,
+    "pct": 0.43144,
+    "poc": 1,
+    "versions": [
+     "Facebook WhatsApp Business for Android 2.20.198.3 → < 2.26.17.4 (corrigé en 2.26.17.4)",
+     "Facebook WhatsApp for Android 2.20.198.3 → < 2.26.17.4 (corrigé en 2.26.17.4)"
+    ],
+    "desc": "Incomplete validation of external ad-reply URLs in WhatsApp for Android and WhatsApp Business for Android before 2.26.17.4 could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread. This issue may have been abused in conjunction with specific spam messages.",
+    "refs": [
+     "https://www.facebook.com/security/advisories/cve-2026-23871",
+     "https://www.whatsapp.com/security/advisories/2026"
+    ],
+    "publiee": "2026-11-20T16:03:41.055Z",
+    "kev": "2026-12-09",
+    "kev_name": "Meta Platforms WhatsApp Improper Input Validation Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-23",
+    "kev_ransom": "Unknown",
+    "ssvc": "active"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-10T02:42:39+00:00",
+  "maj": "2026-12-16T03:28:30+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-23871",
+  "env": [],
+  "title": "🔴 Exploitée · Meta Platforms WhatsApp — CVE-2026-23871 · CVSS 3,5 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-23871 : active</small></p>\n<h3>Meta Platforms WhatsApp Improper Input Validation Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-23871\">CVE-2026-23871</a><br><strong>CVSS</strong> 3,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,005 · p43,1<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-23871.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Facebook WhatsApp Business for Android : corrigé en 2.26.17.4<br>Facebook WhatsApp for Android : corrigé en 2.26.17.4</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N</code></small></p>\n<blockquote><p>Incomplete validation of external ad-reply URLs in WhatsApp for Android and WhatsApp Business for Android before 2.26.17.4 could have caused a target&#x27;s device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread. This issue may have been abused in conjunction with specific spam messages.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-23<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.facebook.com/security/advisories/cve-2026-23871\">www.facebook.com</a> · <a href=\"https://www.whatsapp.com/security/advisories/2026\">www.whatsapp.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-23871 : active"
+ },
+ {
+  "id": "KEV:CVE-2026-52910",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Linux Kernel",
+  "editeur": "Linux",
+  "cves": [
+   "CVE-2026-52910"
+  ],
+  "data": {
+   "CVE-2026-52910": {
+    "cvss": 7.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.00157,
+    "pct": 0.04979,
+    "poc": 2,
+    "versions": [
+     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < 08264d5bba0bdd3a79bc2984fee09286aba0c4eb (corrigé en 08264d5bba0bdd3a79bc2984fee09286aba0c4eb)",
+     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < fec41484e7c2aa7ded44c541bba98872be937754 (corrigé en fec41484e7c2aa7ded44c541bba98872be937754)",
+     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < c3e3fddda6b5d9ba505d218b4055e7d8a282ac57 (corrigé en c3e3fddda6b5d9ba505d218b4055e7d8a282ac57)",
+     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < f8b8f1d4bb76098e87b8269a0631019648330e6d (corrigé en f8b8f1d4bb76098e87b8269a0631019648330e6d)",
+     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < 298db6167f81e9c470a57cf652e4e47757b4293e (corrigé en 298db6167f81e9c470a57cf652e4e47757b4293e)",
+     "Linux Linux 538950a1b7527a0a52ccd9337e3fcd304f027f13 → < 87dfb977bdb6eaa47e9993a34e18f44970f88b1f (corrigé en 87dfb977bdb6eaa47e9993a34e18f44970f88b1f)"
+    ],
+    "desc": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Free reuseport cBPF prog after RCU grace period.\n\nEulgyu Kim reported the splat below with a repro. [0]\n\nThe repro sets up a UDP reuseport group with a cBPF prog and\nreplaces it with a new one while another thread is sending\na UDP packet to the group.\n\nThe reuseport prog is freed by sk_reuseport_prog_free().\nbpf_prog_put() is called for \"e\"BPF prog to destruct through\nmultiple stages while cBPF prog is freed immediately by\nbpf_release_orig_filter() and bpf_prog_free().\n\nIf a reuseport prog is detached from the setsockopt() path\n(reuseport_attach_prog() or reuseport_detach_prog()),\nsk_reuseport_prog_free() is called without waiting for RCU\nreaders to complete, resulting in various bugs.\n\nLet's defer freeing the reuseport cBPF prog after one RCU\ngrace period.\n\nNote \"e\"BPF prog is safe as is unless the fast path start",
+    "refs": [
+     "https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb",
+     "https://git.kernel.org/stable/c/fec41484e7c2aa7ded44c541bba98872be937754",
+     "https://git.kernel.org/stable/c/c3e3fddda6b5d9ba505d218b4055e7d8a282ac57",
+     "https://git.kernel.org/stable/c/f8b8f1d4bb76098e87b8269a0631019648330e6d",
+     "https://git.kernel.org/stable/c/298db6167f81e9c470a57cf652e4e47757b4293e"
+    ],
+    "publiee": "2026-06-19T14:43:33.952Z",
+    "kev": "2026-12-09",
+    "kev_name": "Linux Kernel BPF Reuseport Race Condition Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-12",
+    "kev_ransom": "Unknown",
+    "ssvc": "active"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-10T02:42:39+00:00",
+  "maj": "2026-12-16T03:28:30+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-52910",
+  "env": [
+   "Linux"
+  ],
+  "title": "🔴 Exploitée · Linux Kernel — CVE-2026-52910 · CVSS 7,8 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-52910 : active</small></p>\n<h3>Linux Kernel BPF Reuseport Race Condition Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-52910\">CVE-2026-52910</a><br><strong>CVSS</strong> 7,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,002 · p5,0<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-52910.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Linux : corrigé en 08264d5bba0bdd3a79bc2984fee09286aba0c4eb<br>Linux : corrigé en fec41484e7c2aa7ded44c541bba98872be937754<br>Linux : corrigé en c3e3fddda6b5d9ba505d218b4055e7d8a282ac57<br>Linux : corrigé en f8b8f1d4bb76098e87b8269a0631019648330e6d<br>Linux : corrigé en 298db6167f81e9c470a57cf652e4e47757b4293e<br>Linux : corrigé en 87dfb977bdb6eaa47e9993a34e18f44970f88b1f</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Free reuseport cBPF prog after RCU grace period.\n\nEulgyu Kim reported the splat below with a repro. [0]\n\nThe repro sets up a UDP reuseport group with a cBPF prog and\nreplaces it with a new one while another thread is sending\na UDP packet to the group.\n\nThe reuseport prog is freed by sk_reuseport_prog_free().\nbpf_prog_put() is called for &quot;e&quot;BPF prog to destruct through\nmultiple stages while cBPF prog is freed immediately by\nbpf_release_orig_filter() and bpf_prog_free().\n\nIf a reuseport prog is detached from the setsockopt() path\n(reuseport_attach_prog() or reuseport_detach_prog()),\nsk_reuseport_prog_free() is called without waiting for RCU\nreaders to complete, resulting in various bugs.\n\nLet&#x27;s defer freeing the reuseport cBPF prog after one RCU\ngrace period.\n\nNote &quot;e&quot;BPF prog is safe as is unless the fast path start</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://git.kernel.org/stable/c/08264d5bba0bdd3a79bc2984fee09286aba0c4eb\">git.kernel.org</a> · <a href=\"https://git.kernel.org/stable/c/fec41484e7c2aa7ded44c541bba98872be937754\">git.kernel.org</a> · <a href=\"https://git.kernel.org/stable/c/c3e3fddda6b5d9ba505d218b4055e7d8a282ac57\">git.kernel.org</a> · <a href=\"https://git.kernel.org/stable/c/f8b8f1d4bb76098e87b8269a0631019648330e6d\">git.kernel.org</a> · <a href=\"https://git.kernel.org/stable/c/298db6167f81e9c470a57cf652e4e47757b4293e\">git.kernel.org</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-52910 : active"
+ },
+ {
   "id": "CERTFR-2026-ALE-020",
   "kind": "CERT-FR",
   "niveau": "rouge",
