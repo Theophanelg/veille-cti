@@ -185,6 +185,51 @@
   "maj_note": "CISA évalue l'exploitation de CVE-2026-144435 : active"
  },
  {
+  "id": "KEV:CVE-2026-145717",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "F5 BIG-IP APM",
+  "editeur": "F5",
+  "cves": [
+   "CVE-2026-145717"
+  ],
+  "data": {
+   "CVE-2026-145717": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.04357,
+    "pct": 0.91608,
+    "poc": 1,
+    "versions": [
+     "F5 BIG-IP 21.1.0 → < 21.1.0.4.0.48.3-EHF (corrigé en 21.1.0.4.0.48.3-EHF)",
+     "F5 BIG-IP 17.5.0 → < * (corrigé en *)",
+     "F5 BIG-IP 17.1.0 → < * (corrigé en *)"
+    ],
+    "desc": "When BIG-IP APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, undisclosed requests may lead to remote code execution (RCE). \n\nImpact:\nAn unauthenticated remote attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code. There is no control plane exposure; this is a data plane issue only.\n\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
+    "refs": [
+     "https://my.f5.com/manage/s/article/K000163963"
+    ],
+    "publiee": "2026-12-09T15:39:21.317Z",
+    "kev": "2026-12-09",
+    "kev_name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-12",
+    "kev_ransom": "Unknown",
+    "ssvc": "active"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-10T02:42:39+00:00",
+  "maj": "2026-12-16T03:28:30+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+  "env": [],
+  "title": "🔴 Exploitée · F5 BIG-IP APM — CVE-2026-145717 · CVSS 9,8 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-145717 : active</small></p>\n<h3>F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#x27;Eval Injection&#x27;) Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145717\">CVE-2026-145717</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,044 · p91,6<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145717.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>F5 BIG-IP : corrigé en 21.1.0.4.0.48.3-EHF<br>F5 BIG-IP : corrigé en *<br>F5 BIG-IP : corrigé en *</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>When BIG-IP APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, undisclosed requests may lead to remote code execution (RCE). \n\nImpact:\nAn unauthenticated remote attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code. There is no control plane exposure; this is a data plane issue only.\n\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://my.f5.com/manage/s/article/K000163963\">my.f5.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-145717 : active"
+ },
+ {
   "id": "CERTFR-2026-ALE-020",
   "kind": "CERT-FR",
   "niveau": "rouge",

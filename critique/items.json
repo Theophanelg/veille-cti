@@ -1,5 +1,48 @@
 [
  {
+  "id": "NVD:CVE-2026-157031",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "joeferner redis-commander",
+  "editeur": "joeferner",
+  "cves": [
+   "CVE-2026-157031"
+  ],
+  "data": {
+   "CVE-2026-157031": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [
+     "joeferner redis-commander 0.7.0 → < 1.0.2 (corrigé en 1.0.2)"
+    ],
+    "desc": "Redis-commander 0.7.0 before 1.0.2 contains a missing authentication vulnerability in createApp() that disables authentication when only SSO JWT sign-in is configured without static HTTP Basic credentials. Unauthenticated attackers can call API v3 and legacy routes directly or obtain session tokens via /api/v3/auth/sso or empty-credential signin to read, modify, delete keys and run Redis commands.",
+    "refs": [
+     "https://github.com/joeferner/redis-commander/blob/v1.0.1/packages/server/lib/app.ts#L52-L54",
+     "https://github.com/joeferner/redis-commander/blob/v1.0.1/packages/server/lib/services/auth.ts#L44-L52",
+     "https://github.com/joeferner/redis-commander/commit/4c6b2c7903207462e4c70cc3f2633c3b50cb3792",
+     "https://github.com/joeferner/redis-commander/releases/tag/v1.0.2",
+     "https://github.com/joeferner/redis-commander/security/advisories/GHSA-ffqj-cp2f-gx9w"
+    ],
+    "publiee": "2026-12-22T03:18:02.717",
+    "ssvc": null,
+    "patch_ref": null,
+    "scans": null
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (redis), publiée le 2026-12-22.",
+  "date": "2026-12-22T03:41:21+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-157031",
+  "env": [],
+  "title": "🟠 Critique · joeferner redis-commander — CVE-2026-157031 · CVSS 9,8 (nouvelle CVE)",
+  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (redis), publiée le 2026-12-22.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-157031\">CVE-2026-157031</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>joeferner redis-commander : corrigé en 1.0.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Redis-commander 0.7.0 before 1.0.2 contains a missing authentication vulnerability in createApp() that disables authentication when only SSO JWT sign-in is configured without static HTTP Basic credentials. Unauthenticated attackers can call API v3 and legacy routes directly or obtain session tokens via /api/v3/auth/sso or empty-credential signin to read, modify, delete keys and run Redis commands.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/joeferner/redis-commander/blob/v1.0.1/packages/server/lib/app.ts#L52-L54\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/blob/v1.0.1/packages/server/lib/services/auth.ts#L44-L52\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/commit/4c6b2c7903207462e4c70cc3f2633c3b50cb3792\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/releases/tag/v1.0.2\">github.com</a> · <a href=\"https://github.com/joeferner/redis-commander/security/advisories/GHSA-ffqj-cp2f-gx9w\">github.com</a></small></p>"
+ },
+ {
   "id": "NVD:CVE-2026-124096",
   "kind": "NVD",
   "niveau": "orange",
@@ -3032,50 +3075,5 @@
   "title": "🔴 Exploitée · Microsoft .NET Framework — CVE-2026-142748 · CVSS 9,8 (KEV)",
   "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-142748 : active ; scans observés pour CVE-2026-142748 (BleepingComputer)</small></p>\n<h3>Microsoft .NET Framework Code Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-142748\">CVE-2026-142748</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,092 · p95,5<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-142748.json\">55 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft .NET Framework 3.5 : corrigé en 2.0.50727.9192<br>Microsoft .NET Framework 3.5 AND 4.6.2/4.7/4.7.1/4.7.2 3.0.0.0 → &lt; 2.0.50727.8990 AND 4.7.4152.0 (corrigé en 2.0.50727.8990 AND 4.7.4152.0)<br>Microsoft .NET Framework 3.5 AND 4.7.2 4.7.0 → &lt; 2.0.50727.9077 AND 4.7.4152.0 (corrigé en 2.0.50727.9077 AND 4.7.4152.0)<br>Microsoft .NET Framework 3.5 AND 4.8 4.8.0 → &lt; 2.0.50727.9077 AND 4.8.4813.0 (corrigé en 2.0.50727.9077 AND 4.8.4813.0)<br>Microsoft .NET Framework 3.5 AND 4.8.1 4.8.1 → &lt; 2.0.50727.9192 AND 4.8.9366.0 (corrigé en 2.0.50727.9192 AND 4.8.9366.0)<br>Microsoft .NET Framework 4.8 : corrigé en 4.8.4813.0</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>Improper control of generation of code (&#x27;code injection&#x27;) in .NET Framework allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748\">msrc.microsoft.com</a></small></p>",
   "maj_note": "CISA évalue l'exploitation de CVE-2026-142748 : active ; scans observés pour CVE-2026-142748 (BleepingComputer)"
- },
- {
-  "id": "KEV:CVE-2026-145717",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "produit": "F5 BIG-IP APM",
-  "editeur": "F5",
-  "cves": [
-   "CVE-2026-145717"
-  ],
-  "data": {
-   "CVE-2026-145717": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.04357,
-    "pct": 0.91608,
-    "poc": 1,
-    "versions": [
-     "F5 BIG-IP 21.1.0 → < 21.1.0.4.0.48.3-EHF (corrigé en 21.1.0.4.0.48.3-EHF)",
-     "F5 BIG-IP 17.5.0 → < * (corrigé en *)",
-     "F5 BIG-IP 17.1.0 → < * (corrigé en *)"
-    ],
-    "desc": "When BIG-IP APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, undisclosed requests may lead to remote code execution (RCE). \n\nImpact:\nAn unauthenticated remote attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code. There is no control plane exposure; this is a data plane issue only.\n\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated.",
-    "refs": [
-     "https://my.f5.com/manage/s/article/K000163963"
-    ],
-    "publiee": "2026-12-09T15:39:21.317Z",
-    "kev": "2026-12-09",
-    "kev_name": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability",
-    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-    "kev_due": "2026-12-12",
-    "kev_ransom": "Unknown",
-    "ssvc": "active"
-   }
-  },
-  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
-  "date": "2026-12-10T02:42:39+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
-  "env": [],
-  "title": "🔴 Exploitée · F5 BIG-IP APM — CVE-2026-145717 · CVSS 9,8 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-145717 : active</small></p>\n<h3>F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#x27;Eval Injection&#x27;) Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145717\">CVE-2026-145717</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,044 · p91,6<br><strong>KEV</strong> oui, ajout le 2026-12-09<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145717.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>F5 BIG-IP : corrigé en 21.1.0.4.0.48.3-EHF<br>F5 BIG-IP : corrigé en *<br>F5 BIG-IP : corrigé en *</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>When BIG-IP APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured, undisclosed requests may lead to remote code execution (RCE). \n\nImpact:\nAn unauthenticated remote attacker can make the Traffic Management Microkernel (TMM) run attacker-supplied code. There is no control plane exposure; this is a data plane issue only.\n\n\n\n\nNote: Software versions which have reached End of Technical Support (EoTS) are not evaluated.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-12<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://my.f5.com/manage/s/article/K000163963\">my.f5.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-145717 : active"
  }
 ]
