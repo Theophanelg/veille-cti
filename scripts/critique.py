@@ -161,7 +161,7 @@ def tidy_name(name):
 def tidy_version(v):
     """« Win 11 24H2 10.0.26100.0 → < 10.0.26100.10248 (corrigé en 10.0.26100.10248) » → « Win 11 24H2 : corrigé en 10.0.26100.10248 »."""
     v = tidy_name(v)
-    return re.sub(r"\s+(?:\S+\s+→\s+)?<\s+(\S+)\s+\(corrigé en \1\)$", r" : corrigé en \1", v)
+    return re.sub(r"\s+(?:\S+\s+→\s+)?<\s+(.+?)\s+\(corrigé en \1\)$", r" : corrigé en \1", v)
 
 
 GENERIC = {"windows", "linux", "server", "software", "cms", "plugin", "firmware", "web", "app", "application", "client", "core", "n/a"}
