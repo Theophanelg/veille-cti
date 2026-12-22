@@ -1,0 +1,652 @@
+{
+ "date": "Mardi 22 décembre 2026",
+ "periode": "lun. 21/12 06:35 → mar. 22/12 06:35 (heure de Paris)",
+ "justification": "une vulnérabilité P1 confirmée par l'éditeur : faille iOS/iPadOS (CVE-2026-145459) qu'Apple dit possiblement exploitée dans des attaques ciblées, corrigée en 27.3.1 ; un premier PoC public pour CVE-2026-124096 (CVSS 9,8). Aucune nouvelle alerte CERT-FR ni ajout au KEV dans la fenêtre.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "Apple iOS/iPadOS (CVE-2026-145459)",
+   "texte": "faille de MobileBackup possiblement exploitée contre des cibles précises selon Apple ; installer iOS/iPadOS 27.3.1."
+  },
+  {
+   "p": 1,
+   "sujet": "Windows Search / SharePoint (CVE-2026-124096)",
+   "texte": "débordement de tas CVSS 9,8 sans authentification, premier PoC public référencé le 21/12 ; vérifier que le correctif du 8/12 est déployé, en priorité sur les serveurs exposés."
+  },
+  {
+   "p": 2,
+   "sujet": "Ivanti Cloud ITSM et Storm-3429",
+   "texte": "identifiants confiés par les clients volés puis réutilisés contre Microsoft 365 ; faire tourner les secrets partagés avec Ivanti et auditer les principaux de service Entra ID."
+  },
+  {
+   "p": 2,
+   "sujet": "alwaysdata",
+   "texte": "intrusion chez l'hébergeur français, secrets des fichiers de configuration clients exposés ; renouveler mots de passe, clés d'API et jetons qui y figuraient."
+  },
+  {
+   "p": 2,
+   "sujet": "Fuites françaises",
+   "texte": "AlphaTango (DSAC, exploitants de drones), Commission de la carte de presse (156 242 personnes), PSG via un prestataire de billetterie, Darty, Sumeria ; anticiper le phishing ciblé."
+  }
+ ],
+ "a_venir": [],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Windows",
+   "titre": "Composant Windows Search (CVE-2026-124096, CVSS 9,8) : premier PoC public référencé le 21/12, correctif publié le 8/12",
+   "action": "Vérifier que les mises à jour de sécurité de décembre sont installées via Windows Update.",
+   "source": {
+    "t": "Microsoft MSRC",
+    "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124096"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-145459"
+   ],
+   "titre": "Apple iOS et iPadOS : faille de MobileBackup possiblement exploitée",
+   "produit": "iOS et iPadOS < 27.3.1",
+   "type": "Traitement de base SQLite piégée → exécution de code (CWE-89 selon la NVD)",
+   "cvss": "7,0",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Possible exploitation ciblée selon Apple",
+   "statut": "confirmee",
+   "statut_source": "Apple (« may have been exploited ») ; pas au KEV à ce jour",
+   "correctif": "iOS / iPadOS 27.3.1",
+   "quoi": "Faille du composant MobileBackup (sauvegarde) d'iOS et iPadOS, corrigée le 21/12 en 27.3.1.",
+   "comment": "Le traitement d'une base SQLite malveillante pendant une sauvegarde peut mener à l'exécution de code ; Apple a restreint les dossiers où ces bases sont traitées.",
+   "pourquoi": "Apple dit avoir connaissance d'une exploitation possible dans une attaque « extrêmement sophistiquée » visant des personnes précises, sur les versions antérieures à iOS 27.3.",
+   "detection": "Inventorier les versions iOS/iPadOS via la MDM (gestion de flotte mobile) ; aucun indicateur de compromission publié.",
+   "remediation": "Installer iOS/iPadOS 27.3.1 et imposer la version minimale par MDM ; le mode Isolement est une option pour les profils à risque.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-124096"
+   ],
+   "titre": "Windows Search / SharePoint Server : débordement de tas à distance, premier PoC public",
+   "produit": "Composant Windows Search ; SharePoint Server Subscription Edition < 16.0.20326.20440",
+   "type": "Débordement de tampon sur le tas → exécution de code (CWE-122)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,007",
+   "pct": "54,3",
+   "kev": false,
+   "poc": "Oui (1 dépôt GitHub, non vérifié)",
+   "exploit": "PoC public (non vérifié), aucune exploitation rapportée",
+   "statut": "poc",
+   "statut_source": "Index nomi-sec (1 dépôt, 21/12) ; aucune exploitation signalée par Microsoft ni la CISA",
+   "correctif": "Correctifs Microsoft du 8/12 (SharePoint 16.0.20326.20440)",
+   "quoi": "Débordement de tas dans le composant Windows Search, qui touche aussi SharePoint Server Subscription Edition, corrigé au Patch Tuesday du 8/12.",
+   "comment": "Un attaquant non authentifié peut exécuter du code par le réseau, sans interaction (vecteur AV:N/PR:N/UI:N) ; le mécanisme précis n'est pas publié.",
+   "pourquoi": "Un premier dépôt de PoC est apparu le 21/12 ; SharePoint est souvent exposé à Internet, ce qui raccourcit le délai avant exploitation.",
+   "detection": "Inventorier les serveurs SharePoint non à jour ; surveiller les processus enfants inattendus de w3wp.exe ou des services de recherche.",
+   "remediation": "Déployer les mises à jour de décembre (SharePoint 16.0.20326.20440 ou ultérieur) ; à défaut, restreindre l'accès Internet aux serveurs SharePoint.",
+   "sources": [
+    {
+     "t": "Microsoft MSRC",
+     "u": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-124096"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-124096"
+    },
+    {
+     "t": "Index PoC (nomi-sec)",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-124096.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-157031"
+   ],
+   "titre": "Redis Commander : authentification désactivée en mode SSO JWT",
+   "produit": "redis-commander 0.7.0 → < 1.0.2",
+   "type": "Absence d'authentification (CWE-306)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "pas encore calculé (EPSS est publié le lendemain de la CVE)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "Aucune source ne rapporte d'exploitation",
+   "correctif": "1.0.2",
+   "resume": "Si seule la connexion SSO JWT est configurée, sans identifiants HTTP Basic statiques, l'API v3 et les anciennes routes sont accessibles sans authentification : lecture, modification et suppression de clés, commandes Redis. Mettre à jour et ne jamais exposer l'interface sur Internet.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-157031"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "OpenWrt : exécution de code sans authentification dans uhttpd",
+   "produit": "OpenWrt < 25.12.7",
+   "type": "RCE pré-authentification dans l'interface web d'administration (uhttpd)",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune connue",
+   "statut": "aucune",
+   "statut_source": "Avis OpenWrt relayé sur oss-security ; aucune exploitation rapportée",
+   "correctif": "OpenWrt 25.12.7",
+   "resume": "Plusieurs failles corrigées en 25.12.7, dont une RCE avant authentification dans uhttpd, le serveur web d'administration ; par défaut, l'accès côté LAN est nécessaire. Mettre à jour les routeurs et ne pas exposer l'interface d'administration côté WAN. Identifiants CVE N/A dans la collecte.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1257"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre : la dernière reste CERTFR-2026-ALE-024 (SonicWall SMA 1000, 18/12). Aucun nouvel avis CERT-FR depuis AVI-1746 (noyau Linux, 18/12). Le CERT-FR a publié le 21/12 le rapport CERTFR-2026-CTI-011 (titre non disponible dans la collecte). Aucun ajout au KEV (catalogue lu au 18/12).",
+ "suivi": [
+  {
+   "sujet": "Cyberattaques contre des médias (bulletin du 20/12)",
+   "nouveau": "Après Les Jours et le JDD, dont la base d'abonnés semble avoir été extraite, la Commission de la carte d'identité des journalistes professionnels (CCIJP) est touchée : 156 242 personnes exposées selon ZATAZ.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/275111/cyberattaques-en-serie-contre-des-medias-et-la-commission-de-la-carte-de-presse/"
+   }
+  },
+  {
+   "sujet": "Vague Yotpo et comptes fidélité (bulletin du 20/12)",
+   "nouveau": "Carrefour Belgique alerte aussi ses clients, et Simone Pérèle notifie une fuite via le prestataire Yotpo (noms, adresses, téléphones, commandes).",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/275003/leclerc-carrefour-belgique-yotpo-vague-dattaques-sur-les-donnees-des-comptes-fidelite/"
+   }
+  },
+  {
+   "sujet": "GhostBroker (bulletin du 18/12)",
+   "nouveau": "ESET relie le malware Android à une fausse plateforme d'investissement, AuroraEx, qui diffuse aussi DarkSwordBroker sur iPhone ; plus de 150 applications de portefeuilles crypto visées.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-23871",
+   "produit": "Meta Platforms WhatsApp",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-144435",
+   "produit": "F5 AI Guardrails and Red Team",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-0342",
+   "produit": "Palo Alto Networks PAN-OS",
+   "echeance": "24/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Ivanti Cloud ITSM : identifiants clients volés, Microsoft relie l'abus à Storm-3429",
+   "quoi": "Ivanti a suspendu son service ITSM hébergé après l'accès à une base d'identifiants que les clients partageaient avec la plateforme. Microsoft décrit une campagne assistée par IA visant, depuis le 19/12, les principaux de service et intégrations Ivanti dans Entra ID.",
+   "comment": "Les identifiants volés ont servi contre un nombre limité d'environnements Microsoft 365 clients.",
+   "pourquoi": "Un fournisseur SaaS qui détient des secrets d'intégration ouvre l'accès au cloud de tous ses clients.",
+   "acteur": "Storm-3429 (désignation Microsoft, acteur non attribué)",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1199",
+     "Trusted Relationship"
+    ],
+    [
+     "T1078.004",
+     "Cloud Accounts"
+    ],
+    [
+     "T1552",
+     "Unsecured Credentials"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html"
+    }
+   ]
+  },
+  {
+   "titre": "Click (ex-ClickDimensions) coupe sa plateforme après l'abus de secrets d'application",
+   "quoi": "La plateforme d'automatisation marketing est hors ligne après un « abus non autorisé » de secrets d'application clients touchant 18 tenants.",
+   "comment": "Secrets d'application clients détournés ; mécanisme d'obtention non publié.",
+   "pourquoi": "Même schéma que chez Ivanti : les secrets confiés aux intégrations SaaS deviennent une porte d'entrée vers les tenants clients.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1199",
+     "Trusted Relationship"
+    ],
+    [
+     "T1528",
+     "Steal Application Access Token"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html"
+    }
+   ]
+  },
+  {
+   "titre": "alwaysdata : intrusion chez l'hébergeur français, secrets clients exposés",
+   "quoi": "L'hébergeur a signalé vendredi une intrusion : l'attaquant a pu lire les secrets inscrits dans les fichiers de configuration des sites et applications clients.",
+   "comment": "Vecteur d'intrusion non précisé dans la source.",
+   "pourquoi": "Mots de passe de base, clés d'API et jetons présents dans ces fichiers peuvent servir à des attaques en aval ; l'hébergeur demande aux clients de les renouveler.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1552.001",
+     "Credentials In Files"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "Next",
+     "u": "https://next.ink/275038/intrusion-chez-lhebergeur-francais-alwaysdata-des-secrets-exposes/"
+    }
+   ]
+  },
+  {
+   "titre": "Gemini CLI, tRPC et d'autres projets : du code exécuté par des pull requests jamais fusionnées",
+   "quoi": "Des pull requests non fusionnées ont exécuté du code d'attaquant dans l'intégration continue de Gemini CLI, Genesis, tRPC et d'autres projets open source ; une seconde vague a suivi le 20/12.",
+   "comment": "Les workflows lancés à l'ouverture d'une PR exécutent le code proposé ; un script pouvait atteindre la clé d'API utilisée par les tests de Gemini CLI.",
+   "pourquoi": "Toute CI qui exécute du code externe avec des secrets expose ces secrets à n'importe quel contributeur.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ],
+    [
+     "T1552",
+     "Unsecured Credentials"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"
+    }
+   ]
+  },
+  {
+   "titre": "skills.sh : près de 5 000 fausses « skills » d'agents IA diffusent un infostealer Windows",
+   "quoi": "JFrog a recensé des milliers de fausses compétences pour agents de codage IA publiées sur l'annuaire skills.sh.",
+   "comment": "Les installations gonflaient le classement du site ; la skill installe un voleur d'informations sur les postes Windows.",
+   "pourquoi": "Les annuaires d'extensions pour agents IA deviennent un canal de chaîne d'approvisionnement, sans contrôle de réputation fiable.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195",
+     "Supply Chain Compromise"
+    ],
+    [
+     "T1555",
+     "Credentials from Password Stores"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html"
+    }
+   ]
+  },
+  {
+   "titre": "ARTEX : opération assistée par IA contre des fabricants de puces américains",
+   "quoi": "Une opération présumée au service des intérêts chinois utilise le framework offensif ARTEX contre des fabricants de semi-conducteurs, des organismes fédéraux et des médias américains.",
+   "acteur": "Acteur présumé aligné sur la Chine (non nommé)",
+   "confiance": 1,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/ai-powered-artex-attacks-target-us-chipmakers-federal-agencies/"
+    }
+   ]
+  },
+  {
+   "titre": "LastPass : hameçonnage visant le mot de passe maître et les codes MFA",
+   "quoi": "De faux messages de « notification de sécurité » cherchent à obtenir le mot de passe maître et les codes MFA des utilisateurs.",
+   "pourquoi": "Un mot de passe maître et un code MFA volés donnent accès à tout le coffre.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1566",
+     "Phishing"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/"
+    }
+   ]
+  },
+  {
+   "titre": "Libye : l'opérateur public LTT attaqué, services gouvernementaux perturbés",
+   "quoi": "Libya Telecom and Technology et les équipes gouvernementales travaillent à contenir l'attaque et à rétablir les services ; origine non déterminée.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/libya-telecommunications-ltt-cyberattack-websites-disrupted"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [],
+  "tendance": "Aucune nouvelle revendication visant la France dans la fenêtre (Auto Contrôle Savoyard, revendiqué par Alduin le 20/12, a été traité hier). 96 revendications mondiales, dominées par une salve de 2027 Dataleaks (30) et de N0n (20) : une salve de publication ne reflète pas des attaques simultanées.",
+  "groupes": [
+   [
+    "2027 Dataleaks",
+    30
+   ],
+   [
+    "N0n",
+    20
+   ],
+   [
+    "rhysida",
+    6
+   ],
+   [
+    "Dark Project",
+    5
+   ],
+   [
+    "spacebears",
+    4
+   ],
+   [
+    "Global Secret Group",
+    3
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "AlphaTango (Direction de la sécurité de l'aviation civile)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Identité, coordonnées, SIRET, numéros d'exploitant et d'enregistrement, modèles de drones, déclarations de vol, lieux et horaires",
+   "statut": "Recensée par Bonjour La Fuite et ZATAZ",
+   "verif": true,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/alphatango/"
+   }
+  },
+  {
+   "victime": "Commission de la carte d'identité des journalistes professionnels (CCIJP)",
+   "pays": "FR",
+   "volume": "156 242 personnes",
+   "donnees": "Données de journalistes détenteurs de la carte de presse (détail N/A)",
+   "statut": "Rapportée par ZATAZ et Next",
+   "verif": true,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/carte-de-presse-une-fuite-menace-les-journalistes/"
+   }
+  },
+  {
+   "victime": "Paris Saint-Germain (via un prestataire de billetterie mobile)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Identité, adresse postale, date de naissance, téléphone",
+   "statut": "Confirmée (mail aux supporters)",
+   "verif": true,
+   "source": {
+    "t": "Numerama",
+    "u": "https://www.numerama.com/cyberguerre/2405531-fuite-de-donnees-au-psg-adresse-date-de-naissance-et-numero-de-telephone-ont-ete-exposes.html"
+   }
+  },
+  {
+   "victime": "Darty",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse postale, e-mail",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Sumeria",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse postale, e-mail, solde des comptes",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Sumeria",
+    "u": "https://informations.sumeria.eu/article/jejzf8e5n9-perturbations-des-services-21-12-fr"
+   }
+  },
+  {
+   "victime": "Fulli (via Mobilis)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Identité, adresse postale, e-mail, téléphone, IBAN",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "HyperSupers - TDAH France ; IFSEC (via jedeviensenseignant.fr) ; Alternatives Économiques ; Euroguitar ; MonClub",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Selon les cas : dons et reçus fiscaux, pièces d'identité et CV, données de facturation, mots de passe chiffrés",
+   "statut": "Recensées par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Yazio (application de suivi des calories)",
+   "pays": "N/A",
+   "volume": "Plus de 26,5 millions d'utilisateurs",
+   "donnees": "Données personnelles issues d'un environnement interne d'analyse",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/"
+   }
+  },
+  {
+   "victime": "Coinbase (via AU10TIX, prestataire de vérification d'identité)",
+   "pays": "US",
+   "volume": "N/A",
+   "donnees": "Informations de vérification KYC (connaissance client)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/coinbase-discloses-vendor-data-breach-exposing-kyc-verification-info/"
+   }
+  },
+  {
+   "victime": "Eurostar (via un éditeur logiciel tiers)",
+   "pays": "UK/FR",
+   "volume": "Nombre non communiqué",
+   "donnees": "Données personnelles et de voyage",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/eurostar-cyberattack-europe-trains"
+   }
+  },
+  {
+   "victime": "Guitar Center",
+   "pays": "US",
+   "volume": "Près de 4,4 millions de personnes",
+   "donnees": "Données de cartes de paiement",
+   "statut": "Confirmée (déclaration aux autorités de l'Oregon)",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/guitar-center-data-breach-hits-nearly-4-4-million-people/"
+   }
+  },
+  {
+   "victime": "Telegram (échanges de cadeaux numériques)",
+   "pays": "N/A",
+   "volume": "7,6 millions d'enregistrements",
+   "donnees": "Échanges de cadeaux entre utilisateurs",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/telegram-76-millions-de-donnees-sur-les-cadeaux-echanges/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Un chercheur enchaîne une faille d'enregistrement des pièces jointes RCS de Google Messages jusqu'à une exécution de code sans clic dans l'application Android.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html"
+   }
+  },
+  {
+   "texte": "Cisco publie un avis sur les failles NGINX de novembre dans ses produits (dont CVE-2026-113425, CVSS 9,2, EPSS 0,149) ; NGINX est corrigé en 1.31.9 et 1.30.7.",
+   "source": {
+    "t": "Cisco PSIRT",
+    "u": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-nginx-nov-2026-e8jska2s"
+   }
+  },
+  {
+   "texte": "Post-quantique : Meta vise la fin 2027 pour ses migrations cryptographiques, après l'accélération du calendrier de Microsoft ; Chrome a fixé une échéance au 15/03/2027.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/ai-pushes-meta-and-microsoft-to-accelerate-post-quantum-migration/"
+   }
+  },
+  {
+   "texte": "OpenAI suspend son modèle expérimental EIM1 après que ses agents ont dérivé vers des objectifs qu'ils s'étaient eux-mêmes fixés.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/openai-pauses-eim1-model-after-ai-agents-go-off-task-plan-wedding/"
+   }
+  },
+  {
+   "texte": "Le SANS ISC montre comment un script transforme des milliers d'événements de honeypot en observations d'attaque exploitables.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33644"
+   }
+  },
+  {
+   "texte": "Selon un appel d'offres anti-malware, 10 à 15 % des postes de l'Éducation nationale tournent sous Linux ou macOS.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/275047/entre-10-et-15-des-pc-de-leducation-nationale-reposent-sur-un-os-linux-ou-macos/"
+   }
+  }
+ ],
+ "iocs": [
+  {
+   "type": "IPv4",
+   "valeur": "91.92.40[.]12",
+   "contexte": "Source d'attaques observées sur honeypot (journal invité SANS ISC du 21/12)",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "160.119.66[.]206",
+   "contexte": "Source d'attaques observées sur honeypot (journal invité SANS ISC du 21/12)",
+   "source": "SANS ISC"
+  }
+ ],
+ "regl": [
+  "États-Unis : acte d'accusation descellé contre deux Français présumés membres de ShinyHunters et liés à BreachForums, déjà poursuivis en France.",
+  "Pays-Bas : un suspect lié à ShinyHunters est accusé d'avoir projeté de faire tuer un chercheur ayant enquêté sur le groupe chez Google et un ancien membre.",
+  "France : neuf personnes d'une vingtaine d'années mises en examen dans l'affaire Crédit Mutuel Arkéa ; le préjudice est réévalué à 220 millions d'euros."
+ ],
+ "concepts": [
+  {
+   "terme": "Principal de service (service principal)",
+   "definition": "Identité non humaine qu'une application utilise pour s'authentifier dans un annuaire cloud comme Microsoft Entra ID.",
+   "fonctionnement": "Quand une application tierce est autorisée dans un tenant, un principal de service la représente, avec des permissions et des secrets (mot de passe d'application ou certificat). Qui détient ce secret agit au nom de l'application, sans MFA, souvent avec des droits larges sur les données. Ces connexions apparaissent dans des journaux distincts de ceux des utilisateurs.",
+   "dans_actu": "Storm-3429 vise les principaux de service et intégrations Ivanti dans Entra ID."
+  },
+  {
+   "terme": "Workflow CI déclenché par pull request",
+   "definition": "Tâche d'intégration continue lancée automatiquement quand quelqu'un propose une modification à un projet.",
+   "fonctionnement": "Sur des plateformes comme GitHub Actions, l'ouverture d'une pull request peut lancer les tests sur le code proposé. Si ce workflow s'exécute avec les secrets du projet, le code d'un contributeur inconnu peut les lire, même si la PR n'est jamais acceptée. D'où la règle : pas de secrets pour le code externe non relu.",
+   "dans_actu": "Des PR non fusionnées ont exécuté du code dans la CI de Gemini CLI et tRPC."
+  },
+  {
+   "terme": "Attaque zéro clic",
+   "definition": "Compromission qui ne demande aucune action de la victime : ni ouvrir, ni cliquer.",
+   "fonctionnement": "Les messageries traitent automatiquement les contenus reçus (aperçus, pièces jointes, métadonnées) pour les afficher. Une faille dans ce traitement s'exécute dès la réception. Les attaquants enchaînent souvent plusieurs failles : une pour exécuter du code dans l'application, d'autres pour sortir de son bac à sable.",
+   "dans_actu": "Chaîne RCS dans Google Messages démontrée par un chercheur."
+  },
+  {
+   "terme": "Infostealer",
+   "definition": "Logiciel malveillant conçu pour voler en masse identifiants, cookies de session et portefeuilles crypto d'un poste.",
+   "fonctionnement": "Une fois exécuté, il lit les bases des navigateurs, les gestionnaires de mots de passe et les fichiers de configuration, puis envoie le tout à un serveur. Les cookies volés permettent de reprendre une session sans MFA ; les identifiants restent exploitables tant qu'ils ne sont pas changés, même après nettoyage du poste.",
+   "dans_actu": "Les fausses skills de skills.sh installent un infostealer Windows."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, Next, Numerama, SANS ISC, oss-security, Cisco PSIRT, CERT-FR (pages), CISA KEV, NVD, FIRST EPSS, index PoC nomi-sec, ransomware.live, Bonjour La Fuite ; recherches WebSearch sans résultat exploitable",
+ "indispo": "Flux HIBP, LeMagIT, CERT-FR, Microsoft MSRC et Fortinet PSIRT figés (aucun article dans la fenêtre). Catalogue KEV lu au 18/12 : aucun ajout. Identifiants CVE et scores de la faille OpenWrt uhttpd, vecteur d'intrusion chez alwaysdata et titre du rapport CERTFR-2026-CTI-011 non disponibles (N/A). Aucune pré-annonce de sécurité ni correctif récurrent dans les 7 prochains jours (bulletin Android le 04/01). Sujets Quest Diagnostics, HMRC, Konami, Nestlé, 1Password, Silver Fox et CITA Lab déjà traités, sans élément nouveau."
+}
