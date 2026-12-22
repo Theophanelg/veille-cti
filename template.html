@@ -55,6 +55,7 @@ h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.035em;margin
 .pp.p1{background:var(--p1);color:#121212}.pp.p2{background:var(--p2bg);color:var(--p2)}
 nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:10px 0 0;position:sticky;top:0;z-index:5;background:var(--bg)}
 nav::-webkit-scrollbar{display:none}
+@media(hover:hover) and (pointer:fine){nav{flex-wrap:wrap;overflow:visible}}
 nav a{flex:none;text-decoration:none;font-size:14px;padding:7px 12px;border-radius:999px;border:1px solid var(--rule);color:var(--soft)}
 nav a:hover,nav a:focus-visible{border-color:var(--ink);color:var(--ink);outline:none}
 nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
