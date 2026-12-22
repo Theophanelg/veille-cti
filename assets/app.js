@@ -31,28 +31,28 @@ const cInfo=c=>{
  return {ref,prod,cv:sc?String(sc.toFixed(1)).replace('.',','):t,d:new Date(c.date),niv:c.niveau||(c.kind==='KEV'||c.kind==='CERT-FR'?'rouge':'orange'),env:c.env||[]};
 };
 const SRC_CSS=`:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#121212);--card:light-dark(#fff,#1a1a1a);--tint:light-dark(#f1f2f4,#1f1f1f);--ink:light-dark(#141414,#ededed);--soft:light-dark(#33363b,#cfcfcf);--mute:light-dark(#5e636b,#8f8f8f);--rule:light-dark(#dcdfe3,#242424);--acc:#ff5a1f;--acc-ink:light-dark(#c93d0b,#ff7a45);--acc-bg:light-dark(#fff0e8,#2a1810);--acc-bd:light-dark(#ffc9b0,#5a2a16);--warn:light-dark(#a86c00,#e8b23a)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-ui,sans-serif;overflow-wrap:break-word}
-.w{max-width:860px;padding:32px max(4vw,16px) 56px;display:flex;flex-direction:column;gap:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-wrap:break-word}
+.w{max-width:960px;padding:32px max(4vw,16px) 56px;display:flex;flex-direction:column;gap:22px}
 a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}a:hover{color:var(--acc-ink)}
 h1{font-size:clamp(28px,4.5vw,40px);line-height:1.1;letter-spacing:-.03em;margin:0;font-weight:700;overflow-wrap:anywhere}
-h2{margin:0 0 10px;font-size:15px;font-weight:600}
-.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--mute)}
-.st{font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;border:1px solid var(--rule);color:var(--soft)}
+h2{margin:0 0 10px;font-size:16px;font-weight:600}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
+.st{font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;border:1px solid var(--rule);color:var(--soft)}
 .st.confirmee{color:var(--acc-ink);background:var(--acc-bg);border-color:var(--acc-bd)}.st.signalee,.st.scans{color:var(--warn)}
-.tlp{font-size:11px;font-weight:600;color:var(--bg);background:var(--ink);border-radius:4px;padding:1px 6px}
-.ids{font:500 14px "Geist Mono",ui-monospace,monospace;color:var(--mute);margin-top:-12px;overflow-wrap:anywhere}
-.lead{margin:0;color:var(--soft);max-width:66ch;font-size:16px}
+.tlp{font-size:12px;font-weight:600;color:var(--bg);background:var(--ink);border-radius:4px;padding:1px 6px}
+.ids{font:500 15px "Geist Mono",ui-monospace,monospace;color:var(--mute);margin-top:-12px;overflow-wrap:anywhere}
+.lead{margin:0;color:var(--soft);max-width:66ch;font-size:17px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .facts div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
-.facts small{display:block;font-size:12px;color:var(--mute)}.facts b{font-size:16px;font-weight:600}.facts b.big{font-size:22px}
+.facts small{display:block;font-size:13px;color:var(--mute)}.facts b{font-size:17px;font-weight:600}.facts b.big{font-size:24px}
 .box{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px 20px}
 .lad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
-.lad div{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mute)}.lad i{height:6px;border-radius:3px;background:var(--rule)}
+.lad div{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}.lad i{height:6px;border-radius:3px;background:var(--rule)}
 .lad .past i{background:var(--acc-bd)}.lad .cur i{background:var(--acc)}.lad .cur{color:var(--acc-ink);font-weight:600}
-.note{font-size:14px;color:var(--soft);margin:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:14px;background:var(--tint);border:1px solid var(--rule);border-radius:8px;padding:5px 10px}
-.desc{font-size:14px;color:var(--soft);margin:0}code{display:block;margin-top:10px;font:500 12px "Geist Mono",ui-monospace,monospace;color:var(--mute);overflow-wrap:anywhere}
-.src{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 14px}.src a{color:var(--ink)}
+.note{font-size:15px;color:var(--soft);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{font-size:15px;background:var(--tint);border:1px solid var(--rule);border-radius:8px;padding:5px 10px}
+.desc{font-size:15px;color:var(--soft);margin:0}code{display:block;margin-top:10px;font:500 13px "Geist Mono",ui-monospace,monospace;color:var(--mute);overflow-wrap:anywhere}
+.src{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px 14px}.src a{color:var(--ink)}
 .legacy{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px}
 @media(max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.lad{gap:3px}.lad div{font-size:10px}}`;
 const tidyV=v=>String(v).replace(/^(\S+)\s+\1\b/i,'$1').replace(/\s+(?:\S+\s+→\s+)?<\s+(.+?)\s+\(corrigé en \1\)$/,' : corrigé en $1');
