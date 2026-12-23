@@ -1,0 +1,572 @@
+{
+ "date": "Mercredi 23 décembre 2026",
+ "periode": "mar. 22/12 06:35 → mer. 23/12 06:35 (heure de Paris)",
+ "justification": "Ajout au KEV le 22/12 d'une exécution de code sans authentification dans ServiceNow AI Platform (CVSS 10), plateforme exposée à Internet, échéance fédérale au 25/12 ; aucune nouvelle alerte CERT-FR dans la fenêtre.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "ServiceNow AI Platform (CVE-2026-138442)",
+   "texte": "évasion du bac à sable de scripts sans authentification, CVSS 10, entrée au KEV le 22/12 (échéance 25/12) ; vérifier que les instances auto-hébergées ont reçu la mise à jour."
+  },
+  {
+   "p": 2,
+   "sujet": "Oracle Database (CVE-2026-127507)",
+   "texte": "EPSS passé de 0,009 à 0,506 en 7 jours, 12 dépôts de PoC référencés ; appliquer le correctif Oracle et fermer l'accès réseau à XML DB."
+  },
+  {
+   "p": 2,
+   "sujet": "Partenaires et fournisseurs cloud",
+   "texte": "Dicker Data (partenaire Microsoft CSP) a vu plusieurs tenants clients atteints, Ivanti coupe tout son ITSM cloud ; auditer les accès délégués des partenaires et faire tourner les secrets partagés."
+  },
+  {
+   "p": 2,
+   "sujet": "PyMilvus 3.0.6",
+   "texte": "version piégée du SDK Python de Milvus publiée sur PyPI, ciblant les identifiants cloud et IA des développeurs ; vérifier les environnements qui l'ont installée et faire tourner leurs secrets."
+  },
+  {
+   "p": 3,
+   "sujet": "France",
+   "texte": "isoskele.fr revendiqué par BrainCipher (non vérifié) ; fuites recensées chez Linvosges (via Infflux) et Stars Music ; anticiper le phishing ciblé."
+  }
+ ],
+ "a_venir": [
+  {
+   "date": "mar. 26/01",
+   "produit": "OpenSSL",
+   "annonce": "versions intégrant 3 correctifs de gravité faible (X.509, encodage base64 EVP, DTLS), déjà publiés dans le dépôt public.",
+   "action": "Planifier la mise à jour du paquet openssl après la sortie, sans urgence.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1279"
+   }
+  }
+ ],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "Emacs : deux exécutions de code arbitraire à l'ouverture de fichiers piégés, dont un fichier SES (Simple Emacs Spreadsheet, CVE-2026-155801)",
+   "action": "Mettre à jour Emacs via le gestionnaire de paquets (apt, dnf, pacman, zypper…) dès la version corrigée disponible ; d'ici là, ne pas ouvrir de fichiers d'origine inconnue avec Emacs.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1278"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-138442"
+   ],
+   "titre": "ServiceNow AI Platform : évasion du bac à sable sans authentification, entrée au KEV",
+   "produit": "ServiceNow AI Platform (instances hébergées et auto-hébergées)",
+   "type": "Réflexion non sûre (CWE-470) → exécution de code",
+   "cvss": "10,0",
+   "cvssv": "3.1",
+   "epss": "0,016",
+   "pct": "76,9",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui : exploitation limitée détectée par ServiceNow, confirmée par l'entrée au KEV",
+   "statut": "confirmee",
+   "statut_source": "CISA KEV (22/12) et ServiceNow",
+   "correctif": "Mise à jour déployée par ServiceNow sur les instances hébergées et fournie aux partenaires et clients auto-hébergés (versions N/A)",
+   "quoi": "Faille de réflexion non sûre dans ServiceNow AI Platform permettant d'échapper au bac à sable des scripts. Déjà traitée le 18/12 ; l'élément nouveau est l'entrée au KEV.",
+   "comment": "Un attaquant non authentifié fait choisir à la plateforme des classes ou du code à partir d'une entrée qu'il contrôle, ce qui contourne les restrictions du bac à sable et exécute du code sur l'instance.",
+   "pourquoi": "ServiceNow concentre tickets, CMDB et identifiants d'intégration de l'entreprise ; une exploitation limitée a été détectée avant correction et la CISA fixe l'échéance au 25/12.",
+   "detection": "Scripts ou objets créés hors processus de changement, appels anonymes inhabituels vers les points d'exécution de scripts, nouveaux comptes ou jetons d'intégration dans les journaux de l'instance.",
+   "remediation": "Vérifier que l'instance auto-hébergée a reçu la mise à jour de ServiceNow, puis faire tourner les identifiants d'intégration stockés. Les clients identifiés comme touchés ont été contactés par l'éditeur.",
+   "sources": [
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-138442"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-147195",
+    "CVE-2026-147205",
+    "CVE-2026-147198",
+    "CVE-2026-147197",
+    "CVE-2026-121605"
+   ],
+   "titre": "Apache CouchDB : 10 failles corrigées en 3.5.4",
+   "produit": "Apache CouchDB jusqu'à 3.5.3",
+   "type": "Déni de service sans authentification, SSRF, contournement de liste de refus de configuration → commandes OS (admin)",
+   "cvss": "8,2 (CVSS 4.0, max.)",
+   "cvssv": "4.0",
+   "epss": "N/A (pas encore calculé)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "statut": "aucune",
+   "statut_source": "Avis Apache CouchDB sur oss-security",
+   "correctif": "CouchDB 3.5.4",
+   "resume": "Le plus grave (CVE-2026-147195) épuise la table des atomes Erlang via les options de réplication ; un admin serveur peut aussi exécuter des commandes OS via le fichier journal (CVE-2026-147198).",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1285"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1288"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-149784",
+    "CVE-2026-149785",
+    "CVE-2026-149786",
+    "CVE-2026-140322",
+    "CVE-2026-151777"
+   ],
+   "titre": "Modules Perl Mail::Make, CHI et CryptX : 14 CVE corrigées",
+   "produit": "Mail::Make < 0.24.0, CHI < 0.62, CryptX < 0.092_001",
+   "type": "Fuite de fichiers locaux et de la liste Bcc, confusion de cache, épuisement CPU",
+   "cvss": "N/A (pas encore noté)",
+   "cvssv": "N/A",
+   "epss": "N/A (pas encore calculé)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "statut": "aucune",
+   "statut_source": "Avis CPAN Security sur oss-security",
+   "correctif": "Mail::Make 0.24.0, CHI 0.62, CryptX 0.092_001",
+   "resume": "Mail::Make peut joindre des fichiers locaux ou des URL internes citées dans le HTML d'un message ; CryptX laisse une clé RSA piégée saturer le CPU lors d'une vérification.",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1292"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1290"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre (dernière : CERTFR-2026-ALE-024, Sonicwall SMA 1000, 18/12). Le 22/12 : 4 avis, AVI-1747 (PingIdentity PingAM), AVI-1748 (produits Apple), AVI-1749 (Vitejs) et AVI-1750 (Carel).",
+ "suivi": [
+  {
+   "sujet": "Apple iOS/iPadOS, CVE-2026-145459 (bulletin du 22/12)",
+   "nouveau": "Ajoutée au KEV le 22/12, échéance fédérale au 25/12 ; SecurityWeek indique que le modèle GPT-6.2 Cyber d'OpenAI a servi à l'enquête.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/"
+   }
+  },
+  {
+   "sujet": "Ivanti Cloud ITSM (bulletin du 22/12)",
+   "nouveau": "Ivanti suspend tous ses environnements ITSM cloud, l'attaque assistée par IA ayant débuté dans la région WAZ ; les identifiants volés ont permis d'entrer chez au moins un client.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/ivanti-halts-itsm-cloud-in-response-to-ai-assisted-cyberattack/"
+   }
+  },
+  {
+   "sujet": "Fausses skills sur skills.sh (bulletin du 22/12)",
+   "nouveau": "Vercel a retiré 9 100 skills malveillantes (contre environ 5 000 annoncées) qui volaient données de navigateur, portefeuilles crypto et sessions Steam et Roblox sur Windows.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/"
+   }
+  },
+  {
+   "sujet": "Oracle Database, CVE-2026-127507 (bulletin du 17/12)",
+   "nouveau": "EPSS passé de 0,009 à 0,506 (percentile 99,0) en 7 jours et 12 dépôts de PoC référencés (non vérifiés) ; aucune exploitation rapportée à ce stade.",
+   "source": {
+    "t": "Index nomi-sec",
+    "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-127507.json"
+   }
+  },
+  {
+   "sujet": "Guitar Center (bulletin du 22/12)",
+   "nouveau": "Notifications dans quatre États : 4,3 millions de cartes de paiement volées sur le site e-commerce le 27/11, la plupart déjà expirées.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-23871",
+   "produit": "Meta Platforms WhatsApp",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-144435",
+   "produit": "F5 AI Guardrails and Red Team",
+   "echeance": "23/12/2026"
+  },
+  {
+   "cve": "CVE-2026-0342",
+   "produit": "Palo Alto Networks PAN-OS",
+   "echeance": "24/12/2026"
+  },
+  {
+   "cve": "CVE-2026-138442",
+   "produit": "ServiceNow ServiceNow AI Platform",
+   "echeance": "25/12/2026"
+  },
+  {
+   "cve": "CVE-2026-145459",
+   "produit": "Apple iOS and iPadOS",
+   "echeance": "25/12/2026"
+  },
+  {
+   "cve": "CVE-2024-3157",
+   "produit": "Google Chromium",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2025-54249",
+   "produit": "Adobe Experience Manager",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2025-4123",
+   "produit": "Grafana Grafana",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2024-25608",
+   "produit": "Liferay Portal and DXP",
+   "echeance": "30/12/2026"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Dicker Data : environnements de partenaire Microsoft CSP compromis",
+   "quoi": "Le distributeur australien confirme que des attaquants ont pénétré ses environnements de gestion Microsoft Cloud Solution Provider et accédé à plusieurs tenants clients.",
+   "comment": "Vecteur initial non publié ; l'accès passe par les outils d'administration déléguée du partenaire vers les tenants.",
+   "pourquoi": "Troisième cas en quelques jours (Ivanti, Click) où un intermédiaire de confiance ouvre la porte du cloud de ses clients.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1199",
+     "Trusted Relationship"
+    ],
+    [
+     "T1078.004",
+     "Cloud Accounts"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/"
+    }
+   ]
+  },
+  {
+   "titre": "PyMilvus : le pipeline de publication détourné pour viser les développeurs IA",
+   "quoi": "La version 3.0.6 du paquet PyPI pymilvus, SDK Python officiel de la base vectorielle Milvus, a été publiée piégée (Aikido, Endor Labs, JFrog, Socket, StepSecurity…).",
+   "comment": "L'attaquant a abusé du pipeline de publication du projet pour livrer un code qui vise les identifiants cloud et IA des développeurs.",
+   "pourquoi": "Un SDK officiel installé par mise à jour automatique contourne la vigilance sur les noms de paquets imités.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ],
+    [
+     "T1552",
+     "Unsecured Credentials"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html"
+    }
+   ]
+  },
+  {
+   "titre": "W3C : intrusion via le validateur HTML public, hachés de mots de passe copiés",
+   "quoi": "Le W3C a réinitialisé tous les mots de passe de comptes après une intrusion passée par une faille critique de son validateur HTML public.",
+   "comment": "L'attaquant a exploité le validateur exposé, puis copié la base des mots de passe hachés ; Bonjour La Fuite cite aussi documents internes, tickets et code source.",
+   "pourquoi": "Un outil public « annexe » reste une surface d'attaque reliée au réseau interne.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1003",
+     "OS Credential Dumping"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html"
+    }
+   ]
+  },
+  {
+   "titre": "Demon Cookies : kit AitM contre Microsoft 365 malgré la MFA",
+   "quoi": "Kit d'hameçonnage adversary-in-the-middle jusque-là inconnu, servant à prendre le contrôle de comptes Microsoft 365 protégés par MFA.",
+   "comment": "Le kit relaie la vraie page de connexion et capture le cookie de session émis après la MFA, rejoué ensuite par l'attaquant.",
+   "pourquoi": "Les MFA par code ou notification ne protègent pas contre le vol de session ; seules les méthodes résistantes à l'hameçonnage (FIDO2) le bloquent.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1557",
+     "Adversary-in-the-Middle"
+    ],
+    [
+     "T1539",
+     "Steal Web Session Cookie"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html"
+    }
+   ]
+  },
+  {
+   "titre": "USPS : cyberattaque confirmée après la revendication de The Cabal",
+   "quoi": "La Poste américaine confirme un incident après que le groupe d'extorsion The Cabal a revendiqué le vol de données de clients, d'employés et financières.",
+   "comment": "Activité suspecte détectée sur des serveurs, contenue selon USPS ; vecteur non publié.",
+   "pourquoi": "The Cabal, déjà à l'origine de la publication de l'annuaire Entra ID de Nestlé, enchaîne les grandes organisations.",
+   "acteur": "The Cabal (groupe d'extorsion par vol de données)",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1657",
+     "Financial Theft"
+    ],
+    [
+     "T1567",
+     "Exfiltration Over Web Service"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/"
+    },
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/usps-contained-cyberattack-after-suspicious-activity"
+    }
+   ]
+  },
+  {
+   "titre": "AdvancedMD : plateforme de santé coupée, 65 000 praticiens privés d'outils",
+   "quoi": "L'éditeur américain a mis sa plateforme cloud hors ligne après une activité non autorisée.",
+   "pourquoi": "Une coupure SaaS dans la santé bloque rendez-vous, dossiers et facturation de milliers de cabinets.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/cyberattack-disrupts-healthcare-platform-used-by-65000-us-practitioners/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "isoskele.fr",
+    "groupe": "BrainCipher",
+    "secteur": "Technologie",
+    "date": "22/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication sur site de fuite, aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "1 revendication visant la France. 100 revendications mondiales, dominées par 2027 Dataleaks (29) et une salve de Redwire (15), surtout santé et transport aux États-Unis : une salve de publication ne reflète pas des attaques simultanées.",
+  "groupes": [
+   [
+    "2027 Dataleaks",
+    29
+   ],
+   [
+    "Redwire",
+    15
+   ],
+   [
+    "safepay",
+    9
+   ],
+   [
+    "Global Secret Group",
+    6
+   ],
+   [
+    "spacebears",
+    6
+   ],
+   [
+    "Dark Project",
+    5
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Linvosges (via le prestataire Infflux)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse postale, e-mail, téléphone, numéro client",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Stars Music",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "E-mail, téléphone, mot de passe chiffré",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Screwfix (via Yotpo)",
+   "pays": "N/A",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse postale, e-mail, téléphone, détails des commandes",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Sompo Japan Insurance",
+   "pays": "JP",
+   "volume": "Jusqu'à 27,57 millions d'enregistrements",
+   "donnees": "Données clients",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/insurance-giant-sompo-warns-of-breach-exposing-276-million-records/"
+   }
+  },
+  {
+   "victime": "Parti travailliste britannique (Labour Party)",
+   "pays": "UK",
+   "volume": "N/A",
+   "donnees": "Données personnelles de membres et de sympathisants",
+   "statut": "Confirmée (courriel aux membres)",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/uk-labor-party-data-breach"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Le centre de coordination des crises cyber publie six « mesures élémentaires » face aux attaques d'essaims d'agents IA contre les services exposés à Internet.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/275216/les-mesures-elementaires-pour-se-parer-des-cyberattaques-dessaims-dagents-ia/"
+   }
+  },
+  {
+   "texte": "L'Australie attribue la vague de cyberattaques qui a notamment paralysé la vente en ligne de Woolworths à des groupes criminels, pas à des États.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/australia-says-criminal-groups-not-state-actors-are-behind-a-wave-of-cyberattacks/"
+   }
+  },
+  {
+   "texte": "OpenAI lance GPT-6.2 Cyber, présenté comme capable d'analyser binaires et firmwares sans code source, après Claude Opus 5.6 et Sonnet 5.6 chez Anthropic et Gemini Titanium chez Google.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html"
+   }
+  },
+  {
+   "texte": "Le résolveur public 1.1.1.1 de Cloudflare cessera de répondre aux adresses IP belges le 9 janvier 2027 ; le SANS ISC alerte sur les objets connectés qui l'ont codé en dur.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33648"
+   }
+  },
+  {
+   "texte": "Allemagne : un adolescent est soupçonné d'avoir exploité la plateforme darkweb Prime Market, développée avec des agents IA.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/legal/german-police-investigate-teen-behind-ai-built-prime-market-drug-platform/"
+   }
+  },
+  {
+   "texte": "hashcat 8.1.0 corrige un contournement incomplet de CVE-2026-68766 (option --restore sous fish et PowerShell) et une fuite de pile en --debug-mode.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1280"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "États-Unis : acte d'accusation descellé contre deux membres présumés de ShinyHunters, ressortissants français détenus en France, pour BreachForums v2 et des piratages de plus de 60 entreprises.",
+  "France : une proposition de loi veut étendre la comparution sur reconnaissance préalable de culpabilité (« plaider coupable ») à la cybercriminalité des personnes morales, amendes plafonnées à 30 % du chiffre d'affaires.",
+  "États-Unis : le Congrès adopte l'Export Controls Modernization Act, qui encadre l'export de GPU et la puissance de calcul vers les pays adversaires.",
+  "États-Unis : la FTC poursuit Roblox, accusé de ne pas protéger les enfants contre les prédateurs via ses fonctions de discussion."
+ ],
+ "concepts": [
+  {
+   "terme": "Réflexion non sûre (unsafe reflection)",
+   "definition": "Faille où une application choisit dynamiquement la classe ou la méthode à exécuter à partir d'une donnée fournie par l'utilisateur.",
+   "fonctionnement": "La réflexion permet à un programme de charger une classe ou d'appeler une méthode par son nom, connu seulement à l'exécution. Si ce nom vient d'une requête sans liste blanche, l'attaquant peut désigner des classes internes puissantes, non prévues pour lui, et sortir des restrictions comme un bac à sable de scripts.",
+   "dans_actu": "ServiceNow AI Platform (CVE-2026-138442), entrée au KEV le 22/12."
+  },
+  {
+   "terme": "Adversary-in-the-Middle (AitM)",
+   "definition": "Hameçonnage où un serveur de l'attaquant s'intercale entre la victime et le vrai site de connexion.",
+   "fonctionnement": "La page piégée relaie en temps réel identifiant, mot de passe et code MFA vers le vrai service, qui authentifie la victime et renvoie un cookie de session. Le proxy intercepte ce cookie ; l'attaquant le rejoue et hérite d'une session déjà validée, sans avoir besoin de refaire la MFA.",
+   "dans_actu": "Le kit Demon Cookies vise ainsi les comptes Microsoft 365."
+  },
+  {
+   "terme": "Administration déléguée des partenaires (GDAP)",
+   "definition": "Mécanisme Microsoft par lequel un partenaire CSP obtient des rôles d'administration dans les tenants de ses clients.",
+   "fonctionnement": "Le client approuve une relation qui accorde au partenaire des rôles Entra ID précis, pour une durée limitée. Les comptes du partenaire agissent alors dans le tenant client sans y avoir de compte propre. Compromettre l'environnement du partenaire revient donc à hériter de ces droits chez tous ses clients.",
+   "dans_actu": "Intrusion dans les environnements CSP de Dicker Data, plusieurs tenants clients atteints."
+  },
+  {
+   "terme": "EPSS (Exploit Prediction Scoring System)",
+   "definition": "Score du FIRST qui estime la probabilité qu'une CVE soit exploitée dans les 30 jours.",
+   "fonctionnement": "Un modèle statistique, recalculé chaque jour, combine les caractéristiques de la CVE, la publication de code d'exploitation et les observations d'attaques remontées par des capteurs. Il donne une probabilité (0 à 1) et un percentile ; contrairement au CVSS, qui mesure la gravité, il mesure la probabilité d'usage réel.",
+   "dans_actu": "Oracle Database (CVE-2026-127507) passe de 0,009 à 0,506 en une semaine."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, LeMagIT, Next, Numerama, SANS ISC, oss-security, Microsoft MSRC, CERT-FR, CISA KEV, NVD, FIRST EPSS, index nomi-sec, ransomware.live, Bonjour La Fuite",
+ "indispo": "Flux ZATAZ, HIBP, CERT-FR (flux RSS), Cisco PSIRT et Fortinet PSIRT figés (aucun article dans la fenêtre). Versions corrigées de ServiceNow, d'Emacs et identifiant de la faille du validateur W3C non disponibles (N/A). Les IOC du SANS ISC (1.1.1.1, 1.0.0.1) sont les résolveurs légitimes de Cloudflare et ne sont pas repris. Aucune pré-annonce ni correctif récurrent dans les 7 prochains jours (bulletin Android le 04/01). Sujets Yazio, Nestlé, AlphaTango et OpenWrt déjà traités, sans élément nouveau."
+}
