@@ -105,7 +105,7 @@
     "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
     "epss": 0.00355,
     "pct": 0.30893,
-    "poc": 0,
+    "poc": 1,
     "versions": [
      "Apple iOS and iPadOS < 27.3.1 (corrigé en 27.3.1)"
     ],
@@ -126,11 +126,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-22T22:44:53+00:00",
-  "maj": null,
+  "maj": "2026-12-23T10:22:26+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
   "env": [],
   "title": "🔴 Exploitée · Apple iOS and iPadOS — CVE-2026-145459 · CVSS 7,0 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Apple iOS and iPadOS SQL Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145459\">CVE-2026-145459</a><br><strong>CVSS</strong> 7,0 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 0,004 · p30,9<br><strong>KEV</strong> oui, ajout le 2026-12-22<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Apple iOS and iPadOS : corrigé en 27.3.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-25<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.apple.com/en-us/150281\">support.apple.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-23 à 10:22 UTC : PoC public pour CVE-2026-145459</small></p>\n<h3>Apple iOS and iPadOS SQL Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145459\">CVE-2026-145459</a><br><strong>CVSS</strong> 7,0 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 0,004 · p30,9<br><strong>KEV</strong> oui, ajout le 2026-12-22<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145459.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Apple iOS and iPadOS : corrigé en 27.3.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-25<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.apple.com/en-us/150281\">support.apple.com</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-145459"
  },
  {
   "id": "PRESSE:CVE-2026-145459",
@@ -149,7 +150,7 @@
     "vector": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
     "epss": 0.00355,
     "pct": 0.30893,
-    "poc": 0,
+    "poc": 1,
     "versions": [
      "Apple iOS and iPadOS < 27.3.1 (corrigé en 27.3.1)"
     ],
@@ -166,14 +167,14 @@
   },
   "why": "exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.",
   "date": "2026-12-22T10:59:21+00:00",
-  "maj": "2026-12-22T22:44:53+00:00",
+  "maj": "2026-12-23T10:22:26+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145459",
   "source_url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
   "source_titre": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
   "env": [],
   "title": "🔴 Exploitée · Apple iOS and iPadOS — CVE-2026-145459 · CVSS 7,0 (signalée par la presse)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-22 à 22:44 UTC : CVE-2026-145459 entrée au KEV ; CISA évalue l&#x27;exploitation de CVE-2026-145459 : active</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html\">Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145459\">CVE-2026-145459</a><br><strong>CVSS</strong> 7,0 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 0,004 · p30,9<br><strong>KEV</strong> oui, ajout le 2026-12-22<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Apple iOS and iPadOS : corrigé en 27.3.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.</p></blockquote>\n<p><small>Références : <a href=\"https://support.apple.com/en-us/150281\">support.apple.com</a></small></p>",
-  "maj_note": "CVE-2026-145459 entrée au KEV ; CISA évalue l'exploitation de CVE-2026-145459 : active"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, SecurityWeek, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-23 à 10:22 UTC : PoC public pour CVE-2026-145459</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html\">Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145459\">CVE-2026-145459</a><br><strong>CVSS</strong> 7,0 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 0,004 · p30,9<br><strong>KEV</strong> oui, ajout le 2026-12-22<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145459.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Apple iOS and iPadOS : corrigé en 27.3.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database may lead to arbitrary code execution. Apple is aware of a report that this issue may have been exploited in an extremely sophisticated attack against specific targeted individuals on versions of iOS before iOS 27.3.</p></blockquote>\n<p><small>Références : <a href=\"https://support.apple.com/en-us/150281\">support.apple.com</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-145459"
  },
  {
   "id": "NVD:CVE-2026-157031",
