@@ -1,5 +1,158 @@
 [
  {
+  "id": "KEV:CVE-2026-156442",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Quantum CatDV",
+  "editeur": "Quantum",
+  "cves": [
+   "CVE-2026-156442",
+   "CVE-2026-156441"
+  ],
+  "data": {
+   "CVE-2026-156442": {
+    "cvss": 7.7,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:N",
+    "epss": 0.00457,
+    "pct": 0.41259,
+    "poc": 0,
+    "versions": [
+     "Quantum CatDV < 10.8.1 (corrigé en 10.8.1)"
+    ],
+    "desc": "Quantum CatDV Server before 10.8.1 allows authenticated users to degrade confidentiality and integrity via the network, as exploited in the wild in December 2026. This product was formerly named Square Box (aka Squarebox) CatDV.",
+    "refs": [
+     "https://www.quantum.com/en/service-support/security-bulletins/",
+     "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/"
+    ],
+    "publiee": "2026-12-21T01:54:01.954Z",
+    "ssvc": "active",
+    "patch_ref": "https://www.quantum.com/en/service-support/security-bulletins/",
+    "scans": null,
+    "kev": "2026-12-23",
+    "kev_name": "Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-26",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-156441": {
+    "cvss": 9.1,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "epss": 0.00817,
+    "pct": 0.59096,
+    "poc": 1,
+    "versions": [
+     "Quantum CatDV < 10.8.1 (corrigé en 10.8.1)"
+    ],
+    "desc": "Quantum CatDV Server before 10.8.1 does not properly restrict creation of user accounts. A remote attacker can create an account (e.g., an administrator user account) and use it to obtain authenticated access to the application, as exploited in the wild in December 2026. This product was formerly named Square Box (aka Squarebox) CatDV.",
+    "refs": [
+     "https://www.quantum.com/en/service-support/security-bulletins/",
+     "https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/"
+    ],
+    "publiee": "2026-12-21T01:45:39.178Z",
+    "ssvc": "active",
+    "patch_ref": "https://www.quantum.com/en/service-support/security-bulletins/",
+    "scans": null,
+    "kev": "2026-12-23",
+    "kev_name": "Quantum CatDV Server Missing Authentication for Critical Function Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-26",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-23T22:09:25+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156442",
+  "env": [],
+  "title": "🔴 Exploitée · Quantum CatDV — CVE-2026-156442 +1 · CVSS 9,1 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Quantum CatDV Server Improper Neutralization of Special Elements used in an SQL Command Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-156442\">CVE-2026-156442</a><br><strong>CVSS</strong> 7,7 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,005 · p41,3<br><strong>KEV</strong> oui, ajout le 2026-12-23<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Quantum CatDV : corrigé en 10.8.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:C/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Quantum CatDV Server before 10.8.1 allows authenticated users to degrade confidentiality and integrity via the network, as exploited in the wild in December 2026. This product was formerly named Square Box (aka Squarebox) CatDV.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-26<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.quantum.com/en/service-support/security-bulletins/\">www.quantum.com</a> · <a href=\"https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/\">www.quantum.com</a></small></p>\n<h3>Quantum CatDV Server Missing Authentication for Critical Function Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-156441\">CVE-2026-156441</a><br><strong>CVSS</strong> 9,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,008 · p59,1<br><strong>KEV</strong> oui, ajout le 2026-12-23<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-156441.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Quantum CatDV : corrigé en 10.8.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Quantum CatDV Server before 10.8.1 does not properly restrict creation of user accounts. A remote attacker can create an account (e.g., an administrator user account) and use it to obtain authenticated access to the application, as exploited in the wild in December 2026. This product was formerly named Square Box (aka Squarebox) CatDV.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-26<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.quantum.com/en/service-support/security-bulletins/\">www.quantum.com</a> · <a href=\"https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/\">www.quantum.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-125615",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Six Apart Movable Type",
+  "editeur": "Six",
+  "cves": [
+   "CVE-2026-125615",
+   "CVE-2026-144980"
+  ],
+  "data": {
+   "CVE-2026-125615": {
+    "cvss": 9.8,
+    "cvss_v": "3.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.26413,
+    "pct": 0.98109,
+    "poc": 2,
+    "versions": [
+     "Alfasado Inc. PowerCMS 7.00 → ≤ 7.2",
+     "Alfasado Inc. PowerCMS 6.00 → ≤ 6.84",
+     "Alfasado Inc. PowerCMS 5.00 → ≤ 5.44",
+     "Six Apart Ltd. Movable Type Premium 2.20",
+     "Six Apart Ltd. Movable Type Premium Advanced Edition 2.20"
+    ],
+    "desc": "Movable Type and PowerCMS contain an OS command injection vulnerability. If a remote unauthenticated attacker sends a specially crafted request to mt-wizard.cgi, an arbitrary OS command may be executed.",
+    "refs": [
+     "https://movabletype.org/news/2026/12/mt-932-released.html",
+     "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html",
+     "https://www.powercms.jp/news/cve-2026-125615.html",
+     "https://www.powercms.jp/news/release-fix-202612.html",
+     "https://jvn.jp/en/jp/JVN73624238/"
+    ],
+    "publiee": "2026-12-01T07:37:36.603Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-23",
+    "kev_name": "Six Apart Movable Type OS Command Injection Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-26",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-144980": {
+    "cvss": 8.7,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+    "epss": 0.00759,
+    "pct": 0.5719,
+    "poc": 0,
+    "versions": [
+     "Six Apart Ltd. Movable Type Premium 2.21",
+     "Six Apart Ltd. Movable Type Premium Advanced Edition 2.21"
+    ],
+    "desc": "Movable Type contains an observable discrepancy vulnerability, which may allow a remote unauthenticated attacker to obtain sensitive information.",
+    "refs": [
+     "https://movabletype.org/news/2026/12/mt-933-released.html",
+     "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+     "https://jvn.jp/en/jp/JVN87281170/"
+    ],
+    "publiee": "2026-12-23T05:51:56.575Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-23",
+    "kev_name": "Six Apart Movable Type Observable Discrepancy Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-26",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-23T22:09:25+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
+  "env": [],
+  "title": "🔴 Exploitée · Six Apart Movable Type — CVE-2026-125615 +1 · CVSS 9,8 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Six Apart Movable Type OS Command Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-125615\">CVE-2026-125615</a><br><strong>CVSS</strong> 9,8 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,264 · p98,1<br><strong>KEV</strong> oui, ajout le 2026-12-23<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-125615.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Alfasado Inc. PowerCMS 7.00 → ≤ 7.2<br>Alfasado Inc. PowerCMS 6.00 → ≤ 6.84<br>Alfasado Inc. PowerCMS 5.00 → ≤ 5.44<br>Six Apart Ltd. Movable Type Premium 2.20<br>Six Apart Ltd. Movable Type Premium Advanced Edition 2.20</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Movable Type and PowerCMS contain an OS command injection vulnerability. If a remote unauthenticated attacker sends a specially crafted request to mt-wizard.cgi, an arbitrary OS command may be executed.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-26<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://movabletype.org/news/2026/12/mt-932-released.html\">movabletype.org</a> · <a href=\"https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html\">www.sixapart.jp</a> · <a href=\"https://www.powercms.jp/news/cve-2026-125615.html\">www.powercms.jp</a> · <a href=\"https://www.powercms.jp/news/release-fix-202612.html\">www.powercms.jp</a> · <a href=\"https://jvn.jp/en/jp/JVN73624238/\">jvn.jp</a></small></p>\n<h3>Six Apart Movable Type Observable Discrepancy Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-144980\">CVE-2026-144980</a><br><strong>CVSS</strong> 8,7 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,008 · p57,2<br><strong>KEV</strong> oui, ajout le 2026-12-23<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Six Apart Ltd. Movable Type Premium 2.21<br>Six Apart Ltd. Movable Type Premium Advanced Edition 2.21</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N</code></small></p>\n<blockquote><p>Movable Type contains an observable discrepancy vulnerability, which may allow a remote unauthenticated attacker to obtain sensitive information.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-26<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://movabletype.org/news/2026/12/mt-933-released.html\">movabletype.org</a> · <a href=\"https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html\">www.sixapart.jp</a> · <a href=\"https://jvn.jp/en/jp/JVN87281170/\">jvn.jp</a></small></p>"
+ },
+ {
   "id": "EPSS:CVE-2026-127507",
   "kind": "EPSS",
   "niveau": "orange",
@@ -3014,72 +3167,5 @@
   "title": "🔴 Exploitée · Fortinet FortiAnalyzer and FortiManager — CVE-2026-147577 · CVSS 9,6 (KEV)",
   "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-147577 : active</small></p>\n<h3>Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-147577\">CVE-2026-147577</a><br><strong>CVSS</strong> 9,6 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,010 · p64,0<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-147577.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Fortinet FortiAnalyzer 8.0.1 → ≤ 8.0.2<br>Fortinet FortiAnalyzer Cloud 8.0.1 → ≤ 8.0.2<br>Fortinet FortiManager 8.0.1 → ≤ 8.0.2<br>Fortinet FortiManager Cloud 8.0.1 → ≤ 8.0.2<br>Fortinet FortiAnalyzer 7.6.8<br>Fortinet FortiAnalyzer Cloud 7.6.8</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>An improper authentication vulnerability in Fortinet FortiAnalyzer 8.0.1 through 8.0.2, FortiAnalyzer 7.6.8, FortiAnalyzer Cloud 8.0.1 through 8.0.2, FortiAnalyzer Cloud 7.6.8, FortiManager 8.0.1 through 8.0.2, FortiManager 7.6.8, FortiManager Cloud 8.0.1 through 8.0.2, FortiManager Cloud 7.6.8 may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP or HTTPS requests.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://fortiguard.fortinet.com/psirt/#9222\">fortiguard.fortinet.com</a></small></p>",
   "maj_note": "CISA évalue l'exploitation de CVE-2026-147577 : active"
- },
- {
-  "id": "KEV:CVE-2026-0342",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "produit": "Palo Alto Networks PAN-OS",
-  "editeur": "Palo",
-  "cves": [
-   "CVE-2026-0342"
-  ],
-  "data": {
-   "CVE-2026-0342": {
-    "cvss": 8.3,
-    "cvss_v": "4.0",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N/E:A/AU:N/R:U/V:D/RE:M/U:Red",
-    "epss": 0.00426,
-    "pct": 0.38758,
-    "poc": 1,
-    "versions": [
-     "Palo Alto Networks PAN-OS 12.2.0 → < 12.2.4-h5 (corrigé en 12.2.4-h5)",
-     "Palo Alto Networks PAN-OS 12.1.0 → < 12.1.11-h1 (corrigé en 12.1.11-h1)",
-     "Palo Alto Networks PAN-OS 11.2.0 → < 11.2.16-h4 (corrigé en 11.2.16-h4)",
-     "Palo Alto Networks PAN-OS 11.1.0 → < 11.1.16-h8 (corrigé en 11.1.16-h8)",
-     "Palo Alto Networks PAN-OS 10.2.0 → < 10.2.18-h16 (corrigé en 10.2.18-h16)",
-     "Palo Alto Networks Prisma Access 12.1.0 → < 12.1.10-h7 (corrigé en 12.1.10-h7)"
-    ],
-    "desc": "An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS® software allows an unauthenticated user to cause a denial of service (DoS) by sending a specially crafted SAML response or to make unauthorized requests from the firewall to internal services. Repeated attempts to trigger this issue cause the firewall to reboot and enter maintenance mode.\n\n\n\nThis issue is applicable to PAN-OS software on PA-Series and VM-Series firewalls and on Panorama (virtual and M-Series).\n\n\n\nThe security risk posed by this issue is partially minimized if you secure access to the management  interface https://docs.paloaltonetworks.com/best-practices/10-1/administrative-access-best-practices/administrative-access-best-practices/deploy-administrative-access-best-practices#id2f3da1a1-21d4-4b15-917b-f3602ff20ba1  and the  User-ID™ Authentication Portal https://knowledgeb",
-    "refs": [
-     "https://security.paloaltonetworks.com/CVE-2026-0342"
-    ],
-    "publiee": "2026-12-09T22:39:01.361Z",
-    "kev": "2026-12-10",
-    "kev_name": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability",
-    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-    "kev_due": "2026-12-24",
-    "kev_ransom": "Unknown",
-    "ssvc": "active"
-   }
-  },
-  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
-  "date": "2026-12-10T17:43:56+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-0342",
-  "env": [],
-  "title": "🔴 Exploitée · Palo Alto Networks PAN-OS — CVE-2026-0342 · CVSS 8,3 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-0342 : active</small></p>\n<h3>Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-0342\">CVE-2026-0342</a><br><strong>CVSS</strong> 8,3 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,004 · p38,8<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-0342.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Palo Alto Networks PAN-OS : corrigé en 12.2.4-h5<br>Palo Alto Networks PAN-OS : corrigé en 12.1.11-h1<br>Palo Alto Networks PAN-OS : corrigé en 11.2.16-h4<br>Palo Alto Networks PAN-OS : corrigé en 11.1.16-h8<br>Palo Alto Networks PAN-OS : corrigé en 10.2.18-h16<br>Palo Alto Networks Prisma Access : corrigé en 12.1.10-h7</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:H/SC:N/SI:N/SA:N/E:A/AU:N/R:U/V:D/RE:M/U:Red</code></small></p>\n<blockquote><p>An improper validation vulnerability in the SAML authentication feature of Palo Alto Networks PAN-OS® software allows an unauthenticated user to cause a denial of service (DoS) by sending a specially crafted SAML response or to make unauthorized requests from the firewall to internal services. Repeated attempts to trigger this issue cause the firewall to reboot and enter maintenance mode.\n\n\n\nThis issue is applicable to PAN-OS software on PA-Series and VM-Series firewalls and on Panorama (virtual and M-Series).\n\n\n\nThe security risk posed by this issue is partially minimized if you secure access to the management  interface https://docs.paloaltonetworks.com/best-practices/10-1/administrative-access-best-practices/administrative-access-best-practices/deploy-administrative-access-best-practices#id2f3da1a1-21d4-4b15-917b-f3602ff20ba1  and the  User-ID™ Authentication Portal https://knowledgeb</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-24<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://security.paloaltonetworks.com/CVE-2026-0342\">security.paloaltonetworks.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-0342 : active"
- },
- {
-  "id": "CERTFR-2026-ALE-022",
-  "kind": "CERT-FR",
-  "niveau": "rouge",
-  "produit": "Vulnérabilité dans Cisco Secure Email Gateway",
-  "editeur": "CERT-FR",
-  "cves": [],
-  "data": {},
-  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
-  "date": "2026-12-10T17:43:56+00:00",
-  "maj": null,
-  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/",
-  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/",
-  "source_titre": "CERTFR-2026-ALE-022 — Vulnérabilité dans Cisco Secure Email Gateway",
-  "ref": "CERTFR-2026-ALE-022",
-  "env": [],
-  "title": "🔴 Exploitée · Vulnérabilité dans Cisco Secure Email Gateway — CERTFR-2026-ALE-022 · CERT-FR",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/\">CERTFR-2026-ALE-022 — Vulnérabilité dans Cisco Secure Email Gateway →</a></p>"
  }
 ]
