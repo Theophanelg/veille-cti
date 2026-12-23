@@ -1,5 +1,5 @@
 {
-"last": "2026-12-22T22:44:53+00:00",
+"last": "2026-12-23T03:04:54+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -29,6 +29,7 @@
 "EDITEUR:Cisco:ntelligence%26vs_type=RSS%26vs_p=Vulnerabilities%20in%20nginx%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Fortinet:https://fortiguard.fortinet.com/psirt/FG-IR-26-290",
 "EPSS:CVE-2026-125812",
+"EPSS:CVE-2026-127507",
 "EPSS:CVE-2026-145705",
 "KEV:CVE-2022-0342",
 "KEV:CVE-2022-26771",

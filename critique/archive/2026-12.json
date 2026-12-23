@@ -1,5 +1,24 @@
 [
  {
+  "id": "CERTFR-2026-ALE-021",
+  "kind": "CERT-FR",
+  "niveau": "rouge",
+  "produit": "Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer",
+  "editeur": "CERT-FR",
+  "cves": [],
+  "data": {},
+  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
+  "date": "2026-12-10T17:43:56+00:00",
+  "maj": null,
+  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/",
+  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/",
+  "source_titre": "CERTFR-2026-ALE-021 — Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer",
+  "ref": "CERTFR-2026-ALE-021",
+  "env": [],
+  "title": "🔴 Exploitée · Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer — CERTFR-2026-ALE-021 · CERT-FR",
+  "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/\">CERTFR-2026-ALE-021 — Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer →</a></p>"
+ },
+ {
   "id": "EDITEUR:CVE-2026-131530",
   "kind": "EDITEUR",
   "niveau": "orange",

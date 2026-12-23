@@ -1,5 +1,46 @@
 [
  {
+  "id": "EPSS:CVE-2026-127507",
+  "kind": "EPSS",
+  "niveau": "orange",
+  "produit": "Oracle Corporation Oracle Database Server",
+  "editeur": "Oracle",
+  "cves": [
+   "CVE-2026-127507"
+  ],
+  "data": {
+   "CVE-2026-127507": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.50645,
+    "pct": 0.98973,
+    "poc": 12,
+    "versions": [
+     "Oracle Corporation Oracle Database Server 19.3 → ≤ 19.32",
+     "Oracle Corporation Oracle Database Server 21.3 → ≤ 21.24",
+     "Oracle Corporation Oracle Database Server 23.4.0 → ≤ 23.26.3"
+    ],
+    "desc": "Vulnerability in the XML Database component of Oracle Database Server.  Supported versions that are affected are 19.3-19.32,   21.3-21.24 and   23.4.0-23.26.3. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTPS to compromise XML Database.  Successful attacks of this vulnerability can result in takeover of XML Database. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
+    "refs": [
+     "https://www.oracle.com/security-alerts/cspudec2026.html"
+    ],
+    "publiee": "2026-12-15T20:25:27.845Z",
+    "ssvc": "none",
+    "patch_ref": "https://www.oracle.com/security-alerts/cspudec2026.html",
+    "scans": null
+   }
+  },
+  "why": "EPSS passé de 0,009 à 0,506 en 7 jours : la faille devient une cible d'attaques.",
+  "date": "2026-12-23T03:04:54+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127507",
+  "env": [],
+  "title": "🟠 Critique · Oracle Corporation Oracle Database Server — CVE-2026-127507 · CVSS 9,8 (EPSS en hausse)",
+  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Avis éditeur publié — <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">avis</a></p>\n<p><strong>Pourquoi cette alerte :</strong> EPSS passé de 0,009 à 0,506 en 7 jours : la faille devient une cible d&#x27;attaques.</p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127507\">CVE-2026-127507</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,506 · p99,0<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-127507.json\">12 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Database Server 19.3 → ≤ 19.32<br>Oracle Corporation Oracle Database Server 21.3 → ≤ 21.24<br>Oracle Corporation Oracle Database Server 23.4.0 → ≤ 23.26.3</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the XML Database component of Oracle Database Server.  Supported versions that are affected are 19.3-19.32,   21.3-21.24 and   23.4.0-23.26.3. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTPS to compromise XML Database.  Successful attacks of this vulnerability can result in takeover of XML Database. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>"
+ },
+ {
   "id": "KEV:CVE-2026-138442",
   "kind": "KEV",
   "niveau": "rouge",
@@ -2581,7 +2622,7 @@
     "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
     "epss": 0.0068,
     "pct": 0.54087,
-    "poc": 0,
+    "poc": 1,
     "versions": [
      "sooperset mcp-atlassian 0.22.0 → < 0.23.1 (corrigé en 0.23.1)"
     ],
@@ -2598,12 +2639,12 @@
   },
   "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.",
   "date": "2026-12-16T03:28:30+00:00",
-  "maj": "2026-12-16T22:29:51+00:00",
+  "maj": "2026-12-23T03:04:54+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152979",
   "env": [],
   "title": "🟠 Critique · sooperset mcp-atlassian — CVE-2026-152979 · CVSS 10,0 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 22:29 UTC : CISA évalue l&#x27;exploitation de CVE-2026-152979 : poc</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152979\">CVE-2026-152979</a><br><strong>CVSS</strong> 10,0 (v4.0, NVD)<br><strong>EPSS</strong> 0,007 · p54,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>sooperset mcp-atlassian : corrigé en 0.23.1</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>mcp-atlassian from 0.22.0 before 0.23.1 contains an authentication bypass vulnerability that allows unauthenticated attackers to execute tools because UserTokenMiddleware never matches the /sse and /messages paths under SSE transport. With ALLOW_GLOBAL_CRED_FALLBACK enabled, attackers can call tools like jira_search over SSE sessions to read, create, and delete Jira and Confluence content using the operator&#x27;s credentials.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport\">www.vulncheck.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-152979 : poc"
+  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-23 à 03:04 UTC : PoC public pour CVE-2026-152979</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152979\">CVE-2026-152979</a><br><strong>CVSS</strong> 10,0 (v4.0, NVD)<br><strong>EPSS</strong> 0,007 · p54,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-152979.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>sooperset mcp-atlassian : corrigé en 0.23.1</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>mcp-atlassian from 0.22.0 before 0.23.1 contains an authentication bypass vulnerability that allows unauthenticated attackers to execute tools because UserTokenMiddleware never matches the /sse and /messages paths under SSE transport. With ALLOW_GLOBAL_CRED_FALLBACK enabled, attackers can call tools like jira_search over SSE sessions to read, create, and delete Jira and Confluence content using the operator&#x27;s credentials.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport\">www.vulncheck.com</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-152979"
  },
  {
   "id": "EPSS:CVE-2026-145705",
@@ -3039,24 +3080,5 @@
   "env": [],
   "title": "🔴 Exploitée · Vulnérabilité dans Cisco Secure Email Gateway — CERTFR-2026-ALE-022 · CERT-FR",
   "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/\">CERTFR-2026-ALE-022 — Vulnérabilité dans Cisco Secure Email Gateway →</a></p>"
- },
- {
-  "id": "CERTFR-2026-ALE-021",
-  "kind": "CERT-FR",
-  "niveau": "rouge",
-  "produit": "Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer",
-  "editeur": "CERT-FR",
-  "cves": [],
-  "data": {},
-  "why": "nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.",
-  "date": "2026-12-10T17:43:56+00:00",
-  "maj": null,
-  "link": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/",
-  "source_url": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/",
-  "source_titre": "CERTFR-2026-ALE-021 — Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer",
-  "ref": "CERTFR-2026-ALE-021",
-  "env": [],
-  "title": "🔴 Exploitée · Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer — CERTFR-2026-ALE-021 · CERT-FR",
-  "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-021/\">CERTFR-2026-ALE-021 — Vulnérabilité dans Fortinet FortiManager et FortiAnalyzer →</a></p>"
  }
 ]
