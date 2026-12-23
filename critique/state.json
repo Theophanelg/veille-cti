@@ -1,5 +1,5 @@
 {
-"last": "2026-12-23T10:22:26+00:00",
+"last": "2026-12-23T17:32:42+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -253,69 +253,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-120017": {
-"sources": {
-"The Hacker News": {
-"titre": "Hackers Exploit CVSS 10.0 SAP NetWeaver Flaw to Target Privileged Accounts",
-"url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html"
-},
-"SecurityWeek": {
-"titre": "Max-Severity SAP NetWeaver Vulnerability Exploited in Attacks",
-"url": "https://www.securityweek.com/max-severity-sap-netweaver-vulnerability-exploited-in-attacks/"
-}
-},
-"first": "2026-12-16T14:49:51+00:00"
-},
-"CVE-2026-123903": {
-"sources": {
-"The Hacker News": {
-"titre": "CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks",
-"url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html"
-},
-"SecurityWeek": {
-"titre": "Critical VMware vCenter Flaw Exploited in AI-Assisted Attack",
-"url": "https://www.securityweek.com/critical-vmware-vcenter-flaw-exploited-in-ai-assisted-attack/",
-"par_produit": true
-},
-"BleepingComputer": {
-"titre": "CISA warns of critical VMware vCenter Server flaw exploited in attacks",
-"url": "https://www.bleepingcomputer.com/news/security/cisa-warns-of-critical-vmware-vcenter-server-flaw-exploited-in-attacks/",
-"par_produit": true
-}
-},
-"first": "2026-12-16T14:49:51+00:00"
-},
-"CVE-2026-145705": {
-"sources": {
-"The Hacker News": {
-"titre": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
-"url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
-},
-"SecurityWeek": {
-"titre": "Microsoft Flags In-the-Wild Exploitation of IIS2Bleed Vulnerability",
-"url": "https://www.securityweek.com/microsoft-flags-in-the-wild-exploitation-of-iis2bleed-vulnerability/"
-}
-},
-"first": "2026-12-16T14:49:51+00:00"
-},
-"CVE-2026-142383": {
-"sources": {
-"SecurityWeek": {
-"titre": "Recently Patched FortiWeb Vulnerability Comes Under Attack",
-"url": "https://www.securityweek.com/recently-patched-fortiweb-vulnerability-comes-under-attack/"
-},
-"BleepingComputer": {
-"titre": "Hackers exploit critical FortiWeb flaw to create rogue admin accounts",
-"url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/",
-"par_produit": true
-},
-"The Hacker News": {
-"titre": "Hackers Exploit Critical FortiWeb Flaw to Plant Admin Backdoors that Survive Patching",
-"url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html"
-}
-},
-"first": "2026-12-16T14:49:51+00:00"
-},
 "CVE-2026-131524": {
 "sources": {
 "The Hacker News": {
