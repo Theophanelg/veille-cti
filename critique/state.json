@@ -1,5 +1,5 @@
 {
-"last": "2026-12-23T22:09:25+00:00",
+"last": "2026-12-24T02:43:40+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -261,28 +261,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-131524": {
-"sources": {
-"The Hacker News": {
-"titre": "Cisco Discloses Actively Exploited CVSS 10.0 VPN RCE Flaw in ASA and FTD Firewalls",
-"url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html"
-},
-"SecurityWeek": {
-"titre": "Code Execution Flaw in Cisco Firewalls Exploited in Attacks",
-"url": "https://www.securityweek.com/code-execution-flaw-in-cisco-firewalls-exploited-in-attacks/"
-}
-},
-"first": "2026-12-16T22:29:51+00:00"
-},
-"CVE-2026-142748": {
-"sources": {
-"The Hacker News": {
-"titre": "Etherscan Says Attackers Exploited ASP.NET and IIS Flaws to Breach Some Servers",
-"url": "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html"
-}
-},
-"first": "2026-12-16T22:29:51+00:00"
-},
 "CVE-2026-133146": {
 "sources": {
 "The Hacker News": {
