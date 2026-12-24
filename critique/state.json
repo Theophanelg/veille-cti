@@ -1,5 +1,5 @@
 {
-"last": "2026-12-24T09:51:56+00:00",
+"last": "2026-12-24T17:02:01+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -18,6 +18,7 @@
 "ALE:CERTFR-2026-ALE-022",
 "ALE:CERTFR-2026-ALE-023",
 "ALE:CERTFR-2026-ALE-024",
+"ALE:CERTFR-2026-ALE-025",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=ClamAV%20Vulnerabilities%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:%20Intelligence%26vs_type=RSS%26vs_p=Vulnerability%20in%20PHP%20Affecting%20Cisco%20Products:%20November%202026%26vs_k=1",
 "EDITEUR:Cisco:26vs_p=Cisco%20Advance%20Notification%20for%20Publication%20of%20December%2016,%202026,%20Security%20Advisories%26vs_k=1",

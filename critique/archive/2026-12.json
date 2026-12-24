@@ -86,6 +86,54 @@
   "html": "<p><strong>Pourquoi cette alerte :</strong> nouvelle alerte du CERT-FR (ANSSI), réservée aux menaces critiques ou exploitées.</p>\n<p><a href=\"https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-022/\">CERTFR-2026-ALE-022 — Vulnérabilité dans Cisco Secure Email Gateway →</a></p>"
  },
  {
+  "id": "KEV:CVE-2026-147577",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Fortinet FortiAnalyzer and FortiManager",
+  "editeur": "Fortinet",
+  "cves": [
+   "CVE-2026-147577"
+  ],
+  "data": {
+   "CVE-2026-147577": {
+    "cvss": 9.6,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "epss": 0.00991,
+    "pct": 0.64033,
+    "poc": 1,
+    "versions": [
+     "Fortinet FortiAnalyzer 8.0.1 → ≤ 8.0.2",
+     "Fortinet FortiAnalyzer Cloud 8.0.1 → ≤ 8.0.2",
+     "Fortinet FortiManager 8.0.1 → ≤ 8.0.2",
+     "Fortinet FortiManager Cloud 8.0.1 → ≤ 8.0.2",
+     "Fortinet FortiAnalyzer 7.6.8",
+     "Fortinet FortiAnalyzer Cloud 7.6.8"
+    ],
+    "desc": "An improper authentication vulnerability in Fortinet FortiAnalyzer 8.0.1 through 8.0.2, FortiAnalyzer 7.6.8, FortiAnalyzer Cloud 8.0.1 through 8.0.2, FortiAnalyzer Cloud 7.6.8, FortiManager 8.0.1 through 8.0.2, FortiManager 7.6.8, FortiManager Cloud 8.0.1 through 8.0.2, FortiManager Cloud 7.6.8 may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP or HTTPS requests.",
+    "refs": [
+     "https://fortiguard.fortinet.com/psirt/#9222"
+    ],
+    "publiee": "2026-12-09T21:57:49.429Z",
+    "kev": "2026-12-10",
+    "kev_name": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-13",
+    "kev_ransom": "Unknown",
+    "ssvc": "active"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-10T17:43:56+00:00",
+  "maj": "2026-12-16T03:28:30+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+  "env": [],
+  "title": "🔴 Exploitée · Fortinet FortiAnalyzer and FortiManager — CVE-2026-147577 · CVSS 9,6 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-147577 : active</small></p>\n<h3>Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-147577\">CVE-2026-147577</a><br><strong>CVSS</strong> 9,6 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,010 · p64,0<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-147577.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Fortinet FortiAnalyzer 8.0.1 → ≤ 8.0.2<br>Fortinet FortiAnalyzer Cloud 8.0.1 → ≤ 8.0.2<br>Fortinet FortiManager 8.0.1 → ≤ 8.0.2<br>Fortinet FortiManager Cloud 8.0.1 → ≤ 8.0.2<br>Fortinet FortiAnalyzer 7.6.8<br>Fortinet FortiAnalyzer Cloud 7.6.8</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>An improper authentication vulnerability in Fortinet FortiAnalyzer 8.0.1 through 8.0.2, FortiAnalyzer 7.6.8, FortiAnalyzer Cloud 8.0.1 through 8.0.2, FortiAnalyzer Cloud 7.6.8, FortiManager 8.0.1 through 8.0.2, FortiManager 7.6.8, FortiManager Cloud 8.0.1 through 8.0.2, FortiManager Cloud 7.6.8 may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP or HTTPS requests.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://fortiguard.fortinet.com/psirt/#9222\">fortiguard.fortinet.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-147577 : active"
+ },
+ {
   "id": "EDITEUR:CVE-2026-131530",
   "kind": "EDITEUR",
   "niveau": "orange",
