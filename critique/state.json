@@ -1,5 +1,5 @@
 {
-"last": "2026-12-25T09:30:23+00:00",
+"last": "2026-12-25T16:49:53+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -262,66 +262,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-133146": {
-"sources": {
-"The Hacker News": {
-"titre": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
-"url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html"
-},
-"SecurityWeek": {
-"titre": "Critical Ping Identity Vulnerability Exploited in Attacks",
-"url": "https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/",
-"par_produit": true
-}
-},
-"first": "2026-12-18T10:26:27+00:00"
-},
-"CVE-2026-138442": {
-"sources": {
-"The Hacker News": {
-"titre": "Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution",
-"url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html"
-}
-},
-"first": "2026-12-18T10:26:27+00:00"
-},
-"CVE-2026-152654": {
-"sources": {
-"The Hacker News": {
-"titre": "SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability",
-"url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html"
-}
-},
-"first": "2026-12-18T10:26:27+00:00"
-},
-"CVE-2026-151754": {
-"sources": {
-"SecurityWeek": {
-"titre": "Barracuda Warns of Third Exploited ESG Vulnerability Since November",
-"url": "https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/"
-},
-"The Hacker News": {
-"titre": "Hackers Exploit Critical Barracuda Flaw to Hijack Email Security Gateways and Erase Logs",
-"url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
-"par_produit": true
-},
-"BleepingComputer": {
-"titre": "New Barracuda ESG vulnerability exploited in zero-day attacks",
-"url": "https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/",
-"par_produit": true
-}
-},
-"first": "2026-12-18T10:26:27+00:00"
-},
-"CVE-2026-154269": {
-"sources": {
-"SecurityWeek": {
-"titre": "Second Anthropic-Found Drupal Flaw Comes Under Attack",
-"url": "https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/"
-}
-},
-"first": "2026-12-18T16:29:25+00:00"
-},
 "CVE-2026-146888": {
 "sources": {
 "The Hacker News": {
@@ -385,8 +325,5 @@
 "date": "2026-12-16T03:28:30+00:00"
 }
 },
-"log": [
-"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/133xxx/CVE-2026-133146.json : HTTP Error 503: Backend.max_conn reached",
-"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145459.json : HTTP Error 503: Backend.max_conn reached"
-]
+"log": []
 }
