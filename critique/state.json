@@ -1,5 +1,5 @@
 {
-"last": "2026-12-25T02:38:45+00:00",
+"last": "2026-12-25T09:30:23+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -385,5 +385,8 @@
 "date": "2026-12-16T03:28:30+00:00"
 }
 },
-"log": []
+"log": [
+"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/133xxx/CVE-2026-133146.json : HTTP Error 503: Backend.max_conn reached",
+"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145459.json : HTTP Error 503: Backend.max_conn reached"
+]
 }
