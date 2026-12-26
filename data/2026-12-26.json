@@ -1,0 +1,405 @@
+{
+ "date": "Samedi 26 décembre 2026",
+ "periode": "ven. 25/12 06:35 → sam. 26/12 06:35 (heure de Paris)",
+ "justification": "Aucune nouvelle alerte CERT-FR ni ajout au KEV dans la fenêtre ; failles P2 (Adminer pré-authentification notée 9,8, AirDrop iOS avec PoC publics) et revendication non vérifiée visant Publicis Groupe en France.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "PaperCut NG/MF",
+   "texte": "failles toujours exploitées et correctif attendu le 28/12 (CERTFR-2026-ALE-025) : maintenir les serveurs hors d'Internet."
+  },
+  {
+   "p": 2,
+   "sujet": "Adminer 6.3.4",
+   "texte": "exécution de code sans compte via la page de connexion (code de connexion PostgreSQL), notée 9,8 par le mainteneur ; l'image Docker officielle embarque encore une version vulnérable : mettre à jour et retirer Adminer d'Internet."
+  },
+  {
+   "p": 2,
+   "sujet": "Apple AirDrop (CVE-2026-114015)",
+   "texte": "faille de validation de certificat permettant à un attaquant proche d'envoyer un fichier qui s'ouvre sans interaction ; 19 dépôts de PoC référencés : appliquer iOS, macOS et Safari 27.3.1."
+  },
+  {
+   "p": 2,
+   "sujet": "Publicis Groupe",
+   "texte": "revendiqué par le groupe N0n le 25/12 via sa filiale Starcom (revendication non vérifiée) ; Cormeilles-en-Parisis réapparaît sur un site de fuite."
+  },
+  {
+   "p": 2,
+   "sujet": "Eclipse Adoptium",
+   "texte": "une clé de signature fuitée a servi à signer une fiche Temurin 17 Linux pointant vers un hébergeur externe pendant environ quatre minutes ; vérifier les téléchargements de JDK du 24/12."
+  }
+ ],
+ "a_venir": [
+  {
+   "date": "lun. 28/12",
+   "produit": "PaperCut NG et MF",
+   "annonce": "mise à jour de sécurité annoncée pour corriger les failles exploitées (gravité critique, alerte CERT-FR), date rapportée par la presse.",
+   "action": "Préparer la mise à jour des serveurs PaperCut et la déployer dès sa sortie.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+   }
+  }
+ ],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Navigateur",
+   "titre": "Safari et systèmes Apple : faille de validation de certificat (CVE-2026-114015, CVSS 8,1) exploitable via AirDrop, corrigée en 27.3.1.",
+   "action": "Mettre à jour Safari, macOS et iOS/iPadOS en 27.3.1 (ou la version corrigée de chaque branche).",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "Adminer : exécution de code avant authentification via la connexion PostgreSQL",
+   "produit": "Adminer < 6.3.4 (image Docker officielle encore vulnérable selon la presse)",
+   "type": "Exécution de code à distance pré-authentification",
+   "cvss": "9,8",
+   "cvssv": "N/A (note du mainteneur)",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "6.3.4",
+   "resume": "Un visiteur sans compte exécute du code sur le serveur web depuis la page de connexion, via le code de connexion PostgreSQL. Adminer est un fichier PHP unique souvent oublié sur des serveurs exposés. CVE non précisée dans les sources.",
+   "statut": "aucune",
+   "statut_source": "The Hacker News ; aucune exploitation signalée",
+   "contournement": "Retirer ou restreindre l'accès à Adminer (filtrage IP, authentification HTTP) en attendant la mise à jour.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-114015"
+   ],
+   "titre": "Apple : validation de certificat défaillante, envoi AirDrop sans interaction",
+   "produit": "iOS/iPadOS < 27.3.1 et 18.7.13, macOS (Golden Gate, Tahoe, Sequoia, Sonoma), Safari < 27.3.1, watchOS, tvOS, visionOS",
+   "type": "Validation de certificat incorrecte (CWE-295)",
+   "cvss": "8,1",
+   "cvssv": "3.1",
+   "epss": "0,011",
+   "pct": "68,3",
+   "kev": false,
+   "poc": "Oui (19 dépôts GitHub, non vérifiés)",
+   "exploit": "PoC publics ; démonstration par Calif, aucune exploitation rapportée",
+   "correctif": "iOS/iPadOS 27.3.1, Safari 27.3.1, macOS 15.8.5 / 14.8.10 / 26.7.5",
+   "resume": "Un attaquant proche se fait passer pour le propriétaire de l'iPhone via AirDrop et pousse un fichier (PDF) qui s'ouvre sans clic, même en mode « contacts uniquement ». Index des PoC : https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-114015.json",
+   "statut": "poc",
+   "statut_source": "Calif (chercheurs) ; aucune exploitation signalée par Apple",
+   "contournement": "Désactiver la réception AirDrop en attendant la mise à jour.",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-114015"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "wolfSSL : trois contournements de l'authentification par certificat client, corrigés sans CVE",
+   "produit": "wolfSSL ≤ 5.9.4",
+   "type": "Contournement d'authentification mTLS et écritures hors limites",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "Versions postérieures à 5.9.4 (correctifs publiés sans CVE)",
+   "resume": "Un serveur nginx compilé avec wolfSSL qui rejetait un certificat client acceptait la requête suivante du même client, l'échec ayant modifié la liste d'autorités de confiance. Absence de CVE : les scanners ne le détecteront pas.",
+   "statut": "aucune",
+   "statut_source": "Divulgation du chercheur sur oss-security",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1329"
+    },
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre ; CERTFR-2026-ALE-025 (PaperCut, 24/12) reste ouverte en attendant le correctif du 28/12. Aucun avis publié le 25/12. Aucun ajout au KEV (catalogue du 23/12) ; quatre échéances fédérales tombent aujourd'hui (Quantum CatDV, Movable Type).",
+ "suivi": [
+  {
+   "sujet": "anacron (bulletin du 25/12)",
+   "nouveau": "BleepingComputer attribue la découverte à des chercheurs de Google et cite Debian, Ubuntu et Kali parmi les distributions touchées (versions non précisées) ; sur oss-security, la discussion porte sur le paquet maintenu par Debian, l'amont étant inactif depuis 2000.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+   }
+  },
+  {
+   "sujet": "Mairie de Cormeilles-en-Parisis (bulletin du 19/12)",
+   "nouveau": "La collectivité apparaît le 25/12 sur le site de fuite de Majinahanashi (variante de nom du groupe Majin), sans nouveau détail vérifiable.",
+   "source": {
+    "t": "ransomware.live",
+    "u": "https://www.ransomware.live/"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-156442",
+   "produit": "Quantum CatDV",
+   "echeance": "26/12/2026"
+  },
+  {
+   "cve": "CVE-2026-156441",
+   "produit": "Quantum CatDV",
+   "echeance": "26/12/2026"
+  },
+  {
+   "cve": "CVE-2026-125615",
+   "produit": "Six Apart Movable Type",
+   "echeance": "26/12/2026"
+  },
+  {
+   "cve": "CVE-2026-144980",
+   "produit": "Six Apart Movable Type",
+   "echeance": "26/12/2026"
+  },
+  {
+   "cve": "CVE-2024-3157",
+   "produit": "Google Chromium",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2025-54249",
+   "produit": "Adobe Experience Manager",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2025-4123",
+   "produit": "Grafana Grafana",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2024-25608",
+   "produit": "Liferay Portal and DXP",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2026-152070",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-152079",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Eclipse Adoptium : clé fuitée utilisée pour signer une fiche Temurin 17 détournée",
+   "quoi": "Le compte robot d'Adoptium a redirigé, un peu plus de quatre minutes le 24/12, le lien de téléchargement d'une build Linux de Temurin 17 vers un hébergeur externe.",
+   "comment": "La fiche modifiée portait des signatures fraîches valides avec la clé du projet, fuitée : la vérification de signature ne suffisait donc pas à la repérer.",
+   "pourquoi": "JDK très répandu en CI et dans les images de conteneurs. Détection : comparer les empreintes des téléchargements Temurin 17 Linux du 24/12 avec celles publiées par Adoptium.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ],
+    [
+     "T1553.002",
+     "Code Signing"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+    }
+   ]
+  },
+  {
+   "titre": "Lazarus : nouvelle génération de BLINDINGCAN avec vol de mots de passe Chrome et Edge",
+   "quoi": "Version réécrite de la porte dérobée BLINDINGCAN observée sur une machine au Japon en novembre 2026.",
+   "comment": "Même jeu de commandes et formats de réponse que les versions précédentes, code réécrit et outils ajoutés pour déchiffrer les mots de passe enregistrés dans Chrome et Edge.",
+   "pourquoi": "Les identifiants des navigateurs ouvrent l'accès aux services d'entreprise et aux portefeuilles crypto, cible historique du groupe.",
+   "acteur": "Lazarus (Hidden Cobra), lié à la Corée du Nord",
+   "confiance": 2,
+   "ttps": [
+    [
+     "T1555.003",
+     "Credentials from Web Browsers"
+    ],
+    [
+     "T1071.001",
+     "Web Protocols"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html"
+    }
+   ]
+  },
+  {
+   "titre": "WordPress : le pare-feu d'une université indonésienne sert de base à un scan de plus de 351 000 sites",
+   "quoi": "Campagne à grande échelle contre des sites WordPress menée depuis l'équipement de sécurité d'un réseau universitaire.",
+   "comment": "Les adresses 103.69.197[.]43 et 103.69.197[.]44, appartenant à l'université, ont servi d'infrastructure d'attaque pour sonder plus de 351 000 sites.",
+   "pourquoi": "Une infrastructure légitime contourne les listes de réputation. Détection : rechercher ces deux adresses dans les journaux des serveurs web et des WAF.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1584",
+     "Compromise Infrastructure"
+    ],
+    [
+     "T1595.002",
+     "Vulnerability Scanning"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html"
+    }
+   ]
+  },
+  {
+   "titre": "Coinbase : un bug de traitement des dépôts exploité pour voler des fonds de l'entreprise",
+   "quoi": "Des attaquants ont exploité le 25/12 une erreur logique dans le traitement des dépôts pour détourner des fonds propres de Coinbase, « un petit montant » selon l'entreprise.",
+   "comment": "Abus de la logique métier, sans accès aux systèmes ni aux comptes selon Coinbase ; le bug est corrigé et les fonds clients non touchés.",
+   "pourquoi": "Les failles de logique métier échappent aux scanners de vulnérabilités et se monétisent directement.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1657",
+     "Financial Theft"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Publicis Groupe (via Starcom)",
+    "groupe": "N0n",
+    "secteur": "Services professionnels",
+    "date": "25/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication ransomware.live (site starcomww.com), aucune confirmation publique trouvée"
+   },
+   {
+    "victime": "Mairie de Cormeilles-en-Parisis (95)",
+    "groupe": "Majinahanashi",
+    "secteur": "Collectivité",
+    "date": "25/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Attaque déjà rapportée le 19/12 ; nouvelle entrée sur un site de fuite"
+   }
+  ],
+  "tendance": "2 revendications visant la France. 26 revendications mondiales repérées dans la fenêtre (échantillon ransomware.live), dominées par The Gentlemen (11) et Qilin (6), surtout aux États-Unis (12), d'abord dans la santé.",
+  "groupes": [
+   [
+    "thegentlemen",
+    11
+   ],
+   [
+    "qilin",
+    6
+   ],
+   [
+    "rhysida",
+    3
+   ],
+   [
+    "incransom",
+    3
+   ]
+  ]
+ },
+ "fuites": [],
+ "en_bref": [
+  {
+   "texte": "SecurityWeek relaie le piratage d'entreprises énergétiques polonaises, une campagne d'espionnage chinoise visant The Intercept et le botnet MOTT.ADB ciblant des appareils Android.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/"
+   }
+  },
+  {
+   "texte": "Un chercheur publie sur oss-security quatre problèmes sans CVE dans le système de vote open source VotingWorks VxSuite (autorisation manquante, falsification d'événements, configuration non signée).",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1328"
+   }
+  },
+  {
+   "texte": "Le même chercheur signale de possibles non-conformités FIPS 140-3 dans des modules wolfCrypt validés.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1329"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "INTERPOL : l'opération HAECHI-VII (juillet à novembre 2026) contre la fraude financière en ligne a permis d'identifier 5 760 suspects et de saisir environ 142 millions de dollars d'avoirs."
+ ],
+ "concepts": [
+  {
+   "terme": "Authentification mutuelle TLS (mTLS)",
+   "definition": "Variante de TLS où le client présente lui aussi un certificat, que le serveur vérifie avant d'accepter la connexion.",
+   "fonctionnement": "Pendant la poignée de main, le serveur envoie la liste des autorités de certification qu'il accepte ; le client répond avec son certificat et prouve détenir la clé privée. Le serveur valide la chaîne jusqu'à une autorité de confiance. Si un état interne (liste d'autorités, cache de session) est modifié par un échec, la validation suivante peut être faussée.",
+   "dans_actu": "Les trois contournements de wolfSSL faussent cette vérification côté serveur."
+  },
+  {
+   "terme": "Signature de code",
+   "definition": "Signature cryptographique apposée sur un logiciel ou ses métadonnées pour prouver son origine et son intégrité.",
+   "fonctionnement": "L'éditeur signe l'empreinte du fichier avec sa clé privée ; l'utilisateur vérifie avec la clé publique. La signature prouve qui a signé, pas que le contenu est sain : si la clé privée fuit, un attaquant produit des signatures valides sur un contenu malveillant, jusqu'à révocation de la clé.",
+   "dans_actu": "La clé fuitée d'Adoptium a signé une fiche Temurin détournée."
+  },
+  {
+   "terme": "Infrastructure de rebond compromise",
+   "definition": "Machines légitimes détournées par un attaquant pour lancer ses opérations à leur place.",
+   "fonctionnement": "L'attaquant prend le contrôle d'un serveur, routeur ou pare-feu appartenant à une organisation réputée, puis y fait passer ses scans ou ses connexions. Le trafic semble provenir d'un réseau honorable, ce qui déjoue les listes de réputation IP et brouille l'attribution.",
+   "dans_actu": "Le pare-feu d'une université indonésienne a servi à scanner 351 000 sites WordPress."
+  },
+  {
+   "terme": "Faille de logique métier",
+   "definition": "Erreur dans les règles fonctionnelles d'une application, et non dans son code bas niveau.",
+   "fonctionnement": "L'application fait exactement ce qu'elle est programmée pour faire, mais un enchaînement imprévu (ordre des étapes, montant, condition de validation) produit un résultat non voulu, comme créditer un dépôt non reçu. Aucune signature d'attaque classique n'apparaît, d'où une détection difficile.",
+   "dans_actu": "Coinbase a perdu des fonds propres via un bug de traitement des dépôts."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, SecurityWeek, The Record, ZATAZ, LeMagIT, Next, Numerama, SANS ISC, HIBP, oss-security, CERT-FR, Microsoft MSRC, Cisco PSIRT, Fortinet PSIRT, CISA KEV, NVD, FIRST EPSS, ransomware.live, Bonjour La Fuite",
+ "indispo": "Flux figés sans article dans la fenêtre (jour férié) : The Record, ZATAZ, HIBP, LeMagIT, Next, Numerama, CERT-FR, MSRC, Cisco PSIRT, Fortinet PSIRT. Aucun IOC SANS ISC dans la fenêtre. CVE Adminer non identifiée."
+}
