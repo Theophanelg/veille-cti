@@ -1,0 +1,440 @@
+{
+ "date": "Dimanche 27 décembre 2026",
+ "periode": "sam. 26/12 06:35 → dim. 27/12 06:35 (heure de Paris)",
+ "justification": "Aucune nouvelle alerte CERT-FR ni ajout au KEV dans la fenêtre ; failles P2 dans la bibliothèque Apache MINA SSHD (jusqu'à CVSS 8,1, sans exploitation rapportée) et incident France suivi (piratage du système des amendes, paiement en ligne toujours suspendu).",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "PaperCut NG/MF",
+   "texte": "correctif des failles exploitées attendu demain 28/12 (CERTFR-2026-ALE-025, toujours ouverte) : préparer le déploiement et garder les serveurs hors d'Internet d'ici là."
+  },
+  {
+   "p": 2,
+   "sujet": "Apache MINA SSHD < 2.21.0",
+   "texte": "6 CVE dans cette bibliothèque SSH Java, dont deux notées 8,1 (étape manquante dans l'authentification gssapi-with-mic, requêtes de service multiples) et un déni de service avant authentification : mettre à jour en 2.21.0 ou 3.0.0-M8."
+  },
+  {
+   "p": 2,
+   "sujet": "ANTAI / amendes",
+   "texte": "paiement en ligne des contraventions suspendu depuis le 24/12 après la diffusion de données liées à 2,7 millions d'amendes, majorations maintenues : prudence face aux SMS et courriels de « paiement d'amende »."
+  },
+  {
+   "p": 2,
+   "sujet": "Coinbase",
+   "texte": "la plateforme confirme le vol de fonds propres via un bug de traitement des dépôts le 25/12 ; des traqueurs de blockchain estiment les retraits suspects à 80-86 millions de dollars, montant non confirmé par Coinbase."
+  },
+  {
+   "p": 3,
+   "sujet": "Modules Perl de messagerie",
+   "texte": "17 CVE (Email::MIME, MIME::Lite, Email::MIME::ContentType) permettent de masquer des parties de message aux filtres ou d'injecter des en-têtes : mettre à jour les applications Perl qui traitent du courriel."
+  }
+ ],
+ "a_venir": [
+  {
+   "date": "lun. 28/12",
+   "produit": "PaperCut NG et MF",
+   "annonce": "mise à jour de sécurité annoncée pour corriger les failles exploitées (gravité critique, alerte CERT-FR), date rapportée par la presse.",
+   "action": "Préparer la mise à jour des serveurs PaperCut et la déployer dès sa sortie.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+   }
+  }
+ ],
+ "corrections": [],
+ "environnement": [],
+ "vulns": [
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-113878",
+    "CVE-2026-145781",
+    "CVE-2026-133125",
+    "CVE-2026-124322",
+    "CVE-2026-120321",
+    "CVE-2026-147699"
+   ],
+   "titre": "Apache MINA SSHD : contournements d'étapes d'authentification et dénis de service avant authentification",
+   "produit": "Apache MINA SSHD < 2.21.0 et 3.0.0-M1 à 3.0.0-M7 (bibliothèque Java embarquée dans des serveurs SSH/SFTP applicatifs)",
+   "type": "Étape d'authentification manquante, contrôle de flux incorrect, épuisement mémoire",
+   "cvss": "8,1",
+   "cvssv": "3.1 (note Apache ; NVD : pas encore noté)",
+   "epss": "pas encore calculé (CVE trop récente)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "2.21.0 ou 3.0.0-M8",
+   "resume": "Six avis publiés le 26/12 : étape manquante dans l'authentification gssapi-with-mic (CVE-2026-113878, 8,1) et serveur acceptant plusieurs SSH_MSG_SERVICE_REQUEST pour le même service (CVE-2026-145781, 8,1), toutes deux avec un compte ; déni de service par épuisement mémoire avant authentification (CVE-2026-133125, 7,5) ; fuites mémoire et de descripteurs en SCP/SFTP (6,5) ; côté client, une attaque de l'homme du milieu peut faire accepter des données non authentifiées (CVE-2026-147699, 5,9). La bibliothèque est souvent embarquée sans être visible (outils CI, serveurs Git, consoles d'administration).",
+   "statut": "aucune",
+   "statut_source": "Avis Apache sur oss-security ; aucune exploitation signalée",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1343"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1347"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1346"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1348"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-120363",
+    "CVE-2026-120603",
+    "CVE-2026-120604",
+    "CVE-2026-120614",
+    "CVE-2026-120617",
+    "CVE-2026-118506",
+    "CVE-2026-118507",
+    "CVE-2026-118508"
+   ],
+   "titre": "Modules Perl de messagerie : parties de message masquées aux filtres, injection d'en-têtes et dénis de service",
+   "produit": "Email::MIME < 1.955 (11 CVE), Email::MIME::ContentType < 1.029, MIME::Lite < 3.039",
+   "type": "Interprétation incohérente (CWE-436), injection CRLF (CWE-93), complexité algorithmique (CWE-1333, CWE-407)",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (CVE trop récente)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "Email::MIME 1.955, Email::MIME::ContentType 1.029, MIME::Lite 3.039",
+   "resume": "Le CPAN Security Group publie une série de CVE : Email::MIME lit autrement que d'autres logiciels certaines parties de message (repli d'en-tête, partie sans en-têtes), ce qui permet de cacher du contenu à un filtre ; MIME::Lite laisse passer des sauts de ligne dans Filename ou Type (injection d'en-têtes) et utilise une frontière multipart prévisible ; des en-têtes conçus provoquent une consommation CPU quadratique.",
+   "statut": "aucune",
+   "statut_source": "CPAN Security Group sur oss-security ; aucune exploitation signalée",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1352"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1351"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1342"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-160301",
+    "CVE-2026-160349",
+    "CVE-2026-160350"
+   ],
+   "titre": "Perl : jeton CSRF exposé à BREACH (Catalyst) et injection d'arguments (MooX::Cmd)",
+   "produit": "Catalyst::Plugin::CSRFToken 1.001 à < 1.100 ; MooX::Cmd < 1.002",
+   "type": "Oracle de compression (CWE-204/352), injection d'arguments (CWE-88)",
+   "cvss": "pas encore noté (CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "pas encore calculé (CVE trop récente)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "Catalyst::Plugin::CSRFToken 1.100 ; MooX::Cmd 1.002",
+   "resume": "Le jeton CSRF de Catalyst reste identique pendant toute sa durée de vie : dans une réponse compressée qui reflète une saisie de l'attaquant, il peut être deviné octet par octet (BREACH). MooX::Cmd recolle puis redécoupe les arguments sur les espaces : un argument « bob --admin » active l'option --admin.",
+   "statut": "aucune",
+   "statut_source": "CPAN Security Group sur oss-security ; aucune exploitation signalée",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1341"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1350"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte ni aucun nouvel avis CERT-FR dans la fenêtre (dernier avis : CERTFR-2026-AVI-1753, Apache Tomcat, 24/12). CERTFR-2026-ALE-025 (PaperCut, 24/12) reste ouverte en attendant le correctif annoncé pour le 28/12. Aucun ajout au KEV (catalogue du 23/12) ; prochaines échéances fédérales le 30/12 (Chromium, Adobe AEM, Grafana, Liferay).",
+ "suivi": [
+  {
+   "sujet": "Amendes.gouv.fr / ANTAI (bulletin du 25/12)",
+   "nouveau": "Numerama confirme le piratage du site des amendes : le paiement en ligne est suspendu depuis le 24/12 après la diffusion de données liées à 2,7 millions de contraventions, et les délais de paiement et majorations ne sont pas suspendus. Bonjour La Fuite recense l'ANTAI.",
+   "source": {
+    "t": "Numerama",
+    "u": "https://www.numerama.com/cyberguerre/2408395-pas-de-repit-pour-les-pv-malgre-le-piratage-du-site-des-amendes-et-limpossibilite-de-payer-en-ligne-la-majoration-court-toujours.html"
+   }
+  },
+  {
+   "sujet": "Coinbase (bulletin du 26/12)",
+   "nouveau": "Coinbase confirme l'exploitation d'une faille de sa plateforme le 25/12 pour voler des fonds de l'entreprise ; des traqueurs de blockchain évoquent 80 à 86 millions de dollars de retraits suspects, chiffre que Coinbase n'a pas confirmé (« petit montant » selon l'entreprise).",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
+   }
+  },
+  {
+   "sujet": "Porte dérobée anacron (bulletins des 25 et 26/12)",
+   "nouveau": "Ubuntu a publié un correctif (USN-9926-1) le 26/12 ; le fil oss-security débat désormais de la vérification d'identité des mainteneurs de paquets.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1340"
+   }
+  },
+  {
+   "sujet": "ARTEX (bulletin du 22/12)",
+   "nouveau": "Orlando Health (Floride) confirme que la panne qui touche ses systèmes depuis le 21/12 résulte d'une cyberattaque menée avec le framework offensif assisté par IA ARTEX (voir Menaces).",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2024-3157",
+   "produit": "Google Chromium",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2025-54249",
+   "produit": "Adobe Experience Manager",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2025-4123",
+   "produit": "Grafana Grafana",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2024-25608",
+   "produit": "Liferay Portal and DXP",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2026-152070",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-152079",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Orlando Health : cyberattaque assistée par IA (ARTEX), systèmes coupés depuis le 21/12",
+   "quoi": "Le groupe hospitalier de Floride confirme qu'une attaque menée avec ARTEX, framework offensif assisté par IA, l'a contraint à mettre ses systèmes informatiques hors ligne.",
+   "comment": "Vecteur d'accès initial non communiqué. Des plaintes déposées par des patients allèguent un vol de données, non confirmé par l'établissement.",
+   "pourquoi": "Premier cas public d'ARTEX hors du secteur des semi-conducteurs : l'outil atteint désormais la santé, secteur le plus revendiqué par les rançongiciels cette semaine.",
+   "acteur": "N/A (outil ARTEX ; opérateur non attribué)",
+   "confiance": 1,
+   "ttps": [
+    [
+     "T1486",
+     "Data Encrypted for Impact"
+    ],
+    [
+     "T1489",
+     "Service Stop"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+    },
+    {
+     "t": "Fox 35 Orlando",
+     "u": "https://fox35orlando.com/news/orlando-health-cyberattack-disrupts-care-patient-claims-lawsuits-allege-data-theft"
+    }
+   ]
+  },
+  {
+   "titre": "Supré : un skimmer WebRTC sur la page de paiement pendant six semaines",
+   "quoi": "Le détaillant australien Supré indique que plus de 32 000 clients ont pu se faire voler leurs données de carte bancaire.",
+   "comment": "Un script de skimming présent sur la page de paiement du 10/11 au 24/12 exfiltrait les saisies via WebRTC plutôt que par des requêtes HTTP classiques.",
+   "pourquoi": "Le canal WebRTC échappe aux politiques CSP limitées aux requêtes HTTP et aux outils qui surveillent ces requêtes. Détection : inventorier les scripts des pages de paiement et surveiller l'usage de RTCPeerConnection.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1059.007",
+     "JavaScript"
+    ],
+    [
+     "T1056.003",
+     "Web Portal Capture"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
+    }
+   ]
+  },
+  {
+   "titre": "Nexi : vol de données de transactions bancaires, CVV compris dans certains cas",
+   "quoi": "Le groupe de paiement italien Nexi a détecté le 10/12 un accès non autorisé à ses systèmes ; environ 42 000 transactions sont concernées.",
+   "comment": "Les attaquants, non identifiés, ont récupéré des données de transactions dont les données de carte, et dans un petit nombre de cas le cryptogramme (CVV).",
+   "pourquoi": "Avec le CVV, les cartes sont directement utilisables pour la fraude en ligne : surveiller les transactions et faire opposition sur les cartes signalées.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1005",
+     "Data from Local System"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [],
+  "tendance": "Aucune nouvelle revendication visant la métropole dans la fenêtre (Publicis Groupe et Cormeilles-en-Parisis, déjà traités, restent non vérifiées) ; The Gentlemen cite une victime non nommée à La Réunion (agroalimentaire). 56 revendications mondiales repérées (échantillon ransomware.live), dominées par The Gentlemen (12), Qilin (9) et LockBit 5 (7), surtout aux États-Unis (21), d'abord dans la santé (11) et l'industrie (10).",
+  "groupes": [
+   [
+    "thegentlemen",
+    12
+   ],
+   [
+    "qilin",
+    9
+   ],
+   [
+    "lockbit5",
+    7
+   ],
+   [
+    "Team13",
+    4
+   ],
+   [
+    "Redwire",
+    3
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Banque Centrale du Luxembourg",
+   "pays": "LU",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse postale, e-mail, téléphone, données d'identification, commandes de produits numismatiques",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "L'Essor de la Gendarmerie (via Opper)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse postale, e-mail, téléphone, abonnements, mode de règlement",
+   "statut": "Recensée par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Hôtel Le Quartier Bercy Square et Hôtel Grand Tétras",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Nom, prénom, adresse postale, e-mail, téléphone, réservations",
+   "statut": "Recensées par Bonjour La Fuite",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org/"
+   }
+  },
+  {
+   "victime": "Nexi",
+   "pays": "IT",
+   "volume": "Environ 42 000 transactions",
+   "donnees": "Données de transactions et de carte bancaire, CVV dans quelques cas",
+   "statut": "Confirmée par l'entreprise",
+   "verif": true,
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html"
+   }
+  },
+  {
+   "victime": "Supré",
+   "pays": "AU",
+   "volume": "Plus de 32 000 clients",
+   "donnees": "Données de carte bancaire (skimming)",
+   "statut": "Confirmée par l'entreprise",
+   "verif": true,
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Kali Linux 2026.4, dernière version de l'année, ajoute cinq outils, GNOME 51 et la prise en charge de montres connectées par NetHunter.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/kali-linux-20264-released-with-5-new-tools-gnome-51/"
+   }
+  },
+  {
+   "texte": "Google publie des conseils de fin d'année dont neuf portent sur la sécurité du compte, notamment en cas de perte du téléphone.",
+   "source": {
+    "t": "Numerama",
+    "u": "https://www.numerama.com/cyberguerre/2408433-si-vous-perdez-votre-telephone-google-publie-une-copieuse-liste-de-conseils-de-fin-dannee-et-certains-peuvent-sauver-votre-compte.html"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [],
+ "concepts": [
+  {
+   "terme": "Attaque BREACH (oracle de compression)",
+   "definition": "Technique qui devine un secret présent dans une réponse HTTPS compressée en observant la taille des réponses.",
+   "fonctionnement": "La compression remplace les répétitions par des références : si une valeur injectée par l'attaquant coïncide avec le début du secret, la réponse rétrécit légèrement. En variant sa saisie caractère par caractère et en mesurant les tailles chiffrées, l'attaquant reconstitue le secret sans casser le chiffrement. Un jeton qui change à chaque réponse neutralise l'attaque.",
+   "dans_actu": "Le jeton CSRF fixe de Catalyst::Plugin::CSRFToken y est exposé (CVE-2026-160301)."
+  },
+  {
+   "terme": "Injection CRLF (injection d'en-têtes)",
+   "definition": "Insertion de caractères de fin de ligne (retour chariot et saut de ligne) dans une valeur placée dans un en-tête.",
+   "fonctionnement": "Les protocoles texte comme HTTP ou MIME séparent les en-têtes par CRLF et terminent le bloc d'en-têtes par une ligne vide. Si une valeur contrôlée (nom de fichier, type) n'est pas nettoyée, l'attaquant crée de nouveaux en-têtes, voire commence le corps du message à sa place.",
+   "dans_actu": "MIME::Lite ne supprime pas ces caractères dans Filename ou Type (CVE-2026-118507)."
+  },
+  {
+   "terme": "Déni de service par complexité algorithmique",
+   "definition": "Saturation d'un processeur par une entrée conçue pour déclencher le pire cas d'un algorithme.",
+   "fonctionnement": "Un traitement normalement rapide devient quadratique ou exponentiel sur certaines entrées : expression régulière à répétitions imbriquées qui revient en arrière (ReDoS), ou recopie de la chaîne restante après chaque élément analysé. Quelques kilo-octets suffisent alors à bloquer un processus pendant des secondes.",
+   "dans_actu": "Email::MIME::ContentType et MIME::Lite y sont sensibles (CVE-2026-120614, 120617, 118508)."
+  },
+  {
+   "terme": "Exfiltration via WebRTC",
+   "definition": "Utilisation du canal temps réel des navigateurs (WebRTC) pour envoyer des données volées hors de la page.",
+   "fonctionnement": "WebRTC ouvre des canaux de données pair à pair (DataChannel) via des serveurs STUN/TURN, hors du chemin des requêtes HTTP. Un script malveillant y envoie les saisies du formulaire : les règles CSP connect-src et les outils qui inspectent les requêtes HTTP ne voient alors pas la fuite.",
+   "dans_actu": "Le skimmer de la page de paiement de Supré utilisait ce canal."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, Numerama, SANS ISC, HIBP, oss-security, CERT-FR, Microsoft MSRC, Cisco PSIRT, Fortinet PSIRT, CISA KEV, NVD, FIRST EPSS, index nomi-sec, ransomware.live, Bonjour La Fuite, WebSearch (Coinbase, Orlando Health)",
+ "indispo": "Flux figés sans article dans la fenêtre (week-end de fêtes) : The Record, SecurityWeek, ZATAZ, SANS ISC, HIBP, LeMagIT, CERT-FR (RSS), Microsoft MSRC, Cisco PSIRT, Fortinet PSIRT. Aucun IOC SANS ISC. Scores NVD et EPSS des CVE MINA SSHD et Perl non encore publiés. Aucune pré-annonce de sécurité nouvelle ; bulletin Android du 04/01 hors des 7 jours. Article Numerama sponsorisé (gestionnaire de mots de passe) écarté. Publicis Groupe et Cormeilles-en-Parisis déjà traités sans élément nouveau."
+}
