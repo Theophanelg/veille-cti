@@ -1,5 +1,5 @@
 {
-"last": "2026-12-28T08:22:09+00:00",
+"last": "2026-12-28T19:24:43+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -262,15 +262,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2025-55182": {
-"sources": {
-"SANS ISC": {
-"titre": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary], (Mon, Dec 21st)",
-"url": "https://isc.sans.edu/diary/rss/33644"
-}
-},
-"first": "2026-12-21T15:46:52+00:00"
-},
 "CVE-2026-145459": {
 "sources": {
 "The Hacker News": {
@@ -311,7 +302,5 @@
 "date": "2026-12-16T03:28:30+00:00"
 }
 },
-"log": [
-"échec https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/145xxx/CVE-2026-145459.json : HTTP Error 503: Backend.max_conn reached"
-]
+"log": []
 }
