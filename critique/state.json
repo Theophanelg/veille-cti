@@ -1,5 +1,5 @@
 {
-"last": "2026-12-29T02:36:13+00:00",
+"last": "2026-12-29T09:59:28+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -268,19 +268,6 @@
 "PRESSE:CVE-2026-87887"
 ],
 "presse": {
-"CVE-2026-145459": {
-"sources": {
-"The Hacker News": {
-"titre": "Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks",
-"url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html"
-},
-"SecurityWeek": {
-"titre": "Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack",
-"url": "https://www.securityweek.com/apple-resolves-ios-zero-day-linked-to-highly-targeted-attack/"
-}
-},
-"first": "2026-12-22T03:41:21+00:00"
-},
 "CVE-2026-107101": {
 "sources": {
 "The Hacker News": {
@@ -298,6 +285,15 @@
 }
 },
 "first": "2026-12-24T09:51:56+00:00"
+},
+"CVE-2026-81735": {
+"sources": {
+"The Hacker News": {
+"titre": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+"url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+}
+},
+"first": "2026-12-29T09:59:28+00:00"
 }
 },
 "scans": {
