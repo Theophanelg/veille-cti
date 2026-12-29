@@ -1,5 +1,235 @@
 [
  {
+  "id": "KEV:CVE-2026-161211",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Validator Nu.Validator",
+  "editeur": "Validator",
+  "cves": [
+   "CVE-2026-161211"
+  ],
+  "data": {
+   "CVE-2026-161211": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.02955,
+    "pct": 0.87987,
+    "poc": 1,
+    "versions": [
+     "validator validator < 26.12.22",
+     "nu.validator validator < 26.12.22",
+     "validator vnu-jar < 26.12.22"
+    ],
+    "desc": "The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. When processing Schematron schemas with bundled Saxon 9.1, an unauthenticated remote attacker could execute commands with the checker service account’s privileges or disclose local files readable by that account. The nu.validator:validator Maven artifact with its declared Saxon-HE dependency blocks command execution through Java extensions but remains affected by local-file disclosure. Standalone command-line use is not affected when only a trusted operator selects schemas, but services that pass untrusted schema locations to the command-line checker or SimpleDocumen",
+    "refs": [
+     "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr",
+     "https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1",
+     "https://github.com/validator/validator/commit/d604c23c94a5430b094d41c2497657cb58ce3671",
+     "https://github.com/validator/validator/commit/f180e4c48fecf49e4d19f5d87a5f93d16fc4abba",
+     "https://github.com/validator/validator/releases/tag/26.12.22"
+    ],
+    "publiee": "2026-12-28T21:11:30.633Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-29",
+    "kev_name": "Validator Nu.Validator Improper Control of Generation of Code Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-01",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-29T23:06:17+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211",
+  "env": [],
+  "title": "🔴 Exploitée · Validator Nu.Validator — CVE-2026-161211 · CVSS 9,8 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Validator Nu.Validator Improper Control of Generation of Code Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-161211\">CVE-2026-161211</a><br><strong>CVSS</strong> 9,8 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,030 · p88,0<br><strong>KEV</strong> oui, ajout le 2026-12-29<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-161211.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>validator &lt; 26.12.22<br>nu.validator validator &lt; 26.12.22<br>validator vnu-jar &lt; 26.12.22</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The Nu Html Checker (vnu) checks HTML, CSS, and SVG documents for conformance. Prior to 26.12.22, web-service deployments using nu.validator.servlet.Main, vnu.war, or the Docker image accepted untrusted schema locations through the schema and preset request parameters. The checker fetched and compiled the referenced schemas. When processing Schematron schemas with bundled Saxon 9.1, an unauthenticated remote attacker could execute commands with the checker service account’s privileges or disclose local files readable by that account. The nu.validator:validator Maven artifact with its declared Saxon-HE dependency blocks command execution through Java extensions but remains affected by local-file disclosure. Standalone command-line use is not affected when only a trusted operator selects schemas, but services that pass untrusted schema locations to the command-line checker or SimpleDocumen</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr\">github.com</a> · <a href=\"https://github.com/validator/validator/commit/cf8fa88594121556003c3cd852aab6e014b925c1\">github.com</a> · <a href=\"https://github.com/validator/validator/commit/d604c23c94a5430b094d41c2497657cb58ce3671\">github.com</a> · <a href=\"https://github.com/validator/validator/commit/f180e4c48fecf49e4d19f5d87a5f93d16fc4abba\">github.com</a> · <a href=\"https://github.com/validator/validator/releases/tag/26.12.22\">github.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-52728",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "pluginsGLPI GenericObject",
+  "editeur": "pluginsGLPI",
+  "cves": [
+   "CVE-2026-52728"
+  ],
+  "data": {
+   "CVE-2026-52728": {
+    "cvss": 8.9,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+    "epss": 0.00685,
+    "pct": 0.54233,
+    "poc": 0,
+    "versions": [
+     "pluginsGLPI genericobject >= 2.12.0, < 2.14.15"
+    ],
+    "desc": "GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin incorporates a custom object type's name into generated PHP locale code without safely handling it as data. An authenticated user with permission to update object types can inject PHP that executes on the server. The injection occurs during locale-file generation after a custom type is renamed. Version 2.14.15 fixes the issue.",
+    "refs": [
+     "https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5",
+     "https://github.com/pluginsGLPI/genericobject/commit/0da1bdac3a087d1562863936b8886f4bcaea51c6",
+     "https://github.com/pluginsGLPI/genericobject/blob/2.14.15/CHANGELOG.md",
+     "https://github.com/pluginsGLPI/genericobject/releases/tag/2.14.15"
+    ],
+    "publiee": "2026-12-23T18:41:56.054Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-29",
+    "kev_name": "pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-01",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-29T23:06:17+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728",
+  "env": [],
+  "title": "🔴 Exploitée · pluginsGLPI GenericObject — CVE-2026-52728 · CVSS 8,9 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-52728\">CVE-2026-52728</a><br><strong>CVSS</strong> 8,9 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,007 · p54,2<br><strong>KEV</strong> oui, ajout le 2026-12-29<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>pluginsGLPI genericobject &gt;= 2.12.0, &lt; 2.14.15</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H</code></small></p>\n<blockquote><p>GenericObject is a plugin for GLPI that lets users define and manage custom asset types. In versions 2.12.0 through 2.14.14, the GLPI GenericObject plugin incorporates a custom object type&#x27;s name into generated PHP locale code without safely handling it as data. An authenticated user with permission to update object types can inject PHP that executes on the server. The injection occurs during locale-file generation after a custom type is renamed. Version 2.14.15 fixes the issue.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/pluginsGLPI/genericobject/security/advisories/GHSA-6r3j-74pf-v7q5\">github.com</a> · <a href=\"https://github.com/pluginsGLPI/genericobject/commit/0da1bdac3a087d1562863936b8886f4bcaea51c6\">github.com</a> · <a href=\"https://github.com/pluginsGLPI/genericobject/blob/2.14.15/CHANGELOG.md\">github.com</a> · <a href=\"https://github.com/pluginsGLPI/genericobject/releases/tag/2.14.15\">github.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2020-15175",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "GLPI Project / Teclib GLPI",
+  "editeur": "GLPI",
+  "cves": [
+   "CVE-2020-15175"
+  ],
+  "data": {
+   "CVE-2020-15175": {
+    "cvss": 9.1,
+    "cvss_v": "3.1",
+    "cvss_src": "NVD",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+    "epss": 0.69859,
+    "pct": 0.99401,
+    "poc": 1,
+    "versions": [
+     "glpi-project glpi < 9.5.2 (corrigé en 9.5.2)"
+    ],
+    "desc": "In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously crafted to instead delete the .htaccess file for the files directory. Any user becomes able to read all the files and folders contained in “/files/”. Some of the sensitive information that is compromised are the user sessions, logs, and more. An attacker would be able to get the Administrators session token and use that to authenticate. The issue is patched in version 9.5.2.",
+    "refs": [
+     "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65",
+     "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+     "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65",
+     "https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp",
+     "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15175"
+    ],
+    "publiee": "2020-10-07T19:15:12.627",
+    "ssvc": "active",
+    "patch_ref": "https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65",
+    "scans": null,
+    "kev": "2026-12-29",
+    "kev_name": "Teclib GLPI Files or Directories Accessible to External Parties Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-01",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-29T23:06:17+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175",
+  "env": [],
+  "title": "🔴 Exploitée · GLPI Project / Teclib GLPI — CVE-2020-15175 · CVSS 9,1 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Teclib GLPI Files or Directories Accessible to External Parties Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2020-15175\">CVE-2020-15175</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> 0,699 · p99,4<br><strong>KEV</strong> oui, ajout le 2026-12-29<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2020/CVE-2020-15175.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>glpi-project glpi : corrigé en 9.5.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>In GLPI before version 9.5.2, the `​pluginimage.send.php​` endpoint allows a user to specify an image from a plugin. The parameters can be maliciously crafted to instead delete the .htaccess file for the files directory. Any user becomes able to read all the files and folders contained in “/files/”. Some of the sensitive information that is compromised are the user sessions, logs, and more. An attacker would be able to get the Administrators session token and use that to authenticate. The issue is patched in version 9.5.2.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65\">github.com</a> · <a href=\"https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp\">github.com</a> · <a href=\"https://github.com/glpi-project/glpi/commit/6ca9a0e77299a755c356d758344a23278df67f65\">github.com</a> · <a href=\"https://github.com/glpi-project/glpi/security/advisories/GHSA-rm52-jx9h-rwcp\">github.com</a> · <a href=\"https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2020-15175\">www.cisa.gov</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-149358",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "CAREL boss Supervisors",
+  "editeur": "CAREL",
+  "cves": [
+   "CVE-2026-149358"
+  ],
+  "data": {
+   "CVE-2026-149358": {
+    "cvss": null,
+    "cvss_v": null,
+    "cvss_src": null,
+    "vector": "",
+    "epss": null,
+    "pct": null,
+    "poc": 0,
+    "versions": [],
+    "desc": "",
+    "refs": [],
+    "publiee": null,
+    "ssvc": null,
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-29",
+    "kev_name": "CAREL boss Supervisors Use of Weak Credentials Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-01",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-29T23:06:17+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
+  "env": [],
+  "title": "🔴 Exploitée · CAREL boss Supervisors — CVE-2026-149358 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>CAREL boss Supervisors Use of Weak Credentials Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-149358\">CVE-2026-149358</a><br><strong>CVSS</strong> pas encore noté<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-29<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>"
+ },
+ {
+  "id": "PRESSE:CVE-2026-81735",
+  "kind": "PRESSE",
+  "niveau": "rouge",
+  "produit": "bytedance UI-TARS-desktop",
+  "editeur": "bytedance",
+  "cves": [
+   "CVE-2026-81735"
+  ],
+  "data": {
+   "CVE-2026-81735": {
+    "cvss": 10.0,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+    "epss": 0.00547,
+    "pct": 0.47142,
+    "poc": 0,
+    "versions": [
+     "bytedance UI-TARS-desktop < c2ad42e3eb9b27830db41a3e6f51ca7179d9b168 (corrigé en c2ad42e3eb9b27830db41a3e6f51ca7179d9b168)"
+    ],
+    "desc": "startServer.ts in the mcp-http-server package of UI-TARS-desktop defaulted its listen address to '::' when no host was given, so startSseAndStreamableHttpMcpServer bound the Streamable HTTP and SSE MCP transports to every interface, and its authentication middleware was optional: middlewares are applied only when a caller supplies them. The @agent-infra/mcp-server-commands and @agent-infra/mcp-server-filesystem entry points call startSseAndStreamableHttpMcpServer with a host and port alone and pass no middleware, so neither server required a credential. The commands server exposes a run_command tool that hands its caller-supplied command string to promisify(child_process.exec), so any unauthenticated client able to reach the port could run arbitrary commands as the user running the server, and the filesystem server exposed its file read and write tools on the same terms. The listen defau",
+    "refs": [
+     "https://github.com/bytedance/UI-TARS-desktop/pull/1918",
+     "https://github.com/bytedance/UI-TARS-desktop/commit/c2ad42e3eb9b27830db41a3e6f51ca7179d9b168",
+     "https://github.com/bytedance/UI-TARS-desktop",
+     "https://github.com/bytedance/UI-TARS-desktop/blob/e9f3387288da4af2ad99972da2ac916cdabce093/packages/agent-infra/mcp-http-server/src/startServer.ts#L263",
+     "https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution"
+    ],
+    "publiee": "2026-08-27T14:51:20.291Z",
+    "ssvc": "none",
+    "patch_ref": "https://github.com/bytedance/UI-TARS-desktop/pull/1918",
+    "scans": null
+   }
+  },
+  "why": "exploitation signalée par The Hacker News, BleepingComputer, avant toute entrée au KEV.",
+  "date": "2026-12-29T23:06:17+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81735",
+  "source_url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+  "source_titre": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
+  "env": [],
+  "title": "🔴 Exploitée · bytedance UI-TARS-desktop — CVE-2026-81735 · CVSS 10,0 (signalée par la presse)",
+  "html": "<p><strong>Exploitation :</strong> Signalée, non confirmée — presse et éditeurs de sécurité, pas encore au KEV ni confirmée par l&#x27;éditeur<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, BleepingComputer, avant toute entrée au KEV.</p>\n<p><a href=\"https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html\">Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-81735\">CVE-2026-81735</a><br><strong>CVSS</strong> 10,0 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,005 · p47,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>bytedance UI-TARS-desktop : corrigé en c2ad42e3eb9b27830db41a3e6f51ca7179d9b168</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H</code></small></p>\n<blockquote><p>startServer.ts in the mcp-http-server package of UI-TARS-desktop defaulted its listen address to &#x27;::&#x27; when no host was given, so startSseAndStreamableHttpMcpServer bound the Streamable HTTP and SSE MCP transports to every interface, and its authentication middleware was optional: middlewares are applied only when a caller supplies them. The @agent-infra/mcp-server-commands and @agent-infra/mcp-server-filesystem entry points call startSseAndStreamableHttpMcpServer with a host and port alone and pass no middleware, so neither server required a credential. The commands server exposes a run_command tool that hands its caller-supplied command string to promisify(child_process.exec), so any unauthenticated client able to reach the port could run arbitrary commands as the user running the server, and the filesystem server exposed its file read and write tools on the same terms. The listen defau</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/bytedance/UI-TARS-desktop/pull/1918\">github.com</a> · <a href=\"https://github.com/bytedance/UI-TARS-desktop/commit/c2ad42e3eb9b27830db41a3e6f51ca7179d9b168\">github.com</a> · <a href=\"https://github.com/bytedance/UI-TARS-desktop\">github.com</a> · <a href=\"https://github.com/bytedance/UI-TARS-desktop/blob/e9f3387288da4af2ad99972da2ac916cdabce093/packages/agent-infra/mcp-http-server/src/startServer.ts#L263\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution\">www.vulncheck.com</a></small></p>"
+ },
+ {
   "id": "KEV:CVE-2026-152654",
   "kind": "KEV",
   "niveau": "rouge",
@@ -2914,246 +3144,5 @@
   "title": "🟠 Critique · Oracle Corporation Oracle Business Intelligence Enterprise E — CVE-2026-127566 · CVSS 9,1 (nouvelle CVE)",
   "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,006 pour CVE-2026-127566</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127566\">CVE-2026-127566</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> 0,006 · p51,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Business Intelligence Enterprise Edition 8.2.0.0.0 … 26.01.0.0.0 (3 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Business Intelligence Enterprise Edition product of Oracle Analytics (component: BI Platform Security).  Supported versions that are affected are 8.2.0.0.0, 12.2.1.4.0 and  26.01.0.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via TLS to compromise Oracle Business Intelligence Enterprise Edition.  Successful attacks of this vulnerability can result in  unauthorized creation, deletion or modification access to critical data or all Oracle Business Intelligence Enterprise Edition accessible data as well as  unauthorized access to critical data or complete access to all Oracle Business Intelligence Enterprise Edition accessible data. CVSS 3.1 Base Score 9.1 (Confidentiality and Integrity impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
   "maj_note": "EPSS 0,006 pour CVE-2026-127566"
- },
- {
-  "id": "NVD:CVE-2026-152979",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "sooperset mcp-atlassian",
-  "editeur": "sooperset",
-  "cves": [
-   "CVE-2026-152979"
-  ],
-  "data": {
-   "CVE-2026-152979": {
-    "cvss": 10.0,
-    "cvss_v": "4.0",
-    "cvss_src": "NVD",
-    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
-    "epss": 0.0068,
-    "pct": 0.54087,
-    "poc": 1,
-    "versions": [
-     "sooperset mcp-atlassian 0.22.0 → < 0.23.1 (corrigé en 0.23.1)"
-    ],
-    "desc": "mcp-atlassian from 0.22.0 before 0.23.1 contains an authentication bypass vulnerability that allows unauthenticated attackers to execute tools because UserTokenMiddleware never matches the /sse and /messages paths under SSE transport. With ALLOW_GLOBAL_CRED_FALLBACK enabled, attackers can call tools like jira_search over SSE sessions to read, create, and delete Jira and Confluence content using the operator's credentials.",
-    "refs": [
-     "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5",
-     "https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport"
-    ],
-    "publiee": "2026-12-15T22:20:17.220",
-    "ssvc": "poc",
-    "patch_ref": null,
-    "scans": null
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.",
-  "date": "2026-12-16T03:28:30+00:00",
-  "maj": "2026-12-23T03:04:54+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152979",
-  "env": [],
-  "title": "🟠 Critique · sooperset mcp-atlassian — CVE-2026-152979 · CVSS 10,0 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-23 à 03:04 UTC : PoC public pour CVE-2026-152979</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152979\">CVE-2026-152979</a><br><strong>CVSS</strong> 10,0 (v4.0, NVD)<br><strong>EPSS</strong> 0,007 · p54,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-152979.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>sooperset mcp-atlassian : corrigé en 0.23.1</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>mcp-atlassian from 0.22.0 before 0.23.1 contains an authentication bypass vulnerability that allows unauthenticated attackers to execute tools because UserTokenMiddleware never matches the /sse and /messages paths under SSE transport. With ALLOW_GLOBAL_CRED_FALLBACK enabled, attackers can call tools like jira_search over SSE sessions to read, create, and delete Jira and Confluence content using the operator&#x27;s credentials.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport\">www.vulncheck.com</a></small></p>",
-  "maj_note": "PoC public pour CVE-2026-152979"
- },
- {
-  "id": "EPSS:CVE-2026-145705",
-  "kind": "EPSS",
-  "niveau": "orange",
-  "produit": "Microsoft Windows",
-  "editeur": "Microsoft",
-  "cves": [
-   "CVE-2026-145705"
-  ],
-  "data": {
-   "CVE-2026-145705": {
-    "cvss": 7.5,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C",
-    "epss": 0.72903,
-    "pct": 0.99469,
-    "poc": 16,
-    "versions": [
-     "Microsoft Windows 10 Version 1809 10.0.17763.0 → < 10.0.17763.9623 (corrigé en 10.0.17763.9623)",
-     "Microsoft Windows 10 Version 21H2 10.0.19044.0 → < 10.0.19044.7940 (corrigé en 10.0.19044.7940)",
-     "Microsoft Windows 10 Version 22H2 10.0.19045.0 → < 10.0.19045.7940 (corrigé en 10.0.19045.7940)",
-     "Microsoft Windows 11 Version 24H2 10.0.26100.0 → < 10.0.26100.10248 (corrigé en 10.0.26100.10248)",
-     "Microsoft Windows 11 Version 25H2 10.0.26200.0 → < 10.0.26200.10248 (corrigé en 10.0.26200.10248)",
-     "Microsoft Windows 11 version 26H1 10.0.28000.0 → < 10.0.28000.3779 (corrigé en 10.0.28000.3779)"
-    ],
-    "desc": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
-    "refs": [
-     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
-    ],
-    "publiee": "2026-12-08T17:52:34.031Z",
-    "ssvc": "active",
-    "patch_ref": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
-    "scans": null,
-    "kev": "2026-12-16"
-   }
-  },
-  "why": "EPSS passé de 0,013 à 0,729 en 7 jours : la faille devient une cible d'attaques.",
-  "date": "2026-12-16T03:28:30+00:00",
-  "maj": "2026-12-16T22:29:51+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
-  "env": [
-   "Windows"
-  ],
-  "title": "🟠 Critique · Microsoft Windows — CVE-2026-145705 · CVSS 7,5 (EPSS en hausse)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> EPSS passé de 0,013 à 0,729 en 7 jours : la faille devient une cible d&#x27;attaques.</p>\n<p><small>Mise à jour le 2026-12-16 à 22:29 UTC : CVE-2026-145705 entrée au KEV ; CISA évalue l&#x27;exploitation de CVE-2026-145705 : active</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145705\">CVE-2026-145705</a><br><strong>CVSS</strong> 7,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,729 · p99,5<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145705.json\">16 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 1809 : corrigé en 10.0.17763.9623<br>Microsoft Windows 10 Version 21H2 : corrigé en 10.0.19044.7940<br>Microsoft Windows 10 Version 22H2 : corrigé en 10.0.19045.7940<br>Microsoft Windows 11 Version 24H2 : corrigé en 10.0.26100.10248<br>Microsoft Windows 11 Version 25H2 : corrigé en 10.0.26200.10248<br>Microsoft Windows 11 version 26H1 : corrigé en 10.0.28000.3779</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705\">msrc.microsoft.com</a></small></p>",
-  "maj_note": "CVE-2026-145705 entrée au KEV ; CISA évalue l'exploitation de CVE-2026-145705 : active"
- },
- {
-  "id": "KEV:CVE-2026-140097",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "produit": "Vite Vite",
-  "editeur": "Vite",
-  "cves": [
-   "CVE-2026-140097"
-  ],
-  "data": {
-   "CVE-2026-140097": {
-    "cvss": 9.1,
-    "cvss_v": "4.0",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
-    "epss": 0.0233,
-    "pct": 0.84358,
-    "poc": 2,
-    "versions": [
-     "vitejs vite >= 4.0.0, < 6.4.6 … >= 8.3.0, < 8.3.7 (5 versions listées)",
-     "vitejs vite-plus < 1.5.1"
-    ],
-    "desc": "Vite is a frontend tooling framework for JavaScript. From 4.0.0 until 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7 in Vite, and prior to 1.5.1 in vite-plus, a network-exposed development server embeds request-derived module identifiers from the __vite-browser-external:<suffix> and __vite-optional-peer-dep:<suffix> virtual modules into trusted generated JavaScript without escaping. A remote unauthenticated attacker can inject an import that adds an outside file to the server.fs module allow list and can reach server-side evaluation through new Worker or import.meta.glob processing, allowing disclosure of local files and arbitrary code execution in the development-server process. This issue is fixed in Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7, and in vite-plus 1.5.1.",
-    "refs": [
-     "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
-     "https://github.com/vitejs/vite/pull/24043",
-     "https://github.com/vitejs/vite/pull/24044",
-     "https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1",
-     "https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946"
-    ],
-    "publiee": "2026-11-30T22:25:25.829Z",
-    "kev": "2026-12-11",
-    "kev_name": "Vite Improper Encoding or Escaping of Output Vulnerability",
-    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-    "kev_due": "2026-12-14",
-    "kev_ransom": "Unknown",
-    "ssvc": "active"
-   }
-  },
-  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
-  "date": "2026-12-12T02:09:48+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
-  "env": [],
-  "title": "🔴 Exploitée · Vite — CVE-2026-140097 · CVSS 9,1 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-140097 : active</small></p>\n<h3>Vite Improper Encoding or Escaping of Output Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-140097\">CVE-2026-140097</a><br><strong>CVSS</strong> 9,1 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,023 · p84,4<br><strong>KEV</strong> oui, ajout le 2026-12-11<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-140097.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>vitejs vite &gt;= 4.0.0, &lt; 6.4.6 … &gt;= 8.3.0, &lt; 8.3.7 (5 versions listées)<br>vitejs vite-plus &lt; 1.5.1</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N</code></small></p>\n<blockquote><p>Vite is a frontend tooling framework for JavaScript. From 4.0.0 until 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7 in Vite, and prior to 1.5.1 in vite-plus, a network-exposed development server embeds request-derived module identifiers from the __vite-browser-external:&lt;suffix&gt; and __vite-optional-peer-dep:&lt;suffix&gt; virtual modules into trusted generated JavaScript without escaping. A remote unauthenticated attacker can inject an import that adds an outside file to the server.fs module allow list and can reach server-side evaluation through new Worker or import.meta.glob processing, allowing disclosure of local files and arbitrary code execution in the development-server process. This issue is fixed in Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7, and in vite-plus 1.5.1.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-14<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7\">github.com</a> · <a href=\"https://github.com/vitejs/vite/pull/24043\">github.com</a> · <a href=\"https://github.com/vitejs/vite/pull/24044\">github.com</a> · <a href=\"https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1\">github.com</a> · <a href=\"https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946\">github.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-140097 : active"
- },
- {
-  "id": "PRESSE:CVE-2026-145705",
-  "kind": "PRESSE",
-  "niveau": "orange",
-  "produit": "Microsoft Windows",
-  "editeur": "Microsoft",
-  "cves": [
-   "CVE-2026-145705"
-  ],
-  "data": {
-   "CVE-2026-145705": {
-    "cvss": 7.5,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C",
-    "epss": 0.12928,
-    "pct": 0.96536,
-    "poc": 13,
-    "versions": [
-     "Microsoft Windows 10 Version 1809 10.0.17763.0 → < 10.0.17763.9623 (corrigé en 10.0.17763.9623)",
-     "Microsoft Windows 10 Version 21H2 10.0.19044.0 → < 10.0.19044.7940 (corrigé en 10.0.19044.7940)",
-     "Microsoft Windows 10 Version 22H2 10.0.19045.0 → < 10.0.19045.7940 (corrigé en 10.0.19045.7940)",
-     "Microsoft Windows 11 Version 24H2 10.0.26100.0 → < 10.0.26100.10248 (corrigé en 10.0.26100.10248)",
-     "Microsoft Windows 11 Version 25H2 10.0.26200.0 → < 10.0.26200.10248 (corrigé en 10.0.26200.10248)",
-     "Microsoft Windows 11 version 26H1 10.0.28000.0 → < 10.0.28000.3779 (corrigé en 10.0.28000.3779)"
-    ],
-    "desc": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
-    "refs": [
-     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
-    ],
-    "publiee": "2026-12-08T17:52:34.031Z",
-    "ssvc": "active",
-    "kev": "2026-12-16"
-   }
-  },
-  "why": "exploitation signalée par Previdian (scans et activité observés sur honeypots), non confirmée par Microsoft ni par la CISA. Code d'exploitation public : correctif prioritaire sur les serveurs IIS exposés à Internet. Correction du 14/12 : l'alerte avait d'abord été classée « exploitée » à tort.",
-  "date": "2026-12-12T02:09:48+00:00",
-  "maj": "2026-12-16T22:29:51+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
-  "source_url": "https://isc.sans.edu/diary/rss/33588",
-  "source_titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
-  "env": [
-   "Windows"
-  ],
-  "title": "🟠 Critique · Microsoft Windows — CVE-2026-145705 · CVSS 7,5 (signalée par la presse)",
-  "html": "<p><strong>Exploitation :</strong> Signalée, non confirmée — Previdian (scans et activité sur honeypots, ajoutée à son propre catalogue KEV) ; non confirmée par Microsoft ni par la CISA (KEV, SSVC : none)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous<br><strong>Contournement :</strong> désactiver HTTP/2 et HTTP/3 dans HTTP.sys puis redémarrer, en attendant la mise à jour de décembre.</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par Previdian (scans et activité observés sur honeypots), non confirmée par Microsoft ni par la CISA. Code d&#x27;exploitation public : correctif prioritaire sur les serveurs IIS exposés à Internet. Correction du 14/12 : l&#x27;alerte avait d&#x27;abord été classée « exploitée » à tort.</p>\n<p><small>Mise à jour le 2026-12-16 à 22:29 UTC : CVE-2026-145705 entrée au KEV ; CISA évalue l&#x27;exploitation de CVE-2026-145705 : active</small></p>\n<p><a href=\"https://isc.sans.edu/diary/rss/33588\">Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th) →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145705\">CVE-2026-145705</a><br><strong>CVSS</strong> 7,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,129 · p96,5<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145705.json\">13 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 1809 : corrigé en 10.0.17763.9623<br>Microsoft Windows 10 Version 21H2 : corrigé en 10.0.19044.7940<br>Microsoft Windows 10 Version 22H2 : corrigé en 10.0.19045.7940<br>Microsoft Windows 11 Version 24H2 : corrigé en 10.0.26100.10248<br>Microsoft Windows 11 Version 25H2 : corrigé en 10.0.26200.10248<br>Microsoft Windows 11 version 26H1 : corrigé en 10.0.28000.3779</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705\">msrc.microsoft.com</a></small></p>",
-  "maj_note": "CVE-2026-145705 entrée au KEV ; CISA évalue l'exploitation de CVE-2026-145705 : active",
-  "statut_force": [
-   "signalee",
-   "Signalée, non confirmée",
-   "Previdian (scans et activité sur honeypots, ajoutée à son propre catalogue KEV) ; non confirmée par Microsoft ni par la CISA (KEV, SSVC : none)"
-  ],
-  "contournement": "désactiver HTTP/2 et HTTP/3 dans HTTP.sys puis redémarrer, en attendant la mise à jour de décembre."
- },
- {
-  "id": "KEV:CVE-2026-105519",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "produit": "Microsoft Windows",
-  "editeur": "Microsoft",
-  "cves": [
-   "CVE-2026-105519"
-  ],
-  "data": {
-   "CVE-2026-105519": {
-    "cvss": 8.1,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
-    "epss": 0.09476,
-    "pct": 0.95683,
-    "poc": 2,
-    "versions": [
-     "Microsoft Windows 10 Version 1607 10.0.14393.0 → < 10.0.14393.9784 (corrigé en 10.0.14393.9784)",
-     "Microsoft Windows 10 Version 1809 10.0.17763.0 → < 10.0.17763.9625 (corrigé en 10.0.17763.9625)",
-     "Microsoft Windows 10 Version 21H2 10.0.19044.0 → < 10.0.19044.7943 (corrigé en 10.0.19044.7943)",
-     "Microsoft Windows 10 Version 22H2 10.0.19045.0 → < 10.0.19045.7943 (corrigé en 10.0.19045.7943)",
-     "Microsoft Windows 11 Version 24H2 10.0.26100.0 → < 10.0.26100.10251 (corrigé en 10.0.26100.10251)",
-     "Microsoft Windows 11 Version 25H2 10.0.26200.0 → < 10.0.26200.10251 (corrigé en 10.0.26200.10251)"
-    ],
-    "desc": "Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.",
-    "refs": [
-     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
-    ],
-    "publiee": "2026-12-10T19:17:29.320Z",
-    "kev": "2026-12-10",
-    "kev_name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
-    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-    "kev_due": "2026-12-13",
-    "kev_ransom": "Unknown",
-    "ssvc": "active"
-   }
-  },
-  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
-  "date": "2026-12-11T08:54:18+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
-  "env": [
-   "Windows"
-  ],
-  "title": "🔴 Exploitée · Microsoft Windows — CVE-2026-105519 · CVSS 8,1 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-105519 : active</small></p>\n<h3>Microsoft Windows Improper Resolution of Path Equivalence Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-105519\">CVE-2026-105519</a><br><strong>CVSS</strong> 8,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,095 · p95,7<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-105519.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 1607 : corrigé en 10.0.14393.9784<br>Microsoft Windows 10 Version 1809 : corrigé en 10.0.17763.9625<br>Microsoft Windows 10 Version 21H2 : corrigé en 10.0.19044.7943<br>Microsoft Windows 10 Version 22H2 : corrigé en 10.0.19045.7943<br>Microsoft Windows 11 Version 24H2 : corrigé en 10.0.26100.10251<br>Microsoft Windows 11 Version 25H2 : corrigé en 10.0.26200.10251</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519\">msrc.microsoft.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-105519 : active"
  }
 ]

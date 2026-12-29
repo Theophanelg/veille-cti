@@ -1,5 +1,196 @@
 [
  {
+  "id": "NVD:CVE-2026-152979",
+  "kind": "NVD",
+  "niveau": "orange",
+  "produit": "sooperset mcp-atlassian",
+  "editeur": "sooperset",
+  "cves": [
+   "CVE-2026-152979"
+  ],
+  "data": {
+   "CVE-2026-152979": {
+    "cvss": 10.0,
+    "cvss_v": "4.0",
+    "cvss_src": "NVD",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+    "epss": 0.0068,
+    "pct": 0.54087,
+    "poc": 1,
+    "versions": [
+     "sooperset mcp-atlassian 0.22.0 → < 0.23.1 (corrigé en 0.23.1)"
+    ],
+    "desc": "mcp-atlassian from 0.22.0 before 0.23.1 contains an authentication bypass vulnerability that allows unauthenticated attackers to execute tools because UserTokenMiddleware never matches the /sse and /messages paths under SSE transport. With ALLOW_GLOBAL_CRED_FALLBACK enabled, attackers can call tools like jira_search over SSE sessions to read, create, and delete Jira and Confluence content using the operator's credentials.",
+    "refs": [
+     "https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5",
+     "https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport"
+    ],
+    "publiee": "2026-12-15T22:20:17.220",
+    "ssvc": "poc",
+    "patch_ref": null,
+    "scans": null
+   }
+  },
+  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.",
+  "date": "2026-12-16T03:28:30+00:00",
+  "maj": "2026-12-23T03:04:54+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152979",
+  "env": [],
+  "title": "🟠 Critique · sooperset mcp-atlassian — CVE-2026-152979 · CVSS 10,0 (nouvelle CVE)",
+  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (atlassian), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-23 à 03:04 UTC : PoC public pour CVE-2026-152979</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152979\">CVE-2026-152979</a><br><strong>CVSS</strong> 10,0 (v4.0, NVD)<br><strong>EPSS</strong> 0,007 · p54,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-152979.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>sooperset mcp-atlassian : corrigé en 0.23.1</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X</code></small></p>\n<blockquote><p>mcp-atlassian from 0.22.0 before 0.23.1 contains an authentication bypass vulnerability that allows unauthenticated attackers to execute tools because UserTokenMiddleware never matches the /sse and /messages paths under SSE transport. With ALLOW_GLOBAL_CRED_FALLBACK enabled, attackers can call tools like jira_search over SSE sessions to read, create, and delete Jira and Confluence content using the operator&#x27;s credentials.</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/sooperset/mcp-atlassian/security/advisories/GHSA-5j8j-256g-vvp5\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/mcp-atlassian-0.22.0-before-0.23.1-authentication-bypass-via-sse-transport\">www.vulncheck.com</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-152979"
+ },
+ {
+  "id": "EPSS:CVE-2026-145705",
+  "kind": "EPSS",
+  "niveau": "orange",
+  "produit": "Microsoft Windows",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-145705"
+  ],
+  "data": {
+   "CVE-2026-145705": {
+    "cvss": 7.5,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C",
+    "epss": 0.72903,
+    "pct": 0.99469,
+    "poc": 16,
+    "versions": [
+     "Microsoft Windows 10 Version 1809 10.0.17763.0 → < 10.0.17763.9623 (corrigé en 10.0.17763.9623)",
+     "Microsoft Windows 10 Version 21H2 10.0.19044.0 → < 10.0.19044.7940 (corrigé en 10.0.19044.7940)",
+     "Microsoft Windows 10 Version 22H2 10.0.19045.0 → < 10.0.19045.7940 (corrigé en 10.0.19045.7940)",
+     "Microsoft Windows 11 Version 24H2 10.0.26100.0 → < 10.0.26100.10248 (corrigé en 10.0.26100.10248)",
+     "Microsoft Windows 11 Version 25H2 10.0.26200.0 → < 10.0.26200.10248 (corrigé en 10.0.26200.10248)",
+     "Microsoft Windows 11 version 26H1 10.0.28000.0 → < 10.0.28000.3779 (corrigé en 10.0.28000.3779)"
+    ],
+    "desc": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+    ],
+    "publiee": "2026-12-08T17:52:34.031Z",
+    "ssvc": "active",
+    "patch_ref": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705",
+    "scans": null,
+    "kev": "2026-12-16"
+   }
+  },
+  "why": "EPSS passé de 0,013 à 0,729 en 7 jours : la faille devient une cible d'attaques.",
+  "date": "2026-12-16T03:28:30+00:00",
+  "maj": "2026-12-16T22:29:51+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+  "env": [
+   "Windows"
+  ],
+  "title": "🟠 Critique · Microsoft Windows — CVE-2026-145705 · CVSS 7,5 (EPSS en hausse)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> EPSS passé de 0,013 à 0,729 en 7 jours : la faille devient une cible d&#x27;attaques.</p>\n<p><small>Mise à jour le 2026-12-16 à 22:29 UTC : CVE-2026-145705 entrée au KEV ; CISA évalue l&#x27;exploitation de CVE-2026-145705 : active</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145705\">CVE-2026-145705</a><br><strong>CVSS</strong> 7,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,729 · p99,5<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145705.json\">16 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 1809 : corrigé en 10.0.17763.9623<br>Microsoft Windows 10 Version 21H2 : corrigé en 10.0.19044.7940<br>Microsoft Windows 10 Version 22H2 : corrigé en 10.0.19045.7940<br>Microsoft Windows 11 Version 24H2 : corrigé en 10.0.26100.10248<br>Microsoft Windows 11 Version 25H2 : corrigé en 10.0.26200.10248<br>Microsoft Windows 11 version 26H1 : corrigé en 10.0.28000.3779</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "CVE-2026-145705 entrée au KEV ; CISA évalue l'exploitation de CVE-2026-145705 : active"
+ },
+ {
+  "id": "KEV:CVE-2026-140097",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Vite Vite",
+  "editeur": "Vite",
+  "cves": [
+   "CVE-2026-140097"
+  ],
+  "data": {
+   "CVE-2026-140097": {
+    "cvss": 9.1,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+    "epss": 0.0233,
+    "pct": 0.84358,
+    "poc": 2,
+    "versions": [
+     "vitejs vite >= 4.0.0, < 6.4.6 … >= 8.3.0, < 8.3.7 (5 versions listées)",
+     "vitejs vite-plus < 1.5.1"
+    ],
+    "desc": "Vite is a frontend tooling framework for JavaScript. From 4.0.0 until 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7 in Vite, and prior to 1.5.1 in vite-plus, a network-exposed development server embeds request-derived module identifiers from the __vite-browser-external:<suffix> and __vite-optional-peer-dep:<suffix> virtual modules into trusted generated JavaScript without escaping. A remote unauthenticated attacker can inject an import that adds an outside file to the server.fs module allow list and can reach server-side evaluation through new Worker or import.meta.glob processing, allowing disclosure of local files and arbitrary code execution in the development-server process. This issue is fixed in Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7, and in vite-plus 1.5.1.",
+    "refs": [
+     "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+     "https://github.com/vitejs/vite/pull/24043",
+     "https://github.com/vitejs/vite/pull/24044",
+     "https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1",
+     "https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946"
+    ],
+    "publiee": "2026-11-30T22:25:25.829Z",
+    "kev": "2026-12-11",
+    "kev_name": "Vite Improper Encoding or Escaping of Output Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-14",
+    "kev_ransom": "Unknown",
+    "ssvc": "active"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-12T02:09:48+00:00",
+  "maj": "2026-12-16T03:28:30+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-140097",
+  "env": [],
+  "title": "🔴 Exploitée · Vite — CVE-2026-140097 · CVSS 9,1 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-140097 : active</small></p>\n<h3>Vite Improper Encoding or Escaping of Output Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-140097\">CVE-2026-140097</a><br><strong>CVSS</strong> 9,1 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,023 · p84,4<br><strong>KEV</strong> oui, ajout le 2026-12-11<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-140097.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>vitejs vite &gt;= 4.0.0, &lt; 6.4.6 … &gt;= 8.3.0, &lt; 8.3.7 (5 versions listées)<br>vitejs vite-plus &lt; 1.5.1</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N</code></small></p>\n<blockquote><p>Vite is a frontend tooling framework for JavaScript. From 4.0.0 until 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7 in Vite, and prior to 1.5.1 in vite-plus, a network-exposed development server embeds request-derived module identifiers from the __vite-browser-external:&lt;suffix&gt; and __vite-optional-peer-dep:&lt;suffix&gt; virtual modules into trusted generated JavaScript without escaping. A remote unauthenticated attacker can inject an import that adds an outside file to the server.fs module allow list and can reach server-side evaluation through new Worker or import.meta.glob processing, allowing disclosure of local files and arbitrary code execution in the development-server process. This issue is fixed in Vite 6.4.6, 7.3.8, 8.1.7, 8.2.5, and 8.3.7, and in vite-plus 1.5.1.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-14<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7\">github.com</a> · <a href=\"https://github.com/vitejs/vite/pull/24043\">github.com</a> · <a href=\"https://github.com/vitejs/vite/pull/24044\">github.com</a> · <a href=\"https://github.com/vitejs/vite/commit/4b4291018a34d1591a6a18ab5c406d5b6a7a4ea1\">github.com</a> · <a href=\"https://github.com/vitejs/vite/commit/517affb174632db347a6a2426f12eab020277946\">github.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-140097 : active"
+ },
+ {
+  "id": "PRESSE:CVE-2026-145705",
+  "kind": "PRESSE",
+  "niveau": "orange",
+  "produit": "Microsoft Windows",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-145705"
+  ],
+  "data": {
+   "CVE-2026-145705": {
+    "cvss": 7.5,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C",
+    "epss": 0.12928,
+    "pct": 0.96536,
+    "poc": 13,
+    "versions": [
+     "Microsoft Windows 10 Version 1809 10.0.17763.0 → < 10.0.17763.9623 (corrigé en 10.0.17763.9623)",
+     "Microsoft Windows 10 Version 21H2 10.0.19044.0 → < 10.0.19044.7940 (corrigé en 10.0.19044.7940)",
+     "Microsoft Windows 10 Version 22H2 10.0.19045.0 → < 10.0.19045.7940 (corrigé en 10.0.19045.7940)",
+     "Microsoft Windows 11 Version 24H2 10.0.26100.0 → < 10.0.26100.10248 (corrigé en 10.0.26100.10248)",
+     "Microsoft Windows 11 Version 25H2 10.0.26200.0 → < 10.0.26200.10248 (corrigé en 10.0.26200.10248)",
+     "Microsoft Windows 11 version 26H1 10.0.28000.0 → < 10.0.28000.3779 (corrigé en 10.0.28000.3779)"
+    ],
+    "desc": "Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705"
+    ],
+    "publiee": "2026-12-08T17:52:34.031Z",
+    "ssvc": "active",
+    "kev": "2026-12-16"
+   }
+  },
+  "why": "exploitation signalée par Previdian (scans et activité observés sur honeypots), non confirmée par Microsoft ni par la CISA. Code d'exploitation public : correctif prioritaire sur les serveurs IIS exposés à Internet. Correction du 14/12 : l'alerte avait d'abord été classée « exploitée » à tort.",
+  "date": "2026-12-12T02:09:48+00:00",
+  "maj": "2026-12-16T22:29:51+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-145705",
+  "source_url": "https://isc.sans.edu/diary/rss/33588",
+  "source_titre": "Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th)",
+  "env": [
+   "Windows"
+  ],
+  "title": "🟠 Critique · Microsoft Windows — CVE-2026-145705 · CVSS 7,5 (signalée par la presse)",
+  "html": "<p><strong>Exploitation :</strong> Signalée, non confirmée — Previdian (scans et activité sur honeypots, ajoutée à son propre catalogue KEV) ; non confirmée par Microsoft ni par la CISA (KEV, SSVC : none)<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous<br><strong>Contournement :</strong> désactiver HTTP/2 et HTTP/3 dans HTTP.sys puis redémarrer, en attendant la mise à jour de décembre.</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par Previdian (scans et activité observés sur honeypots), non confirmée par Microsoft ni par la CISA. Code d&#x27;exploitation public : correctif prioritaire sur les serveurs IIS exposés à Internet. Correction du 14/12 : l&#x27;alerte avait d&#x27;abord été classée « exploitée » à tort.</p>\n<p><small>Mise à jour le 2026-12-16 à 22:29 UTC : CVE-2026-145705 entrée au KEV ; CISA évalue l&#x27;exploitation de CVE-2026-145705 : active</small></p>\n<p><a href=\"https://isc.sans.edu/diary/rss/33588\">Microsoft Patch Tuesday: December 2026, (Tue, Dec 8th) →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-145705\">CVE-2026-145705</a><br><strong>CVSS</strong> 7,5 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,129 · p96,5<br><strong>KEV</strong> oui, ajout le 2026-12-16<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-145705.json\">13 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 1809 : corrigé en 10.0.17763.9623<br>Microsoft Windows 10 Version 21H2 : corrigé en 10.0.19044.7940<br>Microsoft Windows 10 Version 22H2 : corrigé en 10.0.19045.7940<br>Microsoft Windows 11 Version 24H2 : corrigé en 10.0.26100.10248<br>Microsoft Windows 11 Version 25H2 : corrigé en 10.0.26200.10248<br>Microsoft Windows 11 version 26H1 : corrigé en 10.0.28000.3779</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N/E:U/RL:O/RC:C</code></small></p>\n<blockquote><p>Out-of-bounds read in Windows HTTP.sys allows an unauthorized attacker to disclose information over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145705\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "CVE-2026-145705 entrée au KEV ; CISA évalue l'exploitation de CVE-2026-145705 : active",
+  "statut_force": [
+   "signalee",
+   "Signalée, non confirmée",
+   "Previdian (scans et activité sur honeypots, ajoutée à son propre catalogue KEV) ; non confirmée par Microsoft ni par la CISA (KEV, SSVC : none)"
+  ],
+  "contournement": "désactiver HTTP/2 et HTTP/3 dans HTTP.sys puis redémarrer, en attendant la mise à jour de décembre."
+ },
+ {
   "id": "NVD:CVE-2026-127238",
   "kind": "NVD",
   "niveau": "orange",
@@ -75,6 +266,56 @@
   "title": "🟠 Critique · Microsoft Teams SDK — CVE-2026-139933 · CVSS 9,1 (nouvelle CVE)",
   "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-10.</p>\n<p><small>Mise à jour le 2026-12-16 à 22:29 UTC : CISA évalue l&#x27;exploitation de CVE-2026-139933 : none</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-139933\">CVE-2026-139933</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> 0,009 · p60,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Teams SDK : corrigé en 2.2.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139933\">msrc.microsoft.com</a></small></p>",
   "maj_note": "CISA évalue l'exploitation de CVE-2026-139933 : none"
+ },
+ {
+  "id": "KEV:CVE-2026-105519",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Microsoft Windows",
+  "editeur": "Microsoft",
+  "cves": [
+   "CVE-2026-105519"
+  ],
+  "data": {
+   "CVE-2026-105519": {
+    "cvss": 8.1,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C",
+    "epss": 0.09476,
+    "pct": 0.95683,
+    "poc": 2,
+    "versions": [
+     "Microsoft Windows 10 Version 1607 10.0.14393.0 → < 10.0.14393.9784 (corrigé en 10.0.14393.9784)",
+     "Microsoft Windows 10 Version 1809 10.0.17763.0 → < 10.0.17763.9625 (corrigé en 10.0.17763.9625)",
+     "Microsoft Windows 10 Version 21H2 10.0.19044.0 → < 10.0.19044.7943 (corrigé en 10.0.19044.7943)",
+     "Microsoft Windows 10 Version 22H2 10.0.19045.0 → < 10.0.19045.7943 (corrigé en 10.0.19045.7943)",
+     "Microsoft Windows 11 Version 24H2 10.0.26100.0 → < 10.0.26100.10251 (corrigé en 10.0.26100.10251)",
+     "Microsoft Windows 11 Version 25H2 10.0.26200.0 → < 10.0.26200.10251 (corrigé en 10.0.26200.10251)"
+    ],
+    "desc": "Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.",
+    "refs": [
+     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519"
+    ],
+    "publiee": "2026-12-10T19:17:29.320Z",
+    "kev": "2026-12-10",
+    "kev_name": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-13",
+    "kev_ransom": "Unknown",
+    "ssvc": "active"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-11T08:54:18+00:00",
+  "maj": "2026-12-16T03:28:30+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-105519",
+  "env": [
+   "Windows"
+  ],
+  "title": "🔴 Exploitée · Microsoft Windows — CVE-2026-105519 · CVSS 8,1 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-105519 : active</small></p>\n<h3>Microsoft Windows Improper Resolution of Path Equivalence Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-105519\">CVE-2026-105519</a><br><strong>CVSS</strong> 8,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,095 · p95,7<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-105519.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 1607 : corrigé en 10.0.14393.9784<br>Microsoft Windows 10 Version 1809 : corrigé en 10.0.17763.9625<br>Microsoft Windows 10 Version 21H2 : corrigé en 10.0.19044.7943<br>Microsoft Windows 10 Version 22H2 : corrigé en 10.0.19045.7943<br>Microsoft Windows 11 Version 24H2 : corrigé en 10.0.26100.10251<br>Microsoft Windows 11 Version 25H2 : corrigé en 10.0.26200.10251</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519\">msrc.microsoft.com</a></small></p>",
+  "maj_note": "CISA évalue l'exploitation de CVE-2026-105519 : active"
  },
  {
   "id": "CERTFR-2026-ALE-021",
