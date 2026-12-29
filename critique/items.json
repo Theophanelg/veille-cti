@@ -1,5 +1,141 @@
 [
  {
+  "id": "KEV:CVE-2026-152654",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "SonicWall SMA1000 Appliances",
+  "editeur": "SonicWall",
+  "cves": [
+   "CVE-2026-152654"
+  ],
+  "data": {
+   "CVE-2026-152654": {
+    "cvss": 9.8,
+    "cvss_v": "3.1",
+    "cvss_src": "CISA-ADP",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.01991,
+    "pct": 0.81857,
+    "poc": 1,
+    "versions": [
+     "SonicWall SMA1000 12.4.3-03670 (platform-hotfix) and older versions"
+    ],
+    "desc": "The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.",
+    "refs": [
+     "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+    ],
+    "publiee": "2026-12-17T19:25:39.995Z",
+    "ssvc": "active",
+    "patch_ref": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+    "scans": null,
+    "kev": "2026-12-28",
+    "kev_name": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-31",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-29T02:36:13+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+  "env": [],
+  "title": "🔴 Exploitée · SonicWall SMA1000 Appliances — CVE-2026-152654 · CVSS 9,8 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Avis éditeur publié — <a href=\"https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024\">avis</a></p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-152654\">CVE-2026-152654</a><br><strong>CVSS</strong> 9,8 (v3.1, CISA-ADP)<br><strong>EPSS</strong> 0,020 · p81,9<br><strong>KEV</strong> oui, ajout le 2026-12-28<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-152654.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>SonicWall SMA1000 12.4.3-03670 (platform-hotfix) and older versions</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>The management console REST API of SonicWall SMA 1000 Series appliances running firmware version 12.4.x has an authentication bypass vulnerability. A remote, unauthenticated attacker who can reach the management interface can read the appliance configuration, including can change security-relevant settings. On appliances where SSH is reachable, the attacker may be able to take control of the underlying operating system.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-31<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024\">psirt.global.sonicwall.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-139968",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Six Apart Movable Type",
+  "editeur": "Six",
+  "cves": [
+   "CVE-2026-139968"
+  ],
+  "data": {
+   "CVE-2026-139968": {
+    "cvss": 9.8,
+    "cvss_v": "3.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.02231,
+    "pct": 0.83826,
+    "poc": 2,
+    "versions": [
+     "Six Apart Ltd. Movable Type Premium 2.21",
+     "Six Apart Ltd. Movable Type Premium Advanced Edition 2.21"
+    ],
+    "desc": "Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.",
+    "refs": [
+     "https://movabletype.org/news/2026/12/mt-933-released.html",
+     "https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html",
+     "https://jvn.jp/en/jp/JVN87281170/"
+    ],
+    "publiee": "2026-12-23T05:52:17.190Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-28",
+    "kev_name": "Six Apart Movable Type Code Injection Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-31",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-29T02:36:13+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+  "env": [],
+  "title": "🔴 Exploitée · Six Apart Movable Type — CVE-2026-139968 · CVSS 9,8 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Six Apart Movable Type Code Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-139968\">CVE-2026-139968</a><br><strong>CVSS</strong> 9,8 (v3.0, éditeur (CNA))<br><strong>EPSS</strong> 0,022 · p83,8<br><strong>KEV</strong> oui, ajout le 2026-12-28<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-139968.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Six Apart Ltd. Movable Type Premium 2.21<br>Six Apart Ltd. Movable Type Premium Advanced Edition 2.21</p>\n<p><small>Vecteur : <code>CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Movable Type contains a code injection vulnerability, which may allow a remote unauthenticated attacker to execute arbitrary Perl code.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-31<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://movabletype.org/news/2026/12/mt-933-released.html\">movabletype.org</a> · <a href=\"https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html\">www.sixapart.jp</a> · <a href=\"https://jvn.jp/en/jp/JVN87281170/\">jvn.jp</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-155261",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Rocket Software Rocket Terminal Emulator",
+  "editeur": "Rocket",
+  "cves": [
+   "CVE-2026-155261"
+  ],
+  "data": {
+   "CVE-2026-155261": {
+    "cvss": 7.2,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+    "epss": 0.00584,
+    "pct": 0.49252,
+    "poc": 0,
+    "versions": [
+     "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) 10.0.0 → < * (corrigé en *)"
+    ],
+    "desc": "Rocket Terminal Emulator Web Edition (RTE Web)  allow a remote, unauthenticated attacker to make WebSocket TCP connections to any addresses accessible by a vulnerable RTE Web application. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts. All 10.* versions of RTE Web are affected.",
+    "refs": [
+     "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+     "https://www.cve.org/CVERecord?id=CVE-2026-155261"
+    ],
+    "publiee": "2026-12-18T17:05:37.023Z",
+    "ssvc": "active",
+    "patch_ref": "https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712",
+    "scans": null,
+    "kev": "2026-12-28",
+    "kev_name": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2026-12-31",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-29T02:36:13+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+  "env": [],
+  "title": "🔴 Exploitée · Rocket Software Rocket Terminal Emulator — CVE-2026-155261 · CVSS 7,2 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-155261\">CVE-2026-155261</a><br><strong>CVSS</strong> 7,2 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,006 · p49,3<br><strong>KEV</strong> oui, ajout le 2026-12-28<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) : corrigé en *</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N</code></small></p>\n<blockquote><p>Rocket Terminal Emulator Web Edition (RTE Web)  allow a remote, unauthenticated attacker to make WebSocket TCP connections to any addresses accessible by a vulnerable RTE Web application. An attacker could enumerate and make TCP connections to otherwise unreachable networks and hosts. All 10.* versions of RTE Web are affected.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-31<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://community.rocketsoftware.com/rocket-host-access-24/rocket-te-web-rte-web-and-rocket-web-deployment-manager-wdm-security-vulnerability-36712\">community.rocketsoftware.com</a> · <a href=\"https://www.cve.org/CVERecord?id=CVE-2026-155261\">www.cve.org</a></small></p>"
+ },
+ {
   "id": "CERTFR-2026-ALE-025",
   "kind": "CERT-FR",
   "niveau": "rouge",
@@ -3019,125 +3155,5 @@
   "title": "🔴 Exploitée · Microsoft Windows — CVE-2026-105519 · CVSS 8,1 (KEV)",
   "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-105519 : active</small></p>\n<h3>Microsoft Windows Improper Resolution of Path Equivalence Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-105519\">CVE-2026-105519</a><br><strong>CVSS</strong> 8,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,095 · p95,7<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-105519.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Windows 10 Version 1607 : corrigé en 10.0.14393.9784<br>Microsoft Windows 10 Version 1809 : corrigé en 10.0.17763.9625<br>Microsoft Windows 10 Version 21H2 : corrigé en 10.0.19044.7943<br>Microsoft Windows 10 Version 22H2 : corrigé en 10.0.19045.7943<br>Microsoft Windows 11 Version 24H2 : corrigé en 10.0.26100.10251<br>Microsoft Windows 11 Version 25H2 : corrigé en 10.0.26200.10251</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H/E:F/RL:O/RC:C</code></small></p>\n<blockquote><p>Improper resolution of path equivalence in Microsoft Internet Information Services allows an unauthorized attacker to execute code over a network.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519\">msrc.microsoft.com</a></small></p>",
   "maj_note": "CISA évalue l'exploitation de CVE-2026-105519 : active"
- },
- {
-  "id": "NVD:CVE-2026-127238",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "SolarWinds Web Help Desk",
-  "editeur": "SolarWinds",
-  "cves": [
-   "CVE-2026-127238"
-  ],
-  "data": {
-   "CVE-2026-127238": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.01377,
-    "pct": 0.73407,
-    "poc": 0,
-    "versions": [
-     "SolarWinds Web Help Desk ≤ 2026.2.1"
-    ],
-    "desc": "SolarWinds Web Help Desk was found to be affected by a broken access control vulnerability that may allow an authenticated user to escalate privileges to that of an administrator.",
-    "refs": [
-     "https://documentation.solarwinds.com/en/success_center/whd/content/release_notes/whd_2026-4_release_notes.htm",
-     "https://www.solarwinds.com/trust-center/security-advisories/CVE-2026-127238"
-    ],
-    "publiee": "2026-12-10T19:20:10.243",
-    "ssvc": "none"
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (solarwinds), publiée le 2026-12-10.",
-  "date": "2026-12-11T08:54:18+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127238",
-  "env": [],
-  "title": "🟠 Critique · SolarWinds Web Help Desk — CVE-2026-127238 · CVSS 9,8 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (solarwinds), publiée le 2026-12-10.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-127238 : none</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127238\">CVE-2026-127238</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,014 · p73,4<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>SolarWinds Web Help Desk ≤ 2026.2.1</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>SolarWinds Web Help Desk was found to be affected by a broken access control vulnerability that may allow an authenticated user to escalate privileges to that of an administrator.</p></blockquote>\n<p><small>Références : <a href=\"https://documentation.solarwinds.com/en/success_center/whd/content/release_notes/whd_2026-4_release_notes.htm\">documentation.solarwinds.com</a> · <a href=\"https://www.solarwinds.com/trust-center/security-advisories/CVE-2026-127238\">www.solarwinds.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-127238 : none"
- },
- {
-  "id": "NVD:CVE-2026-139933",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "Microsoft Microsoft Teams SDK",
-  "editeur": "Microsoft",
-  "cves": [
-   "CVE-2026-139933"
-  ],
-  "data": {
-   "CVE-2026-139933": {
-    "cvss": 9.1,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "epss": 0.00877,
-    "pct": 0.6069,
-    "poc": 0,
-    "versions": [
-     "Microsoft Microsoft Teams SDK 1.0.0 → < 2.2.2 (corrigé en 2.2.2)"
-    ],
-    "desc": "Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.",
-    "refs": [
-     "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139933"
-    ],
-    "publiee": "2026-12-10T22:20:31.810",
-    "ssvc": "none"
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-10.",
-  "date": "2026-12-11T08:54:18+00:00",
-  "maj": "2026-12-16T22:29:51+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-139933",
-  "env": [],
-  "title": "🟠 Critique · Microsoft Teams SDK — CVE-2026-139933 · CVSS 9,1 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (microsoft), publiée le 2026-12-10.</p>\n<p><small>Mise à jour le 2026-12-16 à 22:29 UTC : CISA évalue l&#x27;exploitation de CVE-2026-139933 : none</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-139933\">CVE-2026-139933</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> 0,009 · p60,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Microsoft Teams SDK : corrigé en 2.2.2</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network.</p></blockquote>\n<p><small>Références : <a href=\"https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139933\">msrc.microsoft.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-139933 : none"
- },
- {
-  "id": "KEV:CVE-2026-136858",
-  "kind": "KEV",
-  "niveau": "rouge",
-  "produit": "JetBrains TeamCity",
-  "editeur": "JetBrains",
-  "cves": [
-   "CVE-2026-136858"
-  ],
-  "data": {
-   "CVE-2026-136858": {
-    "cvss": 9.1,
-    "cvss_v": "3.1",
-    "cvss_src": "éditeur (CNA)",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "epss": 0.01662,
-    "pct": 0.77767,
-    "poc": 1,
-    "versions": [
-     "JetBrains TeamCity < 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)"
-    ],
-    "desc": "In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents",
-    "refs": [
-     "https://www.jetbrains.com/privacy-security/issues-fixed/"
-    ],
-    "publiee": "2026-12-02T21:18:46.066Z",
-    "kev": "2026-12-10",
-    "kev_name": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability",
-    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
-    "kev_due": "2026-12-13",
-    "kev_ransom": "Unknown",
-    "ssvc": "active"
-   }
-  },
-  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
-  "date": "2026-12-10T17:43:56+00:00",
-  "maj": "2026-12-16T03:28:30+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-136858",
-  "env": [],
-  "title": "🔴 Exploitée · JetBrains TeamCity — CVE-2026-136858 · CVSS 9,1 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-16 à 03:28 UTC : CISA évalue l&#x27;exploitation de CVE-2026-136858 : active</small></p>\n<h3>JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-136858\">CVE-2026-136858</a><br><strong>CVSS</strong> 9,1 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,017 · p77,8<br><strong>KEV</strong> oui, ajout le 2026-12-10<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-136858.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>JetBrains TeamCity &lt; 2026.3, 2026.2.3, 2026.1.7 (corrigé en 2026.3, 2026.2.3, 2026.1.7)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>In JetBrains TeamCity before 2026.3, 2026.2.3, 2026.1.7 authentication bypass during agent registration allowed takeover of authorized build agents</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2026-12-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.jetbrains.com/privacy-security/issues-fixed/\">www.jetbrains.com</a></small></p>",
-  "maj_note": "CISA évalue l'exploitation de CVE-2026-136858 : active"
  }
 ]
