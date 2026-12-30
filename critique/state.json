@@ -1,5 +1,5 @@
 {
-"last": "2026-12-30T03:34:14+00:00",
+"last": "2026-12-30T11:14:19+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -307,6 +307,15 @@
 }
 },
 "first": "2026-12-29T09:59:28+00:00"
+},
+"CVE-2020-15175": {
+"sources": {
+"The Hacker News": {
+"titre": "CISA Flags 4 Actively Exploited Flaws in GLPI, CAREL and Nu.Validator Behind W3C Breach",
+"url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+}
+},
+"first": "2026-12-30T11:14:19+00:00"
 }
 },
 "scans": {
