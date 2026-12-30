@@ -1,0 +1,946 @@
+{
+ "date": "Mercredi 30 décembre 2026",
+ "periode": "mar. 29/12 06:35 → mer. 30/12 06:35 (heure de Paris)",
+ "justification": "Quatre ajouts au KEV le 29/12, dont GLPI et Nu.Validator, applications web exposées à Internet (échéance 01/01) ; exploitation signalée de UI-TARS (CVSS 10,0) ; faille noyau Linux distante avec PoC ; plusieurs fuites françaises (Canal+, Monoprix, Séphora, Oney Trust).",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "GLPI et greffon GenericObject (KEV)",
+   "texte": "CVE-2020-15175 et CVE-2026-52728 exploitées, chaînées en exécution de code sans authentification ; GLPI est très répandu en France : passer en 9.5.2+ et GenericObject 2.14.15, échéance CISA 01/01."
+  },
+  {
+   "p": 1,
+   "sujet": "Nu.Validator (CVE-2026-161211, KEV)",
+   "texte": "exécution de commandes sans authentification via un schéma piégé, faille derrière l'intrusion au W3C ; mettre à jour en 26.12.22 et ne pas exposer le service de validation."
+  },
+  {
+   "p": 2,
+   "sujet": "Noyau Linux « ConfusedTCP » (CVE-2026-157840)",
+   "texte": "corruption mémoire déclenchable à distance sans authentification sur les serveurs IPv4 + IPv6, noyaux 3.6 à 7.4, PoC public ; suivre les mises à jour noyau des distributions."
+  },
+  {
+   "p": 2,
+   "sujet": "Google et Apache Software Foundation",
+   "texte": "code de deux modèles Gemini 4 volé dans un environnement de test ; l'ASF compromise via la démo publique d'Apache Syncope, sauvegardes et identifiants exposés."
+  },
+  {
+   "p": 2,
+   "sujet": "Fuites françaises",
+   "texte": "Canal+ (via Isoskèle, filiale de La Poste), Monoprix, Séphora, Oney Trust et France Alumni ; anticiper l'hameçonnage ciblant les clients."
+  }
+ ],
+ "a_venir": [
+  {
+   "date": "lun. 04/01",
+   "produit": "Bulletin de sécurité Android et Pixel",
+   "annonce": "bulletin mensuel (date habituelle, premier lundi du mois).",
+   "action": "Planifier le déploiement des mises à jour sur la flotte mobile.",
+   "source": {
+    "t": "Calendrier des correctifs",
+    "u": "https://source.android.com/docs/security/bulletin"
+   }
+  },
+  {
+   "date": "mar. 26/01",
+   "produit": "OpenSSL (branches supportées)",
+   "annonce": "versions annoncées pour corriger 4 failles de gravité faible déjà publiées dans le dépôt, dont une troncature de nonce CCM (CVE-2026-72896).",
+   "action": "Inventorier les applications utilisant AES-CCM et prévoir la mise à jour d'OpenSSL.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1387"
+   }
+  }
+ ],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "Noyau « ConfusedTCP » (CVE-2026-157840) : corruption mémoire distante via des erreurs ICMP visant des sockets IPv6, noyaux 3.6 à 7.4, configuration par défaut.",
+   "action": "Mettre à jour le noyau via le gestionnaire de la distribution (apt, dnf, pacman, zypper…) dès publication, puis redémarrer.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1386"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Noyau « BunkerBuster » (CVE-2026-157642) : contournement de règles de pare-feu IPv6 via le réassemblage de fragments, distinct d'un correctif antérieur.",
+   "action": "Mettre à jour le noyau via le gestionnaire de la distribution et vérifier que les services sensibles (SSH) ne sont pas joignables en IPv6 public.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Émulateurs de terminal implémentant le protocole graphique Kitty : un serveur distant peut tester l'existence et la taille de fichiers locaux.",
+   "action": "Mettre à jour l'émulateur de terminal dès qu'un correctif est publié et éviter d'afficher la sortie de serveurs SSH non fiables.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1381"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2020-15175"
+   ],
+   "titre": "GLPI : lecture du répertoire files/ sans authentification, entrée au KEV",
+   "produit": "GLPI (Teclib) avant 9.5.2",
+   "type": "Fichiers accessibles à des tiers (CWE-552)",
+   "cvss": "9,1",
+   "cvssv": "3.1",
+   "epss": "0,699",
+   "pct": "99,4",
+   "kev": true,
+   "poc": "Oui (1 dépôt GitHub, non vérifiés)",
+   "exploit": "Oui (KEV, ajout du 29/12)",
+   "correctif": "GLPI 9.5.2 et ultérieures",
+   "quoi": "Le point d'accès pluginimage.send.php de GLPI, outil de gestion de parc et de tickets très utilisé en France, permet de supprimer le .htaccess protégeant le répertoire files/.",
+   "comment": "Des paramètres forgés effacent le .htaccess ; tout le contenu de files/ devient lisible, dont les sessions et journaux, ce qui permet de voler une session administrateur.",
+   "pourquoi": "Faille de 2020 désormais exploitée selon la CISA ; EPSS au 99e percentile. Elle est observée avec CVE-2026-52728 pour obtenir une exécution de code sans authentification.",
+   "detection": "Requêtes vers /plugins/*/front/pluginimage.send.php ou pluginimage.send.php avec chemins inhabituels ; accès HTTP directs à /files/_sessions ou /files/_log ; .htaccess absent dans files/.",
+   "remediation": "Passer en GLPI 9.5.2+ (idéalement la dernière version) ; sortir files/ de la racine web ; invalider les sessions et changer les mots de passe admin. Échéance KEV : 01/01.",
+   "statut": "confirmee",
+   "statut_source": "CISA KEV (29/12)",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2020-15175"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "Index PoC nomi-sec",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2020/CVE-2020-15175.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-52728"
+   ],
+   "titre": "GLPI GenericObject : injection de code PHP via le nom d'un type d'objet, entrée au KEV",
+   "produit": "Greffon GLPI GenericObject 2.12.0 à 2.14.14",
+   "type": "Injection de code (génération de code non contrôlée, CWE-94)",
+   "cvss": "8,9",
+   "cvssv": "4.0",
+   "epss": "0,007",
+   "pct": "54,2",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui (KEV, ajout du 29/12)",
+   "correctif": "GenericObject 2.14.15",
+   "quoi": "Le greffon GenericObject, qui ajoute des types d'actifs personnalisés à GLPI, insère le nom d'un type dans du code PHP généré (fichiers de langue) sans l'échapper.",
+   "comment": "Un utilisateur autorisé à modifier les types renomme un type avec du PHP ; le code s'exécute sur le serveur lors de la génération des fichiers de langue.",
+   "pourquoi": "Seule, la faille exige un compte ; la CISA l'a vue chaînée à une faiblesse d'autorisation (dont le vol de session via CVE-2020-15175) pour une exécution de code sans authentification.",
+   "detection": "Noms de types GenericObject contenant des caractères PHP ; fichiers de langue du greffon modifiés récemment ; processus shell lancés par le serveur web.",
+   "remediation": "Mettre à jour GenericObject en 2.14.15 ; restreindre le droit de modifier les types ; contrôler l'intégrité des fichiers du greffon. Échéance KEV : 01/01.",
+   "statut": "confirmee",
+   "statut_source": "CISA KEV (29/12)",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-52728"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-161211"
+   ],
+   "titre": "Nu.Validator : exécution de commandes sans authentification via un schéma piégé, entrée au KEV",
+   "produit": "Nu Html Checker (vnu) avant 26.12.22 : vnu.war, servlet, image Docker",
+   "type": "Contrôle externe d'un chemin et injection de code (CWE-73, CWE-94)",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,030",
+   "pct": "88,0",
+   "kev": true,
+   "poc": "Oui (1 dépôt GitHub, non vérifiés)",
+   "exploit": "Oui (KEV, ajout du 29/12)",
+   "correctif": "26.12.22",
+   "quoi": "Le validateur HTML/CSS/SVG Nu (vnu) en mode service web accepte des adresses de schémas fournies par l'utilisateur via les paramètres schema et preset.",
+   "comment": "Le service télécharge et compile un schéma Schematron choisi par l'attaquant ; avec Saxon 9.1 embarqué, ses fonctions d'extension exécutent des commandes ou lisent des fichiers locaux.",
+   "pourquoi": "Faille à l'origine de l'intrusion au W3C (validateur public) selon The Hacker News, PoC public. L'usage en ligne de commande par un opérateur de confiance n'est pas concerné.",
+   "detection": "Requêtes au validateur contenant schema= ou preset= pointant vers des URL externes ; processus enfants lancés par la JVM du service ; lectures de fichiers sensibles par son compte.",
+   "remediation": "Mettre à jour en 26.12.22 ; ne pas exposer le service à Internet ; l'exécuter sous un compte sans privilèges ni secrets. Échéance KEV : 01/01.",
+   "statut": "confirmee",
+   "statut_source": "CISA KEV (29/12)",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-161211"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "Index PoC nomi-sec",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-161211.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-149358"
+   ],
+   "titre": "CAREL boss : identifiants prévisibles d'un compte privilégié intégré, entrée au KEV",
+   "produit": "Superviseurs CAREL boss (versions N/A)",
+   "type": "Identifiants faibles (use of weak credentials)",
+   "cvss": "N/A (pas encore noté, CVE trop récente)",
+   "cvssv": "N/A",
+   "epss": "N/A (pas encore calculé)",
+   "pct": "N/A",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui (KEV, ajout du 29/12)",
+   "correctif": "Voir l'avis CAREL (versions N/A dans les sources)",
+   "quoi": "Les superviseurs CAREL boss, qui pilotent des installations de froid et de climatisation (commerces, data centers), embarquent un compte privilégié aux identifiants prévisibles.",
+   "comment": "Un attaquant qui atteint l'interface web d'administration se connecte avec ces identifiants et obtient un accès administrateur aux données et réglages de supervision.",
+   "pourquoi": "Exploitation confirmée par la CISA ; un équipement OT exposé peut permettre de modifier des consignes de température, avec un impact physique.",
+   "detection": "Connexions au compte intégré depuis des IP inconnues ; changements de consignes ou d'alarmes non planifiés ; interface boss visible depuis Internet.",
+   "remediation": "Appliquer les mesures de l'éditeur ; retirer l'interface d'Internet (VPN) ; changer les identifiants du compte intégré si possible. Échéance KEV : 01/01.",
+   "statut": "confirmee",
+   "statut_source": "CISA KEV (29/12)",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358"
+    },
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-81735"
+   ],
+   "titre": "ByteDance UI-TARS : serveurs MCP sans authentification exposés, exploitation signalée",
+   "produit": "UI-TARS-desktop, paquets @agent-infra/mcp-server-commands et mcp-server-filesystem",
+   "type": "Absence d'authentification pour une fonction critique → exécution de commandes",
+   "cvss": "10,0",
+   "cvssv": "4.0",
+   "epss": "0,005",
+   "pct": "47,1",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Exploitation signalée par la presse",
+   "correctif": "Commit amont c2ad42e3 ; 3 paquets npm encore non corrigés selon The Hacker News",
+   "resume": "Les serveurs MCP (Model Context Protocol, interface d'outils pour agents IA) écoutaient sur toutes les interfaces sans authentification ; l'outil run_command exécute toute commande reçue. Ne pas exposer ces serveurs, les lier à 127.0.0.1 et surveiller les processus enfants de Node.js.",
+   "statut": "signalee",
+   "statut_source": "The Hacker News, BleepingComputer ; non confirmée par ByteDance ni la CISA",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-81735"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-157840"
+   ],
+   "titre": "Noyau Linux « ConfusedTCP » : corruption mémoire à distance sans authentification",
+   "produit": "Noyau Linux 3.6 à 7.4 (serveurs IPv4 et IPv6)",
+   "type": "Lecture hors limites d'une valeur utilisée comme pointeur (pile IP/TCP)",
+   "cvss": "N/A (pas encore noté)",
+   "cvssv": "N/A",
+   "epss": "N/A (pas encore calculé)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Oui (1 dépôt GitHub, non vérifiés)",
+   "exploit": "PoC public, aucune exploitation rapportée",
+   "correctif": "Correctif noyau amont (ipv4 : ignorer les erreurs ICMP pour les sockets IPv6) ; versions des distributions N/A",
+   "resume": "Une erreur ICMP forgée qui reprend l'adresse 127.0.0.6 fait traiter un socket IPv6 par le code IPv4, qui incrémente une valeur lue hors limites. Configuration par défaut touchée depuis 2012. Le chercheur publie une règle de filtrage d'atténuation : la reprendre depuis sa page, l'archive web l'ayant altérée.",
+   "statut": "poc",
+   "statut_source": "Divulgation oss-security et index nomi-sec ; aucune exploitation rapportée",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1386"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1388"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-157840"
+    },
+    {
+     "t": "Index PoC nomi-sec",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-157840.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-157642"
+   ],
+   "titre": "Noyau Linux « BunkerBuster » : services bloqués par le pare-feu IPv6 joignables",
+   "produit": "Noyau Linux (netfilter, nf_conntrack_reasm)",
+   "type": "Contournement de filtrage via fragments IPv6",
+   "cvss": "N/A (pas encore noté)",
+   "cvssv": "N/A",
+   "epss": "0,003",
+   "pct": "23,1",
+   "kev": false,
+   "poc": "Oui (1 dépôt GitHub, non vérifiés)",
+   "exploit": "PoC public, aucune exploitation rapportée",
+   "correctif": "Correctif netfilter amont ; distinct du correctif d'un précédent contournement IPv6",
+   "resume": "Lors du réassemblage, l'en-tête de transport était positionné sur l'en-tête de fragment ; avec un en-tête d'extension placé avant, le pare-feu évalue mal le paquet. Ikotas Labs a atteint un SSH bloqué depuis l'IPv6 public.",
+   "statut": "poc",
+   "statut_source": "Ikotas Labs (démonstration) et index nomi-sec ; aucune exploitation rapportée",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-157642"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "Laravel Livewire : exécution de code PHP sans authentification (GHSA-cj62-77f8-5j8p)",
+   "produit": "Livewire (framework Laravel), versions N/A dans les sources",
+   "type": "Exécution de code à distance",
+   "cvss": "N/A (qualifiée de critique)",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "Versions corrigées publiées (numéros N/A dans l'extrait)",
+   "resume": "Faille critique sans CVE, suivie sous l'identifiant GitHub GHSA-cj62-77f8-5j8p. Livewire a déjà connu des failles exploitées : mettre à jour via Composer et vérifier les dépendances des applications Laravel.",
+   "statut": "aucune",
+   "statut_source": "Livewire (GHSA) ; aucune exploitation signalée",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [],
+   "titre": "QEMU : évasion de machine virtuelle, hébergeurs contraints d'éteindre les VPS",
+   "produit": "QEMU (versions et CVE N/A dans l'extrait)",
+   "type": "Évasion de VM (exécution de code sur l'hôte)",
+   "cvss": "N/A (qualifiée de haute gravité)",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "Correctif QEMU appliqué par les hébergeurs (version N/A)",
+   "resume": "Un administrateur d'une VM peut exécuter du code sur l'hôte. L'hébergeur netcup demande d'éteindre puis rallumer les serveurs : un redémarrage interne ne relance pas le processus QEMU. Les hébergeurs KVM/QEMU doivent appliquer le correctif et redémarrer les processus des invités.",
+   "statut": "aucune",
+   "statut_source": "netcup via The Hacker News ; aucune exploitation signalée",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-107891"
+   ],
+   "titre": "musl libc : correctif incomplet des débordements d'entiers de regcomp, et élévation depuis CAP_NET_ADMIN",
+   "produit": "musl libc avant 1.2.7 (Alpine, images de conteneurs…)",
+   "type": "Débordement d'entier → écriture hors limites du tas (CWE-190)",
+   "cvss": "8,1",
+   "cvssv": "3.1",
+   "epss": "0,005",
+   "pct": "47,2",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "Correctif complémentaire publié sur oss-security ; OVE-20261229-0001 corrigé en amont",
+   "resume": "Le premier correctif de CVE-2026-107891 laissait des débordements possibles avec une expression régulière non fiable. Un second avis (OVE-20261229-0001) : getifaddrs et if_nameindex ne valident pas les données netlink, un processus doté de CAP_NET_ADMIN peut exécuter du code dans d'autres. Reconstruire les images de conteneurs basées sur musl.",
+   "statut": "aucune",
+   "statut_source": "Mainteneur musl (oss-security)",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1392"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1393"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-107891"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-110272",
+    "CVE-2026-16483",
+    "CVE-2026-161326",
+    "CVE-2026-161327",
+    "CVE-2026-161328",
+    "CVE-2026-161367"
+   ],
+   "titre": "Modules Perl : Mojolicious (69 CVE), IO::Socket::SSL, DateTime, MIME::Lite et autres",
+   "produit": "Mojolicious < 9.55, IO::Socket::SSL < 2.100, DateTime < 1.69, MIME::Lite < 3.040, Audio::Scan < 1.15, Tie::RangeHash ≤ 1.05",
+   "type": "Contournement de routes, SSRF via OCSP, épuisement mémoire et CPU",
+   "cvss": "5,9 (DateTime) ; autres N/A",
+   "cvssv": "3.1",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "Mojolicious 9.55, IO::Socket::SSL 2.100, DateTime 1.69, MIME::Lite 3.040, Audio::Scan 1.15",
+   "resume": "Dans Mojolicious, un préfixe SCRIPT_NAME mal retiré permet de contourner des règles de chemin (/app/appadmin traité comme /admin). IO::Socket::SSL peut interroger des URL OCSP arbitraires via un certificat forgé. Mettre à jour via cpan ou le gestionnaire de la distribution.",
+   "statut": "aucune",
+   "statut_source": "CPAN Security Group (oss-security)",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1394"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1390"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1385"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre ; CERTFR-2026-ALE-025 (PaperCut) et ALE-024 (SonicWall SMA1000) restent ouvertes. Aucun nouvel avis CERT-FR depuis le 28/12. Quatre ajouts au KEV le 29/12 (Nu.Validator, GLPI, GLPI GenericObject, CAREL boss), échéance 01/01.",
+ "suivi": [
+  {
+   "sujet": "Citrix Endpoint Management, cloud (bulletin du 29/12)",
+   "nouveau": "Vecteur précisé : une faille connue d'Apache Axis exploitée dans le service ; identifiants et clés d'API des clients volés, rotation demandée.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability/"
+   }
+  },
+  {
+   "sujet": "Ansible Galaxy (bulletin du 29/12)",
+   "nouveau": "Red Hat met le hub hors ligne ; une faille zero-day exécutait du code lors de l'import de collections et exposait jetons d'API, jetons GitHub et identifiants admin dans des journaux publics.",
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/"
+   }
+  },
+  {
+   "sujet": "W3C (bulletin du 23/12)",
+   "nouveau": "La faille du validateur Nu.Validator à l'origine de l'intrusion (CVE-2026-161211) entre au KEV le 29/12.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html"
+   }
+  },
+  {
+   "sujet": "Amendes.gouv.fr / ANTAI (bulletins des 25 au 28/12)",
+   "nouveau": "Le site de paiement reste fermé ; un délai de tolérance est annoncé pour les retardataires, sans durée précisée.",
+   "source": {
+    "t": "Numerama",
+    "u": "https://www.numerama.com/cyberguerre/2409399-finalement-un-repit-pour-les-pv-le-site-des-amendes-est-toujours-ferme-apres-un-piratage-mais-les-retardataires-auront-droit-a-un-delai-de-tolerance.html"
+   }
+  },
+  {
+   "sujet": "Module de relevé d'informations dans Claude Desktop (bulletin du 29/12)",
+   "nouveau": "Anthropic indique un test touchant moins de 10 % des utilisateurs, supprime les données collectées et retirera un code similaire des applications Android et iOS.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2024-3157",
+   "produit": "Google Chromium",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2025-54249",
+   "produit": "Adobe Experience Manager",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2025-4123",
+   "produit": "Grafana Grafana",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2024-25608",
+   "produit": "Liferay Portal and DXP",
+   "echeance": "30/12/2026"
+  },
+  {
+   "cve": "CVE-2026-152654",
+   "produit": "SonicWall SMA1000 Appliances",
+   "echeance": "31/12/2026"
+  },
+  {
+   "cve": "CVE-2026-139968",
+   "produit": "Six Apart Movable Type",
+   "echeance": "31/12/2026"
+  },
+  {
+   "cve": "CVE-2026-155261",
+   "produit": "Rocket Software Rocket Terminal Emulator",
+   "echeance": "31/12/2026"
+  },
+  {
+   "cve": "CVE-2026-161211",
+   "produit": "Validator Nu.Validator",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-52728",
+   "produit": "pluginsGLPI GenericObject",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2020-15175",
+   "produit": "GLPI Project / Teclib GLPI",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-149358",
+   "produit": "CAREL boss Supervisors",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-152070",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-152079",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Google : code de deux modèles Gemini 4 volé dans un environnement de test",
+   "quoi": "Google indique qu'un attaquant a pénétré les 24 et 25/12 un environnement de test cloud isolé et copié le code des modèles Gemini 4 Hydrogen et Carbon.",
+   "comment": "L'attaquant a exploité une faille liée aux identifiants d'un employé ; le détail technique n'est pas publié. Google affirme que les données clients ne sont pas touchées.",
+   "pourquoi": "Les poids et le code de modèles d'IA deviennent une cible de vol de propriété intellectuelle ; les environnements de test, moins surveillés, servent de porte d'entrée.",
+   "acteur": "N/A (Google cherche à identifier l'auteur)",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1078",
+     "Valid Accounts"
+    ],
+    [
+     "T1530",
+     "Data from Cloud Storage"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+    },
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/google-gemini-cyberattack-ai"
+    },
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/google-working-to-identify-hacker-who-stole-gemini-ai-code/"
+    }
+   ]
+  },
+  {
+   "titre": "Apache Software Foundation : intrusion via la démo publique d'Apache Syncope",
+   "quoi": "L'ASF signale qu'un intrus a accédé à des systèmes internes, des sauvegardes et aux identifiants qu'elles contenaient ; intrusion identifiée le 8/12.",
+   "comment": "Le point d'entrée était une démonstration publique d'Apache Syncope, le logiciel de gestion d'identités de la fondation, à partir de laquelle l'attaquant a rebondi.",
+   "pourquoi": "L'ASF héberge des projets omniprésents ; des identifiants volés pourraient servir une attaque de chaîne d'approvisionnement. Une démo exposée doit être isolée comme un système de production.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ],
+    [
+     "T1552",
+     "Unsecured Credentials"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+    }
+   ]
+  },
+  {
+   "titre": "Phoenix Contact : systèmes IT coupés après un vol de données",
+   "quoi": "Le groupe allemand d'automatisation industrielle a mis des systèmes IT hors ligne après une intrusion avec vol de données.",
+   "comment": "Le vol de données semble préparer une attaque par rançongiciel (double extorsion) selon SecurityWeek ; vecteur non précisé.",
+   "pourquoi": "Fournisseur majeur de composants OT : surveiller les communications et mises à jour logicielles venant de l'éditeur pendant l'incident.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1486",
+     "Data Encrypted for Impact"
+    ],
+    [
+     "T1041",
+     "Exfiltration Over C2 Channel"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "SecurityWeek",
+     "u": "https://www.securityweek.com/industrial-automation-giant-phoenix-contact-hit-by-cyberattack/"
+    }
+   ]
+  },
+  {
+   "titre": "Wyoming : état d'urgence après une série de cyberattaques",
+   "quoi": "L'État américain déclare l'état d'urgence après plusieurs attaques de même style contre ses sites web et son infrastructure, la dernière ce mois-ci.",
+   "comment": "Le service informatique de l'État décrit des attaques distinctes mais similaires ; techniques non détaillées.",
+   "pourquoi": "Après d'autres États, l'état d'urgence débloque des moyens (Garde nationale) : signe d'une pression soutenue sur les administrations locales.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/wyoming-state-government-cyberattacks"
+    },
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "PLOMBIER.IN",
+    "groupe": "Alduin",
+    "secteur": "Services professionnels",
+    "date": "29/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication sur site de fuite, aucune confirmation publique"
+   },
+   {
+    "victime": "Entreprise française du secteur technologique (non nommée)",
+    "groupe": "N0n",
+    "secteur": "Technologie",
+    "date": "29/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Victime anonymisée par le groupe (« Company #435 »)"
+   }
+  ],
+  "tendance": "79 revendications mondiales dans la fenêtre (échantillon ransomware.live), dominées par N0n (17), surtout dans la santé, puis thegentlemen (12), Wasp (7), Booba Project et qilin (6 chacun).",
+  "groupes": [
+   [
+    "N0n",
+    17
+   ],
+   [
+    "thegentlemen",
+    12
+   ],
+   [
+    "Wasp",
+    7
+   ],
+   [
+    "Booba Project",
+    6
+   ],
+   [
+    "qilin",
+    6
+   ],
+   [
+    "play",
+    5
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Canal+ (via Isoskèle, filiale de La Poste)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Noms, adresses postales et e-mail, téléphones",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Numerama",
+    "u": "https://www.numerama.com/cyberguerre/2409831-mauvaise-nouvelle-pour-les-abonnes-canal-leurs-donnees-ont-pu-fuiter-voici-ce-que-lon-sait.html"
+   }
+  },
+  {
+   "victime": "Monoprix",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Noms, adresses, téléphones, dates de naissance, compte de fidélité",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Séphora",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Noms, adresses, téléphones, numéro de carte de fidélité, dates de naissance",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Oney Trust",
+   "pays": "FR",
+   "volume": "10 000 à 46 000 transactions",
+   "donnees": "Identités, coordonnées, commandes, résultats d'analyse antifraude, clés d'API",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Audiophonics",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Coordonnées, 6 premiers et 4 derniers chiffres de carte, date d'expiration, mots de passe",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "FundingBox",
+   "pays": "N/A",
+   "volume": "N/A",
+   "donnees": "Coordonnées, date et lieu de naissance, nationalité, numéro fiscal, IBAN",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Hôtel Diva Opéra, Latroupe et Virtual Regatta",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Coordonnées et réservations ; pour Virtual Regatta, mots de passe hachés et messages privés",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "France Alumni (Campus France)",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Données personnelles et mots de passe",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/france-alumni-victime-dun-vol-de-donnees-personnelles/"
+   }
+  },
+  {
+   "victime": "Crypto.com (attribution du vendeur)",
+   "pays": "N/A",
+   "volume": "2,9 millions d'adresses e-mail",
+   "donnees": "Adresses e-mail mises en vente pour de l'hameçonnage",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/crypto-com-29-millions-dadresses-electroniques-a-vendre/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Microsoft reconnaît que Defender for Endpoint ne bloque plus les sites interdits par les équipes IT sur les iPhone passés à iOS 27.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/"
+   }
+  },
+  {
+   "texte": "Deux étudiants viennois ont pris le contrôle du système d'une antenne Starlink d'occasion et touchent une prime de 100 000 dollars de SpaceX.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/starlink-hack-vienna-students"
+   }
+  },
+  {
+   "texte": "Le SANS ISC analyse 51 requêtes ToolShell (chaîne d'exploitation SharePoint) reçues sur un pot de miel et s'interroge sur la frontière entre scan et attaque.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33658"
+   }
+  },
+  {
+   "texte": "L'analyse détaillée d'une élévation de privilèges locale dans la glibc, corrigée dans l'avis du 08/12, est désormais publique.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1389"
+   }
+  },
+  {
+   "texte": "rsyslog publie 5 avis le 29/12, dont des sessions imdtls fermées qui restent ouvertes, occupent un cœur CPU et bloquent les nouveaux clients.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1383"
+   }
+  },
+  {
+   "texte": "Guerre des forums criminels : DarkForums piraté (165 723 comptes volés) et LEAKED.CX ferme après le vol intégral de sa base.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/guerre-des-forums-pirates-darkforums-pris-pour-cible/"
+   }
+  },
+  {
+   "texte": "Sony prévient les joueurs PlayStation que leurs données personnelles peuvent servir à entraîner l'IA, trois mois après avoir changé sa politique.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/playstation-privacy-policy-ai"
+   }
+  },
+  {
+   "texte": "ZATAZ enquête sur Akatsuki Cyber Team, auteur de menaces contre la France après le vol de données au Grand Orient de France.",
+   "source": {
+    "t": "ZATAZ",
+    "u": "https://www.zataz.com/akatsuki-cyber-team-dans-les-coulisses-dun-pirate/"
+   }
+  }
+ ],
+ "iocs": [
+  {
+   "type": "IPv4",
+   "valeur": "220.235.41[.]138",
+   "contexte": "Requêtes ToolShell (SharePoint) observées sur un pot de miel",
+   "source": "SANS ISC"
+  },
+  {
+   "type": "IPv4",
+   "valeur": "195.184.76[.]41",
+   "contexte": "Requêtes ToolShell (SharePoint) observées sur un pot de miel",
+   "source": "SANS ISC"
+  }
+ ],
+ "regl": [],
+ "concepts": [
+  {
+   "terme": "Évasion de machine virtuelle (VM escape)",
+   "definition": "Faille qui permet à du code exécuté dans une VM d'agir sur l'hôte qui l'héberge, brisant l'isolation entre clients.",
+   "fonctionnement": "L'hyperviseur émule des périphériques (réseau, disque, USB) pour l'invité. Si ce code d'émulation, qui tourne sur l'hôte, traite mal des données envoyées par l'invité, un débordement mémoire y devient exécution de code. L'attaquant atteint alors l'hôte, puis potentiellement les VM des autres clients.",
+   "dans_actu": "Faille QEMU qui oblige netcup à faire éteindre les VPS de ses clients."
+  },
+  {
+   "terme": "Fragmentation IPv6 et en-têtes d'extension",
+   "definition": "IPv6 chaîne des en-têtes optionnels entre l'en-tête principal et TCP/UDP ; un paquet trop grand est découpé en fragments que le destinataire réassemble.",
+   "fonctionnement": "Pour filtrer, le pare-feu doit trouver l'en-tête TCP au bout de la chaîne d'extensions. Avec des fragments, le noyau réassemble d'abord le paquet ; s'il se trompe sur l'emplacement de l'en-tête de transport, les règles (port 22 bloqué…) sont évaluées sur de mauvaises données et le paquet passe.",
+   "dans_actu": "BunkerBuster (CVE-2026-157642) dans le noyau Linux."
+  },
+  {
+   "terme": "Fonctions d'extension XSLT",
+   "definition": "Mécanisme des processeurs XSLT (Saxon, Xalan) qui permet à une feuille de style d'appeler des méthodes du langage hôte, Java par exemple.",
+   "fonctionnement": "Schematron, langage de validation XML, est compilé en XSLT. Si le processeur autorise les extensions, une feuille de style peut appeler une classe Java comme Runtime et lancer une commande. Accepter un schéma ou une feuille de style d'un utilisateur revient alors à exécuter son code.",
+   "dans_actu": "Nu.Validator (CVE-2026-161211), avec Saxon 9.1 embarqué."
+  },
+  {
+   "terme": "Serveur MCP (Model Context Protocol)",
+   "definition": "Service qui expose des outils (commandes, fichiers, API) à un agent d'IA selon un protocole standard.",
+   "fonctionnement": "L'agent envoie au serveur MCP une requête « appeler l'outil X avec ces arguments » ; le serveur l'exécute avec les droits de l'utilisateur. Sans authentification et à l'écoute sur toutes les interfaces, n'importe qui sur le réseau peut faire de même : un outil d'exécution de commandes devient une porte d'entrée.",
+   "dans_actu": "UI-TARS de ByteDance (CVE-2026-81735), exploitation signalée."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, Numerama, SANS ISC, oss-security, CERT-FR, Microsoft MSRC, CISA KEV, NVD, FIRST EPSS, index PoC nomi-sec, ransomware.live, Bonjour La Fuite",
+ "indispo": "Flux CERT-FR (figé, pages avis et alertes lues), HIBP (aucun article dans la fenêtre), Cisco PSIRT et Fortinet PSIRT (aucun avis dans la fenêtre). Microsoft MSRC : uniquement des mises à jour de remerciements. CVE et versions corrigées de QEMU (netcup) et Livewire, versions CAREL boss, scores CVSS/EPSS de CAREL, ConfusedTCP et BunkerBuster non disponibles (N/A)."
+}
