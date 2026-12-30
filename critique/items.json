@@ -1,5 +1,295 @@
 [
  {
+  "id": "KEV:CVE-2026-107105",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Trellix HX Console",
+  "editeur": "Trellix",
+  "cves": [
+   "CVE-2026-107105",
+   "CVE-2026-13403",
+   "CVE-2026-107101"
+  ],
+  "data": {
+   "CVE-2026-107105": {
+    "cvss": 9.2,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:H/SA:N",
+    "epss": 0.00798,
+    "pct": 0.58412,
+    "poc": 0,
+    "versions": [
+     "Trellix Trellix HX Console 10.0.5 and all prior versions"
+    ],
+    "desc": "An unauthenticated remote attacker with access to an HX Console 10.0.5, may send specially-crafted data to the HX console which bypasses all authorization controls across the application. This bypass enables uploading arbitrary files to the security content update directory with no restrictions.",
+    "refs": [
+     "https://support.trellix.com/s/article/000015975"
+    ],
+    "publiee": "2026-12-14T19:31:07.098Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-30",
+    "kev_name": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-02",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-13403": {
+    "cvss": 10.0,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+    "epss": 0.00679,
+    "pct": 0.54019,
+    "poc": 0,
+    "versions": [
+     "Trellix Trellix HX Console 10.0.5 and all prior versions"
+    ],
+    "desc": "An unauthenticated user executes arbitrary commands on the Trellix HX Console 10.0.5, it exposes a PDF generation endpoint and that can be accessed without authentication by supplying an arbitrary code query parameter which causes the server side request forgery.",
+    "refs": [
+     "https://support.trellix.com/s/article/000015975"
+    ],
+    "publiee": "2026-12-14T19:30:02.692Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-30",
+    "kev_name": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-02",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-107101": {
+    "cvss": 9.2,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:H/SA:N",
+    "epss": 0.00808,
+    "pct": 0.58717,
+    "poc": 0,
+    "versions": [
+     "Trellix Trellix HX Console 10.0.5 and all prior versions"
+    ],
+    "desc": "An authentication bypass via host header injection vulnerability, exists in HX version 10.0.5. It leads to the attacker gaining the protected information.",
+    "refs": [
+     "https://support.trellix.com/s/article/000015975"
+    ],
+    "publiee": "2026-12-14T19:34:50.574Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-30",
+    "kev_name": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-02",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-30T18:31:48+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+  "env": [],
+  "title": "🔴 Exploitée · Trellix HX Console — CVE-2026-107105 +2 · CVSS 10,0 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-107105\">CVE-2026-107105</a><br><strong>CVSS</strong> 9,2 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,008 · p58,4<br><strong>KEV</strong> oui, ajout le 2026-12-30<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Trellix HX Console 10.0.5 and all prior versions</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:H/SA:N</code></small></p>\n<blockquote><p>An unauthenticated remote attacker with access to an HX Console 10.0.5, may send specially-crafted data to the HX console which bypasses all authorization controls across the application. This bypass enables uploading arbitrary files to the security content update directory with no restrictions.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-02<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.trellix.com/s/article/000015975\">support.trellix.com</a></small></p>\n<h3>Trellix HX Console Server-Side Request Forgery Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-13403\">CVE-2026-13403</a><br><strong>CVSS</strong> 10,0 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,007 · p54,0<br><strong>KEV</strong> oui, ajout le 2026-12-30<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Trellix HX Console 10.0.5 and all prior versions</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H</code></small></p>\n<blockquote><p>An unauthenticated user executes arbitrary commands on the Trellix HX Console 10.0.5, it exposes a PDF generation endpoint and that can be accessed without authentication by supplying an arbitrary code query parameter which causes the server side request forgery.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-02<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.trellix.com/s/article/000015975\">support.trellix.com</a></small></p>\n<h3>Trellix HX Console Authentication Bypass by Spoofing Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-107101\">CVE-2026-107101</a><br><strong>CVSS</strong> 9,2 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,008 · p58,7<br><strong>KEV</strong> oui, ajout le 2026-12-30<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Trellix HX Console 10.0.5 and all prior versions</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:H/SA:N</code></small></p>\n<blockquote><p>An authentication bypass via host header injection vulnerability, exists in HX version 10.0.5. It leads to the attacker gaining the protected information.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-02<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.trellix.com/s/article/000015975\">support.trellix.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-149566",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "Broadcom VMware vCenter",
+  "editeur": "Broadcom",
+  "cves": [
+   "CVE-2026-149566"
+  ],
+  "data": {
+   "CVE-2026-149566": {
+    "cvss": 7.2,
+    "cvss_v": "3.1",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+    "epss": 0.01263,
+    "pct": 0.71444,
+    "poc": 0,
+    "versions": [
+     "VMware VMware vCenter 9.1.x.x → < 9.1.2.0100 (corrigé en 9.1.2.0100)",
+     "VMware VMware vCenter 8.0 → < 8.0 U3n (corrigé en 8.0 U3n)",
+     "VMware VMware vCenter 9.0.x.x",
+     "VMware VMware Cloud Foundation (vCenter) 5.x",
+     "VMware VMware Telco Cloud Platform (vCenter) 3.0 … 5.2 (5 versions listées)",
+     "VMware VMware Telco Cloud Infrastructure (vCenter) 3.0"
+    ],
+    "desc": "VMware vCenter contains an authenticated command-injection vulnerability in the sendmail workflow. A malicious actor with network access to vCenter and administrative privileges may be able to run arbitrary commands on vCenter.\nVMware vCenter 9.1.x.x: fixed in 9.1.2.0100\nVMware vCenter 9.0.x.x: affected (see advisory for remediation)\nVMware vCenter 8.0: fixed in 8.0 U3n\nVMware Cloud Foundation (vCenter) 5.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 3.0: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 4.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.0.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.1.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.2: affected (see advisory for remediation)\nVMware Telco Cloud Infrastruc",
+    "refs": [
+     "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937"
+    ],
+    "publiee": "2026-12-17T16:55:06.198Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-30",
+    "kev_name": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-02",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-30T18:31:48+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+  "env": [],
+  "title": "🔴 Exploitée · Broadcom VMware vCenter — CVE-2026-149566 · CVSS 7,2 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>Broadcom VMware vCenter OS Command Injection Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-149566\">CVE-2026-149566</a><br><strong>CVSS</strong> 7,2 (v3.1, éditeur (CNA))<br><strong>EPSS</strong> 0,013 · p71,4<br><strong>KEV</strong> oui, ajout le 2026-12-30<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>VMware vCenter : corrigé en 9.1.2.0100<br>VMware vCenter : corrigé en 8.0 U3n<br>VMware vCenter 9.0.x.x<br>VMware Cloud Foundation (vCenter) 5.x<br>VMware Telco Cloud Platform (vCenter) 3.0 … 5.2 (5 versions listées)<br>VMware Telco Cloud Infrastructure (vCenter) 3.0</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>VMware vCenter contains an authenticated command-injection vulnerability in the sendmail workflow. A malicious actor with network access to vCenter and administrative privileges may be able to run arbitrary commands on vCenter.\nVMware vCenter 9.1.x.x: fixed in 9.1.2.0100\nVMware vCenter 9.0.x.x: affected (see advisory for remediation)\nVMware vCenter 8.0: fixed in 8.0 U3n\nVMware Cloud Foundation (vCenter) 5.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 3.0: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 4.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.0.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.1.x: affected (see advisory for remediation)\nVMware Telco Cloud Platform (vCenter) 5.2: affected (see advisory for remediation)\nVMware Telco Cloud Infrastruc</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-02<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937\">support.broadcom.com</a></small></p>"
+ },
+ {
+  "id": "KEV:CVE-2026-94182",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "PaperCut NG/MF",
+  "editeur": "PaperCut",
+  "cves": [
+   "CVE-2026-94182",
+   "CVE-2026-160616",
+   "CVE-2026-160618"
+  ],
+  "data": {
+   "CVE-2026-94182": {
+    "cvss": 9.3,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:L/SC:L/SI:N/SA:N",
+    "epss": 0.0076,
+    "pct": 0.5711,
+    "poc": 2,
+    "versions": [
+     "PaperCut PaperCut NG/MF 26.0.0 → < 26.0.7 (corrigé en 26.0.7)",
+     "PaperCut PaperCut NG/MF < 25.0.14 (corrigé en 25.0.14)"
+    ],
+    "desc": "A weak authentication vulnerability exists in PaperCut NG/MF’s XML-RPC system. Under some circumstances an attacker can obtain a valid token which may then be used to abuse restricted functionality.",
+    "refs": [
+     "https://www.papercut.com/kb/Main/security-bulletin-dec-2026/"
+    ],
+    "publiee": "2026-12-10T05:08:12.772Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-30",
+    "kev_name": "PaperCut NG/MF Weak Authentication Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-02",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-160616": {
+    "cvss": 7.1,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+    "epss": 0.0054,
+    "pct": 0.46749,
+    "poc": 0,
+    "versions": [
+     "PaperCut NG, MF < 26.0.8 (corrigé en 26.0.8)",
+     "PaperCut NG, MF < 25.0.15 (corrigé en 25.0.15)"
+    ],
+    "desc": "An external API in PaperCut MF/NG doesn’t enforce all permission checks.\nThis can allow an authenticated, non-privileged attacker with network access to the API to modify restricted configuration and integration settings as well as remove security controls.",
+    "refs": [
+     "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+    ],
+    "publiee": "2026-12-28T23:24:06.325Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-30",
+    "kev_name": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-13",
+    "kev_ransom": "Unknown"
+   },
+   "CVE-2026-160618": {
+    "cvss": 5.9,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N",
+    "epss": 0.00613,
+    "pct": 0.5077,
+    "poc": 0,
+    "versions": [
+     "PaperCut NG, MF < 26.0.8 (corrigé en 26.0.8)",
+     "PaperCut NG, MF < 25.0.15 (corrigé en 25.0.15)"
+    ],
+    "desc": "PaperCut MF does not adequately validate the destination folder supplied with scan jobs submitted through an external API.\nOn servers with a scan-to-folder action configured, this allows an attacker with privileged access and network access to the API to write files with attacker-controlled content to any folder writable by the Application Server account.",
+    "refs": [
+     "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+    ],
+    "publiee": "2026-12-28T23:30:52.276Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-30",
+    "kev_name": "PaperCut MF External Control of File Name or Path Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-13",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-30T18:31:48+00:00",
+  "maj": "2026-12-30T18:31:48+00:00",
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+  "env": [],
+  "title": "🔴 Exploitée · PaperCut NG/MF — CVE-2026-94182 +2 · CVSS 9,3 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-30 à 18:31 UTC : CVE ajoutée(s) au regroupement</small></p>\n<h3>PaperCut NG/MF Weak Authentication Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-94182\">CVE-2026-94182</a><br><strong>CVSS</strong> 9,3 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,008 · p57,1<br><strong>KEV</strong> oui, ajout le 2026-12-30<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-94182.json\">2 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>PaperCut NG/MF : corrigé en 26.0.7<br>PaperCut NG/MF : corrigé en 25.0.14</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:L/SC:L/SI:N/SA:N</code></small></p>\n<blockquote><p>A weak authentication vulnerability exists in PaperCut NG/MF’s XML-RPC system. Under some circumstances an attacker can obtain a valid token which may then be used to abuse restricted functionality.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-02<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.papercut.com/kb/Main/security-bulletin-dec-2026/\">www.papercut.com</a></small></p>\n<h3>PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-160616\">CVE-2026-160616</a><br><strong>CVSS</strong> 7,1 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,005 · p46,7<br><strong>KEV</strong> oui, ajout le 2026-12-30<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>PaperCut NG, MF : corrigé en 26.0.8<br>PaperCut NG, MF : corrigé en 25.0.15</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N</code></small></p>\n<blockquote><p>An external API in PaperCut MF/NG doesn’t enforce all permission checks.\nThis can allow an authenticated, non-privileged attacker with network access to the API to modify restricted configuration and integration settings as well as remove security controls.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/\">www.papercut.com</a></small></p>\n<h3>PaperCut MF External Control of File Name or Path Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-160618\">CVE-2026-160618</a><br><strong>CVSS</strong> 5,9 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,006 · p50,8<br><strong>KEV</strong> oui, ajout le 2026-12-30<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>PaperCut NG, MF : corrigé en 26.0.8<br>PaperCut NG, MF : corrigé en 25.0.15</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N</code></small></p>\n<blockquote><p>PaperCut MF does not adequately validate the destination folder supplied with scan jobs submitted through an external API.\nOn servers with a scan-to-folder action configured, this allows an attacker with privileged access and network access to the API to write files with attacker-controlled content to any folder writable by the Application Server account.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-13<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/\">www.papercut.com</a></small></p>",
+  "maj_note": "CVE ajoutée(s) au regroupement"
+ },
+ {
+  "id": "KEV:CVE-2026-160619",
+  "kind": "KEV",
+  "niveau": "rouge",
+  "produit": "PaperCut MF",
+  "editeur": "PaperCut",
+  "cves": [
+   "CVE-2026-160619"
+  ],
+  "data": {
+   "CVE-2026-160619": {
+    "cvss": 9.2,
+    "cvss_v": "4.0",
+    "cvss_src": "éditeur (CNA)",
+    "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+    "epss": 0.01479,
+    "pct": 0.75516,
+    "poc": 1,
+    "versions": [
+     "PaperCut NG, MF < 26.0.8 (corrigé en 26.0.8)",
+     "PaperCut NG, MF < 25.0.15 (corrigé en 25.0.15)"
+    ],
+    "desc": "Under some circumstances, a PaperCut MF device integration will deserialize untrusted data.\nThis allows an unauthenticated attacker with network access and the ability to write a crafted file into a sensitive location to execute arbitrary code with the privileges of the application server.",
+    "refs": [
+     "https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/"
+    ],
+    "publiee": "2026-12-28T23:17:01.480Z",
+    "ssvc": "active",
+    "patch_ref": null,
+    "scans": null,
+    "kev": "2026-12-30",
+    "kev_name": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+    "kev_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.",
+    "kev_due": "2027-01-02",
+    "kev_ransom": "Unknown"
+   }
+  },
+  "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
+  "date": "2026-12-30T18:31:48+00:00",
+  "maj": null,
+  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+  "env": [],
+  "title": "🔴 Exploitée · PaperCut MF — CVE-2026-160619 · CVSS 9,2 (KEV)",
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>PaperCut MF Deserialization of Untrusted Data Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-160619\">CVE-2026-160619</a><br><strong>CVSS</strong> 9,2 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,015 · p75,5<br><strong>KEV</strong> oui, ajout le 2026-12-30<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-160619.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>PaperCut NG, MF : corrigé en 26.0.8<br>PaperCut NG, MF : corrigé en 25.0.15</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N</code></small></p>\n<blockquote><p>Under some circumstances, a PaperCut MF device integration will deserialize untrusted data.\nThis allows an unauthenticated attacker with network access and the ability to write a crafted file into a sensitive location to execute arbitrary code with the privileges of the application server.</p></blockquote>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-02<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>\n<p><small>Références : <a href=\"https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/\">www.papercut.com</a></small></p>"
+ },
+ {
   "id": "KEV:CVE-2026-161211",
   "kind": "KEV",
   "niveau": "rouge",
@@ -2919,230 +3209,5 @@
   "title": "🟠 Critique · Oracle Corporation Oracle Managed File Transfer — CVE-2026-127438 · CVSS 9,8 (nouvelle CVE)",
   "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,008 pour CVE-2026-127438</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127438\">CVE-2026-127438</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,008 · p58,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Managed File Transfer 12.2.1.4.0 … 14.1.2.0.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Managed File Transfer product of Oracle Fusion Middleware (component: MFT Runtime Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via SOAP to compromise Oracle Managed File Transfer.  Successful attacks of this vulnerability can result in takeover of Oracle Managed File Transfer. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
   "maj_note": "EPSS 0,008 pour CVE-2026-127438"
- },
- {
-  "id": "NVD:CVE-2026-127448",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "Oracle Corporation Oracle Internet Directory",
-  "editeur": "Oracle",
-  "cves": [
-   "CVE-2026-127448",
-   "CVE-2026-127451",
-   "CVE-2026-127454",
-   "CVE-2026-127463"
-  ],
-  "data": {
-   "CVE-2026-127448": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.00812,
-    "pct": 0.58698,
-    "poc": 0,
-    "versions": [
-     "Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)"
-    ],
-    "desc": "Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
-    "refs": [
-     "https://www.oracle.com/security-alerts/cspudec2026.html"
-    ],
-    "publiee": "2026-12-15T22:19:16.387",
-    "ssvc": "none",
-    "patch_ref": null,
-    "scans": null
-   },
-   "CVE-2026-127451": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.00739,
-    "pct": 0.56298,
-    "poc": 0,
-    "versions": [
-     "Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)"
-    ],
-    "desc": "Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
-    "refs": [
-     "https://www.oracle.com/security-alerts/cspudec2026.html"
-    ],
-    "publiee": "2026-12-15T22:19:16.930",
-    "ssvc": "none",
-    "patch_ref": null,
-    "scans": null
-   },
-   "CVE-2026-127454": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.00739,
-    "pct": 0.56298,
-    "poc": 0,
-    "versions": [
-     "Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)"
-    ],
-    "desc": "Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
-    "refs": [
-     "https://www.oracle.com/security-alerts/cspudec2026.html"
-    ],
-    "publiee": "2026-12-15T22:19:17.390",
-    "ssvc": "none",
-    "patch_ref": null,
-    "scans": null
-   },
-   "CVE-2026-127463": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.00739,
-    "pct": 0.56298,
-    "poc": 0,
-    "versions": [
-     "Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)"
-    ],
-    "desc": "Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
-    "refs": [
-     "https://www.oracle.com/security-alerts/cspudec2026.html"
-    ],
-    "publiee": "2026-12-15T22:19:18.790",
-    "ssvc": "none",
-    "patch_ref": null,
-    "scans": null
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.",
-  "date": "2026-12-16T03:28:30+00:00",
-  "maj": "2026-12-16T14:49:51+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127448",
-  "env": [],
-  "title": "🟠 Critique · Oracle Corporation Oracle Internet Directory — CVE-2026-127448 +3 · CVSS 9,8 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,008 pour CVE-2026-127448 ; EPSS 0,007 pour CVE-2026-127451 ; EPSS 0,007 pour CVE-2026-127454 ; EPSS 0,007 pour CVE-2026-127463</small></p>\n<h3>CVE-2026-127448</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127448\">CVE-2026-127448</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,008 · p58,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>\n<h3>CVE-2026-127451</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127451\">CVE-2026-127451</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p56,3<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>\n<h3>CVE-2026-127454</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127454\">CVE-2026-127454</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p56,3<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>\n<h3>CVE-2026-127463</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127463\">CVE-2026-127463</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,007 · p56,3<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Internet Directory 12.2.1.4.0 … 14.1.2.1.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Internet Directory product of Oracle Fusion Middleware (component: OID LDAP Server).  Supported versions that are affected are 12.2.1.4.0 and  14.1.2.1.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via LDAP to compromise Oracle Internet Directory.  Successful attacks of this vulnerability can result in takeover of Oracle Internet Directory. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
-  "maj_note": "EPSS 0,008 pour CVE-2026-127448 ; EPSS 0,007 pour CVE-2026-127451 ; EPSS 0,007 pour CVE-2026-127454 ; EPSS 0,007 pour CVE-2026-127463"
- },
- {
-  "id": "NVD:CVE-2026-127468",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "Oracle Corporation Oracle Forms",
-  "editeur": "Oracle",
-  "cves": [
-   "CVE-2026-127468"
-  ],
-  "data": {
-   "CVE-2026-127468": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.00812,
-    "pct": 0.58698,
-    "poc": 0,
-    "versions": [
-     "Oracle Corporation Oracle Forms 12.2.1.19.0 … 14.1.2.0.0 (2 versions listées)"
-    ],
-    "desc": "Vulnerability in the Oracle Forms product of Oracle Fusion Middleware (component: Forms Services, C/S, Charmode).  Supported versions that are affected are 12.2.1.19.0 and  14.1.2.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Forms.  Successful attacks of this vulnerability can result in takeover of Oracle Forms. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
-    "refs": [
-     "https://www.oracle.com/security-alerts/cspudec2026.html"
-    ],
-    "publiee": "2026-12-15T22:19:19.117",
-    "ssvc": "none",
-    "patch_ref": null,
-    "scans": null
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.",
-  "date": "2026-12-16T03:28:30+00:00",
-  "maj": "2026-12-16T14:49:51+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127468",
-  "env": [],
-  "title": "🟠 Critique · Oracle Corporation Oracle Forms — CVE-2026-127468 · CVSS 9,8 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,008 pour CVE-2026-127468</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127468\">CVE-2026-127468</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,008 · p58,7<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Forms 12.2.1.19.0 … 14.1.2.0.0 (2 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Forms product of Oracle Fusion Middleware (component: Forms Services, C/S, Charmode).  Supported versions that are affected are 12.2.1.19.0 and  14.1.2.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTP to compromise Oracle Forms.  Successful attacks of this vulnerability can result in takeover of Oracle Forms. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
-  "maj_note": "EPSS 0,008 pour CVE-2026-127468"
- },
- {
-  "id": "NVD:CVE-2026-127507",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "Oracle Corporation Oracle Database Server",
-  "editeur": "Oracle",
-  "cves": [
-   "CVE-2026-127507"
-  ],
-  "data": {
-   "CVE-2026-127507": {
-    "cvss": 9.8,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-    "epss": 0.00923,
-    "pct": 0.62031,
-    "poc": 7,
-    "versions": [
-     "Oracle Corporation Oracle Database Server 19.3 → ≤ 19.32",
-     "Oracle Corporation Oracle Database Server 21.3 → ≤ 21.24",
-     "Oracle Corporation Oracle Database Server 23.4.0 → ≤ 23.26.3"
-    ],
-    "desc": "Vulnerability in the XML Database component of Oracle Database Server.  Supported versions that are affected are 19.3-19.32,   21.3-21.24 and   23.4.0-23.26.3. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTPS to compromise XML Database.  Successful attacks of this vulnerability can result in takeover of XML Database. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).",
-    "refs": [
-     "https://www.oracle.com/security-alerts/cspudec2026.html"
-    ],
-    "publiee": "2026-12-15T22:19:24.710",
-    "ssvc": "none",
-    "patch_ref": null,
-    "scans": null
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.",
-  "date": "2026-12-16T03:28:30+00:00",
-  "maj": "2026-12-16T14:49:51+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127507",
-  "env": [],
-  "title": "🟠 Critique · Oracle Corporation Oracle Database Server — CVE-2026-127507 · CVSS 9,8 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> PoC public — code d&#x27;exploitation public (non vérifié)<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,009 pour CVE-2026-127507 ; PoC public pour CVE-2026-127507</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127507\">CVE-2026-127507</a><br><strong>CVSS</strong> 9,8 (v3.1, NVD)<br><strong>EPSS</strong> 0,009 · p62,0<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-127507.json\">7 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Database Server 19.3 → ≤ 19.32<br>Oracle Corporation Oracle Database Server 21.3 → ≤ 21.24<br>Oracle Corporation Oracle Database Server 23.4.0 → ≤ 23.26.3</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></small></p>\n<blockquote><p>Vulnerability in the XML Database component of Oracle Database Server.  Supported versions that are affected are 19.3-19.32,   21.3-21.24 and   23.4.0-23.26.3. Easily exploitable vulnerability allows unauthenticated attacker with network access via HTTPS to compromise XML Database.  Successful attacks of this vulnerability can result in takeover of XML Database. CVSS 3.1 Base Score 9.8 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
-  "maj_note": "EPSS 0,009 pour CVE-2026-127507 ; PoC public pour CVE-2026-127507"
- },
- {
-  "id": "NVD:CVE-2026-127566",
-  "kind": "NVD",
-  "niveau": "orange",
-  "produit": "Oracle Corporation Oracle Business Intelligence Enterprise E",
-  "editeur": "Oracle",
-  "cves": [
-   "CVE-2026-127566"
-  ],
-  "data": {
-   "CVE-2026-127566": {
-    "cvss": 9.1,
-    "cvss_v": "3.1",
-    "cvss_src": "NVD",
-    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-    "epss": 0.00615,
-    "pct": 0.51075,
-    "poc": 0,
-    "versions": [
-     "Oracle Corporation Oracle Business Intelligence Enterprise Edition 8.2.0.0.0 … 26.01.0.0.0 (3 versions listées)"
-    ],
-    "desc": "Vulnerability in the Oracle Business Intelligence Enterprise Edition product of Oracle Analytics (component: BI Platform Security).  Supported versions that are affected are 8.2.0.0.0, 12.2.1.4.0 and  26.01.0.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via TLS to compromise Oracle Business Intelligence Enterprise Edition.  Successful attacks of this vulnerability can result in  unauthorized creation, deletion or modification access to critical data or all Oracle Business Intelligence Enterprise Edition accessible data as well as  unauthorized access to critical data or complete access to all Oracle Business Intelligence Enterprise Edition accessible data. CVSS 3.1 Base Score 9.1 (Confidentiality and Integrity impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N).",
-    "refs": [
-     "https://www.oracle.com/security-alerts/cspudec2026.html"
-    ],
-    "publiee": "2026-12-15T22:19:34.217",
-    "ssvc": "none",
-    "patch_ref": null,
-    "scans": null
-   }
-  },
-  "why": "CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.",
-  "date": "2026-12-16T03:28:30+00:00",
-  "maj": "2026-12-16T14:49:51+00:00",
-  "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127566",
-  "env": [],
-  "title": "🟠 Critique · Oracle Corporation Oracle Business Intelligence Enterprise E — CVE-2026-127566 · CVSS 9,1 (nouvelle CVE)",
-  "html": "<p><strong>Exploitation :</strong> Aucune connue<br><strong>Correctif :</strong> Non indiqué — vérifier l&#x27;avis de l&#x27;éditeur</p>\n<p><strong>Pourquoi cette alerte :</strong> CVSS ≥ 9, exploitable par le réseau sans authentification, produit surveillé (oracle), publiée le 2026-12-15.</p>\n<p><small>Mise à jour le 2026-12-16 à 14:49 UTC : EPSS 0,006 pour CVE-2026-127566</small></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-127566\">CVE-2026-127566</a><br><strong>CVSS</strong> 9,1 (v3.1, NVD)<br><strong>EPSS</strong> 0,006 · p51,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>Oracle Corporation Oracle Business Intelligence Enterprise Edition 8.2.0.0.0 … 26.01.0.0.0 (3 versions listées)</p>\n<p><small>Vecteur : <code>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N</code></small></p>\n<blockquote><p>Vulnerability in the Oracle Business Intelligence Enterprise Edition product of Oracle Analytics (component: BI Platform Security).  Supported versions that are affected are 8.2.0.0.0, 12.2.1.4.0 and  26.01.0.0.0. Easily exploitable vulnerability allows unauthenticated attacker with network access via TLS to compromise Oracle Business Intelligence Enterprise Edition.  Successful attacks of this vulnerability can result in  unauthorized creation, deletion or modification access to critical data or all Oracle Business Intelligence Enterprise Edition accessible data as well as  unauthorized access to critical data or complete access to all Oracle Business Intelligence Enterprise Edition accessible data. CVSS 3.1 Base Score 9.1 (Confidentiality and Integrity impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N).</p></blockquote>\n<p><small>Références : <a href=\"https://www.oracle.com/security-alerts/cspudec2026.html\">www.oracle.com</a></small></p>",
-  "maj_note": "EPSS 0,006 pour CVE-2026-127566"
  }
 ]
