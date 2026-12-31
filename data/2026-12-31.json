@@ -1,0 +1,765 @@
+{
+ "date": "Jeudi 31 décembre 2026",
+ "periode": "mer. 30/12 06:35 → jeu. 31/12 06:35 (heure de Paris)",
+ "justification": "Huit ajouts au KEV le 30/12, dont VMware vCenter (équipement exposé, échéance 02/01), Trellix HX et cinq failles PaperCut ; exploitation de masse de Citrix NetScaler (CVE-2026-19490) ; Assemblée nationale défigurée et données mises en vente.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "KEV du 30/12 : vCenter, Trellix HX, PaperCut",
+   "texte": "8 failles exploitées ajoutées au catalogue, échéance fédérale au 02/01 pour la plupart ; mettre à jour vCenter (9.1.2.0100, 8.0 U3n), les consoles Trellix HX 10.0.5 et PaperCut NG/MF."
+  },
+  {
+   "p": 1,
+   "sujet": "Citrix NetScaler (CVE-2026-19490)",
+   "texte": "campagne de masse le 24/12 : 9 337 passerelles sondées dans 69 pays, 94 sessions non autorisées obtenues en 8 secondes ; vérifier la version, puis invalider les sessions actives."
+  },
+  {
+   "p": 2,
+   "sujet": "Assemblée nationale",
+   "texte": "site et site des législatives défigurés ; le pirate 0xRuby met en vente 1,69 Go présentés comme un dump des bases (non vérifié) ; le gouvernement annonce d'autres coupures préventives de sites publics."
+  },
+  {
+   "p": 2,
+   "sujet": "Cryptographie : P-256 et Ed25519 dépréciés",
+   "texte": "le NIST interdira leur usage pour de nouvelles signatures et échanges de clés après le 31/12/2027 ; inventorier dès maintenant certificats, clés SSH et bibliothèques concernés."
+  },
+  {
+   "p": 2,
+   "sujet": "Zoho et Sanofi",
+   "texte": "Zoho confirme un vol de données clients après la compromission de deux comptes d'employés par ingénierie sociale ; Sanofi revendiqué par Red John (non vérifié)."
+  }
+ ],
+ "a_venir": [
+  {
+   "date": "lun. 04/01",
+   "produit": "Bulletin de sécurité Android et Pixel",
+   "annonce": "bulletin mensuel (date habituelle, premier lundi du mois).",
+   "action": "Planifier le déploiement des mises à jour sur la flotte mobile.",
+   "source": {
+    "t": "Calendrier des correctifs",
+    "u": "https://source.android.com/docs/security/bulletin"
+   }
+  },
+  {
+   "date": "mar. 26/01",
+   "produit": "OpenSSL (branches supportées)",
+   "annonce": "versions annoncées pour corriger 4 failles de gravité faible déjà publiées dans le dépôt, dont une troncature de nonce CCM (CVE-2026-72896).",
+   "action": "Inventorier les applications utilisant AES-CCM et prévoir la mise à jour d'OpenSSL.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1387"
+   }
+  }
+ ],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "lz4 1.12.0 publiée avec des correctifs de sécurité ; la bibliothèque de compression est présente sur la plupart des systèmes (détails des failles non précisés dans l'annonce collectée).",
+   "action": "Mettre à jour le paquet lz4 via le gestionnaire de la distribution (apt, dnf, pacman, zypper…) dès sa disponibilité.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1411"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Noyau « ConfusedTCP » (CVE-2026-157840) : désormais noté 9,8 par la NVD, 4 dépôts de PoC référencés ; les branches LTS anciennes (5.15) n'ont pas encore reçu le correctif.",
+   "action": "Mettre à jour le noyau via le gestionnaire de la distribution puis redémarrer ; sur une branche ancienne, vérifier que le correctif y est rétroporté.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1410"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-149566"
+   ],
+   "titre": "VMware vCenter : injection de commandes dans le flux sendmail, entrée au KEV",
+   "produit": "VMware vCenter 9.1.x, 9.0.x, 8.0 ; vCenter de VMware Cloud Foundation 5.x et Telco Cloud Platform 3.0",
+   "type": "Injection de commandes système (CWE-78)",
+   "cvss": "7,2",
+   "cvssv": "3.1",
+   "epss": "0,013",
+   "pct": "71,4",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui (KEV, ajout du 30/12)",
+   "correctif": "vCenter 9.1.2.0100 et 8.0 U3n ; 9.0.x et VCF 5.x : voir l'avis Broadcom",
+   "quoi": "Injection de commandes système dans la fonction d'envoi de courriels (sendmail) de vCenter, la console centrale qui pilote les hyperviseurs ESXi.",
+   "comment": "Un attaquant disposant d'un compte administrateur vCenter et d'un accès réseau injecte des commandes qui s'exécutent sur l'appliance.",
+   "pourquoi": "Exploitée selon la CISA. Exiger un compte admin limite l'accès initial, mais la faille sert à s'ancrer sur vCenter après un vol d'identifiants, puis à atteindre toutes les VM.",
+   "detection": "Modifications de la configuration de messagerie de vCenter ; processus shell lancés par les services vCenter ; connexions admin depuis des adresses inhabituelles.",
+   "remediation": "Passer en 9.1.2.0100 ou 8.0 U3n, suivre l'avis Broadcom pour 9.0 et VCF 5.x ; restreindre l'accès à vCenter au réseau d'administration. Échéance KEV : 02/01.",
+   "statut": "confirmee",
+   "statut_source": "CISA KEV (30/12)",
+   "sources": [
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-19490"
+   ],
+   "titre": "Citrix NetScaler ADC et Gateway : contournement d'authentification exploité en masse",
+   "produit": "NetScaler ADC et Gateway 14.1 jusqu'à 14.1-73.32 et 13.1 jusqu'à 13.1-63.21",
+   "type": "Contournement d'authentification par canal alternatif (CWE-288)",
+   "cvss": "9,8",
+   "cvssv": "N/A",
+   "epss": "0,742",
+   "pct": "99,5",
+   "kev": false,
+   "poc": "Oui (3 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui, exploitation active ; campagne de masse le 24/12 (SOCRadar)",
+   "correctif": "Bulletin Citrix : versions postérieures à 14.1-73.32 et 13.1-63.21",
+   "quoi": "Faille de contournement d'authentification dans NetScaler ADC et Gateway, les passerelles d'accès distant placées en bordure de réseau, corrigée depuis septembre.",
+   "comment": "Des requêtes forgées obtiennent une session authentifiée sans identifiants ; le 24/12, un attaquant a sondé 9 337 passerelles et obtenu 94 sessions en 8 secondes.",
+   "pourquoi": "EPSS au 99e percentile, PoC publics et automatisation à grande échelle : toute passerelle non corrigée doit être considérée comme compromise.",
+   "detection": "Sessions VPN ou AAA ouvertes sans authentification correspondante dans les journaux ; pics de connexions depuis une même source le 24/12 ; nouveaux comptes ou fichiers sur l'appliance.",
+   "remediation": "Appliquer le bulletin Citrix, puis invalider toutes les sessions actives ; sur une instance exposée restée vulnérable, rechercher des traces de compromission.",
+   "statut": "confirmee",
+   "statut_source": "CSA Singapour (alerte AL-2026-115) ; campagne observée par SOCRadar",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html"
+    },
+    {
+     "t": "CSA Singapour",
+     "u": "https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-115/"
+    },
+    {
+     "t": "SOCRadar",
+     "u": "https://socradar.io/blog/cve-2026-19490-netscaler-auth-bypass/"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-19490"
+    },
+    {
+     "t": "Index PoC nomi-sec",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-19490.json"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-13403",
+    "CVE-2026-107101",
+    "CVE-2026-107105"
+   ],
+   "titre": "Trellix HX Console : la chaîne de trois failles exploitée entre au KEV",
+   "produit": "Trellix HX Console 10.0.5",
+   "type": "SSRF, contournements d'authentification (CWE-918, CWE-290, CWE-288)",
+   "cvss": "10,0 / 10,0 / 9,2",
+   "cvssv": "4.0 / 3.1 / 4.0",
+   "epss": "0,007–0,008",
+   "pct": "54–59",
+   "kev": true,
+   "poc": "Non référencé",
+   "exploit": "Oui (KEV, ajout du 30/12)",
+   "correctif": "Avis Trellix (versions corrigées : voir l'éditeur)",
+   "resume": "Déjà traitée les 24 et 25/12 : la CISA confirme maintenant l'exploitation de la chaîne (en-tête Host usurpé, dépôt de fichiers dans le répertoire des mises à jour de contenu, exécution de commandes via l'export PDF). Appliquer l'avis Trellix et suivre les exigences de triage forensique de la CISA. Échéance : 02/01.",
+   "statut": "confirmee",
+   "statut_source": "CISA KEV (30/12)",
+   "sources": [
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+    }
+   ]
+  },
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-94182",
+    "CVE-2026-160619",
+    "CVE-2026-160616",
+    "CVE-2026-160618"
+   ],
+   "titre": "PaperCut NG/MF : quatre failles de la chaîne entrent au KEV",
+   "produit": "PaperCut NG/MF",
+   "type": "Authentification faible XML-RPC, désérialisation, contrôles d'accès, chemin de fichier",
+   "cvss": "9,8 / 9,8 / 7,1 / 5,9",
+   "cvssv": "3.1 / 3.1 / 4.0 / 4.0",
+   "epss": "0,005–0,015",
+   "pct": "47–76",
+   "kev": true,
+   "poc": "Oui (2 et 1 dépôts GitHub pour CVE-2026-94182 et CVE-2026-160619, non vérifiés)",
+   "exploit": "Oui (KEV, ajout du 30/12)",
+   "correctif": "Versions corrigées publiées le 29/12 (voir l'avis PaperCut et CERTFR-2026-ALE-025)",
+   "resume": "Suite des bulletins des 25 au 29/12 : la CISA ajoute la chaîne au KEV (jeton XML-RPC obtenu sans authentification, désérialisation menant à l'exécution de code). Échéance 02/01 pour CVE-2026-94182 et CVE-2026-160619, 13/01 pour les deux autres. Mettre à jour et ne pas exposer le serveur d'application.",
+   "statut": "confirmee",
+   "statut_source": "CISA KEV (30/12) ; alerte CERT-FR ALE-025",
+   "sources": [
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "CERT-FR",
+     "u": "https://cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-025/"
+    },
+    {
+     "t": "Index PoC nomi-sec",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-94182.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-162355"
+   ],
+   "titre": "UniFi OS : dix failles corrigées, dont un contournement d'authentification critique",
+   "produit": "UniFi OS (routeurs, passerelles et pare-feu UniFi)",
+   "type": "Contrôle externe d'un nom de fichier ou chemin (CWE-73)",
+   "cvss": "9,6",
+   "cvssv": "N/A",
+   "epss": "0,005",
+   "pct": "45,7",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "Mises à jour UniFi OS publiées (versions : voir l'avis Ubiquiti)",
+   "resume": "Un acteur disposant d'un accès réseau et de faibles privilèges peut lire des informations sensibles permettant ensuite de contourner l'authentification. Mettre à jour les équipements UniFi et restreindre l'accès à leur interface d'administration.",
+   "statut": "aucune",
+   "statut_source": "Ubiquiti (via The Hacker News) ; aucune exploitation signalée",
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-162355"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-126372",
+    "CVE-2026-141983"
+   ],
+   "titre": "Cinq correctifs incomplets dans des projets open source (Vvveb, CordysCRM, rustypaste, Modoboa, Nightingale)",
+   "produit": "Vvveb ≤ 1.0.8.6, CordysCRM ≤ 1.9.7, rustypaste ≤ 0.18.1, Modoboa < 2.12.0, Nightingale ≤ 9.3.0",
+   "type": "Correctifs incomplets (dépôt de fichiers, autorisation, traversée de chemin)",
+   "cvss": "8,8 (Vvveb) ; 5,3 (CordysCRM)",
+   "cvssv": "N/A",
+   "epss": "0,004–0,005",
+   "pct": "40–43",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "rustypaste 0.18.2 ; Modoboa 2.12.0 ; autres : voir les avis",
+   "resume": "Un chercheur publie cinq avis montrant que des failles déjà corrigées restent exploitables par des chemins voisins (écriture de modèles serveur dans Vvveb par un éditeur, traversée de chemin dans rustypaste, routes OpenSearch sans authentification dans Nightingale). Appliquer les versions corrigées.",
+   "statut": "aucune",
+   "statut_source": "Divulgations oss-security",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1406"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1405"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-126372"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte CERT-FR dans la fenêtre ; ALE-025 (PaperCut) et ALE-024 (SonicWall SMA1000) restent ouvertes. Trois avis le 30/12 : CERTFR-2026-AVI-1757 (produits Systancia), AVI-1758 (Meteor), AVI-1759 (Apache Perl). Huit ajouts au KEV le 30/12 (vCenter, Trellix HX, PaperCut NG/MF), échéances 02/01 et 13/01.",
+ "suivi": [
+  {
+   "sujet": "SOGo / mailcow (bulletin du 29/12)",
+   "nouveau": "Faille identifiée CVE-2026-160795 (CVSS 8,7) : traversée de chemin dans SOPE, le serveur d'application de SOGo, corrigée dans SOPE 5.12.15.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1401"
+   }
+  },
+  {
+   "sujet": "HaloPSA, Halo2Shell (bulletins des 28 et 29/12)",
+   "nouveau": "La création anonyme de tickets de HaloPSA était abusée 24 jours avant la divulgation publique, par une opération assistée par l'agent IA Numa attribuée à un opérateur russophone.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html"
+   }
+  },
+  {
+   "sujet": "Apache Software Foundation (bulletin du 30/12)",
+   "nouveau": "L'ASF réinitialise les identifiants après l'accès à ses systèmes internes et sauvegardes début décembre.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/"
+   }
+  },
+  {
+   "sujet": "glibc OUTPUT_CHARSET, CVE-2026-136270 (bulletins des 09, 10 et 30/12)",
+   "nouveau": "Les détails publiés le 29/12 montrent un passage root sans mot de passe via su ou sudo sur les installations par défaut des grandes distributions ; correctif disponible depuis le 08/12.",
+   "source": {
+    "t": "Numerama",
+    "u": "https://www.numerama.com/cyberguerre/2410229-su-ou-sudo-sans-mot-de-passe-des-agents-ia-denichent-une-faille-enfouie-depuis-26-ans-dans-la-glibc-la-bibliotheque-au-coeur-de-linux.html"
+   }
+  },
+  {
+   "sujet": "Coinbase (bulletins des 26 au 29/12)",
+   "nouveau": "La plateforme affirme que le vol de cryptomonnaies du 25/12 n'a touché aucun fonds de clients.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-152654",
+   "produit": "SonicWall SMA1000 Appliances",
+   "echeance": "31/12/2026"
+  },
+  {
+   "cve": "CVE-2026-139968",
+   "produit": "Six Apart Movable Type",
+   "echeance": "31/12/2026"
+  },
+  {
+   "cve": "CVE-2026-155261",
+   "produit": "Rocket Software Rocket Terminal Emulator",
+   "echeance": "31/12/2026"
+  },
+  {
+   "cve": "CVE-2026-161211",
+   "produit": "Validator Nu.Validator",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-52728",
+   "produit": "pluginsGLPI GenericObject",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2020-15175",
+   "produit": "GLPI Project / Teclib GLPI",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-149358",
+   "produit": "CAREL boss Supervisors",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-152070",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-152079",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-107105",
+   "produit": "Trellix Trellix HX Console",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-149566",
+   "produit": "Broadcom VMware vCenter",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-13403",
+   "produit": "Trellix Trellix HX Console",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-107101",
+   "produit": "Trellix Trellix HX Console",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-94182",
+   "produit": "PaperCut PaperCut NG/MF",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-160619",
+   "produit": "PaperCut MF",
+   "echeance": "02/01/2027"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "Assemblée nationale : sites défigurés et données mises en vente (non confirmé)",
+   "quoi": "Les sites de l'Assemblée nationale et des élections législatives ont affiché une page noire signée d'un pirate, puis ont été mis en maintenance le 30/12.",
+   "comment": "Le pirate 0xRuby met en vente 1,69 Go présentés comme un dump des bases : 35 millions de lignes, près de 60 000 comptes, secrets et configurations ; il revendiquait la veille le vol du cadastre.",
+   "pourquoi": "Énième attaque contre des sites publics : le Premier ministre prévient que d'autres sites seront coupés à titre préventif. Les comptes cités peuvent nourrir de l'hameçonnage ciblé.",
+   "acteur": "0xRuby (pseudonyme)",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1491.002",
+     "External Defacement"
+    ],
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "Numerama",
+     "u": "https://www.numerama.com/cyberguerre/2410099-page-noire-et-cheveux-roses-un-hacker-a-defigure-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-et-revendique-aussi-le-vol-du-cadastre.html"
+    },
+    {
+     "t": "Next",
+     "u": "https://next.ink/brief-article/le-site-de-lassemblee-nationale-en-maintenance-apres-un-piratage/"
+    },
+    {
+     "t": "Numerama",
+     "u": "https://www.numerama.com/cyberguerre/2410413-il-faudra-encore-accepter-ces-interruptions-apres-les-piratages-en-serie-sebastien-lecornu-demande-aux-francais-de-shabituer-aux-sites-en-maintenance.html"
+    },
+    {
+     "t": "ZATAZ",
+     "u": "https://www.zataz.com/cyberattaque-le-site-de-lassemblee-nationale-defigure/"
+    }
+   ]
+  },
+  {
+   "titre": "Zoho : données clients volées après la prise de contrôle de deux comptes d'employés",
+   "quoi": "L'éditeur confirme qu'un attaquant a copié des informations du système de gestion des dossiers clients.",
+   "comment": "Deux comptes professionnels d'employés ont été pris par ingénierie sociale ; l'un a servi à extraire les données. Ni mots de passe, ni jetons, ni données de paiement ne seraient touchés selon Zoho.",
+   "pourquoi": "Les données clients d'un éditeur SaaS servent à des hameçonnages crédibles se réclamant du support ; un compte de support reste un point d'entrée privilégié.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1566",
+     "Phishing"
+    ],
+    [
+     "T1078",
+     "Valid Accounts"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html"
+    }
+   ]
+  },
+  {
+   "titre": "Faux support informatique : 44 Go exfiltrés vers le cloud en 80 minutes",
+   "quoi": "Un attaquant se faisant passer pour le support IT a déployé des variantes du chargeur SynkLoader dans une organisation.",
+   "comment": "Après le contact de la victime, le chargeur est installé puis plus de 43 Go de données sont copiés vers un stockage cloud en environ 80 minutes.",
+   "pourquoi": "Le délai entre accès et exfiltration se compte en minutes : la détection doit réagir avant toute analyse manuelle.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1566.004",
+     "Spearphishing Voice"
+    ],
+    [
+     "T1567.002",
+     "Exfiltration to Cloud Storage"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/"
+    }
+   ]
+  },
+  {
+   "titre": "P7 : un voleur de données pour iPhone cache ses serveurs C2 dans des logos",
+   "quoi": "Une campagne active a infecté des milliers d'iPhone dans plus de 90 pays et territoires fin décembre.",
+   "comment": "Le maliciel P7 lit les adresses de ses serveurs de commande dans des images volées de logos connus, puis dérobe notamment des mots de passe.",
+   "pourquoi": "Dissimuler la configuration dans des images banales échappe au filtrage réseau classique ; les iPhone ne sont pas épargnés par les voleurs de données.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1027.003",
+     "Steganography"
+    ],
+    [
+     "T1555",
+     "Credentials from Password Stores"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html"
+    }
+   ]
+  },
+  {
+   "titre": "RPG Stealer : voleur macOS déguisé en mise à jour de Chrome",
+   "quoi": "Jamf Threat Labs décrit un nouveau voleur d'informations pour macOS qui se présente comme un outil de mise à jour de Google Chrome.",
+   "comment": "Une fois lancé, il récupère les mots de passe des navigateurs, les portefeuilles de cryptomonnaies et les sessions de navigation pour les détourner.",
+   "pourquoi": "Le vol de cookies de session permet de contourner l'authentification multifacteur ; une mise à jour de navigateur ne se télécharge jamais depuis une page tierce.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1036",
+     "Masquerading"
+    ],
+    [
+     "T1539",
+     "Steal Web Session Cookie"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html"
+    }
+   ]
+  },
+  {
+   "titre": "Princess Cruises : hameçonnage exploitant de vraies données de réservation",
+   "quoi": "Des clients du croisiériste reçoivent des courriels reprenant leurs informations de réservation réelles et des adresses de l'entreprise.",
+   "comment": "Les messages invitent à fournir les données de carte bancaire, la crédibilité reposant sur des détails exacts de la réservation.",
+   "pourquoi": "Signe probable d'un accès à des données clients ; un message qui cite des données exactes n'est pas pour autant légitime.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1566.002",
+     "Spearphishing Link"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "BleepingComputer",
+     "u": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/"
+    }
+   ]
+  },
+  {
+   "titre": "Slovaquie : cyberattaque contre l'Office du gouvernement",
+   "quoi": "L'organe qui appuie le Premier ministre et le cabinet slovaques confirme une cyberattaque.",
+   "comment": "Certains services ont été mis hors ligne par précaution ; vecteur et auteur non communiqués.",
+   "pourquoi": "S'ajoute à la vague d'attaques de fin d'année contre des administrations en Europe et aux États-Unis.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/slovakia-cyberattack-government-office"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "Sanofi",
+    "groupe": "Red John",
+    "secteur": "Santé",
+    "date": "30/12",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication ransomware.live (site sanofi.com), aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "1 nouvelle revendication visant la France. 74 revendications mondiales dans la fenêtre (échantillon ransomware.live), menées par N0n (11), surtout dans la santé, puis Red John (10), qilin et thegentlemen (8 chacun).",
+  "groupes": [
+   [
+    "N0n",
+    11
+   ],
+   [
+    "Red John",
+    10
+   ],
+   [
+    "qilin",
+    8
+   ],
+   [
+    "thegentlemen",
+    8
+   ],
+   [
+    "Booba Project",
+    6
+   ],
+   [
+    "rhysida",
+    5
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Assemblée nationale (revendication 0xRuby)",
+   "pays": "FR",
+   "volume": "1,69 Go, 35 millions de lignes, près de 60 000 comptes (selon le pirate)",
+   "donnees": "Dump de bases de données, secrets et configurations (selon le pirate)",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/brief-article/le-site-de-lassemblee-nationale-en-maintenance-apres-un-piratage/"
+   }
+  },
+  {
+   "victime": "Keepcool",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Identité, coordonnées, date de naissance, numéro de pièce d'identité, IBAN et mandat de prélèvement, données d'adhésion",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Neoness",
+   "pays": "FR",
+   "volume": "N/A",
+   "donnees": "Identité, coordonnées, date de naissance, numéro de carte d'identité, IBAN et mandat de prélèvement, données d'adhésion",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "Bonjour La Fuite",
+    "u": "https://bonjourlafuite.eu.org"
+   }
+  },
+  {
+   "victime": "Vail Resorts",
+   "pays": "US",
+   "volume": "8 945 406 comptes",
+   "donnees": "Adresses e-mail, noms, coordonnées ; données publiées par le groupe Inception",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "HIBP",
+    "u": "https://haveibeenpwned.com/Breach/Vail"
+   }
+  },
+  {
+   "victime": "Oscar Health",
+   "pays": "US",
+   "volume": "8,1 millions de personnes",
+   "donnees": "Coordonnées, numéros de sécurité sociale, informations d'assurance santé (trois incidents)",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/"
+   }
+  },
+  {
+   "victime": "ezTaxReturn",
+   "pays": "US",
+   "volume": "2,6 millions de personnes",
+   "donnees": "N/A",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "SecurityWeek",
+    "u": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "Aux États-Unis, l'inculpation de deux Normands d'une vingtaine d'années s'ajoute à une série d'arrestations visant les chefs présumés de ShinyHunters.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/275658/une-serie-darrestations-decime-les-chefs-presumes-du-groupe-de-pirates-shinyhunters/"
+   }
+  },
+  {
+   "texte": "Le pouvoir judiciaire du Rhode Island suspend les audiences jusqu'au 06/01 après un incident commencé le 27/12.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/rhode-island-cancels-court-dates-after-incident"
+   }
+  },
+  {
+   "texte": "À Singapour, une association de prévention et de traitement du VIH reçoit une demande de rançon d'un pirate affirmant avoir accédé à son système d'inscription aux tests.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/singapore-cyberattacks-hiv-ai"
+   }
+  },
+  {
+   "texte": "Le CERT-FR publie trois avis le 30/12 : produits Systancia (AVI-1757), Meteor (AVI-1758) et Apache Perl (AVI-1759).",
+   "source": {
+    "t": "CERT-FR",
+    "u": "https://cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1757/"
+   }
+  },
+  {
+   "texte": "Mozilla revendique plus de 8 millions d'utilisateurs Firefox supplémentaires en Europe grâce aux écrans de choix imposés par le DMA.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/276213/firefox-a-gagne-plus-de-8-millions-dutilisateurs-grace-au-dma/"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "États-Unis : le NIST déprécie P-256 et Ed25519 et en interdira l'usage pour de nouvelles signatures et de nouveaux échanges de clés après le 31/12/2027, huit ans plus tôt que prévu ; la NSA et la CISA, après des découvertes mathématiques de laboratoires d'IA, appellent à migrer vers la cryptographie post-quantique (The Hacker News, The Record).",
+  "États-Unis : Snap propose de payer 350 millions de dollars et de modifier le traitement des mineurs sur Snapchat pour clore les poursuites de dizaines de procureurs généraux d'États (The Record)."
+ ],
+ "concepts": [
+  {
+   "terme": "Agilité cryptographique",
+   "definition": "Capacité d'un système à remplacer un algorithme cryptographique (signature, échange de clés) sans refonte de l'application.",
+   "fonctionnement": "Les algorithmes sont désignés par configuration plutôt que codés en dur, et un inventaire recense où chacun sert : certificats TLS, clés SSH, signatures de code, jetons. Quand un algorithme est déprécié, on bascule progressivement, souvent via une phase hybride combinant ancien et nouvel algorithme.",
+   "dans_actu": "Dépréciation par le NIST de P-256 et Ed25519 d'ici fin 2027."
+  },
+  {
+   "terme": "Stéganographie appliquée au C2",
+   "definition": "Dissimulation de données, ici l'adresse des serveurs de commande d'un maliciel, à l'intérieur d'un fichier anodin comme une image.",
+   "fonctionnement": "Le maliciel télécharge une image banale hébergée sur un service légitime et en extrait des octets cachés (bits de poids faible des pixels, métadonnées, données ajoutées en fin de fichier). Le trafic ressemble à un affichage d'image ; l'opérateur change ses serveurs en remplaçant l'image.",
+   "dans_actu": "Le voleur P7 qui lit ses adresses C2 dans des logos."
+  },
+  {
+   "terme": "Défiguration (defacement)",
+   "definition": "Modification non autorisée du contenu visible d'un site web, généralement remplacé par un message du pirate.",
+   "fonctionnement": "L'attaquant obtient un droit d'écriture sur le site, via une faille applicative, un compte d'administration volé ou un accès à l'hébergement, puis remplace la page d'accueil. L'effet est symbolique, mais cet accès permet souvent aussi de lire les bases de données du site.",
+   "dans_actu": "Sites de l'Assemblée nationale et des élections législatives."
+  },
+  {
+   "terme": "Hameçonnage vocal par faux support informatique",
+   "definition": "Ingénierie sociale où l'attaquant se fait passer pour le service informatique, souvent par téléphone ou messagerie d'entreprise.",
+   "fonctionnement": "L'attaquant crée un prétexte (incident, mise à jour, compte bloqué) puis guide la victime pour installer un outil d'accès distant ou valider une demande MFA. Il hérite ainsi des droits de l'utilisateur, sans exploiter de faille technique.",
+   "dans_actu": "Campagnes SynkLoader et compromission de comptes d'employés de Zoho."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, Numerama, SANS ISC, HIBP, oss-security, CERT-FR, Microsoft MSRC, CISA KEV, NVD, FIRST EPSS, index PoC nomi-sec, ransomware.live, Bonjour La Fuite ; compléments WebSearch (CSA Singapour, SOCRadar).",
+ "indispo": "Flux CERT-FR figé (pages avis et alertes lues) ; Cisco PSIRT et Fortinet PSIRT : aucun avis dans la fenêtre ; Microsoft MSRC : uniquement des modifications informatives. SANS ISC : aucun IOC dans la fenêtre. Versions corrigées de Trellix HX, UniFi OS et lz4 non précisées dans les sources ; présence de CVE-2026-19490 au KEV non vérifiée ; dates de publication des fuites Keepcool et Neoness non indiquées par Bonjour La Fuite. Aucune nouvelle pré-annonce de sécurité repérée."
+}
