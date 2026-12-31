@@ -1,5 +1,5 @@
 {
-"last": "2026-12-31T05:59:45+00:00",
+"last": "2026-12-31T14:17:30+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -293,24 +293,6 @@
 "PRESSE:CVE-2026-94182"
 ],
 "presse": {
-"CVE-2026-107101": {
-"sources": {
-"The Hacker News": {
-"titre": "Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw",
-"url": "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html"
-}
-},
-"first": "2026-12-24T09:51:56+00:00"
-},
-"CVE-2026-156441": {
-"sources": {
-"The Hacker News": {
-"titre": "Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files",
-"url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html"
-}
-},
-"first": "2026-12-24T09:51:56+00:00"
-},
 "CVE-2026-81735": {
 "sources": {
 "The Hacker News": {
@@ -337,6 +319,15 @@
 }
 },
 "first": "2026-12-30T11:14:19+00:00"
+},
+"CVE-2026-149566": {
+"sources": {
+"SecurityWeek": {
+"titre": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+"url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/"
+}
+},
+"first": "2026-12-31T14:17:30+00:00"
 }
 },
 "scans": {

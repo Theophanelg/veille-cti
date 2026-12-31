@@ -451,7 +451,7 @@
     "vector": "",
     "epss": null,
     "pct": null,
-    "poc": 0,
+    "poc": 1,
     "versions": [],
     "desc": "",
     "refs": [],
@@ -468,11 +468,12 @@
   },
   "why": "ajoutée au catalogue KEV de la CISA : exploitation active confirmée.",
   "date": "2026-12-29T23:06:17+00:00",
-  "maj": null,
+  "maj": "2026-12-31T14:17:30+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149358",
   "env": [],
   "title": "🔴 Exploitée · CAREL boss Supervisors — CVE-2026-149358 (KEV)",
-  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<h3>CAREL boss Supervisors Use of Weak Credentials Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-149358\">CVE-2026-149358</a><br><strong>CVSS</strong> pas encore noté<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-29<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>"
+  "html": "<p><strong>Exploitation :</strong> Confirmée — catalogue CISA KEV<br><strong>Correctif :</strong> Voir l&#x27;action requise — consigne CISA ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> ajoutée au catalogue KEV de la CISA : exploitation active confirmée.</p>\n<p><small>Mise à jour le 2026-12-31 à 14:17 UTC : PoC public pour CVE-2026-149358</small></p>\n<h3>CAREL boss Supervisors Use of Weak Credentials Vulnerability</h3>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-149358\">CVE-2026-149358</a><br><strong>CVSS</strong> pas encore noté<br><strong>EPSS</strong> pas encore calculé<br><strong>KEV</strong> oui, ajout le 2026-12-29<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-149358.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Action requise (CISA) :</strong> Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.<br><strong>Échéance fédérale :</strong> 2027-01-01<br><strong>Utilisée par des ransomwares :</strong> Unknown</p>",
+  "maj_note": "PoC public pour CVE-2026-149358"
  },
  {
   "id": "PRESSE:CVE-2026-81735",
@@ -491,7 +492,7 @@
     "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
     "epss": 0.00547,
     "pct": 0.47142,
-    "poc": 0,
+    "poc": 1,
     "versions": [
      "bytedance UI-TARS-desktop < c2ad42e3eb9b27830db41a3e6f51ca7179d9b168 (corrigé en c2ad42e3eb9b27830db41a3e6f51ca7179d9b168)"
     ],
@@ -511,13 +512,14 @@
   },
   "why": "exploitation signalée par The Hacker News, BleepingComputer, avant toute entrée au KEV.",
   "date": "2026-12-29T23:06:17+00:00",
-  "maj": null,
+  "maj": "2026-12-31T14:17:30+00:00",
   "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-81735",
   "source_url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
   "source_titre": "Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages",
   "env": [],
   "title": "🔴 Exploitée · bytedance UI-TARS-desktop — CVE-2026-81735 · CVSS 10,0 (signalée par la presse)",
-  "html": "<p><strong>Exploitation :</strong> Signalée, non confirmée — presse et éditeurs de sécurité, pas encore au KEV ni confirmée par l&#x27;éditeur<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, BleepingComputer, avant toute entrée au KEV.</p>\n<p><a href=\"https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html\">Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-81735\">CVE-2026-81735</a><br><strong>CVSS</strong> 10,0 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,005 · p47,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> non référencé</p>\n<p><strong>Versions touchées :</strong><br>bytedance UI-TARS-desktop : corrigé en c2ad42e3eb9b27830db41a3e6f51ca7179d9b168</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H</code></small></p>\n<blockquote><p>startServer.ts in the mcp-http-server package of UI-TARS-desktop defaulted its listen address to &#x27;::&#x27; when no host was given, so startSseAndStreamableHttpMcpServer bound the Streamable HTTP and SSE MCP transports to every interface, and its authentication middleware was optional: middlewares are applied only when a caller supplies them. The @agent-infra/mcp-server-commands and @agent-infra/mcp-server-filesystem entry points call startSseAndStreamableHttpMcpServer with a host and port alone and pass no middleware, so neither server required a credential. The commands server exposes a run_command tool that hands its caller-supplied command string to promisify(child_process.exec), so any unauthenticated client able to reach the port could run arbitrary commands as the user running the server, and the filesystem server exposed its file read and write tools on the same terms. The listen defau</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/bytedance/UI-TARS-desktop/pull/1918\">github.com</a> · <a href=\"https://github.com/bytedance/UI-TARS-desktop/commit/c2ad42e3eb9b27830db41a3e6f51ca7179d9b168\">github.com</a> · <a href=\"https://github.com/bytedance/UI-TARS-desktop\">github.com</a> · <a href=\"https://github.com/bytedance/UI-TARS-desktop/blob/e9f3387288da4af2ad99972da2ac916cdabce093/packages/agent-infra/mcp-http-server/src/startServer.ts#L263\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution\">www.vulncheck.com</a></small></p>"
+  "html": "<p><strong>Exploitation :</strong> Signalée, non confirmée — presse et éditeurs de sécurité, pas encore au KEV ni confirmée par l&#x27;éditeur<br><strong>Correctif :</strong> Disponible — versions corrigées listées ci-dessous</p>\n<p><strong>Pourquoi cette alerte :</strong> exploitation signalée par The Hacker News, BleepingComputer, avant toute entrée au KEV.</p>\n<p><small>Mise à jour le 2026-12-31 à 14:17 UTC : PoC public pour CVE-2026-81735</small></p>\n<p><a href=\"https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html\">Hackers Exploit CVSS 10.0 ByteDance UI-TARS Flaw Still Unpatched in 3 npm Packages →</a></p>\n<p><a href=\"https://nvd.nist.gov/vuln/detail/CVE-2026-81735\">CVE-2026-81735</a><br><strong>CVSS</strong> 10,0 (v4.0, éditeur (CNA))<br><strong>EPSS</strong> 0,005 · p47,1<br><strong>KEV</strong> non<br><strong>PoC public</strong> <a href=\"https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-81735.json\">1 dépôt(s) GitHub</a> (non vérifiés)</p>\n<p><strong>Versions touchées :</strong><br>bytedance UI-TARS-desktop : corrigé en c2ad42e3eb9b27830db41a3e6f51ca7179d9b168</p>\n<p><small>Vecteur : <code>CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H</code></small></p>\n<blockquote><p>startServer.ts in the mcp-http-server package of UI-TARS-desktop defaulted its listen address to &#x27;::&#x27; when no host was given, so startSseAndStreamableHttpMcpServer bound the Streamable HTTP and SSE MCP transports to every interface, and its authentication middleware was optional: middlewares are applied only when a caller supplies them. The @agent-infra/mcp-server-commands and @agent-infra/mcp-server-filesystem entry points call startSseAndStreamableHttpMcpServer with a host and port alone and pass no middleware, so neither server required a credential. The commands server exposes a run_command tool that hands its caller-supplied command string to promisify(child_process.exec), so any unauthenticated client able to reach the port could run arbitrary commands as the user running the server, and the filesystem server exposed its file read and write tools on the same terms. The listen defau</p></blockquote>\n<p><small>Références : <a href=\"https://github.com/bytedance/UI-TARS-desktop/pull/1918\">github.com</a> · <a href=\"https://github.com/bytedance/UI-TARS-desktop/commit/c2ad42e3eb9b27830db41a3e6f51ca7179d9b168\">github.com</a> · <a href=\"https://github.com/bytedance/UI-TARS-desktop\">github.com</a> · <a href=\"https://github.com/bytedance/UI-TARS-desktop/blob/e9f3387288da4af2ad99972da2ac916cdabce093/packages/agent-infra/mcp-http-server/src/startServer.ts#L263\">github.com</a> · <a href=\"https://www.vulncheck.com/advisories/ui-tars-desktop-agent-infra-mcp-servers-bind-every-interface-without-authentication-exposing-arbitrary-command-execution\">www.vulncheck.com</a></small></p>",
+  "maj_note": "PoC public pour CVE-2026-81735"
  },
  {
   "id": "KEV:CVE-2026-152654",
