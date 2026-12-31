@@ -1,5 +1,5 @@
 {
-"last": "2026-12-31T14:17:30+00:00",
+"last": "2026-12-31T20:57:43+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -117,6 +117,7 @@
 "KEV:CVE-2026-160616",
 "KEV:CVE-2026-160618",
 "KEV:CVE-2026-160619",
+"KEV:CVE-2026-160777",
 "KEV:CVE-2026-161211",
 "KEV:CVE-2026-23871",
 "KEV:CVE-2026-40217",
@@ -278,6 +279,7 @@
 "PRESSE:CVE-2026-160616",
 "PRESSE:CVE-2026-160618",
 "PRESSE:CVE-2026-160619",
+"PRESSE:CVE-2026-160777",
 "PRESSE:CVE-2026-161211",
 "PRESSE:CVE-2026-23871",
 "PRESSE:CVE-2026-41225",
@@ -328,6 +330,15 @@
 }
 },
 "first": "2026-12-31T14:17:30+00:00"
+},
+"CVE-2026-107101": {
+"sources": {
+"The Hacker News": {
+"titre": "CISA Flags 8 Actively Exploited Flaws in Trellix HX, VMware vCenter, and PaperCut",
+"url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html"
+}
+},
+"first": "2026-12-31T20:57:43+00:00"
 }
 },
 "scans": {
