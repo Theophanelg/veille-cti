@@ -1,0 +1,592 @@
+{
+ "date": "Vendredi 1er janvier 2027",
+ "periode": "jeu. 31/12 06:35 → ven. 01/01 06:35 (heure de Paris)",
+ "justification": "Ajout au KEV de HaloPSA (CVE-2026-160777, CVSS 9,8, application web exposée sur Internet, PoC public) ; vague d'attaques contre les services publics français avec coupures préventives et données Parcoursup/ANTS publiées ; aucune nouvelle alerte CERT-FR.",
+ "ale_nouvelles": [],
+ "bluf": [
+  {
+   "p": 1,
+   "sujet": "HaloPSA (CVE-2026-160777, KEV)",
+   "texte": "contournement d'authentification sur /api/Tickets menant à l'exécution de SQL et à la création d'un compte administrateur ; passer en 2.250.115 (bêta 2.264.9), échéance fédérale au 03/01."
+  },
+  {
+   "p": 2,
+   "sujet": "Services publics français",
+   "texte": "impots.gouv, PayFiP et Ensap coupés « par précaution », demandes de permis suspendues ; Parcoursup et l'ANTS piratés avec données publiées (non confirmé officiellement) ; anticiper l'hameçonnage se réclamant de l'administration."
+  },
+  {
+   "p": 2,
+   "sujet": "ZeroTier",
+   "texte": "intrusion du 18 au 22/12 via une faille zero-day présumée de Legacy Central ; l'éditeur demande de recréer les réseaux hébergés."
+  },
+  {
+   "p": 2,
+   "sujet": "Noyau Linux « NoisyTCP » (CVE-2026-99288)",
+   "texte": "condition de concurrence dans la recherche des sockets TCP établies, 5 dépôts de PoC ; la branche 5.15, en fin de vie, ne sera pas corrigée."
+  },
+  {
+   "p": 3,
+   "sujet": "Échéances KEV",
+   "texte": "GLPI, GenericObject, Nu.Validator, CAREL boss et Acronis Backup aujourd'hui ; vCenter, Trellix HX et PaperCut demain."
+  }
+ ],
+ "a_venir": [
+  {
+   "date": "lun. 04/01",
+   "produit": "Bulletin de sécurité Android et Pixel",
+   "annonce": "bulletin mensuel (date habituelle, premier lundi du mois).",
+   "action": "Planifier le déploiement des mises à jour sur la flotte mobile.",
+   "source": {
+    "t": "Calendrier des correctifs",
+    "u": "https://source.android.com/docs/security/bulletin"
+   }
+  },
+  {
+   "date": "mar. 26/01",
+   "produit": "OpenSSL (branches supportées)",
+   "annonce": "versions annoncées pour corriger 4 failles de gravité faible déjà publiées dans le dépôt, dont une troncature de nonce CCM (CVE-2026-72896).",
+   "action": "Inventorier les applications utilisant AES-CCM et prévoir la mise à jour d'OpenSSL.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1387"
+   }
+  }
+ ],
+ "corrections": [],
+ "environnement": [
+  {
+   "systeme": "Linux",
+   "titre": "Noyau « NoisyTCP » (CVE-2026-99288, CVSS 7,5) : condition de concurrence dans les recherches de sockets TCP établies, 5 dépôts de PoC ; non corrigée dans la branche 5.15, en fin de vie.",
+   "action": "Mettre à jour le noyau via le gestionnaire de la distribution (apt, dnf, pacman, zypper…) puis redémarrer ; quitter les branches en fin de vie.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1413"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "Qt 5.9 à 6.12.1 : la vérification du certificat TLS peut être contournée lors d'une connexion à une adresse IPv6 ; aucun correctif publié, un patch est proposé sur la liste.",
+   "action": "Surveiller la mise à jour de Qt dans la distribution et l'appliquer dès sa sortie ; privilégier les noms d'hôte aux adresses IPv6 littérales.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1425"
+   }
+  },
+  {
+   "systeme": "Linux",
+   "titre": "WeeChat 4.10.7 corrige 32 vulnérabilités dans le client de messagerie IRC en terminal.",
+   "action": "Mettre à jour WeeChat en 4.10.7 via le gestionnaire de la distribution.",
+   "source": {
+    "t": "oss-security",
+    "u": "https://seclists.org/oss-sec/2026/q4/1423"
+   }
+  }
+ ],
+ "vulns": [
+  {
+   "prio": 1,
+   "cves": [
+    "CVE-2026-160777"
+   ],
+   "titre": "HaloPSA : contournement d'authentification sur /api/Tickets, entré au KEV",
+   "produit": "HaloPSA < 2.250.115 ; builds bêta < 2.264.9",
+   "type": "Contournement d'authentification par canal alternatif (CWE-288) → SQL arbitraire",
+   "cvss": "9,8",
+   "cvssv": "3.1",
+   "epss": "0,014",
+   "pct": "74,9",
+   "kev": true,
+   "poc": "Oui (2 dépôts GitHub, non vérifiés)",
+   "exploit": "Oui (KEV, ajout du 31/12)",
+   "correctif": "HaloPSA 2.250.115 ; bêta 2.264.9",
+   "quoi": "Contournement d'authentification dans HaloPSA, l'outil de tickets et de facturation des prestataires d'infogérance, déjà traité sous le nom Halo2Shell (28 au 31/12).",
+   "comment": "Une requête anonyme vers /api/Tickets portant les drapeaux d'import Slack est traitée comme un import de confiance ; des champs imbriqués exécutent alors du SQL arbitraire avec le compte de base de données de HaloPSA.",
+   "pourquoi": "Exploitation confirmée par la CISA et PoC public : l'attaquant crée une application API administrateur, réinitialise les mots de passe des admins et accède aux clients du prestataire.",
+   "detection": "Requêtes vers /api/Tickets contenant _isimport ou _importtype=slack sans session ; applications API administrateur ou réinitialisations de mots de passe récentes ; tickets supprimés.",
+   "remediation": "Passer en 2.250.115 (ou 2.264.9 en bêta) ; sinon retirer l'instance d'Internet. Faire tourner les secrets d'intégration et suivre le triage forensique de la CISA. Échéance KEV : 03/01.",
+   "statut": "confirmee",
+   "statut_source": "CISA KEV (31/12) ; exploitation déjà confirmée par Halo",
+   "contournement": "Mettre les instances auto-hébergées hors ligne, comme le recommandait Halo.",
+   "sources": [
+    {
+     "t": "CISA KEV",
+     "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+    },
+    {
+     "t": "Index PoC nomi-sec",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-160777.json"
+    }
+   ]
+  },
+  {
+   "prio": 2,
+   "cves": [
+    "CVE-2026-99288"
+   ],
+   "titre": "Noyau Linux « NoisyTCP » : condition de concurrence dans les recherches TCP établies",
+   "produit": "Noyau Linux (pile inet/TCP) ; branche 5.15 non corrigée (fin de vie)",
+   "type": "Condition de concurrence (CWE-362)",
+   "cvss": "7,5",
+   "cvssv": "3.1",
+   "epss": "0,008",
+   "pct": "56,8",
+   "kev": false,
+   "poc": "Oui (5 dépôts GitHub, non vérifiés)",
+   "exploit": "PoC public, aucune exploitation rapportée",
+   "correctif": "Branches stables maintenues du noyau ; aucun correctif pour 5.15",
+   "resume": "Les recherches de sockets TCP établies sont sans verrou et la mémoire des sockets peut être réutilisée pendant la recherche ; le correctif rejette les sockets non hachées. Greg KH rappelle que la branche 5.15 est en fin de vie et ne reçoit plus ces correctifs, comme des milliers d'autres CVE du noyau. Mettre à jour le noyau via la distribution et redémarrer.",
+   "statut": "poc",
+   "statut_source": "Index nomi-sec (5 dépôts) ; aucune exploitation signalée",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1413"
+    },
+    {
+     "t": "NVD",
+     "u": "https://nvd.nist.gov/vuln/detail/CVE-2026-99288"
+    },
+    {
+     "t": "Index PoC nomi-sec",
+     "u": "https://github.com/nomi-sec/PoC-in-GitHub/blob/master/2026/CVE-2026-99288.json"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "Qt : contournement de la vérification du certificat TLS pour les adresses IPv6",
+   "produit": "Qt 5.9 à 6.12.1",
+   "type": "Validation de certificat incorrecte",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "Aucun correctif",
+   "resume": "Quand un programme Qt se connecte à une adresse IPv6, un attaquant placé sur le chemin réseau peut se faire passer pour le serveur, à condition de détenir un certificat pour une adresse IPv6 ; un patch est joint à la divulgation mais aucune version corrigée n'est publiée.",
+   "statut": "aucune",
+   "statut_source": "Divulgation oss-security",
+   "contournement": "Patch proposé sur oss-security, non encore intégré à une version",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1425"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [
+    "CVE-2026-118860",
+    "CVE-2026-118861",
+    "CVE-2026-130881",
+    "CVE-2026-130882",
+    "CVE-2026-140091",
+    "CVE-2026-160808",
+    "CVE-2026-162426",
+    "CVE-2026-162488"
+   ],
+   "titre": "Modules Perl : JSON::PP, Cpanel::JSON::XS, libnet, Data::Dig et Time::Local",
+   "produit": "JSON::PP < 4.19 ; Cpanel::JSON::XS < 4.82 ; Net::Cmd < 3.16, Net::FTP < 3.19 ; Data::Dig < 1.001 ; Time::Local < 1.37",
+   "type": "Lectures et écritures hors limites, épuisement mémoire, appel de fonctions arbitraires, réponses TLS injectées",
+   "cvss": "N/A (pas encore noté)",
+   "cvssv": "N/A",
+   "epss": "N/A (pas encore calculé)",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Non référencé",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "JSON::PP 4.19 ; Cpanel::JSON::XS 4.82 ; Net::Cmd 3.16, Net::FTP 3.19 ; Data::Dig 1.001 ; Time::Local 1.37",
+   "resume": "Le CPAN Security Group publie une quarantaine de CVE : écriture hors du tampon dans Cpanel::JSON::XS avec allow_bignum, Net::FTP qui accepte une connexion de données de n'importe quel pair ou des réponses en clair avant STARTTLS, Data::Dig qui peut appeler toute fonction chargée. Mettre à jour les modules via CPAN ou la distribution.",
+   "statut": "aucune",
+   "statut_source": "Divulgations CPAN Security Group (oss-security)",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1422"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1421"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1417"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1420"
+    }
+   ]
+  },
+  {
+   "prio": 3,
+   "cves": [],
+   "titre": "oFono, gst123 et WeeChat : débordements de tampon corrigés en amont",
+   "produit": "oFono 1.22 à 2.19 ; gst123 0.1.3 à 0.5.0 ; WeeChat < 4.10.7",
+   "type": "Débordements de tas et de pile",
+   "cvss": "N/A",
+   "cvssv": "N/A",
+   "epss": "N/A",
+   "pct": "N/A",
+   "kev": false,
+   "poc": "Inconnu",
+   "exploit": "Aucune exploitation rapportée",
+   "correctif": "gst123 0.5.1 ou 1.0.0 ; WeeChat 4.10.7 ; oFono : voir l'avis NotCVE-2026-0022",
+   "resume": "oFono (téléphonie mobile sous Linux) peut exécuter du code via un périphérique MBIM malveillant ; gst123 déborde sur une réponse HTTP de liste de lecture piégée ; WeeChat 4.10.7 corrige 32 vulnérabilités. Mettre à jour via le gestionnaire de la distribution.",
+   "statut": "aucune",
+   "statut_source": "Divulgations oss-security",
+   "sources": [
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1416"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1424"
+    },
+    {
+     "t": "oss-security",
+     "u": "https://seclists.org/oss-sec/2026/q4/1423"
+    }
+   ]
+  }
+ ],
+ "alertes": "Aucune nouvelle alerte ni nouvel avis CERT-FR dans la fenêtre ; ALE-025 (PaperCut) et ALE-024 (SonicWall SMA1000) restent ouvertes. Un ajout au KEV le 31/12 : HaloPSA (CVE-2026-160777), échéance 03/01.",
+ "suivi": [
+  {
+   "sujet": "HaloPSA, Halo2Shell (bulletins des 28, 29 et 31/12)",
+   "nouveau": "La CISA inscrit CVE-2026-160777 au KEV le 31/12 ; versions corrigées identifiées : 2.250.115 et bêta 2.264.9.",
+   "source": {
+    "t": "CISA KEV",
+    "u": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+   }
+  },
+  {
+   "sujet": "Google, vol de code Gemini 4 (bulletin du 30/12)",
+   "nouveau": "Anthropic confirme avoir été visée au même moment par des tentatives d'intrusion similaires, détectées et bloquées selon Reuters.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+   }
+  },
+  {
+   "sujet": "Cadastre et sites publics (bulletins des 29 au 31/12)",
+   "nouveau": "La DGFiP coupe aussi impots.gouv, PayFiP et Ensap ; le Cadastre n'est toujours pas rétabli.",
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/"
+   }
+  },
+  {
+   "sujet": "Keepcool et Neoness (bulletin du 31/12)",
+   "nouveau": "Numerama détaille le risque lié aux RIB et mandats SEPA volés : surveiller les petits prélèvements inconnus sur les comptes.",
+   "source": {
+    "t": "Numerama",
+    "u": "https://www.numerama.com/cyberguerre/2410975-surveillez-les-petits-prelevements-le-piratage-de-keepcool-et-neoness-expose-des-rib-et-des-mandats-sepa-voici-ce-quun-escroc-peut-en-faire.html"
+   }
+  }
+ ],
+ "echeances": [
+  {
+   "cve": "CVE-2026-161211",
+   "produit": "Validator Nu.Validator",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-52728",
+   "produit": "pluginsGLPI GenericObject",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2020-15175",
+   "produit": "GLPI Project / Teclib GLPI",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-149358",
+   "produit": "CAREL boss Supervisors",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-152070",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-152079",
+   "produit": "Acronis Acronis Backup",
+   "echeance": "01/01/2027"
+  },
+  {
+   "cve": "CVE-2026-107105",
+   "produit": "Trellix Trellix HX Console",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-149566",
+   "produit": "Broadcom VMware vCenter",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-13403",
+   "produit": "Trellix Trellix HX Console",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-107101",
+   "produit": "Trellix Trellix HX Console",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-94182",
+   "produit": "PaperCut PaperCut NG/MF",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-160619",
+   "produit": "PaperCut MF",
+   "echeance": "02/01/2027"
+  },
+  {
+   "cve": "CVE-2026-160777",
+   "produit": "Halo Service Solutions HaloPSA",
+   "echeance": "03/01/2027"
+  }
+ ],
+ "menaces": [
+  {
+   "titre": "France : vague d'attaques contre les services publics, coupures préventives et fuite Parcoursup/ANTS",
+   "quoi": "Le gouvernement met hors ligne le site des impôts, PayFiP et Ensap et suspend les demandes de permis de conduire ; le Premier ministre évoque une vague « sans précédent ».",
+   "comment": "Les demandes de permis sont suspendues après une intrusion ; Parcoursup et l'ANTS sont à leur tour piratés et des données sont publiées, analysées par Next. Vecteurs non communiqués.",
+   "pourquoi": "Les données d'usagers publiées nourrissent des hameçonnages crédibles au nom des impôts, de l'ANTS ou de Parcoursup, au moment où les sites officiels sont indisponibles.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/france-cyberattacks-website-offline"
+    },
+    {
+     "t": "Next",
+     "u": "https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/"
+    },
+    {
+     "t": "Next",
+     "u": "https://next.ink/276382/impots-payfip-ensap-la-dgfip-coupe-plusieurs-services-en-ligne/"
+    }
+   ]
+  },
+  {
+   "titre": "ZeroTier : intrusion via une faille zero-day présumée, réseaux à recréer",
+   "quoi": "Le fournisseur de réseaux virtuels maillés signale un accès non autorisé à ses systèmes entre le 18 et le 22/12.",
+   "comment": "L'attaquant aurait exploité une faille zero-day présumée de la plateforme Legacy Central, la console hébergée qui pilote les contrôleurs de réseaux.",
+   "pourquoi": "Le plan de contrôle d'un VPN décide qui rejoint le réseau : ZeroTier demande de recréer les réseaux hébergés, ce qui implique une compromission possible des clés de contrôleur.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1190",
+     "Exploit Public-Facing Application"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html"
+    }
+   ]
+  },
+  {
+   "titre": "GitHub Actions : faille corrigée en urgence, workflows perturbés",
+   "quoi": "GitHub a corrigé dans la nuit du 29 au 30/12 un problème qui pouvait permettre de compromettre certains workflows Actions.",
+   "comment": "Détails techniques non publiés dans les sources collectées ; la correction d'urgence a temporairement perturbé l'exécution des Actions.",
+   "pourquoi": "Un workflow compromis donne accès aux secrets et aux jetons de publication : vérifier les exécutions et les secrets utilisés fin décembre.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1195.002",
+     "Compromise Software Supply Chain"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Hacker News",
+     "u": "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html"
+    }
+   ]
+  },
+  {
+   "titre": "Banques européennes : services en ligne restreints face aux attaques",
+   "quoi": "Au moins 18 banques de six pays européens ont limité leurs services en ligne en deux semaines.",
+   "comment": "Certaines après des intrusions, d'autres par précaution, par crainte d'attaques assistées par IA.",
+   "pourquoi": "Même mouvement de coupures préventives que dans les administrations françaises ; les clients sont exposés aux faux messages de « réactivation ».",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears"
+    }
+   ]
+  },
+  {
+   "titre": "Brunello Cucinelli : vol de données et demande de rançon",
+   "quoi": "La marque de luxe italienne confirme un vol de données et une demande de rançon reçue le 30/12.",
+   "comment": "L'entreprise cherche si l'attaque est liée à la revendication, début décembre, du vol de données de quatre grandes maisons de luxe italiennes par un groupe de rançongiciel.",
+   "pourquoi": "Le luxe est ciblé pour ses fichiers de clients fortunés, exploitables pour des fraudes ciblées.",
+   "acteur": "N/A",
+   "confiance": 0,
+   "ttps": [
+    [
+     "T1657",
+     "Financial Theft"
+    ]
+   ],
+   "sources": [
+    {
+     "t": "The Record",
+     "u": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom"
+    }
+   ]
+  }
+ ],
+ "ransomware": {
+  "victimes": [
+   {
+    "victime": "CEVA Logistics",
+    "groupe": "Blackledger",
+    "secteur": "Transport et logistique",
+    "date": "01/01",
+    "statut": "Non vérifiée",
+    "verif": false,
+    "note": "Revendication ransomware.live (site cevalogistics.com), aucune confirmation publique trouvée"
+   }
+  ],
+  "tendance": "1 nouvelle revendication visant la France. 30 revendications mondiales dans la fenêtre (échantillon ransomware.live), menées par Red John (9), puis Wasp et qilin (3 chacun).",
+  "groupes": [
+   [
+    "Red John",
+    9
+   ],
+   [
+    "Wasp",
+    3
+   ],
+   [
+    "qilin",
+    3
+   ],
+   [
+    "BrainCipher",
+    2
+   ],
+   [
+    "everest",
+    2
+   ],
+   [
+    "rhysida",
+    2
+   ]
+  ]
+ },
+ "fuites": [
+  {
+   "victime": "Parcoursup et ANTS",
+   "pays": "FR",
+   "volume": "Environ 300 Mo publiés (selon Next)",
+   "donnees": "N/A (données publiées analysées par Next)",
+   "statut": "Non vérifiée",
+   "verif": false,
+   "source": {
+    "t": "Next",
+    "u": "https://next.ink/276421/parcoursup-encore-pirate-nous-avons-analyse-les-300-mo-de-donnees-publiees/"
+   }
+  },
+  {
+   "victime": "Brunello Cucinelli",
+   "pays": "IT",
+   "volume": "N/A",
+   "donnees": "N/A",
+   "statut": "Confirmée",
+   "verif": true,
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom"
+   }
+  }
+ ],
+ "en_bref": [
+  {
+   "texte": "La Virginie déclare l'état d'urgence face à des cyberattaques contre ses agences, alimentées par l'IA selon la gouverneure.",
+   "source": {
+    "t": "BleepingComputer",
+    "u": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/"
+   }
+  },
+  {
+   "texte": "La fédération espagnole de football (RFEF) signale une cyberattaque contre la plateforme d'enregistrement des joueurs et de délivrance des licences, à l'approche du mercato d'hiver.",
+   "source": {
+    "t": "The Record",
+    "u": "https://therecord.media/spain-football-rfef-cyberattack"
+   }
+  },
+  {
+   "texte": "Google déploie l'échange de clés hybride post-quantique X25519MLKEM768 dans la pile réseau d'Android 12 et versions ultérieures.",
+   "source": {
+    "t": "The Hacker News",
+    "u": "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html"
+   }
+  },
+  {
+   "texte": "Le directeur du SANS Internet Storm Center quitte ses fonctions à la fin de l'année et détaille la suite du service.",
+   "source": {
+    "t": "SANS ISC",
+    "u": "https://isc.sans.edu/diary/rss/33664"
+   }
+  }
+ ],
+ "iocs": [],
+ "regl": [
+  "Corée du Sud : les agents IA qui appellent des centres d'appel devront s'identifier comme tels, préciser qui ils représentent et l'objet de l'appel ; les employés pourront leur raccrocher au nez (Next)."
+ ],
+ "concepts": [
+  {
+   "terme": "Plan de contrôle d'un réseau virtuel maillé",
+   "definition": "Partie d'un VPN maillé qui décide quels appareils rejoignent un réseau et avec quelles clés, distincte du trafic lui-même.",
+   "fonctionnement": "Chaque réseau est géré par un contrôleur qui signe les certificats d'appartenance des membres et diffuse les règles. Les appareils se parlent ensuite directement, chiffrés de bout en bout. Celui qui détient la clé du contrôleur peut autoriser ses propres machines ou modifier les règles : d'où la recréation des réseaux après une compromission.",
+   "dans_actu": "Intrusion chez ZeroTier et demande de recréer les réseaux hébergés."
+  },
+  {
+   "terme": "Condition de concurrence (race condition)",
+   "definition": "Défaut où le résultat dépend de l'ordre d'exécution de plusieurs fils ou processeurs accédant à la même donnée.",
+   "fonctionnement": "Dans un noyau, des recherches sans verrou lisent une structure pendant qu'un autre cœur la libère et la réutilise. Si la vérification et l'usage ne sont pas atomiques, le code manipule un objet devenu autre chose, ce qui provoque plantage ou corruption mémoire. L'attaquant multiplie les tentatives pour gagner la fenêtre de temps.",
+   "dans_actu": "Faille noyau « NoisyTCP » (CVE-2026-99288)."
+  },
+  {
+   "terme": "Vérification de l'identité du serveur TLS",
+   "definition": "Contrôle qui s'assure que le certificat présenté correspond bien au nom ou à l'adresse auquel le client voulait se connecter.",
+   "fonctionnement": "Le client vérifie la chaîne de confiance, puis compare le nom d'hôte ou l'adresse IP visée aux entrées du certificat (champ SAN). Un certificat valide mais émis pour une autre identité doit être refusé ; si cette comparaison est mal faite, un intermédiaire réseau peut se faire passer pour le serveur.",
+   "dans_actu": "Contournement de la vérification pour les adresses IPv6 dans Qt."
+  },
+  {
+   "terme": "Échange de clés hybride post-quantique",
+   "definition": "Établissement de clé TLS combinant un algorithme classique et un algorithme résistant aux ordinateurs quantiques.",
+   "fonctionnement": "Le client envoie à la fois une part X25519 et une part ML-KEM ; les deux secrets obtenus sont combinés pour dériver la clé de session. La connexion reste sûre tant qu'un des deux algorithmes tient, ce qui protège contre le « stocker maintenant, déchiffrer plus tard ».",
+   "dans_actu": "Déploiement de X25519MLKEM768 sur Android 12 et ultérieurs."
+  }
+ ],
+ "consultees": "BleepingComputer, The Hacker News, The Record, SecurityWeek, ZATAZ, LeMagIT, Next, Numerama, SANS ISC, HIBP, oss-security, CERT-FR, Microsoft MSRC, Cisco PSIRT, Fortinet PSIRT, CISA KEV, NVD, FIRST EPSS, index PoC nomi-sec, ransomware.live, Bonjour La Fuite ; vérifications WebSearch (Vim, ZeroTier, GitHub Actions, sites publics français).",
+ "indispo": "Flux ZATAZ, HIBP et CERT-FR figés (pages avis et alertes lues : rien de nouveau) ; Microsoft MSRC, Cisco PSIRT et Fortinet PSIRT : aucun avis dans la fenêtre. SANS ISC : aucun IOC. Détails techniques de la faille GitHub Actions et de la zero-day ZeroTier non publiés ; nature exacte des données Parcoursup/ANTS non reprise ; CVE-2026-118860 à -162488 pas encore notées (CVSS/EPSS). L'article BleepingComputer du 31/12 sur Vim porte sur la faille déjà traitée le 28/12 (CVE-2026-160591). Aucune nouvelle pré-annonce de sécurité repérée."
+}
