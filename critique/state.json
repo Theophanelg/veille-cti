@@ -1,5 +1,5 @@
 {
-"last": "2027-01-01T01:49:52+00:00",
+"last": "2027-01-01T09:19:26+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -339,6 +339,15 @@
 }
 },
 "first": "2026-12-31T20:57:43+00:00"
+},
+"CVE-2026-160777": {
+"sources": {
+"The Hacker News": {
+"titre": "CISA Orders Federal Agencies to Patch HaloPSA by January 3 Amid Active Exploitation",
+"url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html"
+}
+},
+"first": "2027-01-01T09:19:26+00:00"
 }
 },
 "scans": {
