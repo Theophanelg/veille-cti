@@ -1,5 +1,5 @@
 {
-"last": "2027-01-02T10:34:18+00:00",
+"last": "2027-01-02T17:04:41+00:00",
 "seen": [
 "ALE:CERTFR-2026-ALE-008",
 "ALE:CERTFR-2026-ALE-009",
@@ -364,5 +364,8 @@
 "date": "2026-12-30T18:31:48+00:00"
 }
 },
-"log": []
+"log": [
+"échec https://services.nvd.nist.gov/rest/json/cves/2.0 : The read operation timed out",
+"échec https://services.nvd.nist.gov/rest/json/cves/2.0 : HTTP Error 503: Service Unavailable"
+]
 }
